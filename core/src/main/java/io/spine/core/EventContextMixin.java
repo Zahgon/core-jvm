@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.errorprone.annotations.Immutable;
@@ -34,9 +33,7 @@ import io.spine.annotation.Internal;
 import io.spine.base.Identifier;
 import io.spine.logging.WithLogging;
 import io.spine.validation.FieldAwareMessage;
-
 import java.util.Optional;
-
 import static io.spine.type.ProtoTexts.shortDebugString;
 import static io.spine.util.Exceptions.newIllegalStateException;
 import static java.lang.String.format;
@@ -46,12 +43,7 @@ import static java.lang.String.format;
  */
 @GeneratedMixin
 @Immutable
-interface EventContextMixin extends EventContextOrBuilder,
-                                    SignalContext,
-                                    WithTime,
-                                    EnrichableMessageContext,
-                                    FieldAwareMessage,
-                                    WithLogging {
+interface EventContextMixin extends EventContextOrBuilder, SignalContext, WithTime, EnrichableMessageContext, FieldAwareMessage, WithLogging {
 
     /**
      * Obtains an actor context for the event context.
@@ -69,38 +61,11 @@ interface EventContextMixin extends EventContextOrBuilder,
      * declaration.
      */
     @Override
-    @SuppressWarnings({
-            "ClassReferencesSubclass", // which is the only impl.
-            "deprecation" // For backward compatibility.
-    })
+    @SuppressWarnings({ // which is the only impl.
+    "ClassReferencesSubclass", // For backward compatibility.
+    "deprecation" })
     default ActorContext actorContext() {
-        ActorContext actorContext = null;
-        var ctx = (EventContext) this;
-
-        while (actorContext == null) {
-            switch (ctx.getOriginCase()) {
-                case COMMAND_CONTEXT:
-                    actorContext = ctx.getCommandContext()
-                                      .getActorContext();
-                    break;
-                case EVENT_CONTEXT:
-                    ctx = ctx.getEventContext();
-                    break;
-                case PAST_MESSAGE:
-                    actorContext = ctx.getPastMessage()
-                                      .getActorContext();
-                    break;
-                case IMPORT_CONTEXT:
-                    actorContext = ctx.getImportContext();
-                    break;
-                case ORIGIN_NOT_SET:
-                default:
-                    throw newIllegalStateException(
-                            "The provided event context has no origin defined."
-                    );
-            }
-        }
-        return actorContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,40 +81,17 @@ interface EventContextMixin extends EventContextOrBuilder,
      *
      * @see Event#rootMessage()
      */
-    @SuppressWarnings("deprecation") // For backward compatibility.
+    // For backward compatibility.
+    @SuppressWarnings("deprecation")
     default Optional<MessageId> rootMessage() {
-        var origin = getOriginCase();
-        switch (origin) {
-            case PAST_MESSAGE:
-                return Optional.of(getPastMessage().root());
-            case IMPORT_CONTEXT:
-                return Optional.empty();
-            case EVENT_CONTEXT:
-            case COMMAND_CONTEXT:
-            case ORIGIN_NOT_SET:
-            default:
-                if (hasRootCommandId()) {
-                    var id = MessageId.newBuilder()
-                            .setId(Identifier.pack(getRootCommandId()))
-                            .setTypeUrl("Unknown")
-                            .build();
-                    return Optional.of(id);
-                } else {
-                    logger().atWarning().log(() -> format(
-                            "Cannot determine root message ID. Event context: `%s`.",
-                            shortDebugString(this)));
-                    return Optional.empty();
-                }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the ID of the entity which produced the event.
      */
     default Object producer() {
-        @SuppressWarnings("ClassReferencesSubclass")  // which is the only impl.
-        var thisContext = (EventContext) this;
-        return Identifier.unpack(thisContext.getProducerId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +101,7 @@ interface EventContextMixin extends EventContextOrBuilder,
      */
     @Override
     default Timestamp timestamp() {
-        return getTimestamp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,39 +111,11 @@ interface EventContextMixin extends EventContextOrBuilder,
      * It is needed to improve the performance. However, some of the fields in {@code EventContext}
      * are deprecated, so the respective warnings are suppressed.
      */
-    @SuppressWarnings({"OverlyComplexMethod", "MagicNumber", "deprecation"})    // see the docs.
+    // see the docs.
+    @SuppressWarnings({ "OverlyComplexMethod", "MagicNumber", "deprecation" })
     @Override
     @Internal
     default Object readValue(FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getTimestamp();
-            case 1:
-                return getCommandContext();
-            case 2:
-                return getEventContext();
-            case 3:
-                return getPastMessage();
-            case 4:
-                return getImportContext();
-            case 5:
-                return getCommandId();
-            case 6:
-                return getEventId();
-            case 7:
-                return getRootCommandId();
-            case 8:
-                return getProducerId();
-            case 9:
-                return getVersion();
-            case 10:
-                return getEnrichment();
-            case 11:
-                return getExternal();
-            case 12:
-                return getRejection();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.logging.Logger;
-
 import java.util.function.Consumer;
 
 /**
@@ -52,9 +50,9 @@ public interface ErrorHandler extends Consumer<Throwable> {
      *         the type of messages delivered to the consumers
      * @return the logging error handler
      */
-    @SuppressWarnings("NonApiType") // https://github.com/SpineEventEngine/core-java/issues/1526
-    static ErrorHandler
-    logError(Logger logger, String messageFormat, Class<? extends Message> type) {
-        return new LoggingTypeErrorHandler(logger, messageFormat, type);
+    // https://github.com/SpineEventEngine/core-java/issues/1526
+    @SuppressWarnings("NonApiType")
+    static ErrorHandler logError(Logger logger, String messageFormat, Class<? extends Message> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

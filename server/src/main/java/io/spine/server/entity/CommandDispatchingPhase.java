@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -43,33 +42,28 @@ public final class CommandDispatchingPhase<I> extends Phase<I> {
 
     private final DispatchCommand<I> dispatch;
 
-    public CommandDispatchingPhase(Transaction<I, ?, ?, ?> transaction,
-                                   DispatchCommand<I> dispatch,
-                                   VersionIncrement versionIncrement) {
+    public CommandDispatchingPhase(Transaction<I, ?, ?, ?> transaction, DispatchCommand<I> dispatch, VersionIncrement versionIncrement) {
         super(transaction, versionIncrement);
         this.dispatch = dispatch;
     }
 
     @Override
     protected DispatchOutcome performDispatch() {
-        return dispatch.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public I entityId() {
-        return dispatch.entity()
-                       .id();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SignalId messageId() {
-        return dispatch.command()
-                       .id();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Signal<?, ?, ?> signal() {
-        return dispatch.command()
-                       .outerObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

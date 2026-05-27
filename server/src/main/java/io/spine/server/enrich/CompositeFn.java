@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.enrich;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.protobuf.Message;
 import io.spine.core.EnrichableMessageContext;
 import io.spine.core.Enrichment.Container;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -42,8 +40,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <C>
  *         the type of the message context
  */
-final class CompositeFn<M extends Message, C extends EnrichableMessageContext>
-        extends SchemaFn<M, C> {
+final class CompositeFn<M extends Message, C extends EnrichableMessageContext> extends SchemaFn<M, C> {
 
     private final ImmutableSet<EnrichmentFn<M, C, ? extends Message>> functions;
 
@@ -52,20 +49,12 @@ final class CompositeFn<M extends Message, C extends EnrichableMessageContext>
         checkNotNull(functions);
         var fns = ImmutableSet.copyOf(functions);
         var size = fns.size();
-        checkArgument(
-                size >= 2,
-                "Composite enrichment function must have at least two items. Passed: %s.",
-                size
-        );
+        checkArgument(size >= 2, "Composite enrichment function must have at least two items. Passed: %s.", size);
         this.functions = fns;
     }
 
     @Override
     protected void applyAndPut(Container.Builder container, M m, C c) {
-        for (var function : functions) {
-            var enrichment = function.apply(m, c);
-            checkResult(enrichment, m, c, function);
-            put(container, enrichment);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

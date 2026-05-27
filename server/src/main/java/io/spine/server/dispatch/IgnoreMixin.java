@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.dispatch;
 
 import com.google.protobuf.Descriptors.FieldDescriptor;
@@ -38,9 +37,6 @@ interface IgnoreMixin extends IgnoreOrBuilder, FieldAwareMessage {
 
     @Override
     default Object readValue(FieldDescriptor field) {
-        if (field.getIndex() == 0) {
-            return getReason();
-        }
-        return getField(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

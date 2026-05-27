@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -43,11 +42,9 @@ import io.spine.server.storage.memory.InMemoryStorageFactory;
 import io.spine.server.trace.TracerFactory;
 import io.spine.server.transport.TransportFactory;
 import io.spine.server.transport.memory.InMemoryTransportFactory;
-
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.storage.system.SystemAwareStorageFactory.wrap;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -132,8 +129,7 @@ public final class ServerEnvironment implements Closeable {
      *
      * <p>Defaults to an {@code InMemoryStorageFactory} for tests.
      */
-    private final EnvSetting<StorageFactory> storageFactory =
-            new EnvSetting<>(Tests.class, () -> wrap(InMemoryStorageFactory.newInstance()));
+    private final EnvSetting<StorageFactory> storageFactory = new EnvSetting<>(Tests.class, () -> wrap(InMemoryStorageFactory.newInstance()));
 
     /**
      * The setting for the factory of {@code Tracer}s.
@@ -145,8 +141,7 @@ public final class ServerEnvironment implements Closeable {
      *
      * <p>Defaults to an {@code InMemoryTransportFactory} for tests.
      */
-    private final EnvSetting<TransportFactory> transportFactory =
-            new EnvSetting<>(Tests.class, InMemoryTransportFactory::newInstance);
+    private final EnvSetting<TransportFactory> transportFactory = new EnvSetting<>(Tests.class, InMemoryTransportFactory::newInstance);
 
     /**
      * Provides schedulers used by all {@code CommandBus} instances of this environment.
@@ -159,9 +154,7 @@ public final class ServerEnvironment implements Closeable {
     private volatile boolean closed = false;
 
     private ServerEnvironment() {
-        nodeId = NodeId.newBuilder()
-                       .setValue(Identifier.newUuid())
-                       .build();
+        nodeId = NodeId.newBuilder().setValue(Identifier.newUuid()).build();
         commandScheduler = ExecutorCommandScheduler::new;
     }
 
@@ -169,7 +162,7 @@ public final class ServerEnvironment implements Closeable {
      * Returns a singleton instance.
      */
     public static ServerEnvironment instance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,14 +172,14 @@ public final class ServerEnvironment implements Closeable {
      *         simply delegates to {@link Environment#type()}.
      */
     public Class<? extends EnvironmentType<?>> type() {
-        return Environment.instance().type();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The type of the environment application is deployed to.
      */
     public DeploymentType deploymentType() {
-        return deploymentDetector.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,21 +189,14 @@ public final class ServerEnvironment implements Closeable {
      * a {@linkplain Delivery#local() local implementation} of {@code Delivery}.
      */
     public synchronized Delivery delivery() {
-        var currentEnv = environment().type();
-        var currentDelivery = this.delivery.optionalValue(currentEnv);
-        if (currentDelivery.isPresent()) {
-            return currentDelivery.get();
-        }
-        var localDelivery = Delivery.local();
-        this.delivery.use(localDelivery, currentEnv);
-        return localDelivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains command scheduling mechanism used by {@code CommandBus} in this environment.
      */
     public CommandScheduler newCommandScheduler() {
-        return commandScheduler.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,8 +206,7 @@ public final class ServerEnvironment implements Closeable {
      * <p>If not configured, {@link ExecutorCommandScheduler} is used.
      */
     public void scheduleCommandsUsing(Supplier<CommandScheduler> commandScheduler) {
-        checkNotNull(commandScheduler);
-        this.commandScheduler = commandScheduler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +216,7 @@ public final class ServerEnvironment implements Closeable {
      * framework it is expected to become configurable.
      */
     public NodeId nodeId() {
-        return nodeId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,16 +236,14 @@ public final class ServerEnvironment implements Closeable {
      */
     @VisibleForTesting
     public void configureDeployment(Supplier<DeploymentType> supplier) {
-        checkNotNull(supplier);
-        deploymentDetector = supplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the {@link TracerFactory} associated with the current environment, if it was set.
      */
     public Optional<TracerFactory> tracing() {
-        var currentType = environment().type();
-        return this.tracerFactory.optionalValue(currentType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,10 +259,7 @@ public final class ServerEnvironment implements Closeable {
      *         {@linkplain TypeConfigurator#use(StorageFactory) configured} prior to the call
      */
     public StorageFactory storageFactory() {
-        var type = environment().type();
-        var result = storageFactory.optionalValue(type)
-                                   .orElseThrow(() -> SuggestConfiguring.storageFactory(type));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,8 +268,7 @@ public final class ServerEnvironment implements Closeable {
      */
     @Internal
     public Optional<StorageFactory> optionalStorageFactory() {
-        var type = environment().type();
-        return storageFactory.optionalValue(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,11 +283,7 @@ public final class ServerEnvironment implements Closeable {
      * {@link InMemoryTransportFactory} and returns it.
      */
     public TransportFactory transportFactory() {
-        var type = environment().type();
-        var result = transportFactory.optionalValue(type)
-                                     .orElseThrow(() -> SuggestConfiguring.transportFactory(type));
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Environment environment() {
@@ -320,13 +295,7 @@ public final class ServerEnvironment implements Closeable {
      */
     @VisibleForTesting
     public void reset() {
-        transportFactory.reset();
-        tracerFactory.reset();
-        storageFactory.reset();
-        delivery.reset();
-        var currentEnv = environment().type();
-        delivery.use(Delivery.local(), currentEnv);
-        resetDeploymentType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -334,7 +303,7 @@ public final class ServerEnvironment implements Closeable {
      */
     @Override
     public boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -342,22 +311,13 @@ public final class ServerEnvironment implements Closeable {
      */
     @Override
     public void close() {
-        if (closed) {
-            return;
-        }
-        closeFactory("TracerFactory", tracerFactory);
-        closeFactory("TransportFactory", transportFactory);
-        closeFactory("StorageFactory", storageFactory);
-        closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Closes a factory from an environment setting, wrapping any exceptions.
      */
-    private static <T extends Closeable> void closeFactory(
-            String factoryName,
-            EnvSetting<T> setting
-    ) {
+    private static <T extends Closeable> void closeFactory(String factoryName, EnvSetting<T> setting) {
         try {
             setting.apply(Closeable::close);
         } catch (Exception e) {
@@ -369,8 +329,7 @@ public final class ServerEnvironment implements Closeable {
      * Starts flowing API chain for configuring {@code ServerEnvironment} for the passed type.
      */
     public static TypeConfigurator when(Class<? extends EnvironmentType<?>> type) {
-        checkNotNull(type);
-        return new TypeConfigurator(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,6 +338,7 @@ public final class ServerEnvironment implements Closeable {
     public static class TypeConfigurator {
 
         private final ServerEnvironment se;
+
         private final Class<? extends EnvironmentType<?>> type;
 
         private TypeConfigurator(Class<? extends EnvironmentType<?>> type) {
@@ -392,11 +352,10 @@ public final class ServerEnvironment implements Closeable {
         }
 
         private static void registerCustomType(Class<? extends EnvironmentType<?>> type) {
-            @SuppressWarnings("unchecked") // checked by calling site.
-            var customType =
-                    (Class<? extends CustomEnvironmentType<?>>) type;
-            Environment.instance()
-                       .register(customType);
+            // checked by calling site.
+            @SuppressWarnings("unchecked")
+            var customType = (Class<? extends CustomEnvironmentType<?>>) type;
+            Environment.instance().register(customType);
         }
 
         /**
@@ -404,7 +363,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @VisibleForTesting
         public Class<? extends EnvironmentType<?>> type() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -414,9 +373,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator use(Delivery delivery) {
-            checkNotNull(delivery);
-            se.delivery.use(delivery, type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -432,9 +389,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator useDelivery(Fn<Delivery> fn) {
-            checkNotNull(fn);
-            se.delivery.lazyUse(() -> fn.apply(type), type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -444,9 +399,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator use(TracerFactory factory) {
-            checkNotNull(factory);
-            se.tracerFactory.use(factory, type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -462,9 +415,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator useTracerFactory(Fn<TracerFactory> fn) {
-            checkNotNull(fn);
-            se.tracerFactory.lazyUse(() -> fn.apply(type), type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -474,9 +425,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator use(TransportFactory factory) {
-            checkNotNull(factory);
-            se.transportFactory.use(factory, type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -492,9 +441,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator useTransportFactory(Fn<TransportFactory> fn) {
-            checkNotNull(fn);
-            se.transportFactory.lazyUse(() -> fn.apply(type), type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -504,9 +451,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator use(StorageFactory factory) {
-            var wrapped = wrap(factory);
-            se.storageFactory.use(wrapped, type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -522,13 +467,7 @@ public final class ServerEnvironment implements Closeable {
          */
         @CanIgnoreReturnValue
         public TypeConfigurator useStorageFactory(Fn<StorageFactory> fn) {
-            checkNotNull(fn);
-            se.storageFactory.lazyUse(() -> {
-                var factory = fn.apply(type);
-                var wrapped = wrap(factory);
-                return wrapped;
-            }, type);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -539,7 +478,8 @@ public final class ServerEnvironment implements Closeable {
      * @param <R> the type of the configured value
      */
     @FunctionalInterface
-    @SuppressWarnings("NewClassNamingConvention") // two letters for this name is fine.
+    // two letters for this name is fine.
+    @SuppressWarnings("NewClassNamingConvention")
     public interface Fn<R> extends Function<Class<? extends EnvironmentType<?>>, R> {
     }
 
@@ -549,24 +489,18 @@ public final class ServerEnvironment implements Closeable {
      */
     private static class SuggestConfiguring {
 
-        /** Prevents instantiation of this utility class. */
+        /**
+         * Prevents instantiation of this utility class.
+         */
         private SuggestConfiguring() {
         }
 
-        private static IllegalStateException
-        storageFactory(Class<? extends EnvironmentType<?>> type) {
-            return raise(
-                    "The storage factory for the environment `%s` was not configured.",
-                    type, "storageFactory"
-            );
+        private static IllegalStateException storageFactory(Class<? extends EnvironmentType<?>> type) {
+            return raise("The storage factory for the environment `%s` was not configured.", type, "storageFactory");
         }
 
-        private static IllegalStateException
-        transportFactory(Class<? extends EnvironmentType<?>> type) {
-            return raise(
-                    "Transport factory is not assigned for the current environment `%s`.",
-                    type, "transportFactory"
-            );
+        private static IllegalStateException transportFactory(Class<? extends EnvironmentType<?>> type) {
+            return raise("Transport factory is not assigned for the current environment `%s`.", type, "transportFactory");
         }
 
         /**
@@ -581,8 +515,7 @@ public final class ServerEnvironment implements Closeable {
          * @param featureParamName
          *         the name of the parameter passed to the {@code use()} method
          */
-        private static IllegalStateException
-        raise(String prefixFmt, Class<? extends EnvironmentType<?>> type, String featureParamName) {
+        private static IllegalStateException raise(String prefixFmt, Class<? extends EnvironmentType<?>> type, String featureParamName) {
             var typeName = type.getSimpleName();
             var fmt = prefixFmt + " Please call `ServerEnvironment.when(%s.class).use(%s);`.";
             return newIllegalStateException(fmt, typeName, typeName, featureParamName);

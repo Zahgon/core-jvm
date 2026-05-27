@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableSet;
@@ -62,12 +61,10 @@ import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.server.type.SignalEnvelope;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Iterator;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -97,20 +94,21 @@ import static java.util.Objects.requireNonNull;
  * @see Aggregate
  */
 @SuppressWarnings("ClassWithTooManyMethods")
-public abstract class AggregateRepository<I,
-                                          A extends Aggregate<I, S, ?>,
-                                          S extends AggregateState<I>>
-        extends Repository<I, A>
-        implements CommandDispatcher, EventProducingRepository,
-                   EventDispatcherDelegate, QueryableRepository<I, S> {
+public abstract class AggregateRepository<I, A extends Aggregate<I, S, ?>, S extends AggregateState<I>> extends Repository<I, A> implements CommandDispatcher, EventProducingRepository, EventDispatcherDelegate, QueryableRepository<I, S> {
 
-    /** The default number of events to be stored before a new snapshot is made. */
+    /**
+     * The default number of events to be stored before a new snapshot is made.
+     */
     static final int DEFAULT_SNAPSHOT_TRIGGER = 100;
 
-    /** The routing schema for commands handled by the aggregates. */
+    /**
+     * The routing schema for commands handled by the aggregates.
+     */
     private final Supplier<CommandRouting<I>> commandRouting;
 
-    /** The routing schema for events to which aggregates react. */
+    /**
+     * The routing schema for events to which aggregates react.
+     */
     private final Supplier<EventRouting<I>> eventRouting;
 
     /**
@@ -123,23 +121,25 @@ public abstract class AggregateRepository<I,
      * The {@link Inbox} for the messages, which are sent to the instances managed by this
      * repository.
      */
-    private @MonotonicNonNull Inbox<I> inbox;
+    @MonotonicNonNull
+    private Inbox<I> inbox;
 
-    private @MonotonicNonNull RepositoryCache<I, A> cache;
+    @MonotonicNonNull
+    private RepositoryCache<I, A> cache;
 
-    /** The number of events to store between snapshots. */
+    /**
+     * The number of events to store between snapshots.
+     */
     private int snapshotTrigger = DEFAULT_SNAPSHOT_TRIGGER;
 
-    /** Creates a new instance. */
+    /**
+     * Creates a new instance.
+     */
     protected AggregateRepository() {
         super();
         this.commandRouting = memoize(() -> CommandRouting.newInstance(idClass()));
-        this.eventRouting = memoize(
-                () -> EventRouting.withDefaultByProducerIdOrFirstField(idClass())
-        );
-        this.eventImportRouting = memoize(
-                () -> EventRouting.withDefaultByProducerIdOrFirstField(idClass())
-        );
+        this.eventRouting = memoize(() -> EventRouting.withDefaultByProducerIdOrFirstField(idClass()));
+        this.eventImportRouting = memoize(() -> EventRouting.withDefaultByProducerIdOrFirstField(idClass()));
     }
 
     /**
@@ -161,18 +161,7 @@ public abstract class AggregateRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     public void registerWith(BoundedContext context) {
-        checkNotVoid();
-        super.registerWith(context);
-        setupRouting();
-        context.internalAccess()
-               .registerCommandDispatcher(this);
-        if (aggregateClass().importsEvents()) {
-            context.importBus()
-                   .register(EventImportDispatcher.of(this));
-        }
-        initCache(context.isMultitenant());
-        initInbox();
-        configureQuerying();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setupRouting() {
@@ -195,7 +184,7 @@ public abstract class AggregateRepository<I,
 
     @Override
     public final EventBus eventBus() {
-        return context().eventBus();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void initCache(boolean multitenant) {
@@ -207,27 +196,20 @@ public abstract class AggregateRepository<I,
      */
     private void initInbox() {
         var delivery = ServerEnvironment.instance().delivery();
-        inbox = delivery.<I>newInbox(entityStateType())
-                .withBatchListener(newCachingListener())
-                .addEventEndpoint(REACT_UPON_EVENT,
-                                  e -> new AggregateEventReactionEndpoint<>(this, e))
-                .addEventEndpoint(IMPORT_EVENT,
-                                  e -> new EventImportEndpoint<>(this, e))
-                .addCommandEndpoint(HANDLE_COMMAND,
-                                    c -> new AggregateCommandEndpoint<>(this, c))
-                .build();
+        inbox = delivery.<I>newInbox(entityStateType()).withBatchListener(newCachingListener()).addEventEndpoint(REACT_UPON_EVENT, e -> new AggregateEventReactionEndpoint<>(this, e)).addEventEndpoint(IMPORT_EVENT, e -> new EventImportEndpoint<>(this, e)).addCommandEndpoint(HANDLE_COMMAND, c -> new AggregateCommandEndpoint<>(this, c)).build();
     }
 
     private BatchDeliveryListener<I> newCachingListener() {
         return new BatchDeliveryListener<>() {
+
             @Override
             public void onStart(I id) {
-                cache.startCaching(id);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public void onEnd(I id) {
-                cache.stopCaching(id);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -242,11 +224,8 @@ public abstract class AggregateRepository<I,
     private void checkNotVoid() {
         var handlesCommands = dispatchesCommands();
         var reactsOnEvents = dispatchesEvents();
-
         if (!handlesCommands && !reactsOnEvents) {
-            throw newIllegalStateException(
-                    "Aggregates of the repository `%s` neither handle commands" +
-                            " nor react on events.", this);
+            throw newIllegalStateException("Aggregates of the repository `%s` neither handle commands" + " nor react on events.", this);
         }
     }
 
@@ -258,9 +237,10 @@ public abstract class AggregateRepository<I,
      * @param routing
      *         the routing schema to customize
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // See Javadoc
+    // See Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void setupCommandRouting(CommandRouting<I> routing) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -274,9 +254,10 @@ public abstract class AggregateRepository<I,
      * @param routing
      *         the routing schema to customize
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // see Javadoc
+    // see Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void setupEventRouting(EventRouting<I> routing) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,25 +283,27 @@ public abstract class AggregateRepository<I,
      * @param routing
      *         the routing schema to customize.
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // see Javadoc
+    // see Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void setupImportRouting(EventRouting<I> routing) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A create(I id) {
-        var aggregate = aggregateClass().create(id);
-        return aggregate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains class information of aggregates managed by this repository. */
+    /**
+     * Obtains class information of aggregates managed by this repository.
+     */
     protected final AggregateClass<A> aggregateClass() {
-        return (AggregateClass<A>) entityModelClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected AggregateClass<A> toModelClass(Class<A> cls) {
-        return asAggregateClass(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,14 +311,12 @@ public abstract class AggregateRepository<I,
      */
     @Override
     protected final void store(A aggregate) {
-        cache.store(aggregate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     protected void doStore(A aggregate) {
-        var history = aggregate.uncommittedHistory();
-        aggregateStorage().writeAll(aggregate, history.get());
-        aggregate.commitEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,14 +326,12 @@ public abstract class AggregateRepository<I,
      */
     @Override
     protected AggregateStorage<I, S> createStorage() {
-        var sf = defaultStorageFactory();
-        var result = sf.createAggregateStorage(context().spec(), entityClass());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<CommandClass> messageClasses() {
-        return aggregateClass().commands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,11 +347,7 @@ public abstract class AggregateRepository<I,
      */
     @Override
     public final DispatchOutcome dispatch(CommandEnvelope cmd) {
-        checkNotNull(cmd);
-        var target = route(cmd);
-        target.ifPresent(id -> inbox().send(cmd)
-                                      .toHandler(id));
-        return maybeSentToInbox(cmd, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -382,7 +357,7 @@ public abstract class AggregateRepository<I,
      */
     @Override
     public final boolean canDispatch(CommandEnvelope envelope) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<I> route(CommandEnvelope cmd) {
@@ -394,40 +369,39 @@ public abstract class AggregateRepository<I,
     @Internal
     @Override
     protected final void onRoutingFailed(SignalEnvelope<?, ?, ?> envelope, Throwable cause) {
-        super.onRoutingFailed(envelope, cause);
-        postIfCommandRejected(envelope, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> events() {
-        return aggregateClass().events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEvents() {
-        return aggregateClass().domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEvents() {
-        return aggregateClass().externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains classes of events that can be imported by aggregates of this repository.
      */
     public ImmutableSet<EventClass> importableEvents() {
-        return aggregateClass().importableEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> outgoingEvents() {
-        return aggregateClass().outgoingEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDispatchEvent(EventEnvelope envelope) {
-        return aggregateClass().reactorOf(envelope).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -438,11 +412,7 @@ public abstract class AggregateRepository<I,
      */
     @Override
     public DispatchOutcome dispatchEvent(EventEnvelope event) {
-        checkNotNull(event);
-        var targets = route(event);
-        targets.forEach((id) -> inbox().send(event)
-                                       .toReactor(id));
-        return sentToInbox(event, targets);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<I> route(EventEnvelope event) {
@@ -456,11 +426,7 @@ public abstract class AggregateRepository<I,
      * Imports the passed event into one of the aggregates.
      */
     final DispatchOutcome importEvent(EventEnvelope event) {
-        checkNotNull(event);
-        var target = routeImport(event);
-        target.ifPresent(id -> inbox().send(event)
-                                      .toImporter(id));
-        return maybeSentToInbox(event, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<I> routeImport(EventEnvelope event) {
@@ -484,27 +450,10 @@ public abstract class AggregateRepository<I,
     private I idForImported(EventMessage message, EventContext context) {
         var ids = eventImportRouting.get().invoke(message, context);
         var numberOfTargets = ids.size();
-        var messageType = message.getClass()
-                                 .getName();
-        checkState(
-                numberOfTargets > 0,
-                "Could not get aggregate ID from the event context: `%s`. Event class: `%s`.",
-                context,
-                messageType
-        );
-        checkState(
-                numberOfTargets == 1,
-                "Expected one aggregate ID, but got %s (%s). Event class: `%s`, context: `%s`.",
-                String.valueOf(numberOfTargets),
-                ids,
-                messageType,
-                context
-        );
-        var id = ids.stream()
-                .findFirst()
-                .orElseThrow(() -> newIllegalStateException(
-                        "Unable to route import event `%s`.", messageType)
-                );
+        var messageType = message.getClass().getName();
+        checkState(numberOfTargets > 0, "Could not get aggregate ID from the event context: `%s`. Event class: `%s`.", context, messageType);
+        checkState(numberOfTargets == 1, "Expected one aggregate ID, but got %s (%s). Event class: `%s`, context: `%s`.", String.valueOf(numberOfTargets), ids, messageType, context);
+        var id = ids.stream().findFirst().orElseThrow(() -> newIllegalStateException("Unable to route import event `%s`.", messageType));
         return id;
     }
 
@@ -529,7 +478,7 @@ public abstract class AggregateRepository<I,
      * @see #DEFAULT_SNAPSHOT_TRIGGER
      */
     protected int snapshotTrigger() {
-        return this.snapshotTrigger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,8 +495,7 @@ public abstract class AggregateRepository<I,
      *         a positive number of the snapshot trigger
      */
     protected void setSnapshotTrigger(int snapshotTrigger) {
-        checkArgument(snapshotTrigger > 0);
-        this.snapshotTrigger = snapshotTrigger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -555,7 +503,7 @@ public abstract class AggregateRepository<I,
      * the underlying storage accordingly.
      */
     private void configureQuerying() {
-        if(exposedToQuerying()) {
+        if (exposedToQuerying()) {
             aggregateStorage().enableStateQuerying();
         }
     }
@@ -569,8 +517,7 @@ public abstract class AggregateRepository<I,
      * <p>This feature is enabled for all aggregates visible for querying or subscribing.
      */
     private boolean exposedToQuerying() {
-        var result = aggregateClass().visibility()
-                                     .isNotNone();
+        var result = aggregateClass().visibility().isNotNone();
         return result;
     }
 
@@ -582,9 +529,7 @@ public abstract class AggregateRepository<I,
      *         if the storage is null
      */
     protected AggregateStorage<I, S> aggregateStorage() {
-        @SuppressWarnings("unchecked") // We check the type on initialization.
-        var result = (AggregateStorage<I, S>) storage();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -595,16 +540,17 @@ public abstract class AggregateRepository<I,
      * @return loaded or created aggregate instance
      */
     final A loadOrCreate(I id) {
-        return cache.load(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     protected A doLoadOrCreate(I id) {
-        var result = load(id).orElseGet(() -> createNew(id));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Creates a new entity with the passed ID. */
+    /**
+     * Creates a new entity with the passed ID.
+     */
     private A createNew(I id) {
         var created = create(id);
         lifecycleOf(id).onEntityCreated(AGGREGATE);
@@ -662,23 +608,7 @@ public abstract class AggregateRepository<I,
      * @return an instance of {@link Aggregate}
      */
     protected A restore(I id, AggregateHistory history) {
-        var result = create(id);
-        AggregateTransaction<I, ?, ?> tx = AggregateTransaction.start(result);
-        var outcome = result.replay(history);
-        var success = outcome.getSuccessful();
-        tx.commitIfActive();
-        if (!success) {
-            lifecycleOf(id).onCorruptedState(outcome);
-            var outcomeDetails = toJson(outcome);
-            var aggClass = aggregateClass().rawClass()
-                                           .getName();
-            throw newIllegalStateException("Aggregate `%s` (ID: %s) cannot be loaded.%n" +
-                                                   "Erroneous dispatch outcome: `%s`.",
-                                           aggClass,
-                                           result.idAsString(),
-                                           outcomeDetails);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -696,7 +626,7 @@ public abstract class AggregateRepository<I,
      */
     @Override
     public Optional<A> find(I id) throws IllegalStateException {
-        return load(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onCommandTargetSet(I id, CommandEnvelope cmd) {
@@ -708,28 +638,23 @@ public abstract class AggregateRepository<I,
     @OverridingMethodsMustInvokeSuper
     @Override
     public void close() {
-        super.close();
-        if (inbox != null) {
-            inbox.unregister();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     public Iterator<EntityRecord> findRecords(TargetFilters filters, ResponseFormat format) {
-        return aggregateStorage().readStates(filters, format);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<S> findStates(EntityQuery<I, S, ?> query) {
-        var rawStates = aggregateStorage().readStates(query);
-        var result = transform(rawStates, this::stateFrom);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     public Iterator<EntityRecord> findRecords(ResponseFormat format) {
-        return aggregateStorage().readStates(format);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

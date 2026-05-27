@@ -31,9 +31,7 @@ import io.spine.client.Query;
 import io.spine.client.ResponseFormat;
 import io.spine.server.entity.EntityRecord;
 import io.spine.server.entity.QueryableRepository;
-
 import java.util.Iterator;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static com.google.common.collect.Streams.stream;
 import static io.spine.validation.Validate.check;
@@ -51,18 +49,7 @@ class EntityQueryProcessor implements QueryProcessor {
 
     @Override
     public ImmutableCollection<EntityStateWithVersion> process(Query query) {
-        check(query);
-        // Specifically check the target until Validation generates code
-        // for `(validate)` field option.
-        // See: https://github.com/SpineEventEngine/validation/issues/59
-        check(query.getTarget());
-        var entities = query.all()
-                       ? loadAll(query.responseFormat())
-                       : loadByQuery(query);
-        var result = stream(entities)
-                .map(EntityQueryProcessor::toEntityState)
-                .collect(toImmutableList());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Iterator<EntityRecord> loadByQuery(Query query) {
@@ -76,10 +63,7 @@ class EntityQueryProcessor implements QueryProcessor {
     }
 
     private static EntityStateWithVersion toEntityState(EntityRecord record) {
-        var result = EntityStateWithVersion.newBuilder()
-                .setState(record.getState())
-                .setVersion(record.getVersion())
-                .build();
+        var result = EntityStateWithVersion.newBuilder().setState(record.getState()).setVersion(record.getVersion()).build();
         return result;
     }
 }

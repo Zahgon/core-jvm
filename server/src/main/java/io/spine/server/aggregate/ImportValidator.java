@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.server.MessageInvalid;
 import io.spine.server.bus.EnvelopeValidator;
 import io.spine.server.type.EventEnvelope;
 import io.spine.validation.Validate;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.event.InvalidEventException.onConstraintViolations;
 
@@ -43,13 +40,6 @@ final class ImportValidator implements EnvelopeValidator<EventEnvelope> {
 
     @Override
     public Optional<MessageInvalid> validate(EventEnvelope event) {
-        checkNotNull(event);
-        var eventMessage = event.message();
-        var violations = Validate.violationsOf(eventMessage);
-        if (violations.isEmpty()) {
-            return Optional.empty();
-        }
-        MessageInvalid result = onConstraintViolations(eventMessage, violations);
-        return Optional.of(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

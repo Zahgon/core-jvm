@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.errorprone.annotations.Immutable;
@@ -45,13 +44,13 @@ public interface WithActor {
      * The ID of the associated user.
      */
     default UserId actor() {
-        return actorContext().getActor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the ID of the tenant under which the message was created.
      */
     default TenantId tenant() {
-        return actorContext().getTenantId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

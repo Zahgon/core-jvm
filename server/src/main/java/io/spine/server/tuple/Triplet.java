@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -32,10 +31,8 @@ import io.spine.server.tuple.Element.AValue;
 import io.spine.server.tuple.Element.BValue;
 import io.spine.server.tuple.Element.CValue;
 import org.jspecify.annotations.Nullable;
-
 import java.io.Serial;
 import java.util.Optional;
-
 import static io.spine.server.tuple.Element.value;
 import static java.util.Optional.ofNullable;
 
@@ -55,9 +52,7 @@ import static java.util.Optional.ofNullable;
  * @param <C>
  *         the type of the third element
  */
-public final class Triplet<A extends Message, B, C>
-        extends Tuple
-        implements AValue<A>, BValue<B>, CValue<C> {
+public final class Triplet<A extends Message, B, C> extends Tuple implements AValue<A>, BValue<B>, CValue<C> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -69,38 +64,27 @@ public final class Triplet<A extends Message, B, C>
     /**
      * Creates new triplet with the passed values.
      */
-    public static <A extends Message, B extends Message, C extends Message>
-    Triplet<A, B, C> of(A a, B b, C c) {
-        checkAllNotNullOrEmpty(a, b, c);
-        var result = new Triplet<>(a, b, c);
-        return result;
+    public static <A extends Message, B extends Message, C extends Message> Triplet<A, B, C> of(A a, B b, C c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a triplet with the last element optional.
      */
-    public static <A extends Message, B extends Message, C extends Message>
-    Triplet<A, B, Optional<C>> withNullable(A a, B b, @Nullable C c) {
-        checkAllNotNullOrEmpty(a, b);
-        checkNotEmpty(c);
-        var result = new Triplet<>(a, b, ofNullable(c));
-        return result;
+    public static <A extends Message, B extends Message, C extends Message> Triplet<A, B, Optional<C>> withNullable(A a, B b, @Nullable C c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new triplet with optional second and third elements.
      */
-    public static <A extends Message, B extends Message, C extends Message>
-    Triplet<A, Optional<B>, Optional<C>> withNullable2(A a, @Nullable B b, @Nullable C c) {
-        checkNotNullOrEmpty(a);
-        checkAllNotEmpty(b, c);
-        var result = new Triplet<>(a, ofNullable(b), ofNullable(c));
-        return result;
+    public static <A extends Message, B extends Message, C extends Message> Triplet<A, Optional<B>, Optional<C>> withNullable2(A a, @Nullable B b, @Nullable C c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A getA() {
-        return value(this, IndexOf.A);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,29 +94,27 @@ public final class Triplet<A extends Message, B, C>
      */
     @Override
     public boolean hasA() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public B getB() {
-        return value(this, IndexOf.B);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasB() {
-        var value = getB();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public C getC() {
-        return value(this, IndexOf.C);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasC() {
-        var value = getC();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
@@ -141,7 +123,8 @@ public final class Triplet<A extends Message, B, C>
     }
 
     @CanIgnoreReturnValue
-    private static <M extends Message> @Nullable M checkNotEmpty(@Nullable M value) {
+    @Nullable
+    private static <M extends Message> M checkNotEmpty(@Nullable M value) {
         return checkNotEmpty(Triplet.class, value);
     }
 

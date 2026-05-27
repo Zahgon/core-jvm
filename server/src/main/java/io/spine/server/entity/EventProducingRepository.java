@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,9 +32,7 @@ import io.spine.server.event.EventBus;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.SignalEnvelope;
-
 import java.util.Collection;
-
 import static io.spine.server.event.RejectionFactory.reject;
 
 /**
@@ -62,16 +59,14 @@ public interface EventProducingRepository {
      * Filters passed events using the {@linkplain #eventFilter()} filter} of this repository.
      */
     default Iterable<Event> filter(Collection<Event> events) {
-        Iterable<Event> filtered = eventFilter().filter(events);
-        return filtered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Filters the passed events and posts the result to the EventBus.
      */
     default void postEvents(Collection<Event> events) {
-        var filtered = filter(events);
-        eventBus().post(filtered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,10 +76,6 @@ public interface EventProducingRepository {
      * <p>Otherwise, does nothing.
      */
     default void postIfCommandRejected(SignalEnvelope<?, ?, ?> signal, Throwable cause) {
-        if (signal instanceof CommandEnvelope && cause instanceof RejectionThrowable) {
-            var command = ((CommandEnvelope) signal).outerObject();
-            var rejection = reject(command, cause);
-            postEvents(rejection.toSet());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

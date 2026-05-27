@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -31,7 +30,6 @@ import com.google.errorprone.annotations.OverridingMethodsMustInvokeSuper;
 import com.google.protobuf.Message;
 import io.grpc.stub.StreamObserver;
 import io.spine.base.MessageContext;
-
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -50,12 +48,7 @@ import java.util.function.Consumer;
  * @param <B>
  *         the type of this request, for returning type covariance
  */
-public abstract class
-SubscribingRequest<M extends Message,
-        C extends MessageContext,
-        W extends Message,
-        B extends SubscribingRequest<M, C, W, B>>
-        extends FilteringRequest<M, Topic, TopicBuilder, B> {
+public abstract class SubscribingRequest<M extends Message, C extends MessageContext, W extends Message, B extends SubscribingRequest<M, C, W, B>> extends FilteringRequest<M, Topic, TopicBuilder, B> {
 
     SubscribingRequest(ClientRequest parent, Class<M> type) {
         super(parent, type);
@@ -76,8 +69,7 @@ SubscribingRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B observe(Consumer<M> consumer) {
-        consumers().add(toMessageConsumer(consumer));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,9 +86,7 @@ SubscribingRequest<M extends Message,
     @CanIgnoreReturnValue
     @OverridingMethodsMustInvokeSuper
     public B onStreamingError(ErrorHandler handler) {
-        super.onStreamingError(handler);
-        consumers().onStreamingError(handler);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,24 +98,18 @@ SubscribingRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B onConsumingError(ConsumerErrorHandler<M> handler) {
-        consumers().onConsumingError(handler);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates and posts the subscription request to the server.
      */
     public Subscription post() {
-        var topic = builder().build();
-        var observer = createObserver();
-        var subscription = chain().map(c -> subscribe(topic, observer, c))
-                                  .orElseGet(() -> subscribe(topic, observer));
-        return subscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StreamObserver<W> createObserver() {
-        return consumers().build()
-                          .toObserver();
+        return consumers().build().toObserver();
     }
 
     /**
@@ -139,22 +123,16 @@ SubscribingRequest<M extends Message,
      *         or {@code Optional.empty()} if no such chaining is configured
      */
     protected Optional<StreamObserver<SubscriptionUpdate>> chain() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Subscription subscribe(Topic topic, StreamObserver<W> observer) {
-        var subscription =
-                client().subscriptions()
-                        .subscribeTo(topic, observer);
+        var subscription = client().subscriptions().subscribeTo(topic, observer);
         return subscription;
     }
 
-    private Subscription subscribe(Topic topic,
-                                   StreamObserver<W> observer,
-                                   StreamObserver<SubscriptionUpdate> chain) {
-        var subscription =
-                client().subscriptions()
-                        .subscribeTo(topic, observer, chain);
+    private Subscription subscribe(Topic topic, StreamObserver<W> observer, StreamObserver<SubscriptionUpdate> chain) {
+        var subscription = client().subscriptions().subscribeTo(topic, observer, chain);
         return subscription;
     }
 }

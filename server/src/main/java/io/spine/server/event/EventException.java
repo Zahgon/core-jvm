@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.common.collect.ImmutableMap;
@@ -33,7 +32,6 @@ import io.spine.base.Error;
 import io.spine.base.EventMessage;
 import io.spine.server.MessageError;
 import io.spine.type.TypeName;
-
 import java.io.Serial;
 import java.util.Map;
 
@@ -80,29 +78,23 @@ public abstract class EventException extends RuntimeException implements Message
      *         an event message to get the type from
      */
     public static Map<String, Value> eventTypeAttribute(Message eventMessage) {
-        var type = TypeName.of(eventMessage)
-                           .value();
-        var value = Value.newBuilder()
-                .setStringValue(type)
-                .build();
-        Map<String, Value> result = ImmutableMap.of(ATTR_EVENT_TYPE_NAME, value);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a related event message.
      */
     public EventMessage getEventMessage() {
-        return eventMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Error asError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable asThrowable() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,37 +23,29 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.core.CommandId;
 import io.spine.server.projection.ProjectionRepository;
 import io.spine.server.route.EventRouting;
 import io.spine.system.server.event.CommandDispatched;
-
 import java.util.Set;
-
 import static io.spine.server.route.EventRoute.noTargets;
 import static io.spine.server.route.EventRoute.withId;
 
 /**
  * A repository for {@link ScheduledCommand}s.
  */
-final class ScheduledCommandRepository
-        extends ProjectionRepository<CommandId, ScheduledCommand, ScheduledCommandRecord> {
+final class ScheduledCommandRepository extends ProjectionRepository<CommandId, ScheduledCommand, ScheduledCommandRecord> {
 
     @Override
     protected void setupEventRouting(EventRouting<CommandId> routing) {
-        super.setupEventRouting(routing);
-        routing.route(CommandDispatched.class,
-                      (message, context) -> routeToExisting(message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<CommandId> routeToExisting(CommandDispatched event) {
         var id = event.getId();
         var existing = find(id);
-        return existing.isPresent()
-               ? withId(id)
-               : noTargets();
+        return existing.isPresent() ? withId(id) : noTargets();
     }
 }

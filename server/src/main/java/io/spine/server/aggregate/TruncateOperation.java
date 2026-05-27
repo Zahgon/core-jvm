@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.protobuf.Any;
 import io.spine.query.RecordQuery;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
-
 import static io.spine.server.aggregate.HistoryBackwardOperation.inChronologicalOrder;
 
 /**
@@ -78,28 +75,11 @@ final class TruncateOperation {
      *         the currently examined history record
      */
     void performWith(int snapshotIndex, Predicate<AggregateEventRecord> predicate) {
-        var eventRecords = eventStorage.readAll(chronologically());
-        Map<Any, Integer> snapshotHitsByAggregateId = new HashMap<>();
-        Set<AggregateEventRecordId> toDelete = new HashSet<>();
-        while (eventRecords.hasNext()) {
-            var eventRecord = eventRecords.next();
-            var packedId = eventRecord.getAggregateId();
-            var snapshotsHit = snapshotHitsByAggregateId.get(packedId) != null
-                               ? snapshotHitsByAggregateId.get(packedId)
-                               : 0;
-            if (snapshotsHit > snapshotIndex && predicate.test(eventRecord)) {
-                toDelete.add(eventRecord.getId());
-            }
-            if (eventRecord.hasSnapshot()) {
-                snapshotHitsByAggregateId.put(packedId, snapshotsHit + 1);
-            }
-        }
-        eventStorage.deleteAll(toDelete);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RecordQuery<AggregateEventRecordId, AggregateEventRecord> chronologically() {
-        var orderChronologically =
-                inChronologicalOrder(eventStorage.queryBuilder(), null).build();
+        var orderChronologically = inChronologicalOrder(eventStorage.queryBuilder(), null).build();
         return orderChronologically;
     }
 }

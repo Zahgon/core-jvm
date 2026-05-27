@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import io.spine.annotation.Internal;
@@ -38,7 +37,6 @@ import io.spine.server.procman.DefaultProcessManagerRepository;
 import io.spine.server.procman.ProcessManager;
 import io.spine.server.projection.DefaultProjectionRepository;
 import io.spine.server.projection.Projection;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 import static java.lang.String.format;
@@ -66,40 +64,23 @@ public interface DefaultRepository {
      *         the type of entity
      * @return new repository instance
      */
-    @SuppressWarnings({"unchecked", "rawtypes"}) // Casts are ensured by class assignability checks.
+    // Casts are ensured by class assignability checks.
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     static <I, E extends Entity<I, ?>> Repository<I, E> of(Class<E> cls) {
-        /*
-         * We deliberately "save" on OOP here and detect the class by the chain of if-s below
-         * (instead of implementing this using the methods in the `EntityClass` hierarchy).
-         * This is done to provide more convenient syntax for our framework users.
-         */
-        if (AggregatePart.class.isAssignableFrom(cls)) {
-            return (Repository<I, E>) new DefaultAggregatePartRepository(cls);
-        }
-        if (Aggregate.class.isAssignableFrom(cls)) {
-            return (Repository<I, E>) new DefaultAggregateRepository(cls);
-        }
-        if (ProcessManager.class.isAssignableFrom(cls)) {
-            return (Repository<I, E>) new DefaultProcessManagerRepository(cls);
-        }
-        if (Projection.class.isAssignableFrom(cls)) {
-            return (Repository<I, E>) new DefaultProjectionRepository(cls);
-        }
-        throw newIllegalArgumentException(
-                "No default repository implementation available for the class `%s`.", cls
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains the class of the managed entity. */
+    /**
+     * Obtains the class of the managed entity.
+     */
     @Internal
     EntityClass<?> entityModelClass();
 
-    /** Obtains the logging name of this repository. */
+    /**
+     * Obtains the logging name of this repository.
+     */
     @Internal
     default String logName() {
-        checkNotNull(entityModelClass());
-        return format("%s.of(%s.class)",
-                      DefaultRepository.class.getSimpleName(),
-                      entityModelClass().rawClass().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

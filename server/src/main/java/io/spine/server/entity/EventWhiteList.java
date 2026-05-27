@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableSet;
 import io.spine.base.EventMessage;
 import io.spine.server.type.EventClass;
-
 import java.util.Optional;
 
 /**
@@ -57,18 +55,15 @@ public final class EventWhiteList implements EventFilter {
      *         the allowed event classes
      * @return new instance of the white-list filter
      */
-    @SuppressWarnings("WeakerAccess") // Public API of the framework.
+    // Public API of the framework.
+    @SuppressWarnings("WeakerAccess")
     @SafeVarargs
     public static EventWhiteList allowEvents(Class<? extends EventMessage>... eventClasses) {
-        var classes = EventClass.setOf(eventClasses);
-        return new EventWhiteList(classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<? extends EventMessage> filter(EventMessage event) {
-        var type = EventClass.of(event);
-        return allowedEvents.contains(type)
-               ? Optional.of(event)
-               : Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

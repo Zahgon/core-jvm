@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.base.MoreObjects;
 import com.google.errorprone.annotations.Immutable;
 import com.google.protobuf.Message;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.model.ArgumentFilter.acceptingAll;
 
@@ -43,23 +40,24 @@ import static io.spine.server.model.ArgumentFilter.acceptingAll;
 public final class DispatchKey {
 
     private final Class<? extends Message> messageClass;
-    private final @Nullable ArgumentFilter filter;
-    private final @Nullable Class<? extends Message> originClass;
+
+    @Nullable
+    private final ArgumentFilter filter;
+
+    @Nullable
+    private final Class<? extends Message> originClass;
 
     /**
      * Creates a new {@code DispatchKey} with the given message class and origin class.
      */
-    public DispatchKey(Class<? extends Message> messageClass,
-                       @Nullable Class<? extends Message> originClass) {
+    public DispatchKey(Class<? extends Message> messageClass, @Nullable Class<? extends Message> originClass) {
         this(messageClass, acceptingAll(), originClass);
     }
 
     /**
      * Creates a new {@code DispatchKey} with the given message class, origin class, and filter.
      */
-    DispatchKey(Class<? extends Message> messageClass,
-                ArgumentFilter filter,
-                @Nullable Class<? extends Message> originClass) {
+    DispatchKey(Class<? extends Message> messageClass, ArgumentFilter filter, @Nullable Class<? extends Message> originClass) {
         checkNotNull(messageClass);
         checkNotNull(filter);
         this.messageClass = messageClass;
@@ -74,42 +72,23 @@ public final class DispatchKey {
      * without the filter. Otherwise, this instance is returned.
      */
     DispatchKey withoutFilter() {
-        if (filter == null) {
-            return this;
-        }
-        return new DispatchKey(messageClass, originClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(messageClass, filter, originClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        final var other = (DispatchKey) obj;
-        return Objects.equals(this.messageClass, other.messageClass)
-                && Objects.equals(this.filter, other.filter)
-                && Objects.equals(this.originClass, other.originClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("DuplicateStringLiteralInspection")   // Both classes have `filter` field.
+    // Both classes have `filter` field.
+    @SuppressWarnings("DuplicateStringLiteralInspection")
     @Override
     public String toString() {
-        var helper = MoreObjects.toStringHelper(this);
-        helper.add("messageClass", messageClass.getName());
-        if (filter != null && !filter.acceptsAll()) {
-            helper.add("filter", filter);
-        }
-        if (originClass != null) {
-            helper.add("originClass", originClass);
-        }
-        return helper.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

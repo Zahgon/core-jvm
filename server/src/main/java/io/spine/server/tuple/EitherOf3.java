@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.protobuf.Message;
 import io.spine.server.tuple.Element.AValue;
 import io.spine.server.tuple.Element.BValue;
 import io.spine.server.tuple.Element.CValue;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -42,9 +39,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <B> the type of the second alternative
  * @param <C> the type of the third alternative
  */
-public final class EitherOf3<A extends Message, B extends Message, C extends Message>
-    extends Either
-    implements AValue<A>, BValue<B>, CValue<C> {
+public final class EitherOf3<A extends Message, B extends Message, C extends Message> extends Either implements AValue<A>, BValue<B>, CValue<C> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -56,31 +51,22 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
     /**
      * Creates a new instance with {@code <A>} value.
      */
-    public static <A extends Message, B extends Message, C extends Message>
-    EitherOf3<A, B, C> withA(A a) {
-        checkNotNull(a);
-        var result = new EitherOf3<A, B, C>(a, IndexOf.A);
-        return result;
+    public static <A extends Message, B extends Message, C extends Message> EitherOf3<A, B, C> withA(A a) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance with {@code <B>} value.
      */
-    public static <A extends Message, B extends Message, C extends Message>
-    EitherOf3<A, B, C> withB(B b) {
-        checkNotNull(b);
-        var result = new EitherOf3<A, B, C>(b, IndexOf.B);
-        return result;
+    public static <A extends Message, B extends Message, C extends Message> EitherOf3<A, B, C> withB(B b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance with {@code <C>} value.
      */
-    public static <A extends Message, B extends Message, C extends Message>
-    EitherOf3<A, B, C> withC(C c) {
-        checkNotNull(c);
-        var result = new EitherOf3<A, B, C>(c, IndexOf.C);
-        return result;
+    public static <A extends Message, B extends Message, C extends Message> EitherOf3<A, B, C> withC(C c) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +78,7 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
      */
     @Override
     public A getA() {
-        return get(this, IndexOf.A);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +88,7 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
      */
     @Override
     public boolean hasA() {
-        return IndexOf.A.is(index());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +100,7 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
      */
     @Override
     public B getB() {
-        return get(this, IndexOf.B);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +110,7 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
      */
     @Override
     public boolean hasB() {
-        return IndexOf.B.is(index());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +122,7 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
      */
     @Override
     public C getC() {
-        return get(this, IndexOf.C);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,6 +132,6 @@ public final class EitherOf3<A extends Message, B extends Message, C extends Mes
      */
     @Override
     public boolean hasC() {
-        return IndexOf.C.is(index());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

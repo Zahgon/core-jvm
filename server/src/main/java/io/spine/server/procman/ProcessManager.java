@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import com.google.common.collect.ImmutableSet;
@@ -51,7 +50,6 @@ import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.validation.ValidatingBuilder;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.Ignored.ignored;
 import static io.spine.server.procman.model.ProcessManagerClass.asProcessManagerClass;
@@ -87,16 +85,7 @@ import static java.lang.String.format;
  * @param <B>
  *         the type of the builders for the process manager state
  */
-public abstract class ProcessManager<I,
-                                     S extends ProcessManagerState<I>,
-                                     B extends ValidatingBuilder<S>>
-        extends AssigneeEntity<I, S, B>
-        implements EventReactor,
-                   Commander,
-                   HasVersionColumn<I, S>,
-                   HasLifecycleColumns<I, S>,
-                   Querying,
-                   WithLogging {
+public abstract class ProcessManager<I, S extends ProcessManagerState<I>, B extends ValidatingBuilder<S>> extends AssigneeEntity<I, S, B> implements EventReactor, Commander, HasVersionColumn<I, S>, HasLifecycleColumns<I, S>, Querying, WithLogging {
 
     /**
      * The context in which this process manager is executed.
@@ -105,7 +94,8 @@ public abstract class ProcessManager<I,
      *
      * @see ProcessManagerRepository#configure(ProcessManager)
      */
-    private @MonotonicNonNull BoundedContext context = null;
+    @MonotonicNonNull
+    private BoundedContext context = null;
 
     /**
      * Creates a new instance.
@@ -128,15 +118,7 @@ public abstract class ProcessManager<I,
      * Assigns the passed bounded context to this process manager.
      */
     final void injectContext(BoundedContext context) {
-        checkNotNull(context);
-        if (this.context != null) {
-            throw newIllegalStateException(
-                    "The process manager `%s` is already placed into the Bounded Context `%s`.",
-                    toString(),
-                    this.context.name()
-            );
-        }
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,23 +131,23 @@ public abstract class ProcessManager<I,
      */
     @Override
     public <P extends EntityState<?>> QueryingClient<P> select(Class<P> type) {
-        return new QueryingClient<>(context, type, toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public final ProcessManagerClass<?> modelClass() {
-        return asProcessManagerClass(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ProcessManagerClass<?> thisClass() {
-        return (ProcessManagerClass<?>) super.thisClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> producedEvents() {
-        return thisClass().outgoingEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +168,7 @@ public abstract class ProcessManager<I,
     @Override
     @VisibleForTesting
     protected final B builder() {
-        return super.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +178,7 @@ public abstract class ProcessManager<I,
      */
     @Override
     protected Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> tx() {
-        return super.tx();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,28 +192,7 @@ public abstract class ProcessManager<I,
      */
     @Override
     protected DispatchOutcome dispatchCommand(CommandEnvelope command) {
-        ProcessManagerClass<?> thisClass = thisClass();
-        var commandClass = command.messageClass();
-
-        if (thisClass.handlesCommand(commandClass)) {
-            var method = thisClass.receptorOf(command);
-            var outcome = method.invoke(this, command);
-            return outcome;
-        }
-
-        if (thisClass.substitutesCommand(commandClass)) {
-            var method = thisClass.commanderOf(command);
-            var outcome = method.invoke(this, command);
-            return outcome;
-        }
-
-        // We could not normally get here since the dispatching table is a union of handled and
-        // substituted commands.
-        throw newIllegalStateException(
-                "ProcessManager `%s` neither handled nor transformed the command " +
-                        "(id: `%s` class: `%s`).",
-                this, command.id(), commandClass
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,30 +211,11 @@ public abstract class ProcessManager<I,
      *         </ul>
      */
     DispatchOutcome dispatchEvent(EventEnvelope event) {
-        ProcessManagerClass<?> thisClass = thisClass();
-        var eventClass = event.messageClass();
-        var reactorMethod = thisClass.reactorOf(event);
-        if (thisClass.reactsOnEvent(eventClass) && reactorMethod.isPresent()) {
-            var outcome = reactorMethod.get().invoke(this, event);
-            return outcome;
-        }
-
-        var commanderMethod = thisClass.commanderOf(event);
-        if (thisClass.producesCommandsOn(eventClass) && commanderMethod.isPresent()) {
-            var outcome = commanderMethod.get().invoke(this, event);
-            return outcome;
-        }
-        logger().atDebug().log(() -> format(
-                "The process manager `%s` filtered out and ignored the event `%s` with ID `%s`.",
-                     thisClass, event.messageClass(), event.id().value()));
-        return ignored(thisClass, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String missingTxMessage() {
-        return "`ProcessManager` modification is not available this way." +
-                " Please modify the state from a command handling (`@"
-                + Assign.class.getSimpleName() + "`)" +
-                " or event reacting (`@" + React.class.getSimpleName() + "`) method.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

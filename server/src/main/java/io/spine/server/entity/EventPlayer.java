@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
 import io.spine.core.Event;
 import io.spine.server.dispatch.BatchDispatchOutcome;
 import io.spine.server.dispatch.DispatchOutcome;
-
 import java.util.Collection;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Collections.singleton;
@@ -62,10 +59,7 @@ public interface EventPlayer {
      *         the event to play
      */
     default DispatchOutcome play(Event event) {
-        Collection<Event> events = singleton(event);
-        var batchDispatchOutcome = play(events);
-        var outcome = batchDispatchOutcome.getOutcomeList().get(0);
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,12 +79,6 @@ public interface EventPlayer {
      *         if the entity transaction does not support event playing
      */
     static EventPlayer forTransactionOf(TransactionalEntity<?, ?, ?> entity) {
-        checkNotNull(entity);
-        Transaction<?, ?, ?, ?> tx = entity.tx();
-        checkArgument(tx instanceof EventPlayingTransaction,
-                      "`EventPlayer` can only be created for the entity " +
-                              "whose transaction type is `EventPlayingTransaction`.");
-        EventPlayingTransaction<?, ?, ?, ?> cast = (EventPlayingTransaction<?, ?, ?, ?>) tx;
-        return new TransactionalEventPlayer(cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

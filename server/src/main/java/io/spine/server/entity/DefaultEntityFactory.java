@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import io.spine.server.entity.model.AbstractEntityFactory;
 import io.spine.server.model.ModelError;
 import org.jspecify.annotations.Nullable;
-
 import java.io.Serial;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -74,8 +71,10 @@ public final class DefaultEntityFactory<E extends Entity<?, ?>> extends Abstract
      * {@code null} if the constructor does not accept parameters.
      */
     @LazyInit
-    @SuppressWarnings("Immutable") // effectively
-    private transient volatile @Nullable Class<?> firstParameterType;
+    // effectively
+    @SuppressWarnings("Immutable")
+    @Nullable
+    private transient volatile Class<?> firstParameterType;
 
     /**
      * Creates new instance.
@@ -86,9 +85,7 @@ public final class DefaultEntityFactory<E extends Entity<?, ?>> extends Abstract
 
     @Override
     public E create(Object id) {
-        checkArgumentMatches(id);
-        var result = doCreate(id);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private E doCreate(Object id) {
@@ -107,51 +104,29 @@ public final class DefaultEntityFactory<E extends Entity<?, ?>> extends Abstract
         }
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"}) /*  Type is checked when obtaining default ctor. */
-    private void setId(E entity, Object id) {
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private /*  Type is checked when obtaining default ctor. */
+    void setId(E entity, Object id) {
         var cast = (AbstractEntity) entity;
         cast.setId(id);
     }
 
     @Override
     protected Constructor<E> findConstructor() {
-        Constructor<E> result;
-        var constructors = entityClass().getDeclaredConstructors();
-        result = idConstructorIn(constructors);
-
-        if (result == null) {
-            result = defaultConstructorIn(constructors);
-        }
-
-        if (result == null) {
-            throw new ModelError(
-                "The entity class `%s` must have either a constructor which accepts `%s` as" +
-                " a single parameter, or a default constructor and `%s()` method.",
-                entityClass(), idClass(), SET_ID_METHOD_NAME
-            );
-        }
-
-        result.setAccessible(true);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private @Nullable Constructor<E> idConstructorIn(Constructor<?>[] constructors) {
-        @SuppressWarnings("unchecked") // ensured by the generic parameter of this class.
-        var result = (Constructor<E>)
-                Arrays.stream(constructors)
-                      .filter(c -> {
-                          var parameterTypes = c.getParameterTypes();
-                          return parameterTypes.length == 1
-                                  && idClass().equals(parameterTypes[0]);
-                      })
-                      .findAny()
-                      .orElse(null);
+    @Nullable
+    private Constructor<E> idConstructorIn(Constructor<?>[] constructors) {
+        // ensured by the generic parameter of this class.
+        @SuppressWarnings("unchecked")
+        var result = (Constructor<E>) Arrays.stream(constructors).filter(c -> {
+            var parameterTypes = c.getParameterTypes();
+            return parameterTypes.length == 1 && idClass().equals(parameterTypes[0]);
+        }).findAny().orElse(null);
         if (result != null) {
             var parameterTypes = result.getParameterTypes();
-            firstParameterType =
-                    (parameterTypes.length > 0)
-                    ? parameterTypes[0]
-                    : null;
+            firstParameterType = (parameterTypes.length > 0) ? parameterTypes[0] : null;
         }
         return result;
     }
@@ -160,29 +135,22 @@ public final class DefaultEntityFactory<E extends Entity<?, ?>> extends Abstract
      * Obtains the type of the first constructor parameter, or {@code null} if the entity
      * does not have an ID constructor.
      */
-    private @Nullable Class<?> firstParameterType() {
+    @Nullable
+    private Class<?> firstParameterType() {
         return firstParameterType;
     }
 
-    private @Nullable Constructor<E> defaultConstructorIn(Constructor<?>[] constructors) {
-        var defaultCtor =
-                Arrays.stream(constructors)
-                      .filter(c -> c.getParameterTypes().length == 0)
-                      .findAny();
-
+    @Nullable
+    private Constructor<E> defaultConstructorIn(Constructor<?>[] constructors) {
+        var defaultCtor = Arrays.stream(constructors).filter(c -> c.getParameterTypes().length == 0).findAny();
         if (defaultCtor.isPresent()) {
-            @SuppressWarnings("unchecked") // ensured by the generic parameter of this class.
+            // ensured by the generic parameter of this class.
+            @SuppressWarnings("unchecked")
             var result = (Constructor<E>) defaultCtor.get();
             var idClass = idClass();
             var entityClass = entityClass();
             if (!AbstractEntity.class.isAssignableFrom(entityClass)) {
-                throw new ModelError(
-                        "The entity class `%s` is not assignable from `%s`" +
-                        " (so that `%s()` method can be used for setting the entity ID)," +
-                        " neither it has a constructor which accepts the ID class `%s` as" +
-                        " a single parameter. Please provide the constructor.",
-                        entityClass, AbstractEntity.class.getName(), SET_ID_METHOD_NAME, idClass
-                );
+                throw new ModelError("The entity class `%s` is not assignable from `%s`" + " (so that `%s()` method can be used for setting the entity ID)," + " neither it has a constructor which accepts the ID class `%s` as" + " a single parameter. Please provide the constructor.", entityClass, AbstractEntity.class.getName(), SET_ID_METHOD_NAME, idClass);
             }
             usesDefaultConstructor = true;
             return result;
@@ -194,28 +162,15 @@ public final class DefaultEntityFactory<E extends Entity<?, ?>> extends Abstract
         // Ensure we have the constructor, and if it parameterized, it's first parameter type.
         // If not, we must have the method for setting ID.
         checkNotNull(constructor());
-
         var actualArgumentType = argument.getClass();
-
         var idClass = idClass();
         if (usesDefaultConstructor) {
-            checkArgument(
-                    idClass.isAssignableFrom(actualArgumentType),
-                    "`%s()` argument type mismatch: expected `%s`, but was: `%s`.%s",
-                    SET_ID_METHOD_NAME, idClass, actualArgumentType, ADVISE_CHECK_ROUTING
-            );
+            checkArgument(idClass.isAssignableFrom(actualArgumentType), "`%s()` argument type mismatch: expected `%s`, but was: `%s`.%s", SET_ID_METHOD_NAME, idClass, actualArgumentType, ADVISE_CHECK_ROUTING);
             return;
         }
-
         var firstParamType = firstParameterType();
-        checkState(firstParamType != null,
-                   "The entity class `%s` does not have a constructor which" +
-                           " accepts ID parameter of type `%s`.",
-                   entityClass().getName(), idClass.getName());
+        checkState(firstParamType != null, "The entity class `%s` does not have a constructor which" + " accepts ID parameter of type `%s`.", entityClass().getName(), idClass.getName());
         var errorMessage = "Argument type mismatch: expected `%s`, but was `%s`." + ADVISE_CHECK_ROUTING;
-        checkArgument(firstParamType.isAssignableFrom(actualArgumentType),
-                      errorMessage,
-                      firstParamType.getName(),
-                      actualArgumentType.getName());
+        checkArgument(firstParamType.isAssignableFrom(actualArgumentType), errorMessage, firstParamType.getName(), actualArgumentType.getName());
     }
 }

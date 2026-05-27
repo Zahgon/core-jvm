@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableCollection;
@@ -37,14 +36,12 @@ import io.spine.server.type.EmptyClass;
 import io.spine.server.type.EnvelopeWithOrigin;
 import io.spine.server.type.SignalEnvelope;
 import io.spine.type.MessageClass;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 import static io.spine.server.model.ReceptorScan.findMethodsBy;
@@ -61,16 +58,14 @@ import static java.util.Comparator.comparing;
  * @param <R>
  *         the type of receptors
  */
-@Immutable(containerOf = {"M", "R"})
-public final class ReceptorMap<M extends MessageClass<?>,
-                               P extends MessageClass<?>,
-                               R extends Receptor<?, M, ?, P>>
-        implements Serializable, WithLogging {
+@Immutable(containerOf = { "M", "R" })
+public final class ReceptorMap<M extends MessageClass<?>, P extends MessageClass<?>, R extends Receptor<?, M, ?, P>> implements Serializable, WithLogging {
 
     @Serial
     private static final long serialVersionUID = 0L;
 
     private final ImmutableSetMultimap<DispatchKey, R> map;
+
     private final ImmutableSet<M> messageClasses;
 
     /**
@@ -82,15 +77,8 @@ public final class ReceptorMap<M extends MessageClass<?>,
      *         the signature of methods
      * @return new instance with methods of the given class matching the given signature
      */
-    public static <M extends MessageClass<?>,
-                   P extends MessageClass<?>,
-                   R extends Receptor<?, M, ?, P>>
-    ReceptorMap<M, P, R> create(Class<?> declaringClass, ReceptorSignature<R, ?> signature) {
-        checkNotNull(declaringClass);
-        checkNotNull(signature);
-        var map = findMethodsBy(declaringClass, signature);
-        var messageClasses = messageClassesFrom(map.values());
-        return new ReceptorMap<>(map, messageClasses);
+    public static <M extends MessageClass<?>, P extends MessageClass<?>, R extends Receptor<?, M, ?, P>> ReceptorMap<M, P, R> create(Class<?> declaringClass, ReceptorSignature<R, ?> signature) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ReceptorMap(ImmutableSetMultimap<DispatchKey, R> map, ImmutableSet<M> messageClasses) {
@@ -102,7 +90,7 @@ public final class ReceptorMap<M extends MessageClass<?>,
      * Obtains classes of messages for which receptors are stored in this map.
      */
     public ImmutableSet<M> messageClasses() {
-        return messageClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +98,7 @@ public final class ReceptorMap<M extends MessageClass<?>,
      * of messages, {@code false} otherwise.
      */
     public boolean containsClass(M messageClass) {
-        return messageClasses.contains(messageClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,20 +108,14 @@ public final class ReceptorMap<M extends MessageClass<?>,
      *         a predicate for receptors to filter the corresponding message classes
      */
     public ImmutableSet<M> messageClasses(Predicate<? super R> predicate) {
-        Multimap<DispatchKey, R> filtered = Multimaps.filterValues(map, predicate::test);
-        return messageClassesFrom(filtered.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the classes of messages produced by the receptors in this map.
      */
     public ImmutableSet<P> producedTypes() {
-        var result = map.values()
-                .stream()
-                .map(Receptor::producedMessages)
-                .flatMap(Set::stream)
-                .collect(toImmutableSet());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,15 +133,10 @@ public final class ReceptorMap<M extends MessageClass<?>,
      */
     private ImmutableSet<R> receptorsOf(M messageClass, MessageClass<?> originClass) {
         var cls = messageClass.value();
-        var key =
-                originClass.equals(EmptyClass.instance())
-                ? new DispatchKey(cls, null)
-                : new DispatchKey(cls, originClass.value());
+        var key = originClass.equals(EmptyClass.instance()) ? new DispatchKey(cls, null) : new DispatchKey(cls, originClass.value());
         // If we have a receptor with the origin type, use the key.
         // Otherwise, find receptors only by the first parameter.
-        var presentKey = map.containsKey(key)
-                         ? key
-                         : new DispatchKey(cls, null);
+        var presentKey = map.containsKey(key) ? key : new DispatchKey(cls, null);
         var receptors = map.get(presentKey);
         return receptors;
     }
@@ -172,19 +149,7 @@ public final class ReceptorMap<M extends MessageClass<?>,
      * @return a receptor for the given signal or {@code Optional.empty()}
      */
     public Optional<R> findReceptorFor(SignalEnvelope<?, ?, ?> message) {
-        var messageClass = message.messageClass();
-        MessageClass<?> originClass;
-        if (message instanceof EnvelopeWithOrigin) {
-            originClass = ((EnvelopeWithOrigin<?, ?, ?>) message).originClass();
-        } else {
-            originClass = EmptyClass.instance();
-        }
-        @SuppressWarnings("unchecked")
-        var receptors = receptorsOf(((M) messageClass), originClass);
-        return receptors.stream()
-                       .sorted(comparing((R r) -> r.filter().pathLength()).reversed())
-                       .filter(r -> r.filter().test(message.message()))
-                       .findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,16 +161,10 @@ public final class ReceptorMap<M extends MessageClass<?>,
      * @throws ModelError
      *         if the receptor for the message was not found
      */
-    @SuppressWarnings("FloggerLogString") // we use the formatted string two times.
+    // we use the formatted string two times.
+    @SuppressWarnings("FloggerLogString")
     public R receptorFor(SignalEnvelope<?, ?, ?> message) {
-        var receptor = findReceptorFor(message);
-        return receptor.orElseThrow(() -> {
-            var msg = format(
-                    "No receptor method found for the type `%s`.", message.messageClass()
-            );
-            logger().atError().log(() -> msg);
-            return new ModelError(msg);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,14 +175,11 @@ public final class ReceptorMap<M extends MessageClass<?>,
      * @return handlers method
      */
     public ImmutableSet<R> receptorsOf(M messageClass) {
-        return receptorsOf(messageClass, EmptyClass.instance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <M extends MessageClass<?>, R extends Receptor<?, M, ?, ?>>
-    ImmutableSet<M> messageClassesFrom(Collection<R> receptors) {
-        var result = receptors.stream()
-                .map(Receptor::messageClass)
-                .collect(toImmutableSet());
+    private static <M extends MessageClass<?>, R extends Receptor<?, M, ?, ?>> ImmutableSet<M> messageClassesFrom(Collection<R> receptors) {
+        var result = receptors.stream().map(Receptor::messageClass).collect(toImmutableSet());
         return result;
     }
 
@@ -231,6 +187,6 @@ public final class ReceptorMap<M extends MessageClass<?>,
      * Obtains handler methods matching the passed criteria.
      */
     public ImmutableCollection<R> methods() {
-        return map.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

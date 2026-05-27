@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.grpc.stub.StreamObserver;
-
 import java.util.Optional;
-
 import static io.spine.protobuf.AnyPacker.unpack;
 import static io.spine.util.Exceptions.unsupported;
 
@@ -47,15 +44,13 @@ import static io.spine.util.Exceptions.unsupported;
  *         the type of the delegate-observer's messages, which can either be
  *         an unpacked entity state or an {@code Event}
  */
-final class SubscriptionObserver<M extends Message>
-        implements StreamObserver<SubscriptionUpdate> {
+final class SubscriptionObserver<M extends Message> implements StreamObserver<SubscriptionUpdate> {
 
     /**
      * Delegate which would receive the unpacked domain-specific messages, such as
      * entity states or {@code Event}s.
      */
     private final StreamObserver<M> delegate;
-
 
     /**
      * Optional chained observer of raw {@code SubscriptionUpdate}s,
@@ -64,10 +59,7 @@ final class SubscriptionObserver<M extends Message>
      * <p>Such an observer may be handy for descendants which need more details
      * than just an "unpacked" domain message.
      */
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType"
-            /* Could have been `@Nullable`,
-            but it is always used as `Optional`;
-            so having `Optional` field is an optimization. */)
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     private final Optional<StreamObserver<SubscriptionUpdate>> chain;
 
     /**
@@ -95,47 +87,25 @@ final class SubscriptionObserver<M extends Message>
      *         chained observer consuming {@code SubscriptionUpdate} obtained within
      *         the same subscription
      */
-    SubscriptionObserver(StreamObserver<M> targetObserver,
-                         StreamObserver<SubscriptionUpdate> chain) {
+    SubscriptionObserver(StreamObserver<M> targetObserver, StreamObserver<SubscriptionUpdate> chain) {
         this.delegate = targetObserver;
         this.chain = Optional.of(chain);
     }
 
-    @SuppressWarnings("unchecked") // Logically correct.
+    // Logically correct.
+    @SuppressWarnings("unchecked")
     @Override
     public void onNext(SubscriptionUpdate value) {
-        var updateCase = value.getUpdateCase();
-        switch (updateCase) {
-            case ENTITY_UPDATES:
-                value.getEntityUpdates()
-                     .getUpdateList()
-                     .stream()
-                     .filter(u -> u.getKindCase() == EntityStateUpdate.KindCase.STATE)
-                     .map(EntityStateUpdate::getState)
-                     .map(any -> (M) unpack(any))
-                     .forEach(delegate::onNext);
-                break;
-            case EVENT_UPDATES:
-                value.getEventUpdates()
-                     .getEventList()
-                     .stream()
-                     .map(e -> (M) e)
-                     .forEach(delegate::onNext);
-                break;
-            case UPDATE_NOT_SET:
-            default:
-                throw unsupported("Unsupported update case `%s`.", updateCase);
-        }
-        chain.ifPresent(observer -> observer.onNext(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        delegate.onError(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        delegate.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

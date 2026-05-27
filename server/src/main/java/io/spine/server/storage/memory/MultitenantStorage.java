@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.memory;
 
 import io.spine.core.TenantId;
 import io.spine.server.tenant.TenantFunction;
 import org.jspecify.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
 import static java.util.Collections.synchronizedMap;
 import static java.util.Objects.requireNonNull;
 
@@ -45,13 +42,19 @@ import static java.util.Objects.requireNonNull;
  */
 abstract class MultitenantStorage<S extends TenantDataStorage<?, ?>> {
 
-    /** The lock for {@code MultitenantStorage} accessor methods. */
+    /**
+     * The lock for {@code MultitenantStorage} accessor methods.
+     */
     private final Lock lock = new ReentrantLock();
 
-    /** The map from {@code TenantId} to its slice of data. */
+    /**
+     * The map from {@code TenantId} to its slice of data.
+     */
     private final Map<TenantId, S> tenantSlices = synchronizedMap(new HashMap<>());
 
-    /** If {@code true} the storage will contain a data slice for each tenant. */
+    /**
+     * If {@code true} the storage will contain a data slice for each tenant.
+     */
     private final boolean multitenant;
 
     MultitenantStorage(boolean multitenant) {
@@ -64,26 +67,12 @@ abstract class MultitenantStorage<S extends TenantDataStorage<?, ?>> {
      * <p>If the slice has not been created for this tenant, it will be created.
      */
     final S currentSlice() {
-        var func = new TenantFunction<S>(isMultitenant()) {
-            @Override
-            public @Nullable S apply(@Nullable TenantId tenantId) {
-                requireNonNull(tenantId);
-                lock.lock();
-                try {
-                    return tenantSlices.computeIfAbsent(tenantId, id -> createSlice());
-                } finally {
-                    lock.unlock();
-                }
-            }
-        };
-        var result = func.execute();
-        requireNonNull(result, "Current tenant slice is `null`.");
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     abstract S createSlice();
 
     final boolean isMultitenant() {
-        return multitenant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

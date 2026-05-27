@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.storage;
 
 import com.google.common.collect.ImmutableList;
@@ -42,7 +41,6 @@ import io.spine.query.RecordQueryBuilder;
 import io.spine.query.Subject;
 import io.spine.query.SubjectParameter;
 import io.spine.server.entity.EntityRecord;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.query.Direction.ASC;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -57,8 +55,7 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  *         the type of the queried entity state
  */
 @Internal
-public final class ToEntityRecordQuery<I, S extends EntityState<I>>
-        extends RecordQueryBuilder<I, EntityRecord> {
+public final class ToEntityRecordQuery<I, S extends EntityState<I>> extends RecordQueryBuilder<I, EntityRecord> {
 
     /**
      * Transforms the entity query into a {@code RecordQuery}.
@@ -71,15 +68,12 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
      *         the type of the queried entity state
      * @return a new instance of {@code RecordQuery} targeting the {@link EntityRecord}s
      */
-    public static <I, S extends EntityState<I>> RecordQuery<I, EntityRecord>
-    transform(EntityQuery<I, S, ?> query) {
-        checkNotNull(query);
-        return new ToEntityRecordQuery<>(query).build();
+    public static <I, S extends EntityState<I>> RecordQuery<I, EntityRecord> transform(EntityQuery<I, S, ?> query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ToEntityRecordQuery(EntityQuery<I, S, ?> source) {
-        super(source.subject()
-                    .idType(), EntityRecord.class);
+        super(source.subject().idType(), EntityRecord.class);
         var subject = source.subject();
         this.setIdParameter(subject.id());
         copyPredicates(subject);
@@ -117,8 +111,7 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
     private void copySorting(EntityQuery<I, S, ?> source) {
         var sorting = source.sorting();
         for (var sortByOrigin : sorting) {
-            RecordColumn<EntityRecord, ?> thisColumn =
-                    AsEntityRecordColumn.apply(sortByOrigin.column());
+            RecordColumn<EntityRecord, ?> thisColumn = AsEntityRecordColumn.apply(sortByOrigin.column());
             var direction = sortByOrigin.direction();
             if (ASC == direction) {
                 this.sortAscendingBy(thisColumn);
@@ -137,7 +130,6 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
     private void copyPredicates(Subject<I, S> subject) {
         var root = subject.predicate();
         copyDescendants(this, root);
-
         var children = root.children();
         for (var child : children) {
             copyDescendants(this, child);
@@ -155,10 +147,9 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
      * @return the same instance of {@code builder}, for call chaining
      */
     @CanIgnoreReturnValue
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* No call chains after `either()`. */
-    private RecordQueryBuilder<I, EntityRecord>
-    copyDescendants(RecordQueryBuilder<I, EntityRecord> builder,
-                    QueryPredicate<S> sourcePredicate) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private /* No call chains after `either()`. */
+    RecordQueryBuilder<I, EntityRecord> copyDescendants(RecordQueryBuilder<I, EntityRecord> builder, QueryPredicate<S> sourcePredicate) {
         var params = sourcePredicate.allParams();
         var children = sourcePredicate.children();
         var operator = sourcePredicate.operator();
@@ -168,8 +159,7 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
                 copyDescendants(builder, child);
             }
         } else {
-            var eitherStatements =
-                    toEither(params, children);
+            var eitherStatements = toEither(params, children);
             builder.either(eitherStatements);
         }
         return builder;
@@ -179,17 +169,14 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
      * Creates {@link Either} statements for each of the passed parameters and predicates
      * and returns them all as a new {@code ImmutableList}.
      */
-    @SuppressWarnings({"Immutable"      /* Using `builder` in lambda is fine. */,
-            "MethodWithMultipleLoops"   /* Transforming params and predicates
+    @SuppressWarnings({ "Immutable", /* Using `builder` in lambda is fine. */
+    "MethodWithMultipleLoops" /* Transforming params and predicates
                                             are very related to each other. */
     })
-    private ImmutableList<Either<RecordQueryBuilder<I, EntityRecord>>>
-    toEither(Iterable<SubjectParameter<?, ?, ?>> params, Iterable<QueryPredicate<S>> predicates) {
-        ImmutableList.Builder<Either<RecordQueryBuilder<I, EntityRecord>>> result =
-                ImmutableList.builder();
+    private ImmutableList<Either<RecordQueryBuilder<I, EntityRecord>>> toEither(Iterable<SubjectParameter<?, ?, ?>> params, Iterable<QueryPredicate<S>> predicates) {
+        ImmutableList.Builder<Either<RecordQueryBuilder<I, EntityRecord>>> result = ImmutableList.builder();
         for (var param : params) {
-            result.add(builder -> addParameter(builder,
-                                               param.column(), param.operator(), param.value()));
+            result.add(builder -> addParameter(builder, param.column(), param.operator(), param.value()));
         }
         for (var predicate : predicates) {
             result.add(builder -> copyDescendants(builder, predicate));
@@ -201,9 +188,7 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
      * Copies the passed parameters to the specified {@code builder}.
      */
     @CanIgnoreReturnValue
-    private RecordQueryBuilder<I, EntityRecord>
-    copyParameters(RecordQueryBuilder<I, EntityRecord> builder,
-                   Iterable<SubjectParameter<?, ?, ?>> params) {
+    private RecordQueryBuilder<I, EntityRecord> copyParameters(RecordQueryBuilder<I, EntityRecord> builder, Iterable<SubjectParameter<?, ?, ?>> params) {
         for (var parameter : params) {
             addParameter(builder, parameter.column(), parameter.operator(), parameter.value());
         }
@@ -224,14 +209,12 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
      * @return the same {@code builder} as passed, for call chaining
      */
     @CanIgnoreReturnValue
-    private <V> RecordQueryBuilder<I, EntityRecord>
-    addParameter(RecordQueryBuilder<I, EntityRecord> builder, Column<?, ?> source,
-                 ComparisonOperator operator, V value) {
+    private <V> RecordQueryBuilder<I, EntityRecord> addParameter(RecordQueryBuilder<I, EntityRecord> builder, Column<?, ?> source, ComparisonOperator operator, V value) {
         @SuppressWarnings("unchecked")
         var castSource = (Column<?, V>) source;
         var column = AsEntityRecordColumn.apply(castSource);
         var where = builder.where(column);
-        switch (operator) {
+        switch(operator) {
             case EQUALS:
                 return where.is(value);
             case GREATER_OR_EQUALS:
@@ -243,8 +226,7 @@ public final class ToEntityRecordQuery<I, S extends EntityState<I>>
             case LESS_THAN:
                 return where.isLessThan(value);
             default:
-                throw newIllegalStateException("Unknown comparison operator `%s`.",
-                                               operator);
+                throw newIllegalStateException("Unknown comparison operator `%s`.", operator);
         }
     }
 }

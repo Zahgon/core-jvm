@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.GeneratedMixin;
@@ -53,18 +52,6 @@ interface CatchUpMixin extends CatchUpOrBuilder {
      * @return {@code true} if the message matches the job, {@code false} otherwise
      */
     default boolean matches(InboxMessage message) {
-        var expectedProjectionType = getId().getProjectionType();
-        var targetInbox = message.getInboxId();
-        var actualTargetType = targetInbox.getTypeUrl();
-        if (!expectedProjectionType.equals(actualTargetType)) {
-            return false;
-        }
-        var targets = getRequest().getTargetList();
-        if (targets.isEmpty()) {
-            return true;
-        }
-        var rawEntityId = targetInbox.getEntityId().getId();
-        return targets.stream()
-                      .anyMatch((t) -> t.equals(rawEntityId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

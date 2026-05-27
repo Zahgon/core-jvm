@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Descriptors.Descriptor;
@@ -32,9 +31,7 @@ import io.spine.annotation.GeneratedMixin;
 import io.spine.base.EntityState;
 import io.spine.base.EventMessage;
 import io.spine.type.TypeUrl;
-
 import java.util.Collection;
-
 import static io.spine.util.Exceptions.newIllegalStateException;
 
 /**
@@ -47,25 +44,21 @@ interface TargetMixin extends TargetOrBuilder {
      * Returns the URL of the target type.
      */
     default TypeUrl type() {
-        var type = getType();
-        return TypeUrl.parse(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the class of the target.
      */
     default Class<Message> messageClass() {
-        var result = type().getMessageClass();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the descriptor of the target type.
      */
     default Descriptor messageDescriptor() {
-        var result = type().typeName()
-                           .messageDescriptor();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,14 +68,7 @@ interface TargetMixin extends TargetOrBuilder {
      *         if the target type is not a valid type for querying
      */
     default void checkTypeValid() {
-        var targetClass = messageClass();
-        var isEntityState = EntityState.class.isAssignableFrom(targetClass);
-        var isEventMessage = EventMessage.class.isAssignableFrom(targetClass);
-        if (!isEntityState && !isEventMessage) {
-            throw newIllegalStateException(
-                    "The queried type should represent either an entity state or an event " +
-                            "message. Got type `%s` instead.", targetClass.getCanonicalName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,15 +79,9 @@ interface TargetMixin extends TargetOrBuilder {
      *         are invalid
      * @see FilterMixin#checkCanApplyTo(Target)
      */
-    @SuppressWarnings("ClassReferencesSubclass") // OK for a proto mixin.
+    // OK for a proto mixin.
+    @SuppressWarnings("ClassReferencesSubclass")
     default void checkValid() {
-        checkTypeValid();
-        var thisAsTarget = (Target) this;
-        getFilters()
-                .getFilterList()
-                .stream()
-                .map(CompositeFilter::getFilterList)
-                .flatMap(Collection::stream)
-                .forEach(filter -> filter.checkCanApplyTo(thisAsTarget));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

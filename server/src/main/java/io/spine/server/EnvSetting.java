@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.environment.Environment;
 import io.spine.environment.EnvironmentType;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.illegalStateWithCauseOf;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -88,11 +85,9 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  */
 public final class EnvSetting<V> {
 
-    private final Map<Class<? extends EnvironmentType<?>>, Value<V>> environmentValues =
-            new HashMap<>();
+    private final Map<Class<? extends EnvironmentType<?>>, Value<V>> environmentValues = new HashMap<>();
 
-    private final Map<Class<? extends EnvironmentType<?>>, Supplier<V>> fallbacks =
-            new HashMap<>();
+    private final Map<Class<? extends EnvironmentType<?>>, Supplier<V>> fallbacks = new HashMap<>();
 
     /**
      * Creates a new instance without any fallback configuration.
@@ -125,7 +120,7 @@ public final class EnvSetting<V> {
      *         the environment type for which to retrieve the value
      */
     public Optional<V> optionalValue(Class<? extends EnvironmentType<?>> type) {
-        return valueFor(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,16 +137,8 @@ public final class EnvSetting<V> {
      * @throws IllegalStateException
      *         in case of the operation failure
      */
-    public void ifPresentForEnvironment(Class<? extends EnvironmentType<?>> type,
-                                        SettingOperation<V> operation) {
-        var value = valueFor(type);
-        if (value.isPresent()) {
-            try {
-                operation.accept(value.get());
-            } catch (Exception e) {
-                throw illegalStateWithCauseOf(e);
-            }
-        }
+    public void ifPresentForEnvironment(Class<? extends EnvironmentType<?>> type, SettingOperation<V> operation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,16 +155,7 @@ public final class EnvSetting<V> {
      *         to avoid an unnecessary value instantiation.
      */
     public void apply(SettingOperation<V> operation) {
-        for (var v : environmentValues.values()) {
-            if (v.isResolved()) {
-                var value = v.get();
-                try {
-                    operation.accept(value);
-                } catch (Exception e) {
-                    throw illegalStateWithCauseOf(e);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,11 +170,7 @@ public final class EnvSetting<V> {
      *         if no value is set and no fallback is configured for the type
      */
     public V value(Class<? extends EnvironmentType<?>> type) {
-        checkNotNull(type);
-        var result = valueFor(type);
-        return result.orElseThrow(
-                () -> newIllegalStateException("Env setting for environment `%s` is unset.",
-                                               type));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,8 +185,7 @@ public final class EnvSetting<V> {
      *         for the current environment
      */
     public V value() {
-        var environment = Environment.instance();
-        return value(environment.type());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,7 +196,7 @@ public final class EnvSetting<V> {
      * to the {@linkplain #EnvSetting(Class, Supplier) constructor}.
      */
     public void reset() {
-        environmentValues.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,10 +210,7 @@ public final class EnvSetting<V> {
      */
     @CanIgnoreReturnValue
     public EnvSetting<V> use(V value, Class<? extends EnvironmentType<?>> type) {
-        checkNotNull(value);
-        checkNotNull(type);
-        this.environmentValues.put(type, new Value<>(value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,10 +228,7 @@ public final class EnvSetting<V> {
      */
     @CanIgnoreReturnValue
     public EnvSetting<V> lazyUse(Supplier<V> value, Class<? extends EnvironmentType<?>> type) {
-        checkNotNull(value);
-        checkNotNull(type);
-        this.environmentValues.put(type, new Value<>(value));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<V> valueFor(Class<? extends EnvironmentType<?>> type) {
@@ -313,7 +280,9 @@ public final class EnvSetting<V> {
     private static class Value<V> {
 
         private final Supplier<V> supplier;
-        private @MonotonicNonNull V value;
+
+        @MonotonicNonNull
+        private V value;
 
         /**
          * Creates a value with the lazily resolving supplier.

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.store;
 
 import io.grpc.stub.StreamObserver;
@@ -42,26 +41,26 @@ public final class EmptyEventStore implements EventStore {
 
     @Override
     public void append(Event event) {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendAll(Iterable<Event> events) {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void read(EventStreamQuery request, StreamObserver<Event> responseObserver) {
-        responseObserver.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return open;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        open = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

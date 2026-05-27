@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import com.google.protobuf.Message;
@@ -40,8 +39,6 @@ interface ExternalEventTypeMixin extends ExternalEventTypeOrBuilder {
      * Obtains the message type as a Java class.
      */
     default Class<? extends Message> asMessageClass() {
-        var rawValue = getTypeUrl();
-        var typeUrl = TypeUrl.parse(rawValue);
-        return typeUrl.getMessageClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

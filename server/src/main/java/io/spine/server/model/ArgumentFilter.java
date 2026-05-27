@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.base.MoreObjects;
@@ -35,12 +34,10 @@ import io.spine.base.FieldPath;
 import io.spine.base.SignalMessage;
 import io.spine.core.Where;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 import java.util.Objects;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.model.AbstractReceptor.firstParamType;
@@ -52,12 +49,15 @@ import static io.spine.string.Stringifiers.fromString;
 @Immutable
 public final class ArgumentFilter implements Predicate<SignalMessage> {
 
-    private static final ArgumentFilter acceptingAll =
-            new ArgumentFilter(FieldPath.getDefaultInstance(), Empty.getDefaultInstance());
+    private static final ArgumentFilter acceptingAll = new ArgumentFilter(FieldPath.getDefaultInstance(), Empty.getDefaultInstance());
 
-    private final @Nullable Field field;
-    @SuppressWarnings("Immutable") // Values are primitives.
-    private final @Nullable Object expectedValue;
+    @Nullable
+    private final Field field;
+
+    // Values are primitives.
+    @SuppressWarnings("Immutable")
+    @Nullable
+    private final Object expectedValue;
 
     private ArgumentFilter(FieldPath path, Object expectedValue) {
         if (path.getFieldNameCount() > 0) {
@@ -73,16 +73,14 @@ public final class ArgumentFilter implements Predicate<SignalMessage> {
      * Creates a new filter which accepts only the passed value of the specified field.
      */
     public static ArgumentFilter acceptingOnly(FieldPath field, Object fieldValue) {
-        checkNotNull(field);
-        checkNotNull(fieldValue);
-        return new ArgumentFilter(field, fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a filter which accepts all messages.
      */
     public static ArgumentFilter acceptingAll() {
-        return acceptingAll;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,14 +90,7 @@ public final class ArgumentFilter implements Predicate<SignalMessage> {
      * {@linkplain ArgumentFilter#acceptsAll() accepts all} arguments.
      */
     public static ArgumentFilter createFilter(Method method) {
-        @Nullable Where where = filterAnnotationOf(method);
-        if (where != null) {
-            var fieldPath = where.field();
-            var value = where.equals();
-            return createFilter(method, fieldPath, value);
-        } else {
-            return acceptingAll();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,8 +100,7 @@ public final class ArgumentFilter implements Predicate<SignalMessage> {
      *         all arguments
      */
     public static boolean presentOn(Method method) {
-        @Nullable Where annotation = filterAnnotationOf(method);
-        return annotation != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,50 +109,48 @@ public final class ArgumentFilter implements Predicate<SignalMessage> {
     private static ArgumentFilter createFilter(Method method, String fieldPath, String value) {
         var paramType = firstParamType(method);
         var field = Field.parse(fieldPath);
-        var fieldType = field.findType(paramType).orElseThrow(() -> new ModelError(
-                "The message with the type `%s` does not have the field `%s`.",
-                paramType.getName(), field
-        ));
+        var fieldType = field.findType(paramType).orElseThrow(() -> new ModelError("The message with the type `%s` does not have the field `%s`.", paramType.getName(), field));
         var expectedValue = fromString(value, fieldType);
         return acceptingOnly(field.path(), expectedValue);
     }
 
-    private static @Nullable Where filterAnnotationOf(Method method) {
+    @Nullable
+    private static Where filterAnnotationOf(Method method) {
         var firstParam = firstParameterOf(method);
         return firstParam.getAnnotation(Where.class);
     }
 
     private static Parameter firstParameterOf(Method method) {
         var parameters = method.getParameters();
-        checkArgument(parameters.length >= 1,
-                      "The method `%s.%s()` does not have parameters.",
-                      method.getDeclaringClass().getName(), method.getName());
+        checkArgument(parameters.length >= 1, "The method `%s.%s()` does not have parameters.", method.getDeclaringClass().getName(), method.getName());
         return parameters[0];
     }
 
     @VisibleForTesting
-    @Nullable Object expectedValue() {
-        return expectedValue;
+    @Nullable
+    Object expectedValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if the passed filter works on the same field as this one.
      */
     boolean sameField(ArgumentFilter another) {
-        return Objects.equals(field, another.field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains the depth of the filtered field. */
+    /**
+     * Obtains the depth of the filtered field.
+     */
     public int pathLength() {
-        if (field == null) {
-            return 0;
-        }
-        return field.path().getFieldNameCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Tells if this filter accepts all the events. */
+    /**
+     * Tells if this filter accepts all the events.
+     */
     public boolean acceptsAll() {
-        return field == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,41 +159,21 @@ public final class ArgumentFilter implements Predicate<SignalMessage> {
      */
     @Override
     public boolean test(SignalMessage msg) {
-        if (acceptsAll()) {
-            return true;
-        }
-        var eventField = field.valueIn(msg);
-        var result = eventField.equals(expectedValue);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        var helper = MoreObjects.toStringHelper(this);
-        if (acceptsAll()) {
-            helper.add("acceptsAll", true);
-        } else {
-            helper.add("field", field)
-                  .add("expectedValue", expectedValue);
-        }
-        return helper.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var filter = (ArgumentFilter) o;
-        return Objects.equals(field, filter.field) &&
-                Objects.equals(expectedValue, filter.expectedValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(field, expectedValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

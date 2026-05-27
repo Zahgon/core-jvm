@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableList;
@@ -31,11 +30,9 @@ import com.google.common.collect.Streams;
 import io.spine.core.Event;
 import io.spine.core.Version;
 import io.spine.core.Versions;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Stream;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
 /**
@@ -58,15 +55,7 @@ final class VersionSequence {
      * @see Aggregate#apply(List, int)
      */
     ImmutableList<Event> update(Collection<Event> originalEvents) {
-        var versions =
-                Stream.iterate(start, Versions::increment)
-                      .skip(1) // Skip current version
-                      .limit(originalEvents.size());
-        var events = originalEvents.stream();
-        var eventsToApply =
-                Streams.zip(events, versions, VersionSequence::substituteVersion)
-                       .collect(toImmutableList());
-        return eventsToApply;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,13 +68,8 @@ final class VersionSequence {
      * @return the copy of the original event but with the new version
      */
     private static Event substituteVersion(Event event, Version newVersion) {
-        var newContext = event.context()
-                .toBuilder()
-                .setVersion(newVersion)
-                .build();
-        var result = event.toBuilder()
-                .setContext(newContext)
-                .build();
+        var newContext = event.context().toBuilder().setVersion(newVersion).build();
+        var result = event.toBuilder().setContext(newContext).build();
         return result;
     }
 }

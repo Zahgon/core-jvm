@@ -28,7 +28,6 @@ package io.spine.server.stand;
 import com.google.protobuf.Message;
 import io.spine.base.Error;
 import io.spine.server.MessageError;
-
 import java.io.Serial;
 
 /**
@@ -41,6 +40,7 @@ public class InvalidRequestException extends RuntimeException implements Message
     private static final long serialVersionUID = 0L;
 
     private final Message request;
+
     private final Error error;
 
     /**
@@ -60,16 +60,16 @@ public class InvalidRequestException extends RuntimeException implements Message
      * Obtains an original request which caused the {@code error}.
      */
     public Message getRequest() {
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Error asError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable asThrowable() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

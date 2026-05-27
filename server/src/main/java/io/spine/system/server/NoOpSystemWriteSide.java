@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.base.EventMessage;
 import io.spine.core.Event;
 import io.spine.core.Origin;
-
 import static io.spine.util.Exceptions.newIllegalStateException;
 
 /**
@@ -46,13 +44,11 @@ public enum NoOpSystemWriteSide implements SystemWriteSide {
 
     @Override
     public Event postEvent(EventMessage systemEvent, Origin origin) {
-        return Event.getDefaultInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SystemFeatures features() {
-        throw newIllegalStateException(
-                "No-op of `SystemWriteSide` does not provide `features()`."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

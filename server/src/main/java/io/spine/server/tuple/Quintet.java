@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -34,10 +33,8 @@ import io.spine.server.tuple.Element.CValue;
 import io.spine.server.tuple.Element.DValue;
 import io.spine.server.tuple.Element.EValue;
 import org.jspecify.annotations.Nullable;
-
 import java.io.Serial;
 import java.util.Optional;
-
 import static io.spine.server.tuple.Element.value;
 import static java.util.Optional.ofNullable;
 
@@ -61,9 +58,7 @@ import static java.util.Optional.ofNullable;
  * @param <E>
  *         the type of the fifth element
  */
-public final class Quintet<A extends Message, B, C, D, E>
-        extends Tuple
-        implements AValue<A>, BValue<B>, CValue<C>, DValue<D>, EValue<E> {
+public final class Quintet<A extends Message, B, C, D, E> extends Tuple implements AValue<A>, BValue<B>, CValue<C>, DValue<D>, EValue<E> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -75,69 +70,41 @@ public final class Quintet<A extends Message, B, C, D, E>
     /**
      * Creates a quintet with all values present.
      */
-    public static
-    <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message>
-    Quintet<A, B, C, D, E> of(A a, B b, C c, D d, E e) {
-        checkAllNotNullOrEmpty(a, b, c, d, e);
-        var result = new Quintet<>(a, b, c, d, e);
-        return result;
+    public static <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message> Quintet<A, B, C, D, E> of(A a, B b, C c, D d, E e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a quintet with one optional value.
      */
-    public static
-    <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message>
-    Quintet<A, B, C, D, Optional<E>>
-    withNullable(A a, B b, C c, D d, @Nullable E e) {
-        checkAllNotNullOrEmpty(a, b, c, d);
-        checkNotEmpty(e);
-        var result = new Quintet<>(a, b, c, d, ofNullable(e));
-        return result;
+    public static <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message> Quintet<A, B, C, D, Optional<E>> withNullable(A a, B b, C c, D d, @Nullable E e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a quintet with two optional values.
      */
-    public static
-    <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message>
-    Quintet<A, B, C, Optional<D>, Optional<E>>
-    withNullable2(A a, B b, C c, @Nullable D d, @Nullable E e) {
-        checkAllNotNullOrEmpty(a, b, c);
-        checkAllNotEmpty(e, d);
-        var result = new Quintet<>(a, b, c, ofNullable(d), ofNullable(e));
-        return result;
+    public static <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message> Quintet<A, B, C, Optional<D>, Optional<E>> withNullable2(A a, B b, C c, @Nullable D d, @Nullable E e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a quintet with three optional values.
      */
-    public static
-    <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message>
-    Quintet<A, B, Optional<C>, Optional<D>, Optional<E>>
-    withNullable3(A a, B b, @Nullable C c, @Nullable D d, @Nullable E e) {
-        checkAllNotNullOrEmpty(a, b);
-        checkAllNotEmpty(c, d, e);
-        var result = new Quintet<>(a, b, ofNullable(c), ofNullable(d), ofNullable(e));
-        return result;
+    public static <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message> Quintet<A, B, Optional<C>, Optional<D>, Optional<E>> withNullable3(A a, B b, @Nullable C c, @Nullable D d, @Nullable E e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a quintet with four optional values.
      */
-    public static
-    <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message>
-    Quintet<A, Optional<B>, Optional<C>, Optional<D>, Optional<E>>
-    withNullable4(A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e) {
-        checkNotNullOrEmpty(a);
-        checkAllNotEmpty(b, c, d, e);
-        var result = new Quintet<>(a, ofNullable(b), ofNullable(c), ofNullable(d), ofNullable(e));
-        return result;
+    public static <A extends Message, B extends Message, C extends Message, D extends Message, E extends Message> Quintet<A, Optional<B>, Optional<C>, Optional<D>, Optional<E>> withNullable4(A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A getA() {
-        return value(this, IndexOf.A);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,51 +114,47 @@ public final class Quintet<A extends Message, B, C, D, E>
      */
     @Override
     public boolean hasA() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public B getB() {
-        return value(this, IndexOf.B);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasB() {
-        var value = getB();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public C getC() {
-        return value(this, IndexOf.C);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasC() {
-        var value = getC();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public D getD() {
-        return value(this, IndexOf.D);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasD() {
-        var value = getD();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public E getE() {
-        return value(this, IndexOf.E);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasE() {
-        var value = getE();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
@@ -200,7 +163,8 @@ public final class Quintet<A extends Message, B, C, D, E>
     }
 
     @CanIgnoreReturnValue
-    private static <M extends Message> @Nullable M checkNotEmpty(@Nullable M value) {
+    @Nullable
+    private static <M extends Message> M checkNotEmpty(@Nullable M value) {
         return checkNotEmpty(Quintet.class, value);
     }
 

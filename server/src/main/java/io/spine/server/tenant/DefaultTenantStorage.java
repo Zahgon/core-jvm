@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.base.Time;
@@ -42,23 +41,22 @@ final class DefaultTenantStorage extends TenantStorage<Tenant> {
     /**
      * A name of a Bounded Context in scope of which the tenant data is stored.
      */
-    @SuppressWarnings("TestOnlyProblems")   // The called API is not test-only.
+    // The called API is not test-only.
+    @SuppressWarnings("TestOnlyProblems")
     private static final ContextSpec contextSpec = ContextSpec.singleTenant("__SYSTEM_TENANTS__");
 
     DefaultTenantStorage(StorageFactory factory) {
         super(contextSpec, factory.createRecordStorage(contextSpec, spec()));
     }
 
-    @SuppressWarnings("ConstantConditions")     // Protobuf getters do not return {@code null}s.
+    // Protobuf getters do not return {@code null}s.
+    @SuppressWarnings("ConstantConditions")
     private static RecordSpec<TenantId, Tenant> spec() {
         return new RecordSpec<>(TenantId.class, Tenant.class, Tenant::getId);
     }
 
     @Override
     protected Tenant create(TenantId id) {
-        return Tenant.newBuilder()
-                     .setId(id)
-                     .setWhenCreated(Time.currentTime())
-                     .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

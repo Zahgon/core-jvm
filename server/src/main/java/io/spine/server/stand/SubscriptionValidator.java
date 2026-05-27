@@ -31,7 +31,6 @@ import io.spine.client.Subscription;
 import io.spine.client.SubscriptionValidationError;
 import io.spine.server.tenant.TenantAwareFunction;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Objects.requireNonNull;
 
@@ -55,51 +54,43 @@ final class SubscriptionValidator extends RequestValidator<Subscription> {
 
     @Override
     protected SubscriptionValidationError invalidMessageErrorCode() {
-        return SubscriptionValidationError.INVALID_SUBSCRIPTION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ProtocolMessageEnum unsupportedTargetErrorCode() {
-        return SubscriptionValidationError.UNKNOWN_SUBSCRIPTION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected InvalidSubscriptionException invalidMessageException(String exceptionMsg,
-                                                                   Subscription subscription,
-                                                                   Error error) {
-        return new InvalidSubscriptionException(exceptionMsg, subscription, error);
+    protected InvalidSubscriptionException invalidMessageException(String exceptionMsg, Subscription subscription, Error error) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isSupported(Subscription request) {
-        return checkInRegistry(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String errorMessage(Subscription request) {
-        return "Cannot find the subscription in the registry";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected InvalidRequestException unsupportedException(Subscription request,
-                                                           Error error) {
-        return new InvalidSubscriptionException(errorMessage(request), request, error);
+    protected InvalidRequestException unsupportedException(Subscription request, Error error) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean checkInRegistry(Subscription request) {
-        var tenantId = request.getTopic()
-                              .getContext()
-                              .getTenantId();
+        var tenantId = request.getTopic().getContext().getTenantId();
         var result = new TenantAwareFunction<Subscription, Boolean>(tenantId) {
 
             @Override
             public Boolean apply(@Nullable Subscription input) {
-                requireNonNull(input);
-                var result = registry.containsId(input.getId());
-                return result;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }.execute(request);
-
         checkNotNull(result);
         return result;
     }

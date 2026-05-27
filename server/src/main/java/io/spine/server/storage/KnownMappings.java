@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
-
 import java.util.Optional;
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -52,6 +49,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class KnownMappings<R> {
 
     private final FindMapping<R> findStandardMapping;
+
     private final FindMapping<R> findCustomMapping;
 
     /**
@@ -60,19 +58,13 @@ final class KnownMappings<R> {
      * <p>Without caching, this operation may be executed for too many times
      * for the same input.
      */
-    private final LoadingCache<Class<?>, Optional<ColumnTypeMapping<?, ? extends R>>>
-            mappingsByType = CacheBuilder.newBuilder()
-            .maximumSize(300)
-            .build(new CacheLoader<>() {
-                @Override
-                public Optional<ColumnTypeMapping<?, ? extends R>> load(Class<?> type) {
-                    var result = findCustomMapping.apply(type);
-                    if (result.isEmpty()) {
-                        result = findStandardMapping.apply(type);
-                    }
-                    return result;
-                }
-            });
+    private final LoadingCache<Class<?>, Optional<ColumnTypeMapping<?, ? extends R>>> mappingsByType = CacheBuilder.newBuilder().maximumSize(300).build(new CacheLoader<>() {
+
+        @Override
+        public Optional<ColumnTypeMapping<?, ? extends R>> load(Class<?> type) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    });
 
     /**
      * Creates a new instance.
@@ -100,7 +92,7 @@ final class KnownMappings<R> {
      *         the functional nature of the calling code.
      */
     Optional<ColumnTypeMapping<?, ? extends R>> get(Class<?> type) {
-        return mappingsByType.getUnchecked(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,8 +102,6 @@ final class KnownMappings<R> {
      *         type of the column to persist the column value as
      */
     @FunctionalInterface
-    interface FindMapping<R>
-            extends Function<Class<?>, Optional<ColumnTypeMapping<?, ? extends R>>> {
-
+    interface FindMapping<R> extends Function<Class<?>, Optional<ColumnTypeMapping<?, ? extends R>>> {
     }
 }

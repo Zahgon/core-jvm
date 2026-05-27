@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.Iterators;
@@ -51,11 +50,9 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.dataflow.qual.Pure;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Iterator;
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -73,9 +70,9 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  * @param <E>
  *         the type of managed entities
  */
-@SuppressWarnings("ClassWithTooManyMethods") // OK for this core class.
-public abstract class Repository<I, E extends Entity<I, ?>>
-        implements ContextAware, Closeable, WithLogging {
+// OK for this core class.
+@SuppressWarnings("ClassWithTooManyMethods")
+public abstract class Repository<I, E extends Entity<I, ?>> implements ContextAware, Closeable, WithLogging {
 
     private static final String ERR_MSG_STORAGE_NOT_ASSIGNED = "Storage is not assigned.";
 
@@ -86,14 +83,16 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * {@linkplain #registerWith(BoundedContext) registered with the context} yet, and
      * after the repository is already {@linkplain #close() closed}.
      */
-    private @Nullable BoundedContext context;
+    @Nullable
+    private BoundedContext context;
 
     /**
      * Model class of entities managed by this repository.
      *
      * <p>This field is null if {@link #entityModelClass()} is never called.
      */
-    private volatile @MonotonicNonNull EntityClass<E> entityClass;
+    @MonotonicNonNull
+    private volatile EntityClass<E> entityClass;
 
     /**
      * The data storage for this repository.
@@ -101,7 +100,8 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * <p>This field is null if the storage was not initialized, or
      * the repository was {@linkplain #close() closed}.
      */
-    private @Nullable Storage<I, ?> storage;
+    @Nullable
+    private Storage<I, ?> storage;
 
     /**
      * Creates the repository.
@@ -143,16 +143,14 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * them one by one.
      */
     public Iterator<E> iterator(Predicate<E> filter) {
-        Iterator<E> unfiltered = new EntityIterator<>(this);
-        Iterator<E> filtered = Iterators.filter(unfiltered, filter::test);
-        return filtered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an iterator over the identifiers of all the entities managed by this repository.
      */
     public Iterator<I> index() {
-        return storage().index();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,12 +158,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Internal
     public EntityClass<E> entityModelClass() {
-        if (entityClass == null) {
-            @SuppressWarnings("unchecked") // The type is ensured by the declaration of this class.
-            var cast = (Class<E>) GenericParameter.ENTITY.argumentIn(getClass());
-            entityClass = toModelClass(cast);
-        }
-        return entityClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,18 +166,23 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Internal
     protected EntityClass<E> toModelClass(Class<E> cls) {
-        return asEntityClass(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns the class of IDs used by this repository. */
-    @SuppressWarnings("unchecked") // The cast is ensured by generic parameters of the repository.
+    /**
+     * Returns the class of IDs used by this repository.
+     */
+    // The cast is ensured by generic parameters of the repository.
+    @SuppressWarnings("unchecked")
     public final Class<I> idClass() {
-        return (Class<I>) entityModelClass().idClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns the class of entities managed by this repository. */
+    /**
+     * Returns the class of entities managed by this repository.
+     */
     public final Class<E> entityClass() {
-        return entityModelClass().rawClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,7 +190,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * managed by this repository.
      */
     public final TypeUrl entityStateType() {
-        return entityModelClass().stateTypeUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,24 +209,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
     @Override
     @Internal
     public void registerWith(BoundedContext context) {
-        checkNotNull(context);
-        var sameValue = context.equals(this.context);
-        if (hasContext() && !sameValue) {
-            throw newIllegalStateException(
-                    "The repository `%s` has the Bounded Context (`%s`) assigned." +
-                            " This operation can be performed only once." +
-                            " Attempted to set: `%s`.",
-                    this, this.context, context);
-        }
-        if (sameValue) {
-            return;
-        }
-        this.context = context;
-        open();
-        if (isTypeSupplier()) {
-            context.stand()
-                   .registerTypeSupplier(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +217,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Override
     public boolean isRegistered() {
-        return hasContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,14 +232,14 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Internal
     protected boolean isTypeSupplier() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies whether the repository is registered with a {@code BoundedContext}.
      */
     protected final boolean hasContext() {
-        return context != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,29 +249,27 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * @throws IllegalStateException
      *         if the repository has no context assigned
      */
-    @SuppressWarnings("DataFlowIssue") // non-null result ensured by `hasContext()` call.
+    // non-null result ensured by `hasContext()` call.
+    @SuppressWarnings("DataFlowIssue")
     protected final BoundedContext context() {
-        checkState(hasContext(),
-                   "The repository (class: `%s`) is not registered with a `BoundedContext`.",
-                   getClass().getName());
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The callback is invoked by a {@link BoundedContext} when adding the repository.
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // see Javadoc
+    // see Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     @OverridingMethodsMustInvokeSuper
     public void onRegistered() {
-        // Do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Initializes the storage of the repository.
      */
     protected final void open() {
-        var storage = storage();
-        checkNotNull(storage, "Unable to initialize the storage.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,7 +283,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Internal
     protected static StorageFactory defaultStorageFactory() {
-        return ServerEnvironment.instance().storageFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -315,10 +294,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * @throws IllegalStateException if the storage is not assigned
      */
     protected final Storage<I, ?> storage() {
-        if (storage == null) {
-            this.storage = createStorage();
-        }
-        return checkStorage(storage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,7 +302,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @VisibleForTesting
     public final boolean storageAssigned() {
-        return storage != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,9 +311,9 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      * @return passed value if it is not null
      * @throws IllegalStateException if the passed instance is null
      */
-    protected static <S extends Closeable> @NonNull S checkStorage(@Nullable S storage) {
-        checkState(storage != null, ERR_MSG_STORAGE_NOT_ASSIGNED);
-        return storage;
+    @NonNull
+    protected static <S extends Closeable> S checkStorage(@Nullable S storage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,11 +336,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
     @Override
     @OverridingMethodsMustInvokeSuper
     public void close() {
-        if (isOpen()) {
-            storage().close();
-            this.storage = null;
-        }
-        this.context = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -372,23 +344,12 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Override
     public final boolean isOpen() {
-        return hasContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
-    protected final <M extends Routable, C extends SignalContext, R> Optional<R>
-    route(RouteFn<M, C, R> routing, SignalEnvelope<?, ?, C> envelope) {
-        try {
-            @SuppressWarnings("unchecked")
-            var message = (M) envelope.message();
-            var result = routing.invoke(message, envelope.context());
-            checkMatchesIdType(result);
-            return Optional.of(result);
-        } catch (RuntimeException e) {
-            var cause = getRootCause(e);
-            onRoutingFailed(envelope, cause);
-            return Optional.empty();
-        }
+    protected final <M extends Routable, C extends SignalContext, R> Optional<R> route(RouteFn<M, C, R> routing, SignalEnvelope<?, ?, C> envelope) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -413,9 +374,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
         if (routingResultType != null) {
             var idClass = idClass();
             var corresponds = idClass.isAssignableFrom(routingResultType);
-            checkArgument(corresponds, "Message routing failed in `%s` due to the type mismatch. " +
-                                  "Expected ID type is `%s`, but was `%s`.",
-                          getClass().getName(), idClass.getName(), routingResultType.getName());
+            checkArgument(corresponds, "Message routing failed in `%s` due to the type mismatch. " + "Expected ID type is `%s`, but was `%s`.", getClass().getName(), idClass.getName(), routingResultType.getName());
         }
     }
 
@@ -428,14 +387,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
     @OverridingMethodsMustInvokeSuper
     @Internal
     protected void onRoutingFailed(SignalEnvelope<?, ?, ?> envelope, Throwable cause) {
-        var systemEvent = RoutingFailed.newBuilder()
-                .setEntityType(entityModelClass().typeName())
-                .setHandledSignal(envelope.messageId())
-                .setError(fromThrowable(cause))
-                .build();
-        context().systemClient()
-                 .writeSide()
-                 .postEvent(systemEvent, envelope.asMessageOrigin());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,17 +401,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
      */
     @Internal
     public EntityLifecycle lifecycleOf(I id) {
-        checkNotNull(id);
-        var writeSide = context().systemClient()
-                                 .writeSide();
-        var eventFilter = eventFilter();
-        var lifecycle = EntityLifecycle.newBuilder()
-                .setEntityId(id)
-                .setEntityType(entityModelClass())
-                .setSystemWriteSide(writeSide)
-                .setEventFilter(eventFilter)
-                .build();
-        return lifecycle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -481,8 +423,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
     @SPI
     @Pure
     public EventFilter eventFilter() {
-        var entityClass = entityModelClass();
-        return EntityStateChangedFilter.forType(entityClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -491,10 +432,13 @@ public abstract class Repository<I, E extends Entity<I, ?>>
     @SuppressWarnings("rawtypes")
     private enum GenericParameter implements GenericTypeIndex<Repository> {
 
-        /** The index of the generic type {@code <I>}. */
+        /**
+         * The index of the generic type {@code <I>}.
+         */
         ID(0),
-
-        /** The index of the generic type {@code <E>}. */
+        /**
+         * The index of the generic type {@code <E>}.
+         */
         ENTITY(1);
 
         private final int index;
@@ -505,7 +449,7 @@ public abstract class Repository<I, E extends Entity<I, ?>>
 
         @Override
         public int index() {
-            return this.index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -522,31 +466,22 @@ public abstract class Repository<I, E extends Entity<I, ?>>
     private static class EntityIterator<I, E extends Entity<I, ?>> implements Iterator<E> {
 
         private final Repository<I, E> repository;
+
         private final Iterator<I> index;
 
         private EntityIterator(Repository<I, E> repository) {
             this.repository = repository;
-            this.index = repository.storage()
-                                   .index();
+            this.index = repository.storage().index();
         }
 
         @Override
         public boolean hasNext() {
-            var result = index.hasNext();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            var id = index.next();
-            var loaded = repository.find(id);
-            if (loaded.isEmpty()) {
-                var idStr = Identifier.toString(id);
-                throw newIllegalStateException("Unable to load entity with ID: `%s`.", idStr);
-            }
-
-            var entity = loaded.get();
-            return entity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

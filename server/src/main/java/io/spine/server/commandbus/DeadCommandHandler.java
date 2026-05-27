@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.server.bus.DeadMessageHandler;
@@ -36,8 +35,6 @@ final class DeadCommandHandler implements DeadMessageHandler<CommandEnvelope> {
 
     @Override
     public UnsupportedCommandException handle(CommandEnvelope message) {
-        var command = message.command();
-        var exception = new UnsupportedCommandException(command);
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

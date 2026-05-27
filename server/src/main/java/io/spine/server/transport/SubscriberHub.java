@@ -39,6 +39,6 @@ public class SubscriberHub extends ChannelHub<Subscriber> {
 
     @Override
     protected Subscriber newChannel(ChannelId id) {
-        return transportFactory().createSubscriber(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import io.spine.server.command.CommandReceiver;
@@ -32,17 +31,13 @@ import io.spine.server.model.IllegalOutcomeException;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
-
 import java.lang.reflect.Method;
-
 import static java.lang.String.format;
 
 /**
  * A method that produces one or more command messages in response to an incoming command.
  */
-public final class CommandSubstituter
-        extends CommandReceptor<CommandReceiver, CommandClass>
-        implements CommandingMethod<CommandReceiver, CommandClass, CommandEnvelope> {
+public final class CommandSubstituter extends CommandReceptor<CommandReceiver, CommandClass> implements CommandingMethod<CommandReceiver, CommandClass, CommandEnvelope> {
 
     CommandSubstituter(Method method, ParameterSpec<CommandEnvelope> paramSpec) {
         super(method, paramSpec);
@@ -57,11 +52,6 @@ public final class CommandSubstituter
      */
     @Override
     public Success fromEmpty(CommandEnvelope handledSignal) {
-        var errorMessage = format(
-                "Commander method `%s` did not produce any result for command with ID `%s`.",
-                this,
-                handledSignal.id()
-        );
-        throw new IllegalOutcomeException(errorMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

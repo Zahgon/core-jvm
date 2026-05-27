@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -32,9 +31,7 @@ import io.spine.base.EntityState;
 import io.spine.core.Version;
 import io.spine.protobuf.AnyPacker;
 import io.spine.type.UnexpectedTypeException;
-
 import java.util.List;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.protobuf.AnyPacker.unpack;
 import static io.spine.protobuf.AnyPacker.unpackFunc;
@@ -49,29 +46,21 @@ interface QueryResponseMixin extends QueryResponseOrBuilder {
      * Obtains the size of the response.
      */
     default int size() {
-        var result = getMessageList().size();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if the response is empty.
      */
     default boolean isEmpty() {
-        var result = size() == 0;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains immutable list of entity states returned in this query response.
      */
     default ImmutableList<? extends EntityState<?>> states() {
-        ImmutableList<EntityState<?>> result = getMessageList()
-                .stream()
-                .map(EntityStateWithVersion::getState)
-                .map(AnyPacker::unpack)
-                .map((m) -> (EntityState<?>) m)
-                .collect(toImmutableList());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,14 +68,8 @@ interface QueryResponseMixin extends QueryResponseOrBuilder {
      *
      * @throws UnexpectedTypeException if the {@code type} does not match the actual result type
      */
-    default <S extends EntityState<?>> ImmutableList<S> states(Class<S> type)
-            throws UnexpectedTypeException {
-        var result = getMessageList()
-                .stream()
-                .map(EntityStateWithVersion::getState)
-                .map(unpackFunc(type))
-                .collect(toImmutableList());
-        return result;
+    default <S extends EntityState<?>> ImmutableList<S> states(Class<S> type) throws UnexpectedTypeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,19 +79,14 @@ interface QueryResponseMixin extends QueryResponseOrBuilder {
      *         if the index is out of the range of entities returned by this query response
      */
     default EntityState<?> state(int index) {
-        var stateWithVersion = getMessageList().get(index);
-        var result = (EntityState<?>) unpack(stateWithVersion.getState());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains immutable list of entity states returned in this query response.
      */
     default List<Version> versions() {
-        var result = getMessageList().stream()
-                .map(EntityStateWithVersion::getVersion)
-                .collect(toImmutableList());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,8 +96,6 @@ interface QueryResponseMixin extends QueryResponseOrBuilder {
      *         if the index is out of the range of entities returned by this query response
      */
     default Version version(int index) {
-        var stateWithVersion = getMessageList().get(index);
-        var result = stateWithVersion.getVersion();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

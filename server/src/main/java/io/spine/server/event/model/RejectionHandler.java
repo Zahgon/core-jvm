@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -42,17 +41,18 @@ import io.spine.type.MessageClass;
  *         the type of the produced message classes
  */
 @Immutable
-interface RejectionHandler<T, R extends MessageClass<?>>
-        extends Receptor<T, EventClass, EventEnvelope, R> {
+interface RejectionHandler<T, R extends MessageClass<?>> extends Receptor<T, EventClass, EventEnvelope, R> {
 
     /**
      * Obtains the specification of parameters for this method.
      */
     EventAcceptingMethodParams parameterSpec();
 
-    /** Tells whether the handler method is for a rejection. **/
+    /**
+     * Tells whether the handler method is for a rejection. *
+     */
     default boolean handlesRejection() {
-        return parameterSpec().acceptsCommand();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,10 +63,6 @@ interface RejectionHandler<T, R extends MessageClass<?>>
      */
     @Override
     default DispatchKey key() {
-        if (handlesRejection()) {
-            var dispatchKey = RejectionDispatchKeys.of(messageClass(), rawMethod());
-            return dispatchKey;
-        }
-        return Receptor.super.key();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

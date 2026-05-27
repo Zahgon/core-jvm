@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.base.Error;
@@ -41,31 +40,31 @@ final class SilentWitness<I> implements TransactionListener<I> {
 
     @Override
     public void onBeforePhase(Phase<I> phase) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onAfterPhase(Phase<I> phase) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onBeforeCommit(@NonValidated EntityRecord entityRecord) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onTransactionFailed(Error cause, @NonValidated EntityRecord record) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onTransactionFailed(Event cause, @NonValidated EntityRecord entityRecord) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onAfterCommit(EntityRecordChange change) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import io.spine.base.EntityState;
@@ -34,7 +33,6 @@ import io.spine.protobuf.AnyPacker;
 import io.spine.server.type.EventEnvelope;
 import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.TypeUrl;
-
 import java.util.Optional;
 
 /**
@@ -67,22 +65,7 @@ final class EntityChangeHandler extends AbstractEntityUpdateHandler {
      */
     @Override
     Optional<SubscriptionUpdate> detectUpdate(EventEnvelope event) {
-        SubscriptionUpdate result = null;
-
-        if (typeMatches(event)) {
-            if (includeAll()) {
-                result = newStateUpdate(event);
-            } else {
-                if (idMatches(event)) {
-                    if (stateMatches(newStateFrom(event))) {
-                        result = newStateUpdate(event);
-                    } else if (stateMatches(oldStateFrom(event))) {
-                        result = noLongerMatching(event);
-                    }
-                }
-            }
-        }
-        return Optional.ofNullable(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static EntityStateChanged asEntityStateChanged(EventEnvelope event) {
@@ -107,10 +90,7 @@ final class EntityChangeHandler extends AbstractEntityUpdateHandler {
         var theEvent = asEntityStateChanged(event);
         var packedId = packId(theEvent);
         var packedState = theEvent.getNewState();
-        var stateUpdate = EntityStateUpdate.newBuilder()
-                .setId(packedId)
-                .setState(packedState)
-                .build();
+        var stateUpdate = EntityStateUpdate.newBuilder().setId(packedId).setState(packedState).build();
         return toSubscriptionUpdate(stateUpdate);
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -32,7 +31,6 @@ import io.spine.core.Event;
 import io.spine.core.Origin;
 import io.spine.core.UserId;
 import io.spine.core.Versions;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.grpc.StreamObservers.noOpObserver;
 import static io.spine.system.server.SystemEventFactory.forMessage;
@@ -45,10 +43,7 @@ final class DefaultSystemWriteSide implements SystemWriteSide {
     /**
      * The ID of the user which is used for generating system commands and events.
      */
-    static final UserId SYSTEM_USER = UserId
-            .newBuilder()
-            .setValue("SYSTEM")
-            .build();
+    static final UserId SYSTEM_USER = UserId.newBuilder().setValue("SYSTEM").build();
 
     private final SystemContext system;
 
@@ -59,19 +54,7 @@ final class DefaultSystemWriteSide implements SystemWriteSide {
     @CanIgnoreReturnValue
     @Override
     public Event postEvent(EventMessage systemEvent, Origin origin) {
-        checkNotNull(systemEvent);
-        checkNotNull(origin);
-
-        var event = event(systemEvent, origin);
-        var config = system.config();
-
-        if (config.postEventsInParallel()) {
-            config.postingExecutor().execute(() -> postEvent(event));
-        } else {
-            postEvent(event);
-        }
-
-        return event;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Event event(EventMessage message, Origin origin) {
@@ -81,12 +64,11 @@ final class DefaultSystemWriteSide implements SystemWriteSide {
     }
 
     private void postEvent(Event event) {
-        system.eventBus()
-              .post(event, noOpObserver());
+        system.eventBus().post(event, noOpObserver());
     }
 
     @Override
     public SystemFeatures features() {
-        return system.config();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

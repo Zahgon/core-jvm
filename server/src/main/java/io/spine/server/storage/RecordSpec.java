@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.common.base.Function;
@@ -39,11 +38,9 @@ import io.spine.query.Column;
 import io.spine.query.ColumnName;
 import io.spine.query.RecordColumn;
 import org.jspecify.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableMap.toImmutableMap;
 import static com.google.common.collect.Streams.stream;
@@ -119,20 +116,13 @@ public final class RecordSpec<I, R extends Message> {
      *         specification for Entity states stored as {@code EntityRecord}s.
      */
     @Internal
-    public RecordSpec(Class<I> idType,
-                      Class<R> recordType,
-                      Class<? extends Message> sourceType,
-                      ExtractId<R, I> extractId,
-                      Iterable<RecordColumn<R, ?>> columns) {
+    public RecordSpec(Class<I> idType, Class<R> recordType, Class<? extends Message> sourceType, ExtractId<R, I> extractId, Iterable<RecordColumn<R, ?>> columns) {
         this.idType = checkNotNull(idType);
         this.recordType = checkNotNull(recordType);
         this.sourceType = checkNotNull(sourceType);
         this.extractId = checkNotNull(extractId);
         checkNotNull(columns);
-        this.columns =
-                stream(columns).collect(
-                        toImmutableMap(RecordColumn::name, (c) -> c)
-                );
+        this.columns = stream(columns).collect(toImmutableMap(RecordColumn::name, (c) -> c));
     }
 
     /**
@@ -147,10 +137,7 @@ public final class RecordSpec<I, R extends Message> {
      * @param columns
      *         the definitions of the columns to store along with the record
      */
-    public RecordSpec(Class<I> idType,
-                      Class<R> recordType,
-                      ExtractId<R, I> extractId,
-                      Iterable<RecordColumn<R, ?>> columns) {
+    public RecordSpec(Class<I> idType, Class<R> recordType, ExtractId<R, I> extractId, Iterable<RecordColumn<R, ?>> columns) {
         this(idType, recordType, recordType, extractId, columns);
     }
 
@@ -177,7 +164,7 @@ public final class RecordSpec<I, R extends Message> {
      * Returns the type of the stored record.
      */
     public Class<R> recordType() {
-        return recordType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,14 +175,14 @@ public final class RecordSpec<I, R extends Message> {
      * this method returns the type of Entity state.
      */
     public Class<? extends Message> sourceType() {
-        return sourceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the type of the record identifiers.
      */
     public Class<I> idType() {
-        return idType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,15 +193,14 @@ public final class RecordSpec<I, R extends Message> {
      * @return the value of the identifier
      */
     public I idValueIn(R source) {
-        checkNotNull(source);
-        return extractId.apply(source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the definitions of the record columns set by this specification.
      */
     public ImmutableSet<Column<?, ?>> columns() {
-        return ImmutableSet.copyOf(columns.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -222,7 +208,7 @@ public final class RecordSpec<I, R extends Message> {
      */
     @VisibleForTesting
     public int columnCount() {
-        return columns.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,12 +219,7 @@ public final class RecordSpec<I, R extends Message> {
      * @return {@code Map} of column names and their respective values
      */
     public Map<ColumnName, @Nullable Object> valuesIn(R record) {
-        checkNotNull(record);
-        Map<ColumnName, @Nullable Object> result = new HashMap<>();
-        columns.forEach(
-                (name, column) -> result.put(name, column.valueIn(record))
-        );
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,9 +231,7 @@ public final class RecordSpec<I, R extends Message> {
      *         or {@code Optional.empty()} if no column is found
      */
     public Optional<Column<?, ?>> findColumn(ColumnName name) {
-        checkNotNull(name);
-        var result = columns.get(name);
-        return Optional.ofNullable(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,10 +246,7 @@ public final class RecordSpec<I, R extends Message> {
      *         if the column is not found
      */
     public Column<?, ?> get(ColumnName name) throws IllegalArgumentException {
-        return findColumn(name)
-                .orElseThrow(() -> newIllegalArgumentException(
-                        "Cannot find the column `%s` in the record specification of type `%s`.",
-                        name, recordType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

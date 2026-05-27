@@ -31,30 +31,23 @@ import io.spine.core.SignalId;
 import io.spine.server.ServerEnvironment;
 import io.spine.server.type.SignalEnvelope;
 import io.spine.type.MessageClass;
-
 import java.util.Collection;
 
 /**
  * A {@code Bus}, which delivers a single message to multiple dispatchers.
-
+ *
  * @param <M> the type of outer objects (containing messages of interest) that are posted to the bus
  * @param <E> the type of envelopes for outer objects used by this bus
  * @param <C> the type of message class
  * @param <D> the type of dispatches used by this bus
  */
-public abstract class MulticastBus<M extends Signal<?, ?, ?>,
-                                   E extends SignalEnvelope<?, M, ?>,
-                                   C extends MessageClass<? extends Message>,
-                                   D extends MessageDispatcher<C, E>>
-        extends Bus<M, E, C, D> {
+public abstract class MulticastBus<M extends Signal<?, ?, ?>, E extends SignalEnvelope<?, M, ?>, C extends MessageClass<? extends Message>, D extends MessageDispatcher<C, E>> extends Bus<M, E, C, D> {
 
     private final MulticastDispatchListener listener;
 
     protected MulticastBus(BusBuilder<?, M, E, C, D> builder) {
         super(builder);
-        this.listener = ServerEnvironment.instance()
-                                         .delivery()
-                                         .dispatchListener();
+        this.listener = ServerEnvironment.instance().delivery().dispatchListener();
     }
 
     /**
@@ -64,23 +57,18 @@ public abstract class MulticastBus<M extends Signal<?, ?, ?>,
      *         the message envelope to pass to the dispatchers
      * @return the number of the dispatchers called or {@code 0} if there weren't any
      */
-    @SuppressWarnings("ResultOfMethodCallIgnored"
-            /* Dispatching outcomes are reported via system events, if needed. */)
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     protected int callDispatchers(E messageEnvelope) {
-        Collection<D> dispatchers = registry().dispatchersOf(messageEnvelope);
-        for (var dispatcher : dispatchers) {
-            dispatcher.dispatch(messageEnvelope);
-        }
-        return dispatchers.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final void onDispatchingStarted(SignalId signal) {
-        listener.onStarted(signal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final void onDispatched(SignalId signal) {
-        listener.onCompleted(signal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

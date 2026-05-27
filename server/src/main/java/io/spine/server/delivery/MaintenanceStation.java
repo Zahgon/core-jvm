@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
 /**
@@ -37,6 +35,7 @@ import static com.google.common.collect.ImmutableList.toImmutableList;
 final class MaintenanceStation extends Station {
 
     private final UpdateShardProcessingEvents job;
+
     private final ImmutableList<CatchUp> finalizingCatchUps;
 
     /**
@@ -63,18 +62,12 @@ final class MaintenanceStation extends Station {
      */
     @Override
     Result process(Conveyor conveyor) {
-        if (finalizingCatchUps.isEmpty()) {
-            return emptyResult();
-        }
-        conveyor.updateWith(job);
-        return emptyResult();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ImmutableList<CatchUp> findFinalizingCatchUps(DeliveryRunInfo runInfo) {
         var jobs = runInfo.getCatchUpJobList();
-        var finalizingJobs = jobs.stream()
-                .filter((job) -> job.getStatus() == CatchUpStatus.FINALIZING)
-                .collect(toImmutableList());
+        var finalizingJobs = jobs.stream().filter((job) -> job.getStatus() == CatchUpStatus.FINALIZING).collect(toImmutableList());
         return finalizingJobs;
     }
 }

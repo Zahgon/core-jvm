@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.server.bus.UnicastDispatcher;
@@ -35,13 +34,12 @@ import io.spine.server.type.CommandEnvelope;
  *
  * <p>A dispatcher can deliver more than one class of commands.
  */
-public interface CommandDispatcher
-        extends UnicastDispatcher<CommandClass, CommandEnvelope> {
+public interface CommandDispatcher extends UnicastDispatcher<CommandClass, CommandEnvelope> {
 
     /**
      * Verifies if this instance dispatches at least one command.
      */
     default boolean dispatchesCommands() {
-        return !messageClasses().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

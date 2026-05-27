@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.core.Command;
@@ -45,7 +44,6 @@ import io.spine.system.server.event.CommandScheduled;
 import io.spine.system.server.event.CommandSplit;
 import io.spine.system.server.event.CommandTransformed;
 import io.spine.system.server.event.TargetAssignedToCommand;
-
 import static io.spine.base.Time.currentTime;
 
 /**
@@ -54,61 +52,48 @@ import static io.spine.base.Time.currentTime;
  * <p>All the commands in the system (except the commands in the {@code System} bounded context)
  * have an associated {@code CommandLog}.
  */
-@SuppressWarnings("OverlyCoupledClass") // because of the handled commands
-final class CommandLogProjection
-        extends Projection<CommandId, CommandLog, CommandLog.Builder> {
+// because of the handled commands
+@SuppressWarnings("OverlyCoupledClass")
+final class CommandLogProjection extends Projection<CommandId, CommandLog, CommandLog.Builder> {
 
     @Subscribe
     void on(CommandReceived event) {
-        timeline().setWhenReceived(currentTime());
-        builder().setCommand(event.getPayload());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(@SuppressWarnings("unused") CommandAcknowledged event) {
-        timeline().setWhenAcknowledged(currentTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(CommandScheduled event) {
-        var updatedCommand = updateSchedule(event.getSchedule());
-        timeline().setWhenScheduled(currentTime());
-        builder().setCommand(updatedCommand);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(@SuppressWarnings("unused") CommandDispatched event) {
-        timeline().setWhenDispatched(currentTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(TargetAssignedToCommand event) {
-        var target = event.getTarget();
-        timeline().setWhenTargetAssigned(currentTime());
-        builder().setTarget(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(@SuppressWarnings("unused") CommandHandled event) {
-        setStatus(Responses.statusOk());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
-    void on(@Where(field = "handled_signal.id.type_url",
-                   equals = "type.spine.io/spine.core.Command")
-            HandlerFailedUnexpectedly event) {
-        var status = Status.newBuilder()
-                .setError(event.getError())
-                .build();
-        setStatus(status);
+    void on(@Where(field = "handled_signal.id.type_url", equals = "type.spine.io/spine.core.Command") HandlerFailedUnexpectedly event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(CommandErrored event) {
-        var status = Status.newBuilder()
-                .setError(event.getError())
-                .build();
-        setStatus(status);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,41 +103,23 @@ final class CommandLogProjection
      */
     @Subscribe
     void on(CommandRejected event) {
-        var status = Status.newBuilder()
-                .setRejection(event.getRejectionEvent())
-                .build();
-        setStatus(status);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(CommandTransformed event) {
-        var substituted = Substituted.newBuilder()
-                .setCommand(event.getId())
-                .build();
-        timeline().setSubstituted(substituted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(CommandSplit event) {
-        var sequence = Sequence.newBuilder()
-                .addAllItem(event.getProducedList())
-                .build();
-        var substituted = Substituted.newBuilder()
-                .setSequence(sequence)
-                .build();
-        timeline().setSubstituted(substituted);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Command updateSchedule(Schedule schedule) {
         var command = builder().getCommand();
-        var updatedContext = command.context()
-                .toBuilder()
-                .setSchedule(schedule)
-                .build();
-        var updatedCommand = command.toBuilder()
-                .setContext(updatedContext)
-                .build();
+        var updatedContext = command.context().toBuilder().setSchedule(schedule).build();
+        var updatedCommand = command.toBuilder().setContext(updatedContext).build();
         return updatedCommand;
     }
 
@@ -161,8 +128,6 @@ final class CommandLogProjection
     }
 
     private void setStatus(Status status) {
-        timeline()
-                .setWhenHandled(currentTime())
-                .setHowHandled(status);
+        timeline().setWhenHandled(currentTime()).setHowHandled(status);
     }
 }

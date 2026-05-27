@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.common.collect.ImmutableList;
 import io.spine.core.Ack;
 import io.spine.server.Closeable;
 import io.spine.server.type.MessageEnvelope;
-
 import java.util.Deque;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 import static java.util.stream.Collectors.joining;
@@ -52,6 +49,7 @@ import static java.util.stream.Collectors.joining;
 final class FilterChain<E extends MessageEnvelope<?, ?, ?>> implements BusFilter<E>, Closeable {
 
     private final ImmutableList<BusFilter<E>> chain;
+
     private volatile boolean closed;
 
     FilterChain(Iterable<BusFilter<E>> filters) {
@@ -60,19 +58,11 @@ final class FilterChain<E extends MessageEnvelope<?, ?, ?>> implements BusFilter
 
     @Override
     public Optional<Ack> filter(E envelope) {
-        checkNotNull(envelope);
-        checkOpen();
-        for (var filter : chain) {
-            var output = filter.filter(envelope);
-            if (output.isPresent()) {
-                return output;
-            }
-        }
-        return letPass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean contains(BusFilter<E> filter) {
-        return chain.contains(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,11 +76,7 @@ final class FilterChain<E extends MessageEnvelope<?, ?, ?>> implements BusFilter
      */
     @Override
     public void close() {
-        checkOpen();
-        closed = true;
-        for (BusFilter<?> filter : chain.reverse()) {
-            filter.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,15 +86,11 @@ final class FilterChain<E extends MessageEnvelope<?, ?, ?>> implements BusFilter
      */
     @Override
     public boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        var filters = chain.stream()
-                .map(BusFilter::getClass)
-                .map(Class::getSimpleName)
-                .collect(joining(", "));
-        return format("%s[%s]", FilterChain.class.getName(), filters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

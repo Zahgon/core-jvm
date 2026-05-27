@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.protobuf.Any;
@@ -35,9 +34,7 @@ import io.spine.logging.WithLogging;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Optional;
-
 import static io.spine.util.Exceptions.newIllegalStateException;
 
 /**
@@ -59,7 +56,8 @@ abstract class UpdateHandler implements WithLogging {
     /**
      * An action which accepts the update and notifies the read-side accordingly.
      */
-    private @MonotonicNonNull SubscriptionCallback callback = null;
+    @MonotonicNonNull
+    private SubscriptionCallback callback = null;
 
     /**
      * Creates an update handler acting according to the criteria of the passed
@@ -80,8 +78,7 @@ abstract class UpdateHandler implements WithLogging {
      *         the event which may trigger subscription updates
      */
     void handle(EventEnvelope event) {
-        checkActive(event);
-        detectUpdate(event).ifPresent(this::deliverUpdate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,12 +87,7 @@ abstract class UpdateHandler implements WithLogging {
      */
     private void checkActive(EventEnvelope event) {
         if (!isActive()) {
-            throw newIllegalStateException(
-                    "Dispatched an event of type `%s` to the non-active subscription with the ID `%s`.",
-                    event.typeUrl(),
-                    subscription.getId()
-                                .getValue()
-            );
+            throw newIllegalStateException("Dispatched an event of type `%s` to the non-active subscription with the ID `%s`.", event.typeUrl(), subscription.getId().getValue());
         }
     }
 
@@ -111,22 +103,21 @@ abstract class UpdateHandler implements WithLogging {
      * Obtains the {@code Target} of the handled subscription.
      */
     final Target target() {
-        return subscription.getTopic()
-                           .getTarget();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the handled subscription.
      */
     final Subscription subscription() {
-        return subscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the type of system events to which this handler reacts.
      */
     final TypeUrl eventType() {
-        return eventType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,37 +154,27 @@ abstract class UpdateHandler implements WithLogging {
      * Checks if the event matches the subscription ID filter.
      */
     boolean idMatches(EventEnvelope event) {
-        var filters = target().getFilters();
-        var idFilter = filters.getIdFilter();
-        var idFilterSet = !IdFilter.getDefaultInstance()
-                                   .equals(idFilter);
-        if (!idFilterSet) {
-            return true;
-        }
-        var id = extractId(event);
-        var result = idFilter.getIdList()
-                             .contains(id);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if the subscription has {@code include_all} clause.
      */
     boolean includeAll() {
-        return target().getIncludeAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Activates this handler with a given callback.
      */
     void setCallback(SubscriptionCallback callback) {
-        this.callback = callback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if this handler has a callback set.
      */
     boolean isActive() {
-        return callback != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

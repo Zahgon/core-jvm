@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableSet;
 import io.spine.logging.WithLogging;
 import io.spine.server.type.MessageEnvelope;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.model.AccessModifier.KOTLIN_INTERNAL;
 import static io.spine.server.model.AccessModifier.PACKAGE_PRIVATE;
@@ -66,9 +63,7 @@ import static java.util.stream.Collectors.toList;
  * @param <E>
  *         the type of envelope, which is used to invoke the receptors
  */
-public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
-                                        E extends MessageEnvelope<?, ?, ?>>
-        implements WithLogging {
+public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>, E extends MessageEnvelope<?, ?, ?>> implements WithLogging {
 
     private final Class<? extends Annotation> annotation;
 
@@ -95,7 +90,7 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      *         {@link AccessModifier#KOTLIN_INTERNAL}
      */
     protected ImmutableSet<AccessModifier> modifier() {
-        return ImmutableSet.of(PACKAGE_PRIVATE, KOTLIN_INTERNAL, PROTECTED_CONTRACT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +108,7 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      * a receptor does not throw.
      */
     protected Optional<Class<? extends Throwable>> allowedThrowable() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,31 +131,14 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      *         It throws instead.
      */
     public final boolean matches(Method method) throws SignatureMismatchException {
-        if (skipMethod(method)) {
-            return false;
-        }
-        var mismatches = match(method);
-        var hasErrors = mismatches.stream()
-                .anyMatch(SignatureMismatch::isError);
-        if (hasErrors) {
-            throw new SignatureMismatchException(method, mismatches);
-        }
-        var warnings = mismatches.stream()
-                .filter(SignatureMismatch::isWarning)
-                .collect(toList());
-        if (!warnings.isEmpty()) {
-            var msg = SignatureMismatch.formatMsg(method, mismatches);
-            logger().atWarning().log(() -> msg);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if the passed return type conforms to this method signature.
      */
     final boolean returnTypeMatches(Method method) {
-        var conforms = returnTypes().matches(method, mayReturnIgnored());
-        return conforms;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,7 +154,7 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      *         {@code false} otherwise
      */
     protected boolean skipMethod(Method method) {
-        return !method.isAnnotationPresent(annotation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -201,7 +179,7 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      * Obtains the annotation, which is required to be declared for the matched raw method.
      */
     public final Class<? extends Annotation> annotation() {
-        return annotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,16 +195,7 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      *         mismatches encountered
      */
     public final Optional<R> classify(Method method) throws SignatureMismatchException {
-        var matches = matches(method);
-        if (!matches) {
-            return Optional.empty();
-        }
-        var matchingSpec = params().findMatching(method);
-        return matchingSpec.map(spec -> {
-            var receptor = create(method, spec);
-            receptor.discoverAttributes();
-            return receptor;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,13 +209,7 @@ public abstract class ReceptorSignature<R extends Receptor<?, ?, E, ?>,
      * @return the collection of signature mismatches, if any
      */
     public final Collection<SignatureMismatch> match(Method method) {
-        Collection<SignatureMismatch> result =
-                Stream.of(MatchCriterion.values())
-                      .map(criterion -> criterion.test(method, this))
-                      .filter(Optional::isPresent)
-                      .map(Optional::get)
-                      .collect(toList());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

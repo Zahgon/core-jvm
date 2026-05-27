@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableCollection;
 import io.spine.annotation.SPI;
 import io.spine.base.EventMessage;
 import io.spine.core.Event;
-
 import java.util.Collection;
 import java.util.Optional;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.protobuf.AnyPacker.pack;
 
@@ -65,7 +62,7 @@ public interface EventFilter {
      * @return a filter which allows any event to be published
      */
     static EventFilter allowAll() {
-        return NoOpEventFilter.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,19 +86,6 @@ public interface EventFilter {
      *         Override this method <b>only</b> for performance improvement.
      */
     default ImmutableCollection<Event> filter(Collection<Event> events) {
-        ImmutableCollection<Event> filteredEvents = events
-                .stream()
-                .map(event -> {
-                    var eventMessage = event.enclosedMessage();
-                    var filtered = filter(eventMessage);
-                    var result = filtered.map(message -> event.toBuilder()
-                            .setMessage(pack(message))
-                            .build());
-                    return result;
-                })
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .collect(toImmutableList());
-        return filteredEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

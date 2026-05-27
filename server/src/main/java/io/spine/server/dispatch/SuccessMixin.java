@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.dispatch;
 
 import com.google.protobuf.Descriptors.FieldDescriptor;
@@ -38,16 +37,7 @@ interface SuccessMixin extends SuccessOrBuilder, FieldAwareMessage {
 
     @Override
     default Object readValue(FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getProducedEvents();
-            case 1:
-                return getProducedCommands();
-            case 2:
-                return getRejection();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +47,7 @@ interface SuccessMixin extends SuccessOrBuilder, FieldAwareMessage {
      *         while the latter only checks if the message is set.
      */
     default boolean hasEvents() {
-        return hasProducedEvents() && getProducedEvents().getEventCount() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,6 +57,6 @@ interface SuccessMixin extends SuccessOrBuilder, FieldAwareMessage {
      *         while the latter only checks if the message is set.
      */
     default boolean hasCommands() {
-        return hasProducedCommands() && getProducedCommands().getCommandCount() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

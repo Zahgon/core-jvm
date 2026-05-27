@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -43,10 +42,8 @@ import io.spine.core.TenantId;
 import io.spine.core.UserId;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.illegalStateWithCauseOf;
 import static io.spine.util.Preconditions2.checkNotDefaultArg;
@@ -83,41 +80,68 @@ import static java.util.concurrent.TimeUnit.SECONDS;
  */
 public final class Client implements AutoCloseable {
 
-    /** The default port number for a gRCP connection. */
+    /**
+     * The default port number for a gRCP connection.
+     */
     public static final int DEFAULT_CLIENT_SERVICE_PORT = 50051;
 
-    /** The default amount of time to wait when {@linkplain #close() closing} the client. */
+    /**
+     * The default amount of time to wait when {@linkplain #close() closing} the client.
+     */
     public static final Timeout DEFAULT_SHUTDOWN_TIMEOUT = Timeout.of(5, SECONDS);
 
-    /** Default ID for a guest user. */
+    /**
+     * Default ID for a guest user.
+     */
     public static final UserId DEFAULT_GUEST_ID = user("guest");
 
-    /** The ID of the tenant in a multi-tenant application, or {@code null} if single-tenant. */
-    private final @Nullable TenantId tenant;
+    /**
+     * The ID of the tenant in a multi-tenant application, or {@code null} if single-tenant.
+     */
+    @Nullable
+    private final TenantId tenant;
 
-    /** The ID of a user to be used for performing {@linkplain #asGuest() guest requests}. */
+    /**
+     * The ID of a user to be used for performing {@linkplain #asGuest() guest requests}.
+     */
     private final UserId guestUser;
 
-    /** The channel for gRPC requests. */
+    /**
+     * The channel for gRPC requests.
+     */
     private final ManagedChannel channel;
 
-    /** The amount of time to wait before {@linkplain #close() closing} the client. */
+    /**
+     * The amount of time to wait before {@linkplain #close() closing} the client.
+     */
     private final Timeout shutdownTimeout;
 
-    /** The stub for communicating with the {@code QueryService}. */
+    /**
+     * The stub for communicating with the {@code QueryService}.
+     */
     private final QueryServiceBlockingStub queryService;
 
-    /** The stub for communicating with the {@code CommandService}. */
+    /**
+     * The stub for communicating with the {@code CommandService}.
+     */
     private final CommandServiceBlockingStub commandService;
 
-    /** Active subscriptions maintained by the client. */
+    /**
+     * Active subscriptions maintained by the client.
+     */
     private final Subscriptions subscriptions;
 
-    /** The handler for errors that may occur during async. requests initiated by this client. */
-    private final @Nullable ErrorHandler streamingErrorHandler;
+    /**
+     * The handler for errors that may occur during async. requests initiated by this client.
+     */
+    @Nullable
+    private final ErrorHandler streamingErrorHandler;
 
-    /** The handler for errors returned from server side in response to posted messages. */
-    private final @Nullable ServerErrorHandler serverErrorHandler;
+    /**
+     * The handler for errors returned from server side in response to posted messages.
+     */
+    @Nullable
+    private final ServerErrorHandler serverErrorHandler;
 
     /**
      * Creates a builder for a client connected to the specified address.
@@ -129,8 +153,7 @@ public final class Client implements AutoCloseable {
      * @see #inProcess(String)
      */
     public static Builder connectTo(String host, int port) {
-        checkNotEmptyOrBlank(host);
-        return new Builder(host, port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,8 +168,7 @@ public final class Client implements AutoCloseable {
      * @see ManagedChannel
      */
     public static Builder usingChannel(ManagedChannel channel) {
-        checkNotNull(channel);
-        return new Builder(channel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,8 +181,7 @@ public final class Client implements AutoCloseable {
      * @see #usingChannel(ManagedChannel)
      */
     public static Builder inProcess(String serverName) {
-        checkNotEmptyOrBlank(serverName);
-        return new Builder(serverName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +207,7 @@ public final class Client implements AutoCloseable {
      * @see Builder#forTenant(TenantId)
      */
     public Optional<TenantId> tenant() {
-        return Optional.ofNullable(tenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,23 +220,14 @@ public final class Client implements AutoCloseable {
      */
     @Override
     public void close() {
-        if (!isOpen()) {
-            return;
-        }
-        subscriptions.cancelAll();
-        try {
-            channel.shutdown()
-                   .awaitTermination(shutdownTimeout.value(), shutdownTimeout.unit());
-        } catch (InterruptedException e) {
-            throw illegalStateWithCauseOf(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Same as {@link #close()}.
      */
     public void shutdown() {
-        close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,7 +236,7 @@ public final class Client implements AutoCloseable {
      * @see #close()
      */
     public boolean isOpen() {
-        return !channel.isTerminated();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,15 +245,7 @@ public final class Client implements AutoCloseable {
      * @see #asGuest()
      */
     public ClientRequest onBehalfOf(UserId user) {
-        checkNotDefaultArg(user);
-        var request = new ClientRequest(user, this);
-        if (streamingErrorHandler != null) {
-            request.onStreamingError(streamingErrorHandler);
-        }
-        if (serverErrorHandler != null) {
-            request.onServerError(serverErrorHandler);
-        }
-        return request;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,7 +254,7 @@ public final class Client implements AutoCloseable {
      * @see #onBehalfOf(UserId)
      */
     public ClientRequest asGuest() {
-        return onBehalfOf(guestUser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,59 +264,53 @@ public final class Client implements AutoCloseable {
      * @see ClientRequest#subscribeToEvent(Class)
      * @deprecated please call {@link Subscriptions#cancel(Subscription)}
      */
-    @Deprecated // Make this method package-access during next deprecation cycle.
+    // Make this method package-access during next deprecation cycle.
+    @Deprecated
     public void cancel(Subscription s) {
         subscriptions.cancel(s);
     }
 
     @VisibleForTesting
     ManagedChannel channel() {
-        return channel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     Timeout shutdownTimeout() {
-        return shutdownTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains subscriptions created by this client.
      */
     public Subscriptions subscriptions() {
-        return subscriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new request factory for the requests to be sent on behalf of the passed user.
      */
     ActorRequestFactory requestOf(UserId user) {
-        return ActorRequestFactory.newBuilder()
-                .setTenantId(tenant)
-                .setActor(user)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Posts the command to the {@code CommandService}.
      */
     Ack post(Command c) {
-        var ack = commandService.post(c);
-        return ack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Queries the read-side with the specified query.
      */
     <S extends EntityState<?>> ImmutableList<S> read(Query query, Class<S> stateType) {
-        var result = queryService.read(query).states(stateType);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static UserId user(String value) {
         checkNotEmptyOrBlank(value);
-        return UserId.newBuilder()
-                     .setValue(value)
-                     .build();
+        return UserId.newBuilder().setValue(value).build();
     }
 
     /**
@@ -335,22 +333,32 @@ public final class Client implements AutoCloseable {
          * <p>This field is {@code null} if the builder is created using already made
          * {@code ManagedChannel}.
          */
-        private @MonotonicNonNull String host;
+        @MonotonicNonNull
+        private String host;
+
         private int port;
-        private @MonotonicNonNull Timeout shutdownTimeout;
+
+        @MonotonicNonNull
+        private Timeout shutdownTimeout;
 
         /**
          * The ID of the tenant in a multi-tenant application.
          *
          * <p>Is {@code null} in single-tenant applications.
          */
-        private @Nullable TenantId tenant;
+        @Nullable
+        private TenantId tenant;
 
-        /** The ID of the user for performing requests on behalf of a non-logged in user. */
+        /**
+         * The ID of the user for performing requests on behalf of a non-logged in user.
+         */
         private UserId guestUser = DEFAULT_GUEST_ID;
 
-        private @Nullable ErrorHandler streamingErrorHandler;
-        private @Nullable ServerErrorHandler serverErrorHandler;
+        @Nullable
+        private ErrorHandler streamingErrorHandler;
+
+        @Nullable
+        private ServerErrorHandler serverErrorHandler;
 
         private Builder(ManagedChannel channel) {
             this.channel = checkNotNull(channel);
@@ -366,9 +374,7 @@ public final class Client implements AutoCloseable {
         }
 
         private static ManagedChannel inprocessChannel(String serverName) {
-            var result = InProcessChannelBuilder.forName(serverName)
-                    .directExecutor()
-                    .build();
+            var result = InProcessChannelBuilder.forName(serverName).directExecutor().build();
             return result;
         }
 
@@ -387,8 +393,7 @@ public final class Client implements AutoCloseable {
          */
         @CanIgnoreReturnValue
         public Builder forTenant(TenantId tenant) {
-            this.tenant = checkNotDefaultArg(tenant);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -401,10 +406,7 @@ public final class Client implements AutoCloseable {
          */
         @CanIgnoreReturnValue
         public Builder withGuestId(UserId guestUser) {
-           checkNotNull(guestUser);
-           this.guestUser = checkNotDefaultArg(
-                    guestUser, "Guest user ID cannot be a default value.");
-           return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -417,8 +419,7 @@ public final class Client implements AutoCloseable {
          */
         @CanIgnoreReturnValue
         public Builder withGuestId(String guestUser) {
-            checkNotEmptyOrBlank(guestUser, "Guest user ID cannot be empty or blank.");
-            return withGuestId(user(guestUser));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -443,9 +444,7 @@ public final class Client implements AutoCloseable {
          */
         @CanIgnoreReturnValue
         public Builder shutdownTimeout(long timeout, TimeUnit timeUnit) {
-            checkNotNull(timeUnit);
-            this.shutdownTimeout = Timeout.of(timeout, timeUnit);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -454,8 +453,7 @@ public final class Client implements AutoCloseable {
          */
         @CanIgnoreReturnValue
         public Builder onStreamingError(ErrorHandler handler) {
-            this.streamingErrorHandler = checkNotNull(handler);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -464,38 +462,31 @@ public final class Client implements AutoCloseable {
          */
         @CanIgnoreReturnValue
         public Builder onServerError(ServerErrorHandler handler) {
-            checkNotNull(handler);
-            this.serverErrorHandler = handler;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Creates a new instance of the client.
          */
         public Client build() {
-            if (channel == null) {
-                checkNotNull(host, "Either channel or host/port must be specified.");
-                channel = createChannel(host, port);
-            }
-            if (shutdownTimeout == null) {
-                shutdownTimeout = DEFAULT_SHUTDOWN_TIMEOUT;
-            }
-            return new Client(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @VisibleForTesting
-        @Nullable String host() {
-            return host;
+        @Nullable
+        String host() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @VisibleForTesting
         int port() {
-            return port;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @VisibleForTesting
-        @Nullable ManagedChannel channel() {
-            return channel;
+        @Nullable
+        ManagedChannel channel() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

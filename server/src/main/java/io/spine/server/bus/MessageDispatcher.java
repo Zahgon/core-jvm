@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.common.collect.ImmutableSet;
@@ -72,6 +71,6 @@ public interface MessageDispatcher<C extends MessageClass<?>, E extends MessageE
      *         {@code false} otherwise
      */
     default boolean canDispatch(E envelope) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

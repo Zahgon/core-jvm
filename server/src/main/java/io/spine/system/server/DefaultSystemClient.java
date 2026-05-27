@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.annotation.VisibleForTesting;
 import io.spine.server.BoundedContext;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,7 +41,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class DefaultSystemClient implements SystemClient {
 
     private final SystemWriteSide writeSide;
+
     private final SystemReadSide readSide;
+
     private final SystemContext context;
 
     DefaultSystemClient(SystemContext system) {
@@ -54,21 +54,21 @@ final class DefaultSystemClient implements SystemClient {
 
     @Override
     public SystemWriteSide writeSide() {
-        return writeSide;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SystemReadSide readSide() {
-        return readSide;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeSystemContext() {
-        context.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     BoundedContext target() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.errorprone.annotations.Immutable;
 import com.google.protobuf.Message;
 import io.spine.base.MessageContext;
 import io.spine.core.Enrichment.Container;
-
 import java.util.Optional;
-
 import static io.spine.core.Enrichments.containerIn;
 
 /**
@@ -44,13 +41,12 @@ public interface EnrichableMessageContext extends MessageContext {
     /**
      * Obtains an instance of {@link Enrichment} from the context of the message.
      */
-    @SuppressWarnings("override") // in generated code.
+    // in generated code.
+    @SuppressWarnings("override")
     Enrichment getEnrichment();
 
     default <E extends Message> Optional<E> find(Class<E> cls) {
-        var container = containerIn(this);
-        var result = container.flatMap(c -> Enrichments.find(cls, c));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,9 +55,6 @@ public interface EnrichableMessageContext extends MessageContext {
      * @throws IllegalStateException if the enrichment is not found
      */
     default <E extends Message> E get(Class<E> cls) {
-        var container = containerIn(this).orElse(Container.getDefaultInstance());
-        var result = Enrichments.get(cls, container);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
-

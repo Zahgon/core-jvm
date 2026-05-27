@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.protobuf.Message;
 import io.spine.server.ContextSpec;
-
 import static com.google.common.collect.Streams.stream;
 import static java.util.stream.Collectors.toList;
 
@@ -78,8 +76,7 @@ public abstract class MessageStorage<I, M extends Message> extends RecordStorage
      *         if the storage is already closed
      */
     protected void write(M message) {
-        var withCols = toRecord(message);
-        write(withCols);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,8 +96,7 @@ public abstract class MessageStorage<I, M extends Message> extends RecordStorage
      */
     @Override
     public synchronized void write(I id, M message) {
-        var record = RecordWithColumns.create(id, message, recordSpec());
-        write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,9 +111,7 @@ public abstract class MessageStorage<I, M extends Message> extends RecordStorage
      *         if the storage is already closed
      */
     protected void writeBatch(Iterable<M> messages) {
-        var records = stream(messages).map(this::toRecord)
-                                      .collect(toList());
-        writeAll(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

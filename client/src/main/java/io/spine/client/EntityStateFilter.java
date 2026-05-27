@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EntityState;
 import io.spine.client.Filter.Operator;
 import io.spine.query.EntityStateField;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.client.Filter.Operator.EQUAL;
 import static io.spine.client.Filter.Operator.GREATER_OR_EQUAL;
@@ -62,9 +59,7 @@ public final class EntityStateFilter extends TypedFilter<EntityState<?>> {
      *         the expected value
      */
     public static EntityStateFilter eq(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return new EntityStateFilter(field, value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,10 +74,7 @@ public final class EntityStateFilter extends TypedFilter<EntityState<?>> {
      *         the expected value
      */
     public static EntityStateFilter gt(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EntityStateFilter(field, value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,10 +89,7 @@ public final class EntityStateFilter extends TypedFilter<EntityState<?>> {
      *         the expected value
      */
     public static EntityStateFilter lt(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EntityStateFilter(field, value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,10 +104,7 @@ public final class EntityStateFilter extends TypedFilter<EntityState<?>> {
      *         the expected value
      */
     public static EntityStateFilter ge(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EntityStateFilter(field, value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,9 +119,6 @@ public final class EntityStateFilter extends TypedFilter<EntityState<?>> {
      *         the expected value
      */
     public static EntityStateFilter le(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EntityStateFilter(field, value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

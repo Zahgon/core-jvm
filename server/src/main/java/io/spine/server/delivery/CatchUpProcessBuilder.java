@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.server.delivery.CatchUpProcess.DispatchCatchingUp;
 import io.spine.server.projection.ProjectionRepository;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Preconditions2.checkPositive;
 
@@ -43,8 +41,13 @@ import static io.spine.util.Preconditions2.checkPositive;
 public final class CatchUpProcessBuilder<I> {
 
     private final ProjectionRepository<I, ?, ?> repository;
-    private @MonotonicNonNull CatchUpStorage storage;
-    private @MonotonicNonNull DispatchCatchingUp<I> dispatchOp;
+
+    @MonotonicNonNull
+    private CatchUpStorage storage;
+
+    @MonotonicNonNull
+    private DispatchCatchingUp<I> dispatchOp;
+
     private int pageSize;
 
     /**
@@ -61,7 +64,7 @@ public final class CatchUpProcessBuilder<I> {
      * Obtains the projection repository for which the catch-up process is being built.
      */
     public ProjectionRepository<I, ?, ?> getRepository() {
-        return repository;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +72,7 @@ public final class CatchUpProcessBuilder<I> {
      */
     @CanIgnoreReturnValue
     CatchUpProcessBuilder<I> setStorage(CatchUpStorage storage) {
-        this.storage = checkNotNull(storage);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +81,7 @@ public final class CatchUpProcessBuilder<I> {
      * @return {@code true} if the storage was set, {@code false} otherwise
      */
     boolean hasStorage() {
-        return storage != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +91,7 @@ public final class CatchUpProcessBuilder<I> {
      *         if the storage has not been set
      */
     CatchUpStorage getStorage() {
-        return checkNotNull(storage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,9 +101,7 @@ public final class CatchUpProcessBuilder<I> {
      */
     @CanIgnoreReturnValue
     CatchUpProcessBuilder<I> setPageSize(int pageSize) {
-        checkPositive(pageSize);
-        this.pageSize = pageSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,14 +110,14 @@ public final class CatchUpProcessBuilder<I> {
      * @return {@code true} if the page size was set, {@code false} otherwise
      */
     boolean hasPageSize() {
-        return pageSize > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the value of the maximum page size for the {@code EventStore} reads.
      */
     int getPageSize() {
-        return pageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,8 +125,7 @@ public final class CatchUpProcessBuilder<I> {
      */
     @CanIgnoreReturnValue
     public CatchUpProcessBuilder<I> setDispatchOp(DispatchCatchingUp<I> operation) {
-        this.dispatchOp = checkNotNull(operation);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +134,7 @@ public final class CatchUpProcessBuilder<I> {
      * @return {@code true} if the dispatch operation was set, {@code false} otherwise
      */
     boolean hasDispatchOp() {
-        return dispatchOp != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,17 +144,13 @@ public final class CatchUpProcessBuilder<I> {
      *         if the storage has not been set
      */
     DispatchCatchingUp<I> getDispatchOp() {
-        return checkNotNull(dispatchOp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance of {@code CatchUpProcess}.
      */
     public CatchUpProcess<I> build() {
-        checkNotNull(storage);
-        checkNotNull(dispatchOp);
-        checkPositive(pageSize);
-
-        return new CatchUpProcess<>(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

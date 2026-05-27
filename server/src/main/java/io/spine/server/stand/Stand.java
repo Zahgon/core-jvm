@@ -56,9 +56,7 @@ import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.TypeUrl;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Collection;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.grpc.StreamObservers.ack;
 
@@ -111,7 +109,9 @@ public class Stand implements Closeable {
     private final boolean multitenant;
 
     private final TopicValidator topicValidator;
+
     private final QueryValidator queryValidator;
+
     private final SubscriptionValidator subscriptionValidator;
 
     private final EventTap eventTap;
@@ -129,7 +129,7 @@ public class Stand implements Closeable {
     }
 
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,21 +146,13 @@ public class Stand implements Closeable {
      */
     @VisibleForTesting
     void post(Entity<?, ?> entity, EntityLifecycle lifecycle) {
-        var record = StorageConverter.toEntityRecord(entity)
-                                     .build();
-        var change = EntityRecordChange.newBuilder()
-                .setNewValue(record)
-                .build();
-        var origin = Identity.byString("Stand-received-entity-update");
-        lifecycle.onStateChanged(change,
-                                 ImmutableSet.of(origin),
-                                 Origin.getDefaultInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @VisibleForTesting
     public boolean isMultitenant() {
-        return multitenant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,21 +163,8 @@ public class Stand implements Closeable {
      * @param responseObserver
      *         the observer for obtaining created subscription
      */
-    public void subscribe(Topic topic, StreamObserver<Subscription> responseObserver)
-            throws InvalidRequestException {
-        topicValidator.validate(topic);
-
-        var tenantId = topic.getContext()
-                            .getTenantId();
-        var op = new TenantAwareOperation(tenantId) {
-            @Override
-            public void run() {
-                var subscription = subscriptionRegistry.add(topic);
-                responseObserver.onNext(subscription);
-                responseObserver.onCompleted();
-            }
-        };
-        op.execute();
+    public void subscribe(Topic topic, StreamObserver<Subscription> responseObserver) throws InvalidRequestException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,18 +176,7 @@ public class Stand implements Closeable {
      *         an existing subscription
      */
     public void subscribe(Subscription subscription) throws InvalidRequestException {
-        var topic = subscription.getTopic();
-        topicValidator.validate(topic);
-
-        var tenantId = topic.getContext()
-                            .getTenantId();
-        var op = new TenantAwareOperation(tenantId) {
-            @Override
-            public void run() {
-                subscriptionRegistry.add(subscription);
-            }
-        };
-        op.execute();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,22 +194,8 @@ public class Stand implements Closeable {
      *         an observer to notify of a successful acknowledgement of the subscription activation
      * @see #subscribe(Topic, StreamObserver)
      */
-    public void activate(Subscription subscription,
-                         SubscriptionCallback callback,
-                         StreamObserver<Response> responseObserver)
-            throws InvalidRequestException {
-        checkNotNull(subscription);
-        checkNotNull(callback);
-
-        subscriptionValidator.validate(subscription);
-        var op = new SubscriptionOperation(subscription) {
-            @Override
-            public void run() {
-                subscriptionRegistry.activate(subscription, callback);
-                ack(responseObserver);
-            }
-        };
-        op.execute();
+    public void activate(Subscription subscription, SubscriptionCallback callback, StreamObserver<Response> responseObserver) throws InvalidRequestException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,27 +213,15 @@ public class Stand implements Closeable {
      *         an observer to notify of a successful acknowledgement of the subscription
      *         cancellation.
      */
-    public void cancel(Subscription subscription, StreamObserver<Response> responseObserver)
-            throws InvalidRequestException {
-        subscriptionValidator.validate(subscription);
-
-        var op = new SubscriptionOperation(subscription) {
-            @Override
-            public void run() {
-                if(subscriptionRegistry.containsId(subscription.getId())) {
-                    subscriptionRegistry.remove(subscription);
-                    ack(responseObserver);
-                }
-            }
-        };
-        op.execute();
+    public void cancel(Subscription subscription, StreamObserver<Response> responseObserver) throws InvalidRequestException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the bus listener which propagates all events and state updates to subscriptions.
      */
     public Listener<EventEnvelope> eventListener() {
-        return eventTap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,7 +234,7 @@ public class Stand implements Closeable {
      * @return the set of types as {@link TypeUrl} instances
      */
     public ImmutableSet<TypeUrl> exposedTypes() {
-        return typeRegistry.allTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -302,7 +244,7 @@ public class Stand implements Closeable {
      * @return the set of types as {@link TypeUrl} instances
      */
     public ImmutableSet<TypeUrl> exposedEventTypes() {
-        return eventRegistry.typeSet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,7 +256,7 @@ public class Stand implements Closeable {
      * @return the set of types as {@link TypeUrl} instances
      */
     public ImmutableSet<TypeUrl> exposedAggregateTypes() {
-        return typeRegistry.aggregateTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,46 +273,27 @@ public class Stand implements Closeable {
      * @param responseObserver
      *         the observer to feed the query results to
      */
-    public void execute(Query query, StreamObserver<QueryResponse> responseObserver)
-            throws InvalidRequestException {
-        queryValidator.validate(query);
-
-        var type = query.targetType();
-        var queryProcessor = processorFor(type);
-
-        var op = new QueryOperation(query) {
-            @Override
-            public void run() {
-                Collection<EntityStateWithVersion> readResult = queryProcessor.process(query());
-                var response = QueryResponse.newBuilder()
-                        .addAllMessage(readResult)
-                        .setResponse(Responses.ok())
-                        .build();
-                responseObserver.onNext(response);
-                responseObserver.onCompleted();
-            }
-        };
-        op.execute();
+    public void execute(Query query, StreamObserver<QueryResponse> responseObserver) throws InvalidRequestException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Registers the passed {@code Repository} as an entity/event type supplier.
      */
     public void registerTypeSupplier(Repository<?, ?> repository) {
-        typeRegistry.register(repository);
-        eventRegistry.register(repository);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Registers the passed {@code EventProducer} as the event type supplier.
      */
     public void registerTypeSupplier(EventProducer producer) {
-        eventRegistry.register(producer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return typeRegistry.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -378,8 +301,7 @@ public class Stand implements Closeable {
      */
     @Override
     public void close() {
-        typeRegistry.close();
-        eventRegistry.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -409,7 +331,7 @@ public class Stand implements Closeable {
      */
     @Internal
     public boolean hasSubscription(SubscriptionId id) {
-        return subscriptionRegistry.containsId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
@@ -424,29 +346,35 @@ public class Stand implements Closeable {
          * <p>If set directly, the value would be matched to the multi-tenancy flag of aggregating
          * {@code BoundedContext}.
          */
-        private @Nullable Boolean multitenant;
+        @Nullable
+        private Boolean multitenant;
 
         private final TypeRegistry typeRegistry = InMemoryTypeRegistry.newInstance();
+
         private final EventRegistry eventRegistry = InMemoryEventRegistry.newInstance();
 
-        private @MonotonicNonNull SubscriptionRegistry subscriptionRegistry;
-        private @MonotonicNonNull TopicValidator topicValidator;
-        private @MonotonicNonNull QueryValidator queryValidator;
-        private @MonotonicNonNull SubscriptionValidator subscriptionValidator;
+        @MonotonicNonNull
+        private SubscriptionRegistry subscriptionRegistry;
+
+        @MonotonicNonNull
+        private TopicValidator topicValidator;
+
+        @MonotonicNonNull
+        private QueryValidator queryValidator;
+
+        @MonotonicNonNull
+        private SubscriptionValidator subscriptionValidator;
 
         @CanIgnoreReturnValue
         @Internal
         public Builder setMultitenant(boolean multitenant) {
-            this.multitenant = multitenant;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CanIgnoreReturnValue
         @Internal
         public Builder withSubscriptionRegistryFrom(Stand other) {
-            checkNotNull(other);
-            this.subscriptionRegistry = checkNotNull(other.subscriptionRegistry);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean isMultitenant() {
@@ -487,15 +415,7 @@ public class Stand implements Closeable {
          */
         @Internal
         public Stand build() {
-            if (subscriptionRegistry == null) {
-                subscriptionRegistry = MultitenantSubscriptionRegistry.newInstance(isMultitenant());
-            }
-            topicValidator = new TopicValidator(typeRegistry);
-            queryValidator = new QueryValidator(typeRegistry);
-            subscriptionValidator = new SubscriptionValidator(subscriptionRegistry);
-
-            var result = new Stand(this);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

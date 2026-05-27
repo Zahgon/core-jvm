@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Empty;
 import io.spine.base.Error;
-
 import static io.spine.util.Preconditions2.checkNotDefaultArg;
 
 /**
@@ -36,50 +34,44 @@ import static io.spine.util.Preconditions2.checkNotDefaultArg;
  */
 public final class Responses {
 
-    private static final Status STATUS_OK =
-            Status.newBuilder()
-                  .setOk(Empty.getDefaultInstance())
-                  .build();
+    private static final Status STATUS_OK = Status.newBuilder().setOk(Empty.getDefaultInstance()).build();
 
-    /** The response returned on successful acceptance of a message for processing. */
-    private static final Response RESPONSE_OK =
-            Response.newBuilder()
-                    .setStatus(STATUS_OK)
-                    .build();
+    /**
+     * The response returned on successful acceptance of a message for processing.
+     */
+    private static final Response RESPONSE_OK = Response.newBuilder().setStatus(STATUS_OK).build();
 
-    /** Prevent instantiation of this utility class. */
+    /**
+     * Prevent instantiation of this utility class.
+     */
     private Responses() {
     }
 
-    /** Returns the instance of OK {@link Response}. */
+    /**
+     * Returns the instance of OK {@link Response}.
+     */
     public static Response ok() {
-        return RESPONSE_OK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the {@code OK} {@link Status} instance.
      */
     public static Status statusOk() {
-        return STATUS_OK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an error status with the passed cause.
      */
     public static Status errorWith(Error cause) {
-        return Status.newBuilder()
-                     .setError(cause)
-                     .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a rejection status with the passed rejection.
      */
     public static Status rejectedBecauseOf(Event rejection) {
-        checkNotDefaultArg(rejection);
-        var status = Status.newBuilder()
-                .setRejection(rejection)
-                .build();
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

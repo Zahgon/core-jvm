@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.client.CompositeFilter.CompositeOperator;
-
 import java.util.List;
 import java.util.function.Predicate;
-
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 
 /**
@@ -59,19 +56,9 @@ interface CompositeMessageFilter<M extends Message> extends MessageFilter<M> {
      * Verifies if this filter passed the message.
      */
     @Override
-    @SuppressWarnings("EnumSwitchStatementWhichMissesCases") // OK for Proto enum.
+    // OK for Proto enum.
+    @SuppressWarnings("EnumSwitchStatementWhichMissesCases")
     default boolean test(M message) {
-        var filters = filters().stream();
-        var operator = operator();
-        Predicate<MessageFilter<M>> passesFilter = f -> f.test(message);
-        switch (operator) {
-            case ALL:
-                return filters.allMatch(passesFilter);
-            case EITHER:
-                return filters.anyMatch(passesFilter);
-            default:
-                throw newIllegalArgumentException(
-                        "Unknown composite filter operator `%s`.", operator);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

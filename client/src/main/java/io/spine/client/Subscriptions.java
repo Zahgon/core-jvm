@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableSet;
@@ -40,11 +39,9 @@ import io.spine.core.Response;
 import io.spine.logging.Logger;
 import io.spine.logging.WithLogging;
 import org.jspecify.annotations.Nullable;
-
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.type.ProtoTexts.shortDebugString;
 import static java.lang.String.format;
@@ -73,14 +70,18 @@ import static java.util.Collections.synchronizedSet;
 public final class Subscriptions implements WithLogging {
 
     private final SubscriptionServiceStub service;
-    private final SubscriptionServiceBlockingStub blockingServiceStub;
-    private final Set<Subscription> items;
-    private final @Nullable ErrorHandler streamingErrorHandler;
-    private final @Nullable ServerErrorHandler serverErrorHandler;
 
-    Subscriptions(ManagedChannel channel,
-                  @Nullable ErrorHandler streamingErrorHandler,
-                  @Nullable ServerErrorHandler serverErrorHandler) {
+    private final SubscriptionServiceBlockingStub blockingServiceStub;
+
+    private final Set<Subscription> items;
+
+    @Nullable
+    private final ErrorHandler streamingErrorHandler;
+
+    @Nullable
+    private final ServerErrorHandler serverErrorHandler;
+
+    Subscriptions(ManagedChannel channel, @Nullable ErrorHandler streamingErrorHandler, @Nullable ServerErrorHandler serverErrorHandler) {
         this.service = SubscriptionServiceGrpc.newStub(channel);
         this.blockingServiceStub = SubscriptionServiceGrpc.newBlockingStub(channel);
         this.streamingErrorHandler = streamingErrorHandler;
@@ -96,8 +97,7 @@ public final class Subscriptions implements WithLogging {
      * @return new subscription identifier.
      */
     public static SubscriptionId generateId() {
-        var formattedId = format("s-%s", Identifier.newUuid());
-        return newId(formattedId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,9 +109,7 @@ public final class Subscriptions implements WithLogging {
      * @return new subscription identifier.
      */
     public static SubscriptionId newId(String value) {
-        return SubscriptionId.newBuilder()
-                             .setValue(value)
-                             .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,14 +120,7 @@ public final class Subscriptions implements WithLogging {
      * @return new subscription
      */
     public static Subscription from(Topic topic) {
-        checkNotNull(topic);
-
-        var id = generateId();
-        var subscription = Subscription.newBuilder()
-                .setId(id)
-                .setTopic(topic)
-                .build();
-        return subscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,27 +137,23 @@ public final class Subscriptions implements WithLogging {
      * @see #cancel(Subscription)
      */
     <M extends Message> Subscription subscribeTo(Topic topic, StreamObserver<M> observer) {
-        var subscription = blockingServiceStub.subscribe(topic);
-        service.activate(subscription, new SubscriptionObserver<>(observer));
-        add(subscription);
-        return subscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    <M extends Message> Subscription subscribeTo(Topic topic,
-                                                 StreamObserver<M> observer,
-                                                 StreamObserver<SubscriptionUpdate> chain) {
-        var subscription = blockingServiceStub.subscribe(topic);
-        service.activate(subscription, new SubscriptionObserver<>(observer, chain));
-        add(subscription);
-        return subscription;
+    <M extends Message> Subscription subscribeTo(Topic topic, StreamObserver<M> observer, StreamObserver<SubscriptionUpdate> chain) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Adds all the passed subscriptions. */
+    /**
+     * Adds all the passed subscriptions.
+     */
     void addAll(Iterable<Subscription> newSubscriptions) {
-        newSubscriptions.forEach(this::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Remembers the passed subscription for future use. */
+    /**
+     * Remembers the passed subscription for future use.
+     */
     private void add(Subscription s) {
         items.add(checkNotNull(s));
     }
@@ -180,12 +167,7 @@ public final class Subscriptions implements WithLogging {
      */
     @CanIgnoreReturnValue
     public boolean cancel(Subscription s) {
-        checkNotNull(s);
-        var isActive = items.contains(s);
-        if (isActive) {
-            requestCancellation(s);
-        }
-        return isActive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void requestCancellation(Subscription s) {
@@ -196,21 +178,19 @@ public final class Subscriptions implements WithLogging {
      * Requests cancellation of all subscriptions.
      */
     public void cancelAll() {
-        // Create the copy for iterating to avoid `ConcurrentModificationException` on removal.
-        ImmutableSet.copyOf(items)
-                    .forEach(this::requestCancellation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     boolean contains(Subscription s) {
-        return items.contains(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if there are any active subscriptions.
      */
     public boolean isEmpty() {
-        return items.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,6 +199,7 @@ public final class Subscriptions implements WithLogging {
     private final class CancellationObserver implements StreamObserver<Response> {
 
         private static final String UNABLE_TO_CANCEL = "Unable to cancel the subscription `%s`.";
+
         private final Subscription subscription;
 
         private CancellationObserver(Subscription subscription) {
@@ -227,34 +208,25 @@ public final class Subscriptions implements WithLogging {
 
         @Override
         public void onNext(Response response) {
-            if (response.isError()) {
-                var err = response.error();
-                serverErrorHandler().accept(subscription, err);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            streamingErrorHandler().accept(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onCompleted() {
-            items.remove(subscription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ErrorHandler streamingErrorHandler() {
-            return Optional.ofNullable(Subscriptions.this.streamingErrorHandler)
-                           .orElse(new LoggingErrorHandler(
-                                   logger(), UNABLE_TO_CANCEL, shortDebugString(subscription)
-                           ));
+            return Optional.ofNullable(Subscriptions.this.streamingErrorHandler).orElse(new LoggingErrorHandler(logger(), UNABLE_TO_CANCEL, shortDebugString(subscription)));
         }
 
         private ServerErrorHandler serverErrorHandler() {
-            return Optional.ofNullable(Subscriptions.this.serverErrorHandler)
-                           .orElse(new LoggingServerErrorHandler(
-                                   logger(), UNABLE_TO_CANCEL + " Returned error: `%s`."
-                           ));
+            return Optional.ofNullable(Subscriptions.this.serverErrorHandler).orElse(new LoggingServerErrorHandler(logger(), UNABLE_TO_CANCEL + " Returned error: `%s`."));
         }
 
         private Logger logger() {

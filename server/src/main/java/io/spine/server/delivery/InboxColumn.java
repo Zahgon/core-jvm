@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.Timestamp;
@@ -31,72 +30,62 @@ import io.spine.annotation.SPI;
 import io.spine.query.Columns;
 import io.spine.query.RecordColumn;
 import io.spine.query.RecordColumns;
-
 import static io.spine.query.RecordColumn.create;
 
 /**
  * Columns stored along with each {@link InboxMessage}.
  */
 @RecordColumns(ofType = InboxMessage.class)
-@SuppressWarnings(
-        {"DuplicateStringLiteralInspection",  /* Column names may repeat across records. */
-                "BadImport"})                 /* `create` looks fine in this context. */
+@SuppressWarnings({ "DuplicateStringLiteralInspection", /* Column names may repeat across records. */
+"BadImport" })
+/* `create` looks fine in this context. */
 @SPI
 public final class InboxColumn {
 
     /**
      * Stores the identifier of the signal packed into this inbox message.
      */
-    public static final RecordColumn<InboxMessage, InboxSignalId>
-            signal_id = create("signal_id", InboxSignalId.class, InboxMessage::getSignalId);
+    public static final RecordColumn<InboxMessage, InboxSignalId> signal_id = create("signal_id", InboxSignalId.class, InboxMessage::getSignalId);
 
     /**
      * Stores the identifier of the parent inbox.
      */
-    public static final RecordColumn<InboxMessage, InboxId>
-            inbox_id = create("inbox_id", InboxId.class, InboxMessage::getInboxId);
+    public static final RecordColumn<InboxMessage, InboxId> inbox_id = create("inbox_id", InboxId.class, InboxMessage::getInboxId);
 
     /**
      * Stores the index of the shard in which this inbox message resides.
      */
-    public static final RecordColumn<InboxMessage, ShardIndex>
-            inbox_shard = create("inbox_shard", ShardIndex.class, InboxMessage::shardIndex);
+    public static final RecordColumn<InboxMessage, ShardIndex> inbox_shard = create("inbox_shard", ShardIndex.class, InboxMessage::shardIndex);
 
     /**
      * Stores {@code true} if this inbox message hold an event; stores {@code false} otherwise.
      */
-    public static final RecordColumn<InboxMessage, Boolean>
-            is_event = create("is_event", Boolean.class, InboxMessage::hasEvent);
+    public static final RecordColumn<InboxMessage, Boolean> is_event = create("is_event", Boolean.class, InboxMessage::hasEvent);
 
     /**
      * Stores {@code true} if this inbox message hold a command; stores {@code false} otherwise.
      */
-    public static final RecordColumn<InboxMessage, Boolean>
-            is_command = create("is_command", Boolean.class, InboxMessage::hasCommand);
+    public static final RecordColumn<InboxMessage, Boolean> is_command = create("is_command", Boolean.class, InboxMessage::hasCommand);
 
     /**
      * Stores the label of this inbox message.
      */
-    public static final RecordColumn<InboxMessage, InboxLabel>
-            label = create("label", InboxLabel.class, InboxMessage::getLabel);
+    public static final RecordColumn<InboxMessage, InboxLabel> label = create("label", InboxLabel.class, InboxMessage::getLabel);
 
     /**
      * Stores the status of the delivery for this inbox message.
      */
-    public static final RecordColumn<InboxMessage, InboxMessageStatus>
-            status = create("status", InboxMessageStatus.class, InboxMessage::getStatus);
+    public static final RecordColumn<InboxMessage, InboxMessageStatus> status = create("status", InboxMessageStatus.class, InboxMessage::getStatus);
 
     /**
      * Stores the time when the inbox message has been received and placed into the inbox.
      */
-    public static final RecordColumn<InboxMessage, Timestamp>
-            received_at = create("received_at", Timestamp.class, InboxMessage::getWhenReceived);
+    public static final RecordColumn<InboxMessage, Timestamp> received_at = create("received_at", Timestamp.class, InboxMessage::getWhenReceived);
 
     /**
      * Stores the version of the inbox message.
      */
-    public static final RecordColumn<InboxMessage, Integer>
-            version = create("version", Integer.class, InboxMessage::getVersion);
+    public static final RecordColumn<InboxMessage, Integer> version = create("version", Integer.class, InboxMessage::getVersion);
 
     /**
      * Prevents this type from instantiation.
@@ -112,7 +101,6 @@ public final class InboxColumn {
      * Returns all the column definitions.
      */
     public static Columns<InboxMessage> definitions() {
-        return Columns.of(signal_id, inbox_id, inbox_shard, is_event,
-                          is_command, label, status, received_at, version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

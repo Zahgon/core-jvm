@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.common.collect.ImmutableSet;
@@ -32,7 +31,6 @@ import io.spine.server.entity.EventProducingRepository;
 import io.spine.server.entity.Repository;
 import io.spine.server.type.EventClass;
 import io.spine.type.TypeUrl;
-
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
@@ -42,54 +40,52 @@ import java.util.concurrent.ConcurrentMap;
 final class InMemoryEventRegistry implements EventRegistry {
 
     private final ConcurrentMap<TypeUrl, EventClass> eventClasses = new ConcurrentHashMap<>();
+
     private volatile boolean closed = false;
 
-    /** Prevents instantiation of this class from outside. */
+    /**
+     * Prevents instantiation of this class from outside.
+     */
     private InMemoryEventRegistry() {
     }
 
     public static InMemoryEventRegistry newInstance() {
-        return new InMemoryEventRegistry();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void register(Repository<?, ?> repository) {
-        if (repository instanceof EventProducingRepository repo) {
-            repo.outgoingEvents()
-                .forEach(this::putIntoMap);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void register(EventProducer producer) {
-        producer.producedEvents()
-                .forEach(this::putIntoMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<TypeUrl> typeSet() {
-        return ImmutableSet.copyOf(eventClasses.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(TypeUrl type) {
-        return eventClasses.containsKey(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> eventClasses() {
-        return ImmutableSet.copyOf(eventClasses.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        eventClasses.clear();
-        closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void putIntoMap(EventClass eventClass) {

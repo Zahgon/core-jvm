@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -36,9 +35,7 @@ import io.spine.server.model.Receptor;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Sets.union;
 import static java.util.stream.Collectors.toSet;
@@ -49,9 +46,7 @@ import static java.util.stream.Collectors.toSet;
  * @param <C>
  *         the type of commanders
  */
-public final class CommanderClass<C extends Commander>
-        extends AbstractCommandHandlingClass<C, CommandClass, CommandSubstituter>
-        implements EventReceiverClass, CommandingClass {
+public final class CommanderClass<C extends Commander> extends AbstractCommandHandlingClass<C, CommandClass, CommandSubstituter> implements EventReceiverClass, CommandingClass {
 
     private final EventReceivingClassDelegate<C, CommandClass, CommandingReaction> delegate;
 
@@ -62,47 +57,40 @@ public final class CommanderClass<C extends Commander>
     }
 
     public static <C extends Commander> CommanderClass<C> delegateFor(Class<C> cls) {
-        checkNotNull(cls);
-        var result = new CommanderClass<>(cls);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <C extends AbstractCommander>
-    CommanderClass<C> asCommanderClass(Class<C> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (CommanderClass<C>)
-                get(cls, CommanderClass.class, () -> new CommanderClass<>(cls));
-        return result;
+    public static <C extends AbstractCommander> CommanderClass<C> asCommanderClass(Class<C> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> events() {
-        return delegate.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEvents() {
-        return delegate.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEvents() {
-        return delegate.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the method which reacts on the passed event class.
      */
     public Optional<CommandingReaction> commanderOn(EventEnvelope event) {
-        return delegate.findReceptorOf(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if instances of this commander class substitute the commands of the passed class.
      */
     public boolean substitutesCommand(CommandClass commandClass) {
-        return hasReceptor(commandClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,13 +98,12 @@ public final class CommanderClass<C extends Commander>
      * the passed event class.
      */
     public boolean producesCommandsOn(EventClass eventClass) {
-        return delegate.contains(eventClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<CommandClass> outgoingCommands() {
-        var result = union(commandOutput(), delegate.producedTypes());
-        return result.immutableCopy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,10 +118,7 @@ public final class CommanderClass<C extends Commander>
      *         in case external command substitution methods are found within the class
      */
     private void validateExternalMethods() {
-        var methods = commands().stream()
-                .flatMap(type -> receptorsForType(type).stream())
-                .filter(Receptor::isExternal)
-                .collect(toSet());
+        var methods = commands().stream().flatMap(type -> receptorsForType(type).stream()).filter(Receptor::isExternal).collect(toSet());
         if (!methods.isEmpty()) {
             throw new ExternalCommandReceiverMethodError(this, methods);
         }

@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.logging.WithLogging;
-
 import java.util.HashSet;
 import java.util.Set;
-
 import static java.lang.String.format;
 
 /**
@@ -43,8 +40,7 @@ import static java.lang.String.format;
  * @param <B>
  *         the self-type of the builder for return type covariance
  */
-public abstract class AbstractServiceBuilder<T, B extends AbstractServiceBuilder<T, B>>
-        implements WithLogging {
+public abstract class AbstractServiceBuilder<T, B extends AbstractServiceBuilder<T, B>> implements WithLogging {
 
     private final Set<BoundedContext> contexts = new HashSet<>();
 
@@ -58,22 +54,21 @@ public abstract class AbstractServiceBuilder<T, B extends AbstractServiceBuilder
      */
     @CanIgnoreReturnValue
     public B add(BoundedContext context) {
-        contexts.add(context);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if this builder has no bounded context.
      */
     boolean isEmpty() {
-        return contexts.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains bounded contexts already added before this call.
      */
     ImmutableSet<BoundedContext> contexts() {
-        return ImmutableSet.copyOf(contexts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,12 +78,7 @@ public abstract class AbstractServiceBuilder<T, B extends AbstractServiceBuilder
      * or for creating stub instances for testing.
      */
     void warnIfEmpty(T service) {
-        if (isEmpty()) {
-            logger().atWarning().log(() -> format(
-                    "The created `%s` serves no types because" +
-                            " no bounded contexts were added to its builder.",
-                    service.getClass().getSimpleName()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,15 +86,14 @@ public abstract class AbstractServiceBuilder<T, B extends AbstractServiceBuilder
      */
     @CanIgnoreReturnValue
     public B remove(BoundedContext context) {
-        contexts.remove(context);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if the builder already contains the passed bounded context.
      */
     public boolean contains(BoundedContext context) {
-        return contexts.contains(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

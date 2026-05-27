@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
@@ -51,17 +50,14 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
  *         the type of the builders for the entity state
  * @see io.spine.server.command.Assign @Assign
  */
-public abstract class AssigneeEntity<I,
-                                     S extends EntityState<I>,
-                                     B extends ValidatingBuilder<S>>
-        extends TransactionalEntity<I, S, B>
-        implements Assignee {
+public abstract class AssigneeEntity<I, S extends EntityState<I>, B extends ValidatingBuilder<S>> extends TransactionalEntity<I, S, B> implements Assignee {
 
     /**
      * Cached value of the ID in the form of {@code Any} instance.
      */
     @LazyInit
-    private @MonotonicNonNull Any idAsAny;
+    @MonotonicNonNull
+    private Any idAsAny;
 
     protected AssigneeEntity() {
         super();
@@ -77,10 +73,7 @@ public abstract class AssigneeEntity<I,
 
     @Override
     public Any producerId() {
-        if (idAsAny == null) {
-            idAsAny = Identifier.pack(id());
-        }
-        return idAsAny;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +87,6 @@ public abstract class AssigneeEntity<I,
     /*
      * Helper methods for producing `ValueMismatch`es in command handling methods
      ******************************************************************************/
-
     /**
      * Creates a {@code ValueMismatch} for the case of discovering a non-default value
      * when the default value was expected by a command.
@@ -104,7 +96,7 @@ public abstract class AssigneeEntity<I,
      * @return new {@code ValueMismatch} instance
      */
     protected ValueMismatch expectedDefault(Message actual, Message newValue) {
-        return MessageMismatch.expectedDefault(actual, newValue, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +107,7 @@ public abstract class AssigneeEntity<I,
      * @return new {@code ValueMismatch} instance
      */
     protected ValueMismatch expectedNotDefault(Message expected) {
-        return MessageMismatch.expectedNotDefault(expected, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +119,7 @@ public abstract class AssigneeEntity<I,
      * @return new {@code ValueMismatch} instance
      */
     protected ValueMismatch expectedNotDefault(Message expected, Message newValue) {
-        return MessageMismatch.expectedNotDefault(expected, newValue, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +132,7 @@ public abstract class AssigneeEntity<I,
      * @return new {@code ValueMismatch} instance
      */
     protected ValueMismatch unexpectedValue(Message expected, Message actual, Message newValue) {
-        return MessageMismatch.unexpectedValue(expected, actual, newValue, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +144,7 @@ public abstract class AssigneeEntity<I,
      * @return new {@code ValueMismatch} instance
      */
     protected ValueMismatch expectedEmpty(String actual, String newValue) {
-        return StringMismatch.expectedEmpty(actual, newValue, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,7 +155,7 @@ public abstract class AssigneeEntity<I,
      * @return new ValueMismatch instance
      */
     protected ValueMismatch expectedNotEmpty(String expected) {
-        return StringMismatch.expectedNotEmpty(expected, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,6 +168,6 @@ public abstract class AssigneeEntity<I,
      * @return new {@code ValueMismatch} instance
      */
     protected ValueMismatch unexpectedValue(String expected, String actual, String newValue) {
-        return StringMismatch.unexpectedValue(expected, actual, newValue, versionNumber());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

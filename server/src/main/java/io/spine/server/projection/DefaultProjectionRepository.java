@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection;
 
 import io.spine.annotation.Internal;
 import io.spine.base.ProjectionState;
 import io.spine.server.DefaultRepository;
 import io.spine.server.projection.model.ProjectionClass;
-
 import static io.spine.server.projection.model.ProjectionClass.asProjectionClass;
 
 /**
@@ -45,11 +43,7 @@ import static io.spine.server.projection.model.ProjectionClass.asProjectionClass
  * @see io.spine.server.DefaultRepository
  */
 @Internal
-public class DefaultProjectionRepository<I,
-                                         P extends Projection<I, S, ?>,
-                                         S extends ProjectionState<I>>
-        extends ProjectionRepository<I, P, S>
-        implements DefaultRepository {
+public class DefaultProjectionRepository<I, P extends Projection<I, S, ?>, S extends ProjectionState<I>> extends ProjectionRepository<I, P, S> implements DefaultRepository {
 
     private final ProjectionClass<P> modelClass;
 
@@ -63,11 +57,11 @@ public class DefaultProjectionRepository<I,
 
     @Override
     public ProjectionClass<P> entityModelClass() {
-        return modelClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return logName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

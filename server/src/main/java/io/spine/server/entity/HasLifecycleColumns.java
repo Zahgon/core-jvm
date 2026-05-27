@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -44,13 +43,13 @@ public interface HasLifecycleColumns<I, S extends EntityState<I>> extends Entity
      * Obtains the value of {@code archived} flag.
      */
     default boolean getArchived() {
-        return isArchived();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the value of {@code deleted} flag.
      */
     default boolean getDeleted() {
-        return isDeleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

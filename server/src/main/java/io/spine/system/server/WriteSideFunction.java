@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.core.TenantId;
-
 import java.util.function.Function;
 
 /**
@@ -36,15 +34,14 @@ import java.util.function.Function;
 @FunctionalInterface
 public interface WriteSideFunction extends Function<TenantId, SystemWriteSide> {
 
-    /** Obtains system write side for the given tenant. */
+    /**
+     * Obtains system write side for the given tenant.
+     */
     default SystemWriteSide get(TenantId tenantId) {
-        return apply(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static WriteSideFunction delegatingTo(SystemWriteSide delegate) {
-        return (t) -> {
-            var result = TenantAwareSystemWriteSide.forTenant(t, delegate);
-            return result;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

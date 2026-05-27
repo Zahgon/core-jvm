@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -43,9 +42,7 @@ import io.spine.server.model.ParameterSpec;
 import io.spine.server.type.EventEnvelope;
 import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.TypeUrl;
-
 import java.lang.reflect.Method;
-
 import static io.spine.core.BoundedContextNames.assumingTests;
 import static java.lang.String.format;
 
@@ -58,6 +55,7 @@ public final class StateSubscriberMethod extends SubscriberMethod implements Wit
     private static final FieldPath ENTITY_TYPE_URL = Field.parse("entity.type_url").path();
 
     private final BoundedContextName contextOfSubscriber;
+
     private final Class<? extends EntityState<?>> stateType;
 
     StateSubscriberMethod(Method method, ParameterSpec<EventEnvelope> parameterSpec) {
@@ -77,20 +75,19 @@ public final class StateSubscriberMethod extends SubscriberMethod implements Wit
      * Obtains the type of the entity state to which the method is subscribed.
      */
     public Class<? extends EntityState<?>> stateType() {
-        return stateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the value of {@link #stateType() stateType()} as a {@link StateClass}.
      */
     public StateClass<?> stateClass() {
-        return StateClass.of(stateType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ArgumentFilter createFilter() {
-        var targetType = TypeUrl.of(stateType);
-        return ArgumentFilter.acceptingOnly(ENTITY_TYPE_URL, targetType.value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,22 +95,16 @@ public final class StateSubscriberMethod extends SubscriberMethod implements Wit
      */
     @Override
     protected Class<? extends EventMessage> rawMessageClass() {
-        return EntityStateChanged.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("TestOnlyProblems")
-    // Checks that the resulting context is not `AssumingTests` in production environment.
-    private BoundedContextName contextOf(Class<?> cls) {
+    private // Checks that the resulting context is not `AssumingTests` in production environment.
+    BoundedContextName contextOf(Class<?> cls) {
         var model = Model.inContextOf(cls);
         var name = model.contextName();
         if (!Environment.instance().is(Tests.class) && name.equals(assumingTests())) {
-            logger().atWarning().log(() -> format(
-                    "The class `%s` belongs to the Bounded Context named `%s`," +
-                    " which is used for testing. As such, it should not be used in production." +
-                    " Please see the description of `%s` for instructions on" +
-                    " annotating packages with names of Bounded Contexts of your application.",
-                    cls.getName(), assumingTests().getValue(), BoundedContext.class.getName()
-            ));
+            logger().atWarning().log(() -> format("The class `%s` belongs to the Bounded Context named `%s`," + " which is used for testing. As such, it should not be used in production." + " Please see the description of `%s` for instructions on" + " annotating packages with names of Bounded Contexts of your application.", cls.getName(), assumingTests().getValue(), BoundedContext.class.getName()));
         }
         return name;
     }

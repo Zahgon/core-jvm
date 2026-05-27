@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.type;
 
 import io.spine.base.MessageContext;
@@ -42,10 +41,7 @@ import io.spine.core.TenantId;
  * @param <T> the type of the object that wraps a message
  * @param <C> the type of the message context
  */
-public interface SignalEnvelope<I extends SignalId,
-                                T extends Signal<I, ?, C>,
-                                C extends MessageContext>
-        extends MessageEnvelope<I, T, C> {
+public interface SignalEnvelope<I extends SignalId, T extends Signal<I, ?, C>, C extends MessageContext> extends MessageEnvelope<I, T, C> {
 
     /**
      * Obtains ID of the tenant in which context the actor works.
@@ -56,19 +52,19 @@ public interface SignalEnvelope<I extends SignalId,
      * Obtains an actor context for the wrapped message.
      */
     default ActorContext actorContext() {
-        return outerObject().actorContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the message ID of the signal.
      */
     default MessageId messageId() {
-        return outerObject().messageId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Origin asMessageOrigin() {
-        return outerObject().asMessageOrigin();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override

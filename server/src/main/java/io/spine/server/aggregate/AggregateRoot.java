@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.annotation.Experimental;
 import io.spine.base.AggregateState;
 import io.spine.server.BoundedContext;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -43,10 +40,14 @@ import static io.spine.util.Exceptions.newIllegalStateException;
 @Experimental
 public class AggregateRoot<I> {
 
-    /** The context to which the aggregate belongs. */
+    /**
+     * The context to which the aggregate belongs.
+     */
     private final BoundedContext context;
 
-    /** The aggregate ID. */
+    /**
+     * The aggregate ID.
+     */
     private final I id;
 
     /**
@@ -64,7 +65,7 @@ public class AggregateRoot<I> {
      * Obtains the aggregate ID.
      */
     public I id() {
-        return this.id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,12 +80,8 @@ public class AggregateRoot<I> {
      *         if a repository was not found, or the ID type of the part state does not match
      *         the ID type of this {@code AggregateRoot}
      */
-    protected <S extends AggregateState<I>, A extends AggregatePart<I, S, ?, ?>>
-    S partState(Class<S> partStateClass) {
-        AggregatePartRepository<I, A, S, ?> repo = repositoryOf(partStateClass);
-        AggregatePart<I, S, ?, ?> aggregatePart = repo.loadOrCreate(id());
-        var partState = aggregatePart.state();
-        return partState;
+    protected <S extends AggregateState<I>, A extends AggregatePart<I, S, ?, ?>> S partState(Class<S> partStateClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,18 +91,12 @@ public class AggregateRoot<I> {
      *         if a repository was not found, or the repository ID type does not match the ID type
      *         of this {@code AggregateRoot}
      */
-    @SuppressWarnings("unchecked") // We ensure ID type when adding to the map.
-    private <S extends AggregateState<I>, A extends AggregatePart<I, S, ?, ?>>
-    AggregatePartRepository<I, A, S, ?> repositoryOf(Class<S> stateClass) {
+    // We ensure ID type when adding to the map.
+    @SuppressWarnings("unchecked")
+    private <S extends AggregateState<I>, A extends AggregatePart<I, S, ?, ?>> AggregatePartRepository<I, A, S, ?> repositoryOf(Class<S> stateClass) {
         var thisType = (Class<? extends AggregateRoot<?>>) getClass();
-        Optional<? extends AggregatePartRepository<?, ?, ?, ?>> partRepository =
-                context.internalAccess()
-                       .aggregateRootDirectory()
-                       .findPart(thisType, stateClass);
-        AggregatePartRepository<?, ?, ?, ?> repository = partRepository.orElseThrow(
-                () -> newIllegalStateException("Could not find repository for aggregate part `%s`.",
-                                               stateClass.getName())
-        );
+        Optional<? extends AggregatePartRepository<?, ?, ?, ?>> partRepository = context.internalAccess().aggregateRootDirectory().findPart(thisType, stateClass);
+        AggregatePartRepository<?, ?, ?, ?> repository = partRepository.orElseThrow(() -> newIllegalStateException("Could not find repository for aggregate part `%s`.", stateClass.getName()));
         var result = (AggregatePartRepository<I, A, S, ?>) repository;
         return result;
     }

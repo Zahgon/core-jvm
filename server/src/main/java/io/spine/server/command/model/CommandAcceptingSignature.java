@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.collect.ImmutableList;
@@ -40,10 +39,8 @@ import io.spine.server.model.ParameterSpec;
 import io.spine.server.model.TypeMatcher;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
-
 import java.lang.annotation.Annotation;
 import java.util.Optional;
-
 import static io.spine.server.model.TypeMatcher.classImplementing;
 import static io.spine.server.model.TypeMatcher.exactly;
 
@@ -52,13 +49,11 @@ import static io.spine.server.model.TypeMatcher.exactly;
  *
  * @param <H> the type of {@link Receptor} which signature this is
  */
-abstract class CommandAcceptingSignature
-        <H extends Receptor<?, CommandClass, CommandEnvelope, ?>>
-        extends ReceptorSignature<H, CommandEnvelope> {
+abstract class CommandAcceptingSignature<H extends Receptor<?, CommandClass, CommandEnvelope, ?>> extends ReceptorSignature<H, CommandEnvelope> {
 
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType") // to save on allocations.
-    private static final Optional<Class<? extends Throwable>>
-            ALLOWED_THROWABLE = Optional.of(RejectionThrowable.class);
+    // to save on allocations.
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    private static final Optional<Class<? extends Throwable>> ALLOWED_THROWABLE = Optional.of(RejectionThrowable.class);
 
     CommandAcceptingSignature(Class<? extends Annotation> annotation) {
         super(annotation);
@@ -66,7 +61,7 @@ abstract class CommandAcceptingSignature
 
     @Override
     public AllowedParams<CommandEnvelope> params() {
-        return CommandAcceptingMethodParams.ALLOWED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +72,7 @@ abstract class CommandAcceptingSignature
      */
     @Override
     protected Optional<Class<? extends Throwable>> allowedThrowable() {
-        return ALLOWED_THROWABLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,7 +80,7 @@ abstract class CommandAcceptingSignature
      */
     @Override
     public boolean mayReturnIgnored() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,17 +93,17 @@ abstract class CommandAcceptingSignature
 
             @Override
             public ExtractedArguments extractArguments(CommandEnvelope envelope) {
-                return ExtractedArguments.ofOne(envelope.message());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        , MESSAGE_AND_CONTEXT(classImplementing(CommandMessage.class), exactly(CommandContext.class)) {
 
-        MESSAGE_AND_CONTEXT(classImplementing(CommandMessage.class),
-                            exactly(CommandContext.class)) {
             @Override
             public ExtractedArguments extractArguments(CommandEnvelope cmd) {
-                return ExtractedArguments.ofTwo(cmd.message(), cmd.context());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         private static final AllowedParams<CommandEnvelope> ALLOWED = new AllowedParams<>(values());
 
@@ -120,7 +115,7 @@ abstract class CommandAcceptingSignature
 
         @Override
         public boolean matches(MethodParams params) {
-            return params.match(criteria);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

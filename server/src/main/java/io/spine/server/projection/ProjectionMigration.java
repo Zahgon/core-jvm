@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection;
 
 import io.spine.annotation.Experimental;
@@ -45,16 +44,12 @@ import io.spine.validation.ValidatingBuilder;
  *         the type of the validating builders for the projection's state
  */
 @Experimental
-public abstract class ProjectionMigration<I,
-                                          P extends Projection<I, S, B>,
-                                          S extends ProjectionState<I>,
-                                          B extends ValidatingBuilder<S>>
-        extends Migration<I, P, S, B> {
+public abstract class ProjectionMigration<I, P extends Projection<I, S, B>, S extends ProjectionState<I>, B extends ValidatingBuilder<S>> extends Migration<I, P, S, B> {
 
     @Override
-    @SuppressWarnings("unchecked") // Logically correct.
+    // Logically correct.
+    @SuppressWarnings("unchecked")
     protected Transaction<I, P, S, B> startTransaction(P entity) {
-        var tx = (Transaction<I, P, S, B>) ProjectionTransaction.start(entity);
-        return tx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

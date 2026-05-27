@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
@@ -34,9 +33,7 @@ import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.MessageStorage;
 import io.spine.server.storage.StorageFactory;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
-
 import static com.google.common.collect.Streams.stream;
 import static io.spine.server.delivery.InboxColumn.inbox_shard;
 import static io.spine.server.delivery.InboxColumn.received_at;
@@ -72,16 +69,13 @@ public class InboxStorage extends MessageStorage<InboxMessageId, InboxMessage> {
      *         whether {@code InboxStorage} should be multi-tenant
      */
     public InboxStorage(StorageFactory factory, boolean multitenant) {
-        super(Delivery.contextSpec(multitenant),
-              factory.createRecordStorage(Delivery.contextSpec(multitenant), spec()));
+        super(Delivery.contextSpec(multitenant), factory.createRecordStorage(Delivery.contextSpec(multitenant), spec()));
     }
 
     private static RecordSpec<InboxMessageId, InboxMessage> spec() {
-        @SuppressWarnings("ConstantConditions")     // Protobuf getters do not return {@code null}s.
-        var spec = new RecordSpec<>(InboxMessageId.class,
-                                    InboxMessage.class,
-                                    InboxMessage::getId,
-                                    InboxColumn.definitions());
+        // Protobuf getters do not return {@code null}s.
+        @SuppressWarnings("ConstantConditions")
+        var spec = new RecordSpec<>(InboxMessageId.class, InboxMessage.class, InboxMessage::getId, InboxColumn.definitions());
         return spec;
     }
 
@@ -92,7 +86,7 @@ public class InboxStorage extends MessageStorage<InboxMessageId, InboxMessage> {
      */
     @Override
     protected synchronized void write(InboxMessage message) {
-        super.write(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +96,7 @@ public class InboxStorage extends MessageStorage<InboxMessageId, InboxMessage> {
      */
     @Override
     protected synchronized void writeBatch(Iterable<InboxMessage> messages) {
-        super.writeBatch(messages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,28 +112,15 @@ public class InboxStorage extends MessageStorage<InboxMessageId, InboxMessage> {
      * @return the first page of the results
      */
     public Page<InboxMessage> readAll(ShardIndex index, int pageSize) {
-        Page<InboxMessage> page = new InboxPage(sinceWhen -> readAll(index, sinceWhen, pageSize));
-        return page;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ImmutableList<InboxMessage>
-    readAll(ShardIndex index, @Nullable Timestamp sinceWhen, int pageSize) {
-        var builder =
-                queryBuilder().where(inbox_shard).is(index);
-        if (sinceWhen != null) {
-            builder.where(received_at)
-                   .isGreaterThan(sinceWhen);
-        }
-        var query = limitAndOrder(pageSize, builder).build();
-        var iterator = readAll(query);
-        return ImmutableList.copyOf(iterator);
+    public ImmutableList<InboxMessage> readAll(ShardIndex index, @Nullable Timestamp sinceWhen, int pageSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static RecordQueryBuilder<InboxMessageId, InboxMessage>
-    limitAndOrder(int pageSize, RecordQueryBuilder<InboxMessageId, InboxMessage> builder) {
-        return builder.limit(pageSize)
-                      .sortAscendingBy(received_at)
-                      .sortAscendingBy(version);
+    private static RecordQueryBuilder<InboxMessageId, InboxMessage> limitAndOrder(int pageSize, RecordQueryBuilder<InboxMessageId, InboxMessage> builder) {
+        return builder.limit(pageSize).sortAscendingBy(received_at).sortAscendingBy(version);
     }
 
     /**
@@ -152,16 +133,7 @@ public class InboxStorage extends MessageStorage<InboxMessageId, InboxMessage> {
      *         in the specified shard
      */
     public Optional<InboxMessage> newestMessageToDeliver(ShardIndex index) {
-        var query =
-                queryBuilder().where(inbox_shard).is(index)
-                              .where(status).is(TO_DELIVER)
-                              .sortDescendingBy(received_at)
-                              .limit(1)
-                              .build();
-        var iterator = readAll(query);
-        Optional<InboxMessage> result = iterator.hasNext() ? Optional.of(iterator.next())
-                                                           : Optional.empty();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,8 +145,6 @@ public class InboxStorage extends MessageStorage<InboxMessageId, InboxMessage> {
      *         the messages to remove
      */
     synchronized void removeBatch(Iterable<InboxMessage> messages) {
-        var toRemove = stream(messages).map(InboxMessage::getId)
-                                       .collect(toList());
-        deleteAll(toRemove);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

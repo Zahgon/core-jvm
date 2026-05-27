@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import io.grpc.stub.StreamObserver;
 import io.spine.client.Subscription;
 import io.spine.client.SubscriptionUpdate;
-
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -46,9 +43,6 @@ public interface SubscriptionCallback extends Consumer<SubscriptionUpdate> {
      * Creates the callback which forwards to the passed observer.
      */
     static SubscriptionCallback forwardingTo(StreamObserver<SubscriptionUpdate> observer) {
-        return update -> {
-            checkNotNull(update);
-            observer.onNext(update);
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

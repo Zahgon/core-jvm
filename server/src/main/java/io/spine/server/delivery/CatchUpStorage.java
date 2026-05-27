@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
@@ -33,9 +32,7 @@ import io.spine.server.storage.MessageStorage;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.StorageFactory;
 import io.spine.type.TypeUrl;
-
 import java.util.Iterator;
-
 import static io.spine.server.delivery.CatchUpColumn.projection_type;
 
 /**
@@ -58,16 +55,13 @@ public class CatchUpStorage extends MessageStorage<CatchUpId, CatchUp> {
      *         whether {@code CatchUpStorage} should be multi-tenant
      */
     public CatchUpStorage(StorageFactory factory, boolean multitenant) {
-        super(Delivery.contextSpec(multitenant),
-              factory.createRecordStorage(Delivery.contextSpec(multitenant), getSpec()));
+        super(Delivery.contextSpec(multitenant), factory.createRecordStorage(Delivery.contextSpec(multitenant), getSpec()));
     }
 
-    @SuppressWarnings("ConstantConditions")     // Protobuf getters do not return {@code null}.
+    // Protobuf getters do not return {@code null}.
+    @SuppressWarnings("ConstantConditions")
     private static RecordSpec<CatchUpId, CatchUp> getSpec() {
-        return new RecordSpec<>(CatchUpId.class,
-                                CatchUp.class,
-                                CatchUp::getId,
-                                CatchUpColumn.definitions());
+        return new RecordSpec<>(CatchUpId.class, CatchUp.class, CatchUp::getId, CatchUpColumn.definitions());
     }
 
     /**
@@ -77,11 +71,7 @@ public class CatchUpStorage extends MessageStorage<CatchUpId, CatchUp> {
      *         the type of the projection state to use for filtering
      */
     public Iterator<CatchUp> readByType(TypeUrl projectionType) {
-        var query = queryBuilder()
-                .where(projection_type).is(projectionType.value())
-                .build();
-        var result = readAll(query);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +81,7 @@ public class CatchUpStorage extends MessageStorage<CatchUpId, CatchUp> {
      */
     @Override
     protected Iterator<CatchUp> readAll() {
-        return super.readAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +91,7 @@ public class CatchUpStorage extends MessageStorage<CatchUpId, CatchUp> {
      */
     @Override
     public void write(CatchUp message) {
-        super.write(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,8 +99,6 @@ public class CatchUpStorage extends MessageStorage<CatchUpId, CatchUp> {
      */
     @VisibleForTesting
     void clear() {
-        var iterator = index();
-        var allIds = ImmutableList.copyOf(iterator);
-        deleteAll(allIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

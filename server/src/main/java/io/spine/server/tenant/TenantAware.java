@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.annotation.Internal;
 import io.spine.core.TenantId;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.protobuf.Messages.isDefault;
 
@@ -61,9 +59,7 @@ abstract class TenantAware {
      */
     TenantAware(TenantId tenantId) {
         checkNotNull(tenantId);
-        this.tenantId = isDefault(tenantId)
-                        ? SingleTenantIndex.tenantId()
-                        : tenantId;
+        this.tenantId = isDefault(tenantId) ? SingleTenantIndex.tenantId() : tenantId;
     }
 
     /**
@@ -71,8 +67,7 @@ abstract class TenantAware {
      */
     @Internal
     public static boolean isTenantSet() {
-        var currentTenant = CurrentTenant.get();
-        return currentTenant.isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,13 +82,10 @@ abstract class TenantAware {
      * @throws IllegalStateException if there is no current tenant set in a multi-tenant context
      */
     static TenantId currentTenant(boolean multitenantContext) {
-        if (!multitenantContext) {
-            return SingleTenantIndex.tenantId();
-        }
-        return CurrentTenant.ensure();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final TenantId tenantId() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

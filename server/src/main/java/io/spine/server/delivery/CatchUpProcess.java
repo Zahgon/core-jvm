@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
@@ -66,14 +65,12 @@ import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.protobuf.util.Durations.fromMillis;
 import static com.google.protobuf.util.Durations.fromNanos;
@@ -272,9 +269,9 @@ import static java.util.stream.Collectors.toSet;
  *         impossible to register the process managers with the same state in
  *         a multi-{@code BoundedContext} application.
  */
-@SuppressWarnings("ClassWithTooManyMethods")    // It does a lot.
-public final class CatchUpProcess<I>
-        extends AbstractStatefulReactor<CatchUpId, CatchUp, CatchUp.Builder> {
+// It does a lot.
+@SuppressWarnings("ClassWithTooManyMethods")
+public final class CatchUpProcess<I> extends AbstractStatefulReactor<CatchUpId, CatchUp, CatchUp.Builder> {
 
     /**
      * The type URL of the process state.
@@ -289,12 +286,18 @@ public final class CatchUpProcess<I>
     private static final Turbulence TURBULENCE = Turbulence.of(fromMillis(500));
 
     private final DispatchCatchingUp<I> dispatchOperation;
+
     private final CatchUpStorage storage;
+
     private final CatchUpStarter.Builder<I> starterTemplate;
+
     private final Limit queryLimit;
 
-    private @MonotonicNonNull CatchUpStarter<I> catchUpStarter;
-    private @MonotonicNonNull Supplier<EventStore> eventStore;
+    @MonotonicNonNull
+    private CatchUpStarter<I> catchUpStarter;
+
+    @MonotonicNonNull
+    private Supplier<EventStore> eventStore;
 
     CatchUpProcess(CatchUpProcessBuilder<I> builder) {
         super(TYPE);
@@ -306,18 +309,13 @@ public final class CatchUpProcess<I>
 
     @Internal
     public static <I> CatchUpProcessBuilder<I> newBuilder(ProjectionRepository<I, ?, ?> repo) {
-        checkNotNull(repo);
-        return new CatchUpProcessBuilder<>(repo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-        this.eventStore = () -> context.eventBus()
-                                       .eventStore();
-        this.catchUpStarter = starterTemplate.withContext(context)
-                                             .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -336,9 +334,8 @@ public final class CatchUpProcess<I>
      *         if at least one of the selected instances is already catching up at the moment
      */
     @Internal
-    public CatchUpId startCatchUp(Timestamp since, @Nullable Set<I> ids)
-            throws CatchUpAlreadyStartedException {
-        return catchUpStarter.start(ids, since);
+    public CatchUpId startCatchUp(Timestamp since, @Nullable Set<I> ids) throws CatchUpAlreadyStartedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,20 +367,7 @@ public final class CatchUpProcess<I>
      */
     @React
     NoReaction handle(CatchUpRequested e, EventContext ctx) {
-        var id = e.getId();
-
-        var request = e.getRequest();
-
-        var sinceWhen = request.getSinceWhen();
-        var withWindow = subtract(sinceWhen, fromNanos(1));
-        builder().setWhenLastRead(withWindow)
-                 .setRequest(request);
-        var started = started(id);
-        builder().setStatus(CatchUpStatus.STARTED);
-        flushState();
-
-        dispatchCatchUpStarted(started, ctx);
-        return noReaction();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void dispatchCatchUpStarted(CatchUpStarted started, EventContext ctx) {
@@ -405,21 +389,8 @@ public final class CatchUpProcess<I>
      * {@code HistoryEventsRecalled} by which it triggers the next round of history reading.
      */
     @React
-    EitherOf3<HistoryEventsRecalled, HistoryFullyRecalled, NoReaction>
-    handle(EntityPreparedForCatchUp event) {
-        var leftToClear = builder().getInstancesToClear() - 1;
-        builder().setInstancesToClear(leftToClear);
-        if (leftToClear > 0) {
-            return EitherOf3.withC(noReaction());
-        }
-        builder().setStatus(IN_PROGRESS);
-
-        var result = recallMoreEvents();
-        if (result.hasA()) {
-            return EitherOf3.withA(result.getA());
-        } else {
-            return EitherOf3.withB(result.getB());
-        }
+    EitherOf3<HistoryEventsRecalled, HistoryFullyRecalled, NoReaction> handle(EntityPreparedForCatchUp event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,7 +403,7 @@ public final class CatchUpProcess<I>
      */
     @React
     EitherOf2<HistoryEventsRecalled, HistoryFullyRecalled> handle(HistoryEventsRecalled event) {
-        return recallMoreEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,11 +429,9 @@ public final class CatchUpProcess<I>
     private EitherOf2<HistoryEventsRecalled, HistoryFullyRecalled> recallMoreEvents() {
         var id = builder().getId();
         var request = builder().getRequest();
-
         var readInThisRound = readMore(request, TURBULENCE.whenStarts(), queryLimit);
         if (!readInThisRound.isEmpty()) {
             var stripped = stripLastTimestamp(readInThisRound);
-
             var lastEvent = stripped.get(stripped.size() - 1);
             var lastEventTimestamp = lastEvent.getContext().getTimestamp();
             builder().setWhenLastRead(lastEventTimestamp);
@@ -482,12 +451,7 @@ public final class CatchUpProcess<I>
      */
     @React
     LiveEventsPickedUp handle(HistoryFullyRecalled event, EventContext context) {
-        var id = event.getId();
-        if (builder().getStatus() != FINALIZING) {
-            builder().setStatus(FINALIZING);
-            flushState();
-        }
-        return runFinalization(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private LiveEventsPickedUp runFinalization(CatchUpId id) {
@@ -518,10 +482,7 @@ public final class CatchUpProcess<I>
      */
     @React
     List<ShardProcessingRequested> handle(LiveEventsPickedUp event, EventContext context) {
-        var affectedShards = builder().getAffectedShardList();
-        var totalShards = builder().getTotalShards();
-        var messages = toShardEvents(totalShards, affectedShards);
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,37 +500,11 @@ public final class CatchUpProcess<I>
      */
     @React
     EitherOf3<CatchUpCompleted, ShardProcessingRequested, NoReaction> handle(ShardProcessed event) {
-        var builder = builder();
-        if (builder.getStatus() == COMPLETED) {
-            return EitherOf3.withC(noReaction());
-        }
-
-        var id = builder.getId();
-        var stateVisibleToDelivery = findJob(id, event.getRunInfo());
-        if (stateVisibleToDelivery.isPresent()) {
-            var observedJob = stateVisibleToDelivery.get();
-            if (observedJob.getStatus() == FINALIZING) {
-                var indexOfFinalized = event.getIndex().getIndex();
-                if (!builder.getFinalizedShardList().contains(indexOfFinalized)) {
-                    builder.addFinalizedShard(indexOfFinalized);
-                }
-                var affectedShards = builder.getAffectedShardList();
-                if (builder.getFinalizedShardList().containsAll(affectedShards)) {
-                    var completed = completeProcess(builder.getId());
-                    return EitherOf3.withA(completed);
-                }
-                return EitherOf3.withC(noReaction());
-            }
-        }
-        var stillRequested = shardProcessingRequested(id, event.getIndex());
-        return EitherOf3.withB(stillRequested);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Optional<CatchUp> findJob(CatchUpId id, DeliveryRunInfo deliveryInfo) {
-        var stateVisibileToDelivery = deliveryInfo.getCatchUpJobList()
-                .stream()
-                .filter((job) -> id.equals(job.getId()))
-                .findFirst();
+        var stateVisibileToDelivery = deliveryInfo.getCatchUpJobList().stream().filter((job) -> id.equals(job.getId())).findFirst();
         return stateVisibileToDelivery;
     }
 
@@ -581,14 +516,11 @@ public final class CatchUpProcess<I>
      * paused during the process finalization, are propagated from their shards to the target
      * projection instances.
      */
-    @SuppressWarnings("unused") // We just need the fact of dispatching.
+    // We just need the fact of dispatching.
+    @SuppressWarnings("unused")
     @React
     List<ShardProcessingRequested> on(CatchUpCompleted ignored) {
-        var shardCount = builder().getTotalShards();
-        var affectedShards = builder().getAffectedShardList();
-
-        var events = toShardEvents(shardCount, affectedShards);
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CatchUpCompleted completeProcess(CatchUpId id) {
@@ -601,9 +533,7 @@ public final class CatchUpProcess<I>
     private Set<I> targetsForCatchUpSignals(CatchUp.Request request) {
         Set<I> ids;
         var rawTargets = request.getTargetList();
-        ids = rawTargets.isEmpty()
-              ? ImmutableSet.copyOf(repository().index())
-              : unpack(rawTargets);
+        ids = rawTargets.isEmpty() ? ImmutableSet.copyOf(repository().index()) : unpack(rawTargets);
         return ids;
     }
 
@@ -616,8 +546,7 @@ public final class CatchUpProcess<I>
     private static List<Event> stripLastTimestamp(List<Event> events) {
         var lastIndex = events.size() - 1;
         var lastEvent = events.get(lastIndex);
-        var lastTimestamp = lastEvent.getContext()
-                                     .getTimestamp();
+        var lastTimestamp = lastEvent.getContext().getTimestamp();
         for (var index = lastIndex; index >= 0; index--) {
             var event = events.get(index);
             var timestamp = event.getContext().getTimestamp();
@@ -631,35 +560,23 @@ public final class CatchUpProcess<I>
 
     private List<ShardProcessingRequested> toShardEvents(int totalShards, List<Integer> indexes) {
         var id = builder().getId();
-        return indexes
-                .stream()
-                .map(indexValue -> {
-                    var shardIndex = newIndex(indexValue, totalShards);
-                    var event = shardProcessingRequested(id, shardIndex);
-                    return event;
-                })
-                .collect(toList());
+        return indexes.stream().map(indexValue -> {
+            var shardIndex = newIndex(indexValue, totalShards);
+            var event = shardProcessingRequested(id, shardIndex);
+            return event;
+        }).collect(toList());
     }
 
     private void recordAffectedShards(Set<I> actualTargets) {
-        var delivery = ServerEnvironment.instance()
-                                        .delivery();
+        var delivery = ServerEnvironment.instance().delivery();
         var type = builder().getId().getProjectionType();
         var projectionType = TypeUrl.parse(type);
-
-        var affectedShards =
-                actualTargets.stream()
-                             .map(t -> delivery.whichShardFor(t, projectionType))
-                             .map(ShardIndex::getIndex)
-                             .collect(toSet());
+        var affectedShards = actualTargets.stream().map(t -> delivery.whichShardFor(t, projectionType)).map(ShardIndex::getIndex).collect(toSet());
         var previouslyAffectedShards = builder().getAffectedShardList();
         Set<Integer> newValue = new TreeSet<>(affectedShards);
         newValue.addAll(previouslyAffectedShards);
-
         var totalShards = delivery.shardCount();
-        builder().clearAffectedShard()
-                 .addAllAffectedShard(newValue)
-                 .setTotalShards(totalShards);
+        builder().clearAffectedShard().addAllAffectedShard(newValue).setTotalShards(totalShards);
     }
 
     @CanIgnoreReturnValue
@@ -695,9 +612,8 @@ public final class CatchUpProcess<I>
             return noTargets();
         }
         Set<I> actualTargets = new HashSet<>();
-        @Nullable Set<I> targetsForDispatch = targets.isEmpty()
-                                              ? null
-                                              : targets;
+        @Nullable
+        Set<I> targetsForDispatch = targets.isEmpty() ? null : targets;
         for (var event : events) {
             var targetsOfThisDispatch = dispatchOperation.perform(event, targetsForDispatch);
             actualTargets.addAll(targetsOfThisDispatch);
@@ -708,25 +624,19 @@ public final class CatchUpProcess<I>
         return actualTargets;
     }
 
-    private List<Event> readMore(CatchUp.Request request,
-                                 @Nullable Timestamp readBefore,
-                                 @Nullable Limit limit) {
-        if (readBefore != null
-                && Timestamps.compare(readBefore, builder().getWhenLastRead()) <= 0) {
+    private List<Event> readMore(CatchUp.Request request, @Nullable Timestamp readBefore, @Nullable Limit limit) {
+        if (readBefore != null && Timestamps.compare(readBefore, builder().getWhenLastRead()) <= 0) {
             return ImmutableList.of();
         }
         var query = toEventQuery(request, readBefore, limit);
         var observer = new MemoizingObserver<Event>();
-        eventStore.get()
-                  .read(query, observer);
+        eventStore.get().read(query, observer);
         var allEvents = observer.responses();
         return allEvents;
     }
 
     private Set<I> unpack(List<Any> packedIds) {
-        return packedIds.stream()
-                        .map((any) -> Identifier.unpack(any, repository().idClass()))
-                        .collect(toSet());
+        return packedIds.stream().map((any) -> Identifier.unpack(any, repository().idClass())).collect(toSet());
     }
 
     /**
@@ -739,19 +649,14 @@ public final class CatchUpProcess<I>
     private ProjectionRepository<I, ?, ?> repository() {
         var id = builder().getId();
         var projectionType = TypeUrl.parse(id.getProjectionType());
-        ProjectionRepository<I, ?, ?> result = CatchUpRepositories.cache()
-                                                                  .get(projectionType);
+        ProjectionRepository<I, ?, ?> result = CatchUpRepositories.cache().get(projectionType);
         return result;
     }
 
-    private EventStreamQuery toEventQuery(CatchUp.Request request,
-                                          @Nullable Timestamp readBefore,
-                                          @Nullable Limit limit) {
+    private EventStreamQuery toEventQuery(CatchUp.Request request, @Nullable Timestamp readBefore, @Nullable Limit limit) {
         var filters = toFilters(request.getEventTypeList());
         var readAfter = builder().getWhenLastRead();
-        var builder = EventStreamQuery.newBuilder()
-                .setAfter(readAfter)
-                .addAllFilter(filters);
+        var builder = EventStreamQuery.newBuilder().setAfter(readAfter).addAllFilter(filters);
         if (readBefore != null) {
             builder.setBefore(readBefore);
         }
@@ -764,7 +669,6 @@ public final class CatchUpProcess<I>
     /*
      * Event reactor lifecycle
      ************************/
-
     /**
      * {@inheritDoc}
      *
@@ -772,22 +676,14 @@ public final class CatchUpProcess<I>
      */
     @Override
     public boolean canDispatch(EventEnvelope envelope) {
-        var message = envelope.message();
-        return message instanceof CatchUpSignal
-                || message instanceof ShardProcessed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("ChainOfInstanceofChecks")    // Handling two distinct cases.
+    // Handling two distinct cases.
+    @SuppressWarnings("ChainOfInstanceofChecks")
     @Override
     protected ImmutableSet<CatchUpId> route(EventEnvelope event) {
-        var message = event.message();
-        if (message instanceof CatchUpSignal) {
-            return routeCatchUpSignal(message);
-        }
-        if (message instanceof ShardProcessed) {
-            return routeShardProcessed((ShardProcessed) message);
-        }
-        return ImmutableSet.of();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ImmutableSet<CatchUpId> routeShardProcessed(ShardProcessed message) {
@@ -802,18 +698,17 @@ public final class CatchUpProcess<I>
 
     @Override
     protected Optional<CatchUp> load(CatchUpId id) {
-        return storage.read(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void store(CatchUp updatedState) {
-        storage.write(updatedState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected CatchUp.Builder newStateBuilderWith(CatchUpId id) {
-        return CatchUp.newBuilder()
-                      .setId(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -823,7 +718,7 @@ public final class CatchUpProcess<I>
     @Internal
     @Override
     protected void registerIn(Stand stand) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

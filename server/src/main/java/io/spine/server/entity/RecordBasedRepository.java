@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableList;
@@ -47,7 +46,6 @@ import io.spine.server.storage.QueryConverter;
 import io.spine.server.storage.RecordWithColumns;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Collection;
 import java.util.Deque;
 import java.util.Iterator;
@@ -55,7 +53,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static com.google.common.collect.ImmutableList.toImmutableList;
@@ -81,11 +78,13 @@ import static java.util.Objects.requireNonNull;
  * @param <S>
  *         the type of entity state messages
  */
-@SuppressWarnings("ClassWithTooManyMethods")    /* OK for this abstract type. */
-public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends EntityState<I>>
-        extends Repository<I, E> implements QueryableRepository<I, S> {
+@SuppressWarnings("ClassWithTooManyMethods")
+public abstract class /* OK for this abstract type. */
+RecordBasedRepository<I, E extends Entity<I, S>, S extends EntityState<I>> extends Repository<I, E> implements QueryableRepository<I, S> {
 
-    /** Creates a new instance. */
+    /**
+     * Creates a new instance.
+     */
     protected RecordBasedRepository() {
         super();
     }
@@ -108,30 +107,23 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      *         if the storage is null
      */
     protected EntityRecordStorage<I, S> recordStorage() {
-        @SuppressWarnings("unchecked") // OK as we control the creation in createStorage().
-        var storage = (EntityRecordStorage<I, S>) storage();
-        return storage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @OverridingMethodsMustInvokeSuper
     @Override
     public E create(I id) {
-        var result = entityFactory().create(id);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void store(E entity) {
-        var record = toRecord(entity);
-        var storage = recordStorage();
-        storage.write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<E> iterator(Predicate<E> filter) {
-        var allEntities = loadAll(ResponseFormat.getDefaultInstance());
-        Iterator<E> result = Iterators.filter(allEntities, filter::test);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,22 +147,11 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      * @see Migration
      * @see #applyMigration(Set, Migration) the batch version of the method
      */
-    @SuppressWarnings("unchecked") // Checked at runtime.
+    // Checked at runtime.
+    @SuppressWarnings("unchecked")
     @Experimental
-    public final <T extends TransactionalEntity<I, S, ?>>
-    void applyMigration(I id, Migration<I, T, S, ?> migration) {
-        checkNotNull(id);
-        checkNotNull(migration);
-        checkEntityIsTransactional();
-
-        var entity = findOrThrow(id);
-        migration.applyTo((T) entity, (RecordBasedRepository<I, T, S>) this);
-        if (migration.physicallyRemoveRecord()) {
-            delete(id, migration);
-        } else {
-            store(entity);
-        }
-        migration.finishCurrentOperation();
+    public final <T extends TransactionalEntity<I, S, ?>> void applyMigration(I id, Migration<I, T, S, ?> migration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,38 +172,16 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      *         if the repository manages a non-transactional entity type
      * @see Migration
      */
-    @SuppressWarnings("unchecked") // Checked at runtime.
+    // Checked at runtime.
+    @SuppressWarnings("unchecked")
     @Experimental
-    public final <T extends TransactionalEntity<I, S, ?>>
-    void applyMigration(Set<I> ids, Migration<I, T, S, ?> migration) {
-        checkNotNull(ids);
-        checkNotNull(migration);
-        checkEntityIsTransactional();
-
-        var filters = Targets.someOf(entityModelClass().stateClass(), ids)
-                             .getFilters();
-        var entities = find(filters, ResponseFormat.getDefaultInstance());
-
-        Deque<E> migratedEntities = newLinkedList();
-        while (entities.hasNext()) {
-            var entity = entities.next();
-            migration.applyTo((T) entity, (RecordBasedRepository<I, T, S>) this);
-            if (migration.physicallyRemoveRecord()) {
-                var id = entity.id();
-                delete(id, migration);
-            } else {
-                migratedEntities.add(entity);
-            }
-            migration.finishCurrentOperation();
-        }
-        store(migratedEntities);
+    public final <T extends TransactionalEntity<I, S, ?>> void applyMigration(Set<I> ids, Migration<I, T, S, ?> migration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EntityRecordStorage<I, S> createStorage() {
-        var sf = defaultStorageFactory();
-        var result = sf.createEntityRecordStorage(context().spec(), entityClass());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,10 +193,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      *         the {@linkplain Entity Entities} to store
      */
     public void store(Collection<E> entities) {
-        var records = entities.stream()
-                .map(this::toRecord)
-                .collect(toImmutableList());
-        recordStorage().writeAll(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -249,8 +205,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      */
     @Override
     public Optional<E> find(I id) {
-        var record = findRecord(id);
-        return record.map(this::toEntity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -263,10 +218,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      *         or the entity is not active
      */
     public Optional<E> findActive(I id) {
-        var record = findRecord(id);
-        var result = record.filter(WithLifecycle::isActive)
-                           .map(this::toEntity);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,18 +247,12 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      * @return the entity with the specified ID
      */
     protected E findOrCreate(I id) {
-        var record = findRecord(id);
-        var result = record.map(this::toEntity)
-                           .orElseGet(() -> create(id));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     public Iterator<E> loadAll(ResponseFormat format) {
-        var records = findRecords(format);
-        Function<EntityRecord, E> toEntity = storageConverter().reverse();
-        var result = transform(records, toEntity::apply);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -340,11 +286,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      * @return all the entities in this repository with the IDs matching the given {@code Iterable}
      */
     public Iterator<E> loadAll(Iterable<I> ids, FieldMask fieldMask) {
-        var storage = recordStorage();
-        var records = storage.readAll(ids, fieldMask);
-        Function<EntityRecord, E> toEntity = storageConverter().reverse();
-        var result = transform(records, toEntity::apply);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,11 +308,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
     @Internal
     @Override
     public Iterator<EntityRecord> findRecords(ResponseFormat format) {
-        checkNotNull(format);
-        var storage = recordStorage();
-        var query = QueryConverter.newQuery(storage.recordSpec(), format);
-        var records = storage.readAll(query);
-        return records;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,14 +334,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      * @return all the entities in this repository passed through the filters
      */
     public Iterator<E> find(TargetFilters filters, ResponseFormat format) {
-        checkNotNull(filters);
-        check(filters);
-        checkNotNull(format);
-
-        var records = findRecords(filters, format);
-        Function<EntityRecord, E> toEntity = storageConverter().reverse();
-        var result = transform(records, toEntity::apply);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -416,33 +347,18 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      * @return all the entities in this repository which satisfy the query
      */
     public Iterator<E> find(EntityQuery<I, S, ?> query) {
-        checkNotNull(query);
-        var records = findRecords(query);
-        Function<EntityRecord, E> toEntity = storageConverter().reverse();
-        var result = transform(records, toEntity::apply);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<S> findStates(EntityQuery<I, S, ?> query) {
-        checkNotNull(query);
-        var records = findRecords(query);
-        var stateIterator = transform(records, this::stateFrom);
-        return stateIterator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     public Iterator<EntityRecord> findRecords(TargetFilters filters, ResponseFormat format) {
-        checkNotNull(filters);
-        check(filters);
-        checkNotNull(format);
-
-        var storage = recordStorage();
-        var query =
-                QueryConverter.convert(filters, format, storage.recordSpec());
-        var records = storage.readAll(query);
-        return records;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Iterator<EntityRecord> findRecords(EntityQuery<I, S, ?> query) {
@@ -451,10 +367,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
     }
 
     private E findOrThrow(I id) {
-        return find(id).orElseThrow(() -> newIllegalArgumentException(
-                "An entity `%s` with ID `%s` is not found in the repository.",
-                entityClass().getCanonicalName(), id
-        ));
+        return find(id).orElseThrow(() -> newIllegalArgumentException("An entity `%s` with ID `%s` is not found in the repository.", entityClass().getCanonicalName(), id));
     }
 
     /**
@@ -486,12 +399,9 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      */
     private void delete(I id, Migration<I, ?, S, ?> migration) {
         var event = migration.systemEvent();
-        boolean deleted = event.map(value -> deleteAndPostEvent(id, value))
-                               .orElseGet(() -> delete(id));
+        boolean deleted = event.map(value -> deleteAndPostEvent(id, value)).orElseGet(() -> delete(id));
         if (!deleted) {
-            logger().atWarning().log(() -> format(
-                    "Could not delete an entity record of type `%s` with ID `%s`.",
-                    entityStateType(), id));
+            logger().atWarning().log(() -> format("Could not delete an entity record of type `%s` with ID `%s`.", entityStateType(), id));
         }
     }
 
@@ -500,10 +410,7 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      */
     @VisibleForTesting
     RecordWithColumns<I, EntityRecord> toRecord(E entity) {
-        var record = storageConverter().convert(entity);
-        requireNonNull(record);
-        var result = RecordWithColumns.create(record, recordStorage().recordSpec());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -511,17 +418,11 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
      */
     @OverridingMethodsMustInvokeSuper
     protected E toEntity(EntityRecord record) {
-        var result = storageConverter().reverse().convert(record);
-        requireNonNull(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkEntityIsTransactional() {
-        checkState(TransactionalEntity.class.isAssignableFrom(entityClass()),
-                   "`%s` is not a transactional entity type. The requested operation is only " +
-                           "supported for transactional entity types.",
-                   entityClass().getCanonicalName()
-        );
+        checkState(TransactionalEntity.class.isAssignableFrom(entityClass()), "`%s` is not a transactional entity type. The requested operation is only " + "supported for transactional entity types.", entityClass().getCanonicalName());
     }
 
     /**
@@ -541,29 +442,15 @@ public abstract class RecordBasedRepository<I, E extends Entity<I, S>, S extends
         }
 
         @Override
-        public @Nullable I apply(EntityId input) {
-            checkNotNull(input);
-            var idAsAny = input.getId();
-
-            var typeUrl = TypeUrl.ofEnclosed(idAsAny);
-            var messageClass = typeUrl.toJavaClass();
-            checkIdClass(messageClass);
-
-            var idAsMessage = unpack(idAsAny);
-
-            @SuppressWarnings("unchecked")
-            // As the message class is the same as expected, the conversion is safe.
-            var id = (I) idAsMessage;
-            return id;
+        @Nullable
+        public I apply(EntityId input) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void checkIdClass(Class<?> messageClass) {
             var classIsSame = expectedIdClass.equals(messageClass);
             if (!classIsSame) {
-                throw newIllegalStateException(
-                        "Unexpected ID class encountered: `%s`. Expected: `%s`.",
-                        messageClass.getCanonicalName(), expectedIdClass.getCanonicalName()
-                );
+                throw newIllegalStateException("Unexpected ID class encountered: `%s`. Expected: `%s`.", messageClass.getCanonicalName(), expectedIdClass.getCanonicalName());
             }
         }
     }

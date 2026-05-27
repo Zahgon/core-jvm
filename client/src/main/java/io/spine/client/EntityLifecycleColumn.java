@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.annotation.Internal;
 import io.spine.query.ColumnName;
 import io.spine.query.CustomColumn;
 import io.spine.reflect.GenericTypeIndex;
-
 import java.util.function.Supplier;
-
 import static io.spine.util.Exceptions.newIllegalStateException;
 
 /**
@@ -47,8 +44,9 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  *         is disabled by explicit throwing an {@code IllegalStateException}s in respective method.
  */
 @Internal
-@SuppressWarnings("AbstractClassWithoutAbstractMethods")    /* Must not be instantiated. */
-public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>, V> {
+@SuppressWarnings("AbstractClassWithoutAbstractMethods")
+public abstract class /* Must not be instantiated. */
+EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>, V> {
 
     private final ColumnName name;
 
@@ -57,7 +55,8 @@ public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>,
     /**
      * Creates an instance of this class with the passed name of the column.
      */
-    @SuppressWarnings("unchecked")   /* Ensured by the declaration of the generic parameter. */
+    @SuppressWarnings("unchecked")
+    /* Ensured by the declaration of the generic parameter. */
     EntityLifecycleColumn(String name) {
         super();
         this.name = ColumnName.of(name);
@@ -66,12 +65,12 @@ public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>,
 
     @Override
     public Class<V> type() {
-        return valueType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ColumnName name() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,8 +85,7 @@ public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>,
      */
     @Override
     public final V valueIn(Supplier<V> source) {
-        throw newIllegalStateException("`EntityLifecycleColumn.valueIn(..)` " +
-                                               "must not be called directly.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +93,7 @@ public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>,
      */
     @Override
     public String toString() {
-        return name.value();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +102,9 @@ public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>,
     @SuppressWarnings("rawtypes")
     private enum GenericParameter implements GenericTypeIndex<EntityLifecycleColumn> {
 
-        /** The index of the generic type {@code <V>}. */
+        /**
+         * The index of the generic type {@code <V>}.
+         */
         VALUE(0);
 
         private final int index;
@@ -115,7 +115,7 @@ public abstract class EntityLifecycleColumn<V> extends CustomColumn<Supplier<V>,
 
         @Override
         public int index() {
-            return this.index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.base.EventMessage;
@@ -31,7 +30,6 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.system.server.WriteSideFunction;
 import io.spine.system.server.event.CommandDispatched;
 import io.spine.system.server.event.CommandScheduled;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -53,10 +51,7 @@ final class FlightRecorder implements CommandFlowWatcher {
      */
     @Override
     public void onDispatchCommand(CommandEnvelope command) {
-        var systemEvent = CommandDispatched.newBuilder()
-                .setId(command.id())
-                .build();
-        postSystemEvent(systemEvent, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,13 +61,7 @@ final class FlightRecorder implements CommandFlowWatcher {
      */
     @Override
     public void onScheduled(CommandEnvelope command) {
-        var context = command.context();
-        var schedule = context.getSchedule();
-        var systemEvent = CommandScheduled.newBuilder()
-                .setId(command.id())
-                .setSchedule(schedule)
-                .build();
-        postSystemEvent(systemEvent, command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void postSystemEvent(EventMessage systemEvent, CommandEnvelope cmd) {

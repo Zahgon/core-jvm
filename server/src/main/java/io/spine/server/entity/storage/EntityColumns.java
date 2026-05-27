@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.storage;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.errorprone.annotations.Immutable;
 import io.spine.query.Column;
 import io.spine.server.entity.Entity;
-
 import java.util.Iterator;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -42,8 +40,9 @@ import java.util.stream.Stream;
  *         the type of {@code Entity} serving as a source for the column values
  */
 @Immutable
-@SuppressWarnings("Immutable")  /* Effectively immutable. */
-final class EntityColumns<E extends Entity<?, ?>> implements Iterable<Column<E, ?>> {
+@SuppressWarnings("Immutable")
+final class /* Effectively immutable. */
+EntityColumns<E extends Entity<?, ?>> implements Iterable<Column<E, ?>> {
 
     private final ImmutableSet<Column<E, ?>> columns;
 
@@ -56,27 +55,27 @@ final class EntityColumns<E extends Entity<?, ?>> implements Iterable<Column<E, 
 
     @Override
     public Iterator<Column<E, ?>> iterator() {
-        return columns.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the number of columns.
      */
     int size() {
-        return columns.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a new stream on top of the stored columns.
      */
     Stream<Column<E, ?>> stream() {
-        return columns.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the stored columns.
      */
     ImmutableSet<Column<E, ?>> values() {
-        return columns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

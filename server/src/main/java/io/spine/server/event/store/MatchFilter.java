@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.store;
 
 import com.google.protobuf.Any;
@@ -37,11 +36,9 @@ import io.spine.server.event.EventFilter;
 import io.spine.type.TypeName;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
-
 import static io.spine.protobuf.AnyPacker.unpackFunc;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 import static java.util.stream.Collectors.toList;
@@ -56,16 +53,19 @@ final class MatchFilter implements Predicate<Event> {
      *
      * <p>If null, all events are accepted.
      */
-    private final @Nullable TypeUrl eventTypeUrl;
+    @Nullable
+    private final TypeUrl eventTypeUrl;
 
     /**
      * The list of aggregate IDs of which events to accept.
      *
      * <p>If null, all IDs are accepted.
      */
-    private final @Nullable List<Any> aggregateIds;
+    @Nullable
+    private final List<Any> aggregateIds;
 
     private final Collection<FieldFilter> eventFieldFilters;
+
     private final Collection<FieldFilter> contextFieldFilters;
 
     MatchFilter(EventFilter filter) {
@@ -75,46 +75,23 @@ final class MatchFilter implements Predicate<Event> {
         this.contextFieldFilters = filter.getContextFieldFilterList();
     }
 
-    private static @Nullable TypeUrl getEventTypeUrl(EventFilter filter) {
+    @Nullable
+    private static TypeUrl getEventTypeUrl(EventFilter filter) {
         var eventType = filter.getEventType();
-        var result = eventType.isEmpty()
-                     ? null
-                     : TypeName.of(eventType)
-                               .toUrl();
+        var result = eventType.isEmpty() ? null : TypeName.of(eventType).toUrl();
         return result;
     }
 
-    private static @Nullable List<Any> getAggregateIdentifiers(EventFilter filter) {
+    @Nullable
+    private static List<Any> getAggregateIdentifiers(EventFilter filter) {
         var aggregateIdList = filter.getAggregateIdList();
-        var result = aggregateIdList.isEmpty()
-                     ? null
-                     : aggregateIdList;
+        var result = aggregateIdList.isEmpty() ? null : aggregateIdList;
         return result;
     }
 
     @Override
     public boolean test(@Nullable Event event) {
-        if (event == null) {
-            return false;
-        }
-
-        var eventMessage = event.enclosedMessage();
-        var context = event.context();
-
-        if (!checkEventType(eventMessage)) {
-            return false;
-        }
-
-        if (!checkAggregateIds(context)) {
-            return false;
-        }
-
-        if (!check(eventMessage, eventFieldFilters)) {
-            return false;
-        }
-
-        var result = check(context, contextFieldFilters);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean checkAggregateIds(EventContext context) {
@@ -153,10 +130,7 @@ final class MatchFilter implements Predicate<Event> {
             var nothingIsExpected = filter.getValueList().isEmpty();
             return nothingIsExpected;
         }
-        var expectedValues = filter.getValueList()
-                .stream()
-                .map(unpackFunc())
-                .collect(toList());
+        var expectedValues = filter.getValueList().stream().map(unpackFunc()).collect(toList());
         var msg = (Message) value.get();
         var result = expectedValues.contains(msg);
         return result;
@@ -170,8 +144,7 @@ final class MatchFilter implements Predicate<Event> {
         var path = filter.getFieldPath();
         var fieldName = path.substring(path.lastIndexOf('.') + 1);
         if (fieldName.isEmpty()) {
-            throw newIllegalArgumentException(
-                    "Unable to get a field name from the field filter: `%s`.", filter);
+            throw newIllegalArgumentException("Unable to get a field name from the field filter: `%s`.", filter);
         }
         return Field.named(fieldName);
     }

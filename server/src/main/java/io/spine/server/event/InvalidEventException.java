@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.protobuf.Message;
@@ -35,7 +34,6 @@ import io.spine.server.MessageInvalid;
 import io.spine.server.type.EventClass;
 import io.spine.validation.ConstraintViolation;
 import io.spine.validation.ExceptionFactory;
-
 import java.io.Serial;
 import java.util.Map;
 
@@ -50,8 +48,7 @@ public class InvalidEventException extends EventException implements MessageInva
     @Serial
     private static final long serialVersionUID = 0L;
 
-    private static final String MSG_VALIDATION_ERROR = "Event message does not match " +
-                                                       "the validation constraints.";
+    private static final String MSG_VALIDATION_ERROR = "Event message does not match " + "the validation constraints.";
 
     private InvalidEventException(String messageText, EventMessage eventMsg, Error error) {
         super(messageText, eventMsg, error);
@@ -64,22 +61,15 @@ public class InvalidEventException extends EventException implements MessageInva
      * @param eventMsg   the invalid event message
      * @param violations the constraint violations for the event message
      */
-    public static
-    InvalidEventException onConstraintViolations(EventMessage eventMsg,
-                                                 Iterable<ConstraintViolation> violations) {
-        var factory = new Factory(eventMsg, violations);
-        return factory.newException();
+    public static InvalidEventException onConstraintViolations(EventMessage eventMsg, Iterable<ConstraintViolation> violations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A helper utility aimed to create an {@code InvalidEventException} to report the
      * event which field values violate validation constraint(s).
      */
-    private static final class Factory
-            extends ExceptionFactory<InvalidEventException,
-                                     EventMessage,
-                                     EventClass,
-                                     EventValidationError> {
+    private static final class Factory extends ExceptionFactory<InvalidEventException, EventMessage, EventClass, EventValidationError> {
 
         private final EventClass eventClass;
 
@@ -90,29 +80,27 @@ public class InvalidEventException extends EventException implements MessageInva
 
         @Override
         protected EventClass getMessageClass() {
-            return eventClass;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected EventValidationError getErrorCode() {
-            return EventValidationError.INVALID_EVENT;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getErrorText() {
-            return MSG_VALIDATION_ERROR;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Map<String, Value> getMessageTypeAttribute(EventMessage message) {
-            return eventTypeAttribute(message);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected InvalidEventException createException(String exceptionMsg,
-                                                        EventMessage event,
-                                                        Error error) {
-            return new InvalidEventException(exceptionMsg, event, error);
+        protected InvalidEventException createException(String exceptionMsg, EventMessage event, Error error) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

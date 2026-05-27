@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.dispatch;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.base.Error;
 import io.spine.core.Command;
 import io.spine.core.Event;
-
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -40,19 +37,26 @@ import static com.google.common.base.Preconditions.checkNotNull;
  */
 public final class DispatchOutcomeHandler {
 
-    @SuppressWarnings({"rawtypes", "UnnecessaryLambda"})
+    @SuppressWarnings({ "rawtypes", "UnnecessaryLambda" })
     private static final OutcomeHandler DO_NOTHING = o -> {
     };
 
     private final DispatchOutcome outcome;
 
     private OutcomeHandler<Error> errorHandler = doNothing();
+
     private OutcomeHandler<Success> successHandler = doNothing();
+
     private OutcomeHandler<Success> afterSuccessHandler = doNothing();
+
     private OutcomeHandler<List<Command>> producedCommandsHandler = doNothing();
+
     private OutcomeHandler<List<Event>> producedEventsHandler = doNothing();
+
     private OutcomeHandler<Event> rejectionHandler = doNothing();
+
     private OutcomeHandler<Interruption> interruptionHandler = doNothing();
+
     private OutcomeHandler<Ignore> ignoreHandler = doNothing();
 
     private DispatchOutcomeHandler(DispatchOutcome outcome) {
@@ -63,8 +67,7 @@ public final class DispatchOutcomeHandler {
      * Creates instance for the passed outcome.
      */
     public static DispatchOutcomeHandler from(DispatchOutcome outcome) {
-        checkNotNull(outcome);
-        return new DispatchOutcomeHandler(outcome);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,8 +75,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onError(OutcomeHandler<Error> handler) {
-        this.errorHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,8 +83,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onInterruption(OutcomeHandler<Interruption> handler) {
-        this.interruptionHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,8 +91,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onIgnored(OutcomeHandler<Ignore> handler) {
-        this.ignoreHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,8 +104,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onSuccess(OutcomeHandler<Success> handler) {
-        this.successHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,8 +117,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler afterSuccess(OutcomeHandler<Success> handler) {
-        this.afterSuccessHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,8 +125,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onRejection(OutcomeHandler<Event> handler) {
-        this.rejectionHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,8 +133,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onCommands(OutcomeHandler<List<Command>> handler) {
-        this.producedCommandsHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,8 +141,7 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcomeHandler onEvents(OutcomeHandler<List<Event>> handler) {
-        this.producedEventsHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,36 +153,17 @@ public final class DispatchOutcomeHandler {
      */
     @CanIgnoreReturnValue
     public DispatchOutcome handle() {
-        switch (outcome.getResultCase()) {
-            case SUCCESS:
-                handleSuccess(outcome.getSuccess());
-                break;
-            case ERROR:
-                errorHandler.handle(outcome.getError());
-                break;
-            case INTERRUPTED:
-                interruptionHandler.handle(outcome.getInterrupted());
-                break;
-            case IGNORED:
-                ignoreHandler.handle(outcome.getIgnored());
-                break;
-            case RESULT_NOT_SET:
-            default:
-                break;
-        }
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void handleSuccess(Success success) {
         successHandler.handle(success);
-        switch (success.getExhaustCase()) {
+        switch(success.getExhaustCase()) {
             case PRODUCED_EVENTS:
-                producedEventsHandler.handle(success.getProducedEvents()
-                                                    .getEventList());
+                producedEventsHandler.handle(success.getProducedEvents().getEventList());
                 break;
             case PRODUCED_COMMANDS:
-                producedCommandsHandler.handle(success.getProducedCommands()
-                                                      .getCommandList());
+                producedCommandsHandler.handle(success.getProducedCommands().getCommandList());
                 break;
             case REJECTION:
                 rejectionHandler.handle(success.getRejection());

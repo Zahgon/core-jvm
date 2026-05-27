@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.enrich;
 
 import com.google.protobuf.Message;
@@ -31,7 +30,6 @@ import io.spine.core.EnrichableMessageContext;
 import io.spine.core.Enrichment;
 import io.spine.server.type.EnrichableMessageEnvelope;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 
 /**
@@ -42,8 +40,7 @@ import java.util.Optional;
  * @param <C>
  *         the type of the message context
  */
-public abstract class Enricher<M extends Message, C extends EnrichableMessageContext>
-        implements EnrichmentService<M, C> {
+public abstract class Enricher<M extends Message, C extends EnrichableMessageContext> implements EnrichmentService<M, C> {
 
     private final Schema<M, C> schema;
 
@@ -67,24 +64,11 @@ public abstract class Enricher<M extends Message, C extends EnrichableMessageCon
      *         if the passed message cannot be enriched
      */
     public <E extends EnrichableMessageEnvelope<?, ?, M, C, E>> E enrich(E source) {
-        if (schema.isEmpty()) {
-            return source;
-        }
-        var result = source.toEnriched(this);
-        return  result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Enrichment> createEnrichment(M message, C context) {
-        @SuppressWarnings("unchecked") // correct type is ensured by a Bus which uses the Enricher.
-        var cls = (Class<? extends M>) message.getClass();
-        @SuppressWarnings("unchecked")  /* Expected according to the `fn` setup. */
-        @Nullable SchemaFn<M, C> fn = (SchemaFn<M, C>) schema.enrichmentOf(cls);
-        if (fn == null) {
-            return Optional.empty();
-        }
-
-        var enrichment = fn.apply(message, context);
-        return Optional.of(enrichment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

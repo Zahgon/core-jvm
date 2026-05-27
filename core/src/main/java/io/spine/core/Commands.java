@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Message;
@@ -32,9 +31,7 @@ import io.spine.annotation.SPI;
 import io.spine.base.CommandMessage;
 import io.spine.string.Stringifier;
 import io.spine.string.StringifierRegistry;
-
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.protobuf.Messages.ensureUnpacked;
 
@@ -47,11 +44,12 @@ public final class Commands {
     private static final Stringifier<CommandId> idStringifier = new CommandIdStringifier();
 
     static {
-        StringifierRegistry.instance()
-                           .register(idStringifier(), CommandId.class);
+        StringifierRegistry.instance().register(idStringifier(), CommandId.class);
     }
 
-    /** Prevent instantiation of this utility class. */
+    /**
+     * Prevent instantiation of this utility class.
+     */
     private Commands() {
     }
 
@@ -60,12 +58,7 @@ public final class Commands {
      * {@link com.google.protobuf.Any Any}, otherwise returns the passed message.
      */
     public static CommandMessage ensureMessage(Message commandOrMessage) {
-        checkNotNull(commandOrMessage);
-        if (commandOrMessage instanceof Command) {
-            return ((Command) commandOrMessage).enclosedMessage();
-        }
-        var unpacked = (CommandMessage) ensureUnpacked(commandOrMessage);
-        return unpacked;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,31 +67,29 @@ public final class Commands {
      * @param commands the command list to sort
      */
     public static void sort(List<Command> commands) {
-        checkNotNull(commands);
-        commands.sort((c1, c2) -> Timestamps.compare(c1.timestamp(), c2.timestamp()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains stringifier for command IDs.
      */
     public static Stringifier<CommandId> idStringifier() {
-        return idStringifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The stringifier for command IDs.
      */
     static class CommandIdStringifier extends Stringifier<CommandId> {
+
         @Override
         protected String toString(CommandId commandId) {
-            var result = commandId.getUuid();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected CommandId fromString(String str) {
-            var result = CommandId.of(str);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

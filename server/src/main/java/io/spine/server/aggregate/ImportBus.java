@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.Streams;
@@ -39,7 +38,6 @@ import io.spine.server.event.EventDispatcher;
 import io.spine.server.tenant.TenantIndex;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
 
 /**
@@ -77,11 +75,12 @@ import java.util.Optional;
  * <p>Importing events which occurred before the events already stored in the aggregate
  * history may result in hard to track bugs, and is not recommended.
  */
-public final class ImportBus
-        extends UnicastBus<Event, EventEnvelope, EventClass, EventImportDispatcher<?>> {
+public final class ImportBus extends UnicastBus<Event, EventEnvelope, EventClass, EventImportDispatcher<?>> {
 
     private static final ImportValidator validator = new ImportValidator();
+
     private final DeadImportEventHandler deadImportEventHandler = new DeadImportEventHandler();
+
     private final TenantIndex tenantIndex;
 
     private ImportBus(Builder builder) {
@@ -93,35 +92,33 @@ public final class ImportBus
      * Creates a builder for creating a new {@code ImportBus}.
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DeadMessageHandler<EventEnvelope> deadMessageHandler() {
-        return deadImportEventHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EnvelopeValidator<EventEnvelope> validator() {
-        return validator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EventEnvelope toEnvelope(Event wrapper) {
-        return EventEnvelope.of(wrapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings("ResultOfMethodCallIgnored"
-            /* Dispatching outcome is reported via system events, if needed. */)
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     protected void dispatch(EventEnvelope event) {
-        EventDispatcher dispatcher = dispatcherOf(event);
-        dispatcher.dispatch(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Registry registry() {
-        return (Registry) super.registry();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,17 +127,11 @@ public final class ImportBus
      */
     @Override
     protected void store(Iterable<Event> events) {
-        var tenantId = tenantOf(events);
-        tenantIndex.keep(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static TenantId tenantOf(Iterable<Event> events) {
-        return Streams.stream(events)
-                      .map((e) -> e.getContext()
-                                   .getImportContext()
-                                   .getTenantId())
-                      .findAny()
-                      .orElse(TenantId.getDefaultInstance());
+        return Streams.stream(events).map((e) -> e.getContext().getImportContext().getTenantId()).findAny().orElse(TenantId.getDefaultInstance());
     }
 
     /**
@@ -151,49 +142,46 @@ public final class ImportBus
 
         @Override
         public MessageUnhandled handle(EventEnvelope event) {
-            return new UnsupportedImportEventException(event);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * The registry of import dispatchers.
      */
-    protected static final class Registry
-            extends DispatcherRegistry<EventClass, EventEnvelope, EventImportDispatcher<?>> {
+    protected static final class Registry extends DispatcherRegistry<EventClass, EventEnvelope, EventImportDispatcher<?>> {
 
         @Override
         protected Optional<EventImportDispatcher<?>> dispatcherOf(EventEnvelope event) {
-            return super.dispatcherOf(event);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * The builder for {@link ImportBus}.
      */
-    public static class Builder extends BusBuilder<Builder,
-                                                   Event,
-                                                   EventEnvelope,
-                                                   EventClass,
-                                                   EventImportDispatcher<?>> {
+    public static class Builder extends BusBuilder<Builder, Event, EventEnvelope, EventClass, EventImportDispatcher<?>> {
 
-        /** Prevents direct instantiation. */
+        /**
+         * Prevents direct instantiation.
+         */
         private Builder() {
             super();
         }
 
         @Override
         protected Registry newRegistry() {
-            return new Registry();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ImportBus build() {
-            return new ImportBus(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

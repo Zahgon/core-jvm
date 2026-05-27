@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.protobuf.Message;
@@ -33,7 +32,6 @@ import io.spine.core.Signal;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.server.type.SignalEnvelope;
 import io.spine.type.MessageClass;
-
 import static io.spine.util.Exceptions.newIllegalStateException;
 
 /**
@@ -50,26 +48,18 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  * @see MulticastBus
  */
 @Internal
-public abstract class UnicastBus<T extends Signal<?, ?, ?>,
-                                 E extends SignalEnvelope<?, T, ?>,
-                                 C extends MessageClass<? extends Message>,
-                                 D extends MessageDispatcher<C, E>>
-        extends Bus<T, E, C, D> {
+public abstract class UnicastBus<T extends Signal<?, ?, ?>, E extends SignalEnvelope<?, T, ?>, C extends MessageClass<? extends Message>, D extends MessageDispatcher<C, E>> extends Bus<T, E, C, D> {
 
     protected UnicastBus(BusBuilder<?, T, E, C, D> builder) {
         super(builder);
     }
 
     protected D dispatcherOf(E envelope) {
-        return registry().dispatcherOf(envelope)
-                         .orElseThrow(() -> noDispatcherFound(envelope));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static IllegalStateException noDispatcherFound(MessageEnvelope<?, ?, ?> envelope) {
         var id = Identifier.toString(envelope.id());
-        throw newIllegalStateException(
-                "No dispatcher found for the command (class: `%s` id: `%s`).",
-                envelope.messageClass(), id
-        );
+        throw newIllegalStateException("No dispatcher found for the command (class: `%s` id: `%s`).", envelope.messageClass(), id);
     }
 }

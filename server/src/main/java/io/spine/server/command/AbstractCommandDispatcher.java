@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
@@ -42,9 +41,7 @@ import io.spine.system.server.HandlerFailedUnexpectedly;
 import io.spine.system.server.SystemWriteSide;
 import io.spine.system.server.event.CommandRejected;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.function.Supplier;
-
 import static com.google.common.base.Suppliers.memoize;
 import static io.spine.protobuf.AnyPacker.pack;
 
@@ -54,28 +51,32 @@ import static io.spine.protobuf.AnyPacker.pack;
  */
 public abstract class AbstractCommandDispatcher implements CommandDispatcher, ContextAware {
 
-    /** The {@code EventBus} to which the dispatcher posts events it produces. */
+    /**
+     * The {@code EventBus} to which the dispatcher posts events it produces.
+     */
     @LazyInit
-    private @MonotonicNonNull EventBus eventBus;
-    @LazyInit
-    private @MonotonicNonNull SystemWriteSide system;
+    @MonotonicNonNull
+    private EventBus eventBus;
 
-    /** Supplier for a packed version of the dispatcher ID. */
-    private final Supplier<Any> producerId =
-            memoize(() -> pack(TypeConverter.toMessage(id())));
-    private final Supplier<MessageId> eventAnchor =
-            memoize(() -> Identity.ofProducer(producerId()));
+    @LazyInit
+    @MonotonicNonNull
+    private SystemWriteSide system;
+
+    /**
+     * Supplier for a packed version of the dispatcher ID.
+     */
+    private final Supplier<Any> producerId = memoize(() -> pack(TypeConverter.toMessage(id())));
+
+    private final Supplier<MessageId> eventAnchor = memoize(() -> Identity.ofProducer(producerId()));
 
     @Override
     public void registerWith(BoundedContext context) {
-        checkNotRegistered();
-        eventBus = context.eventBus();
-        system = context.systemClient().writeSide();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRegistered() {
-        return eventBus != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,51 +87,39 @@ public abstract class AbstractCommandDispatcher implements CommandDispatcher, Co
      * @return the string with the handler identity
      */
     public String id() {
-        return getClass().getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains {@linkplain #id() ID} packed into {@code Any} for being used in generated events.
      */
     public Any producerId() {
-        return producerId.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Posts passed events to {@link EventBus}.
      */
     protected void postEvents(Iterable<Event> events) {
-        checkRegistered();
-        eventBus.post(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onError(SignalEnvelope<?, ?, ?> signal, Error error) {
-        checkRegistered();
-        postHandlerFailedUnexpectedly(signal, error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void onRejection(SignalEnvelope<?, ?, ?> signal, Event rejection) {
-        checkRegistered();
-        eventBus.post(rejection);
-        postSignalRejected(signal, rejection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void postHandlerFailedUnexpectedly(SignalEnvelope<?, ?, ?> signal, Error error) {
-        var systemEvent = HandlerFailedUnexpectedly.newBuilder()
-                .setEntity(eventAnchor.get())
-                .setHandledSignal(signal.messageId())
-                .setError(error)
-                .build();
+        var systemEvent = HandlerFailedUnexpectedly.newBuilder().setEntity(eventAnchor.get()).setHandledSignal(signal.messageId()).setError(error).build();
         var origin = signal.asMessageOrigin();
         system.postEvent(systemEvent, origin);
     }
 
     private void postSignalRejected(SignalEnvelope<?, ?, ?> signal, Event rejection) {
-        var commandRejected = CommandRejected.newBuilder()
-                .setId(signal.messageId()
-                             .asCommandId())
-                .setRejectionEvent(rejection)
-                .build();
+        var commandRejected = CommandRejected.newBuilder().setId(signal.messageId().asCommandId()).setRejectionEvent(rejection).build();
         var origin = rejection.asMessageOrigin();
         system.postEvent(commandRejected, origin);
     }
@@ -145,19 +134,11 @@ public abstract class AbstractCommandDispatcher implements CommandDispatcher, Co
      */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof AbstractCommandDispatcher)) {
-            return false;
-        }
-        var otherHandler = (AbstractCommandDispatcher) o;
-        var equals = id().equals(otherHandler.id());
-        return equals;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return id().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

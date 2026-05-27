@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,11 +32,9 @@ import io.spine.annotation.VisibleForTesting;
 import io.spine.logging.WithLogging;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -56,20 +53,27 @@ import static java.lang.String.format;
  */
 public final class Server implements WithLogging {
 
-    /** Bounded Contexts exposed by the server. */
+    /**
+     * Bounded Contexts exposed by the server.
+     */
     private final ImmutableSet<BoundedContext> contexts;
 
-    /** The container for Command- and Query- services. */
+    /**
+     * The container for Command- and Query- services.
+     */
     private final GrpcContainer grpcContainer;
+
     private final QueryService queryService;
+
     private final SubscriptionService subscriptionService;
+
     private final CommandService commandService;
 
     /**
      * Initiates creating a server exposed at the passed port.
      */
     public static Builder atPort(int port) {
-        return new Builder(port, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,8 +82,7 @@ public final class Server implements WithLogging {
      * <p>The server is full-featured, high performance, and is useful in testing.
      */
     public static Builder inProcess(String serverName) {
-        checkNotEmptyOrBlank(serverName);
-        return new Builder(null, serverName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Server(Builder builder) {
@@ -96,17 +99,7 @@ public final class Server implements WithLogging {
      * @throws IOException if the service could not be started
      */
     public void start() throws IOException {
-        grpcContainer.start();
-        grpcContainer.addShutdownHook();
-        var info = logger().atInfo();
-        if (grpcContainer.hasPort()) {
-            var p = grpcContainer.getPort();
-            info.log(() -> format("Server started, listening to the port %d.", p));
-        }
-        if (grpcContainer.hasServerName()) {
-            var n = grpcContainer.getServerName();
-            info.log(() -> format("In-process server started with the name `%s`.", n));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,26 +107,14 @@ public final class Server implements WithLogging {
      */
     @SuppressWarnings("unused")
     public void awaitTermination() {
-        grpcContainer.awaitTermination();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Initiates an orderly shutdown in which existing calls continue but new calls are rejected.
      */
     public void shutdown() {
-        logger().atInfo().log(() -> "Shutting down the server...");
-        grpcContainer.shutdown();
-        contexts.forEach(context -> {
-            try {
-                context.close();
-            } catch (Exception e) {
-                var contextName = context.name()
-                                         .getValue();
-                logger().atError().withCause(e).log(() -> format(
-                        "Unable to close the `%s` Context.", contextName));
-            }
-        });
-        logger().atInfo().log(() -> "Server shut down.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,31 +126,29 @@ public final class Server implements WithLogging {
      */
     @VisibleForTesting
     public void shutdownAndWait() {
-        grpcContainer.shutdownNowAndWait();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the {@link QueryService} exposed by this server.
      */
     public QueryService queryService() {
-        return queryService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the {@link SubscriptionService} exposed by this server.
      */
     public SubscriptionService subscriptionService() {
-        return subscriptionService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the {@link CommandService} exposed by this server.
      */
     public CommandService commandService() {
-        return commandService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 
     /**
      * The builder for the server.
@@ -177,11 +156,20 @@ public final class Server implements WithLogging {
     public static final class Builder extends ConnectionBuilder {
 
         private final Set<BindableService> extraServices = new HashSet<>();
+
         private final Set<BoundedContextBuilder> contextBuilders = new HashSet<>();
-        private @MonotonicNonNull ImmutableSet<BoundedContext> contexts;
-        private @MonotonicNonNull QueryService queryService;
-        private @MonotonicNonNull SubscriptionService subscriptionService;
-        private @MonotonicNonNull CommandService commandService;
+
+        @MonotonicNonNull
+        private ImmutableSet<BoundedContext> contexts;
+
+        @MonotonicNonNull
+        private QueryService queryService;
+
+        @MonotonicNonNull
+        private SubscriptionService subscriptionService;
+
+        @MonotonicNonNull
+        private CommandService commandService;
 
         private Builder(@Nullable Integer port, @Nullable String serverName) {
             super(port, serverName);
@@ -192,9 +180,7 @@ public final class Server implements WithLogging {
          */
         @CanIgnoreReturnValue
         public Builder add(BoundedContextBuilder context) {
-            checkNotNull(context);
-            contextBuilders.add(context);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -207,17 +193,14 @@ public final class Server implements WithLogging {
          */
         @CanIgnoreReturnValue
         public Builder include(BindableService service) {
-            checkNotNull(service);
-            extraServices.add(service);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Creates a new instance of the server.
          */
         public Server build() {
-            var result = new Server(this);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ImmutableSet<BoundedContext> contexts() {
@@ -245,9 +228,7 @@ public final class Server implements WithLogging {
             this.subscriptionService = subscriptionService.build();
             this.commandService = commandService.build();
             var builder = createContainerBuilder();
-            builder.addService(this.commandService)
-                   .addService(this.queryService)
-                   .addService(this.subscriptionService);
+            builder.addService(this.commandService).addService(this.queryService).addService(this.subscriptionService);
             extraServices.forEach(builder::addService);
             return builder.build();
         }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -36,7 +35,6 @@ import io.spine.server.model.VoidMethod;
 import io.spine.server.type.EmptyClass;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 
 /**
@@ -47,15 +45,7 @@ import java.lang.reflect.Method;
  * @see io.spine.core.Subscribe
  */
 @Immutable
-public abstract class SubscriberMethod
-        extends AbstractReceptor<EventSubscriber,
-                                 EventMessage,
-                                 EventClass,
-                                 EventEnvelope,
-                                 EmptyClass>
-        implements VoidMethod<EventSubscriber, EventClass, EventEnvelope> {
-
-
+public abstract class SubscriberMethod extends AbstractReceptor<EventSubscriber, EventMessage, EventClass, EventEnvelope, EmptyClass> implements VoidMethod<EventSubscriber, EventClass, EventEnvelope> {
 
     protected SubscriberMethod(Method method, ParameterSpec<EventEnvelope> parameterSpec) {
         super(method, parameterSpec);
@@ -63,11 +53,11 @@ public abstract class SubscriberMethod
 
     @Override
     public MethodParams params() {
-        return MethodParams.of(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventClass messageClass() {
-        return EventClass.from(rawMessageClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

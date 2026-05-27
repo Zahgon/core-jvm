@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableSet;
 import io.spine.base.EventMessage;
 import io.spine.server.type.EventClass;
-
 import java.util.Optional;
 
 /**
@@ -38,7 +36,7 @@ import java.util.Optional;
  * @see EventWhiteList
  */
 public final class EventBlackList implements EventFilter {
-    
+
     private final ImmutableSet<EventClass> forbiddenEvents;
 
     private EventBlackList(ImmutableSet<EventClass> forbiddenEvents) {
@@ -54,15 +52,11 @@ public final class EventBlackList implements EventFilter {
      */
     @SafeVarargs
     public static EventBlackList discardEvents(Class<? extends EventMessage>... eventClasses) {
-        var classes = EventClass.setOf(eventClasses);
-        return new EventBlackList(classes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<? extends EventMessage> filter(EventMessage event) {
-        var type = EventClass.of(event);
-        return forbiddenEvents.contains(type)
-               ? Optional.empty()
-               : Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
 import io.spine.core.Version;
 import io.spine.core.Versions;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -59,7 +57,7 @@ public abstract class VersionIncrement {
      * applied event.
      */
     public static VersionIncrement fromEvent(EventEnvelope e) {
-        return new IncrementFromEvent(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +72,7 @@ public abstract class VersionIncrement {
      * Each event <i>increments</i> the {@code Projection} version by one.
      */
     public static VersionIncrement sequentially(Transaction<?, ?, ?, ?> tx) {
-        return new AutoIncrement(tx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,8 +89,7 @@ public abstract class VersionIncrement {
 
         @Override
         protected Version nextVersion() {
-            var result = event.context().getVersion();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -110,9 +107,7 @@ public abstract class VersionIncrement {
 
         @Override
         protected Version nextVersion() {
-            var current = transaction.version();
-            var result = Versions.increment(current);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

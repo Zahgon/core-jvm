@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command;
 
 import com.google.common.collect.ImmutableList;
@@ -45,9 +44,7 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.grpc.StreamObservers.noOpObserver;
 import static io.spine.server.command.model.CommanderClass.asCommanderClass;
@@ -57,18 +54,17 @@ import static java.lang.String.format;
 /**
  * The abstract base for classes that generate commands in response to incoming messages.
  */
-public abstract class AbstractCommander
-        extends AbstractCommandDispatcher
-        implements Commander, EventDispatcherDelegate, WithLogging {
+public abstract class AbstractCommander extends AbstractCommandDispatcher implements Commander, EventDispatcherDelegate, WithLogging {
 
     private final CommanderClass<?> thisClass = asCommanderClass(getClass());
+
     @LazyInit
-    private @MonotonicNonNull CommandBus commandBus;
+    @MonotonicNonNull
+    private CommandBus commandBus;
 
     @Override
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-        commandBus = context.commandBus();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommandBus commandBus() {
@@ -77,55 +73,33 @@ public abstract class AbstractCommander
 
     @Override
     public final ImmutableSet<CommandClass> messageClasses() {
-        return thisClass.commands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final DispatchOutcome dispatch(CommandEnvelope command) {
-        var method = thisClass.receptorOf(command);
-        var outcome = method.invoke(this, command);
-        DispatchOutcomeHandler
-                .from(outcome)
-                .onCommands(this::postCommands)
-                .onRejection(this::postRejection)
-                .handle();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> events() {
-        return thisClass.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> externalEvents() {
-        return thisClass.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> domesticEvents() {
-        return thisClass.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings("FloggerLogString" /* Using the same message for log and the outcome. */)
+    @SuppressWarnings("FloggerLogString")
     public final DispatchOutcome dispatchEvent(EventEnvelope event) {
-        var method = thisClass.commanderOn(event);
-        if (method.isPresent()) {
-            var outcome = method.get().invoke(this, event);
-            DispatchOutcomeHandler
-                    .from(outcome)
-                    .onCommands(this::postCommands)
-                    .handle();
-            return outcome;
-        } else {
-            var eventId = event.id();
-            var msg = format("Commander `%s` filtered out and ignored event %s[ID: %s].",
-                             this, event.messageClass(), eventId.value());
-            logger().atDebug().log(() -> msg);
-            var result = ignored(event, msg);
-            return result;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +109,7 @@ public abstract class AbstractCommander
      */
     @Override
     public final Version version() {
-        return Versions.zero();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,7 +119,7 @@ public abstract class AbstractCommander
      */
     @Override
     public final ImmutableSet<EventClass> producedEvents() {
-        return ImmutableSet.of();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void postCommands(List<Command> commands) {

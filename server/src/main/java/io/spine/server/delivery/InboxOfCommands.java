@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.server.type.CommandEnvelope;
@@ -43,27 +42,21 @@ final class InboxOfCommands<I> extends InboxPart<I, CommandEnvelope> {
 
     @Override
     protected void setRecordPayload(CommandEnvelope envelope, InboxMessage.Builder builder) {
-        var command = envelope.outerObject();
-        builder.setCommand(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String extractUuidFrom(CommandEnvelope envelope) {
-        return envelope.id()
-                       .getUuid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected CommandEnvelope asEnvelope(InboxMessage message) {
-        return CommandEnvelope.of(message.getCommand());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected InboxMessageStatus determineStatus(CommandEnvelope message,
-                                                 InboxLabel label) {
-        if(message.context().hasSchedule()) {
-            return InboxMessageStatus.SCHEDULED;
-        }
-        return super.determineStatus(message, label);
+    protected InboxMessageStatus determineStatus(CommandEnvelope message, InboxLabel label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

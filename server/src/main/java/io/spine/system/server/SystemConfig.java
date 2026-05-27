@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import org.jspecify.annotations.Nullable;
 import javax.annotation.concurrent.Immutable;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Objects.hash;
 import static java.util.Objects.nonNull;
@@ -42,12 +40,13 @@ import static java.util.Objects.nonNull;
 final class SystemConfig implements SystemFeatures {
 
     private final boolean commandLog;
-    private final boolean storeEvents;
-    private final @Nullable Executor postingExecutor;
 
-    SystemConfig(boolean commandLog,
-                 boolean storeEvents,
-                 @Nullable Executor postingExecutor) {
+    private final boolean storeEvents;
+
+    @Nullable
+    private final Executor postingExecutor;
+
+    SystemConfig(boolean commandLog, boolean storeEvents, @Nullable Executor postingExecutor) {
         this.commandLog = commandLog;
         this.storeEvents = storeEvents;
         this.postingExecutor = postingExecutor;
@@ -55,17 +54,17 @@ final class SystemConfig implements SystemFeatures {
 
     @Override
     public boolean includeCommandLog() {
-        return commandLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean includePersistentEvents() {
-        return storeEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean postEventsInParallel() {
-        return nonNull(postingExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,26 +73,16 @@ final class SystemConfig implements SystemFeatures {
      * <p>Before call the method, make sure {@link #postEventsInParallel()} is enabled.
      */
     Executor postingExecutor() {
-        checkNotNull(postingExecutor);
-        return postingExecutor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof SystemConfig)) {
-            return false;
-        }
-        var config = (SystemConfig) o;
-        return commandLog == config.commandLog &&
-                storeEvents == config.storeEvents &&
-                Objects.equals(postingExecutor, config.postingExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return hash(commandLog, storeEvents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Timestamp;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.base.Time.currentTime;
 import static java.lang.String.format;
@@ -37,30 +35,28 @@ import static java.lang.String.format;
  */
 public final class Versions {
 
-    /** Prevent instantiation of this utility class. */
+    /**
+     * Prevent instantiation of this utility class.
+     */
     private Versions() {
     }
 
     private static Version create(int number, Timestamp timestamp) {
-        return Version.newBuilder()
-                      .setNumber(number)
-                      .setTimestamp(timestamp)
-                      .build();
+        return Version.newBuilder().setNumber(number).setTimestamp(timestamp).build();
     }
 
     /**
      * Creates a new instance with the zero number and current system time.
      */
     public static Version zero() {
-        return create(0, currentTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance with the passed number and the timestamp.
      */
     public static Version newVersion(int number, Timestamp timestamp) {
-        checkNotNull(timestamp);
-        return create(number, timestamp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,9 +64,7 @@ public final class Versions {
      * and the timestamp of the current system time.
      */
     public static Version increment(Version version) {
-        checkNotNull(version);
-        var result = create(version.getNumber() + 1, currentTime());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,13 +76,6 @@ public final class Versions {
      *                                  number with the {@code currentVersion}
      */
     public static void checkIsIncrement(Version currentVersion, Version newVersion) {
-        checkNotNull(currentVersion);
-        checkNotNull(newVersion);
-        if (!newVersion.isIncrement(currentVersion)) {
-            var errMsg = format(
-                    "New version number (%d) cannot be less or equal to the current (%d).",
-                    newVersion.getNumber(), currentVersion.getNumber());
-            throw new IllegalArgumentException(errMsg);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -41,38 +40,32 @@ import io.spine.server.event.EventDispatch;
  *         the type of the entity
  */
 @Internal
-public final class EventDispatchingPhase<I, E extends TransactionalEntity<I, ?, ?>>
-        extends Phase<I> {
+public final class EventDispatchingPhase<I, E extends TransactionalEntity<I, ?, ?>> extends Phase<I> {
 
     private final EventDispatch<I, E> dispatch;
 
-    public EventDispatchingPhase(Transaction<I, ?, ?, ?> transaction,
-                                 EventDispatch<I, E> dispatch,
-                                 VersionIncrement increment) {
+    public EventDispatchingPhase(Transaction<I, ?, ?, ?> transaction, EventDispatch<I, E> dispatch, VersionIncrement increment) {
         super(transaction, increment);
         this.dispatch = dispatch;
     }
 
     @Override
     protected DispatchOutcome performDispatch() {
-        return dispatch.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public I entityId() {
-        return dispatch.entity()
-                       .id();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SignalId messageId() {
-        return dispatch.event()
-                       .id();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Signal<?, ?, ?> signal() {
-        return dispatch.event()
-                       .outerObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

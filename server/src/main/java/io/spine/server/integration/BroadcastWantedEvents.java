@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import com.google.common.collect.ImmutableSet;
 import io.spine.core.BoundedContextName;
 import io.spine.server.transport.Publisher;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -39,6 +37,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class BroadcastWantedEvents {
 
     private final BoundedContextName context;
+
     private final Publisher publisher;
 
     private ImmutableSet<ExternalEventType> wantedEvents = ImmutableSet.of();
@@ -66,12 +65,7 @@ final class BroadcastWantedEvents {
      *         types of external events that are consumed by the bounded context
      */
     synchronized void onEventsChanged(ImmutableSet<ExternalEventType> newTypes) {
-        checkNotNull(newTypes);
-        if (wantedEvents.equals(newTypes)) {
-            return;
-        }
-        wantedEvents = newTypes;
-        send();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,10 +73,6 @@ final class BroadcastWantedEvents {
      * it has {@code external} subscribers.
      */
     synchronized void send() {
-        var request = ExternalEventsWanted.newBuilder()
-                .addAllType(wantedEvents)
-                .build();
-        var wrapped = ExternalMessages.of(request, context);
-        publisher.publish(wrapped.getId(), wrapped);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

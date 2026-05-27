@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableSet;
@@ -37,10 +36,8 @@ import io.spine.protobuf.AnyPacker;
 import io.spine.validation.NonValidated;
 import io.spine.validation.ValidationError;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.List;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
@@ -64,9 +61,13 @@ import static com.google.common.base.Preconditions.checkState;
 public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
 
     private final Repository<I, ?> repository;
+
     private final List<MessageId> acknowledgedMessages;
+
     private final I entityId;
-    private @MonotonicNonNull Signal<?, ?, ?> lastMessage;
+
+    @MonotonicNonNull
+    private Signal<?, ?, ?> lastMessage;
 
     private EntityLifecycleMonitor(Repository<I, ?> repository, I id) {
         this.repository = repository;
@@ -83,9 +84,7 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      *         the entity ID
      */
     public static <I> EntityLifecycleMonitor<I> newInstance(Repository<I, ?> repository, I id) {
-        checkNotNull(repository);
-        checkNotNull(id);
-        return new EntityLifecycleMonitor<>(repository, id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,12 +97,8 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      * @param message
      *         the artificially injected acknowledged message
      */
-    static <I> EntityLifecycleMonitor<I>
-    withAcknowledgedMessage(Repository<I, ?> repository, I id, Signal<?, ?, ?> message) {
-        var monitor = newInstance(repository, id);
-        monitor.lastMessage = message;
-        monitor.acknowledgedMessages.add(message.messageId());
-        return monitor;
+    static <I> EntityLifecycleMonitor<I> withAcknowledgedMessage(Repository<I, ?> repository, I id, Signal<?, ?, ?> message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +108,7 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      */
     @Override
     public void onBeforePhase(Phase<I> phase) {
-        lastMessage = phase.signal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,14 +119,12 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      */
     @Override
     public void onAfterPhase(Phase<I> phase) {
-        checkSameEntity(phase.entityId());
-        var messageId = phase.signal().messageId();
-        acknowledgedMessages.add(messageId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onBeforeCommit(@NonValidated EntityRecord entityRecord) {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,13 +134,7 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      */
     @Override
     public void onAfterCommit(EntityRecordChange change) {
-        Set<MessageId> signalIds = ImmutableSet.copyOf(acknowledgedMessages);
-        if (lastMessage != null) {
-            // If lastMessage is null, then no messages have been applied, hence no changes
-            // performed.
-            repository.lifecycleOf(entityId)
-                      .onStateChanged(change, signalIds, lastMessage.asMessageOrigin());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,26 +144,12 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      */
     @Override
     public void onTransactionFailed(Error cause, EntityRecord entityRecord) {
-        if (!cause.hasDetails()) {
-            return;
-        }
-        var details = AnyPacker.unpack(cause.getDetails());
-        if (details instanceof ValidationError) {
-            var error = (ValidationError) details;
-            checkState(lastMessage != null, "Transaction failed but no messages were propagated.");
-            var causeMessage = lastMessage.messageId();
-            var rootMessage = lastMessage.rootMessage();
-            repository.lifecycleOf(entityId)
-                      .onInvalidEntity(causeMessage,
-                                       rootMessage,
-                                       error,
-                                       entityRecord.getVersion());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onTransactionFailed(Event cause, @NonValidated EntityRecord entityRecord) {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -192,8 +165,6 @@ public final class EntityLifecycleMonitor<I> implements TransactionListener<I> {
      *         if the check fails
      */
     private void checkSameEntity(I entityId) throws IllegalStateException {
-        checkState(this.entityId.equals(entityId),
-                   "Tried to reuse an instance of %s for multiple transactions.",
-                   EntityLifecycleMonitor.class.getSimpleName());
+        checkState(this.entityId.equals(entityId), "Tried to reuse an instance of %s for multiple transactions.", EntityLifecycleMonitor.class.getSimpleName());
     }
 }

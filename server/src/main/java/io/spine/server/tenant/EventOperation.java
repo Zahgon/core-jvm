@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.annotation.Internal;
@@ -54,6 +53,6 @@ public abstract class EventOperation extends TenantAwareOperation {
      * Obtains the ID of the event.
      */
     protected Event getEvent() {
-        return event;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

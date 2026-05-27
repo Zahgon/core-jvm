@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -31,11 +30,9 @@ import io.grpc.stub.StreamObserver;
 import io.spine.base.EntityState;
 import io.spine.core.EmptyContext;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.client.Filters.extractFilters;
 
@@ -45,8 +42,7 @@ import static io.spine.client.Filters.extractFilters;
  * @param <S>
  *         the type of entity state to subscribe
  */
-public final class SubscriptionRequest<S extends EntityState<?>>
-        extends SubscribingRequest<S, EmptyContext, S, SubscriptionRequest<S>> {
+public final class SubscriptionRequest<S extends EntityState<?>> extends SubscribingRequest<S, EmptyContext, S, SubscriptionRequest<S>> {
 
     /**
      * The builder of consumers of entity state.
@@ -56,7 +52,8 @@ public final class SubscriptionRequest<S extends EntityState<?>>
     /**
      * Optional consumer of entity IDs, which no longer match the subscription criteria.
      */
-    private @Nullable NoLongerMatchingConsumer<?> nlmConsumer;
+    @Nullable
+    private NoLongerMatchingConsumer<?> nlmConsumer;
 
     SubscriptionRequest(ClientRequest parent, Class<S> type) {
         super(parent, type);
@@ -68,8 +65,7 @@ public final class SubscriptionRequest<S extends EntityState<?>>
      */
     @CanIgnoreReturnValue
     public SubscriptionRequest<S> where(EntityStateFilter... filter) {
-        builder().where(extractFilters(filter));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,8 +73,7 @@ public final class SubscriptionRequest<S extends EntityState<?>>
      */
     @CanIgnoreReturnValue
     public SubscriptionRequest<S> where(CompositeEntityStateFilter... filter) {
-        builder().where(extractFilters(filter));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,37 +100,31 @@ public final class SubscriptionRequest<S extends EntityState<?>>
      * @return this instance of {@code SubscriptionRequest}, for call chaining
      */
     public <I> SubscriptionRequest<S> whenNoLongerMatching(Class<I> idType, Consumer<I> consumer) {
-        checkNotNull(idType);
-        checkNotNull(consumer);
-        nlmConsumer = new NoLongerMatchingConsumer<>(idType, consumer);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Optional<StreamObserver<SubscriptionUpdate>> chain() {
-        if (null == nlmConsumer) {
-            return Optional.empty();
-        }
-        return Optional.of(new NoLongerMatchingFilter(nlmConsumer));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     StateConsumers.Builder<S> consumers() {
-        return consumers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     StateConsumer<S> toMessageConsumer(Consumer<S> consumer) {
-        return StateConsumer.from(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     SubscriptionRequest<S> self() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Function<ActorRequestFactory, TopicBuilder> builderFn() {
-        return (factory) -> factory.topic().select(messageType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

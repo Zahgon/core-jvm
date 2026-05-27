@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -43,12 +42,11 @@ import io.spine.server.type.SignalEnvelope;
  * @param <M> the type of message envelopes
  */
 @Internal
-public abstract class EntityMessageEndpoint<I,
-                                            E extends Entity<I, ?>,
-                                            M extends SignalEnvelope<?, ?, ?>>
-        extends AbstractMessageEndpoint<I, M> {
+public abstract class EntityMessageEndpoint<I, E extends Entity<I, ?>, M extends SignalEnvelope<?, ?, ?>> extends AbstractMessageEndpoint<I, M> {
 
-    /** The repository which created this endpoint. */
+    /**
+     * The repository which created this endpoint.
+     */
     private final Repository<I, E> repository;
 
     protected EntityMessageEndpoint(Repository<I, E> repository, M envelope) {
@@ -72,12 +70,7 @@ public abstract class EntityMessageEndpoint<I,
      * @param entity the entity to store
      */
     protected final void store(E entity) {
-        var isModified = isModified(entity);
-        if (isModified) {
-            onModified(entity);
-        } else {
-            onEmptyResult(entity);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,6 +94,6 @@ public abstract class EntityMessageEndpoint<I,
      */
     @Override
     public Repository<I, E> repository() {
-        return repository;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

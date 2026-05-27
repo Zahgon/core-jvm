@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.Duration;
 import com.google.protobuf.Timestamp;
 import io.spine.base.Time;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.protobuf.util.Timestamps.subtract;
 
@@ -55,8 +53,7 @@ final class Turbulence {
      * Creates a new instance of {@code Turbulence} with the specified duration.
      */
     static Turbulence of(Duration duration) {
-        checkNotNull(duration);
-        return new Turbulence(duration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,6 +61,6 @@ final class Turbulence {
      * {@linkplain Time#currentTime()} current time}.
      */
     Timestamp whenStarts() {
-        return subtract(Time.currentTime(), duration);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

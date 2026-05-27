@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.Experimental;
@@ -34,7 +33,6 @@ import io.spine.server.tenant.IdInTenant;
 import io.spine.server.tenant.TenantAwareRunner;
 import io.spine.server.type.SignalEnvelope;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -55,12 +53,13 @@ import java.util.function.Function;
 final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
 
     private final InboxOfCommands<I> inboxOfCmds;
-    private final InboxOfEvents<I> inboxOfEvents;
-    private final @Nullable BatchDeliveryListener<I> batchListener;
 
-    TargetDelivery(InboxOfCommands<I> inboxOfCmds,
-                   InboxOfEvents<I> inboxOfEvents,
-                   @Nullable BatchDeliveryListener<I> batchListener) {
+    private final InboxOfEvents<I> inboxOfEvents;
+
+    @Nullable
+    private final BatchDeliveryListener<I> batchListener;
+
+    TargetDelivery(InboxOfCommands<I> inboxOfCmds, InboxOfEvents<I> inboxOfEvents, @Nullable BatchDeliveryListener<I> batchListener) {
         this.inboxOfCmds = inboxOfCmds;
         this.inboxOfEvents = inboxOfEvents;
         this.batchListener = batchListener;
@@ -68,15 +67,7 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
 
     @Override
     public void deliver(List<InboxMessage> incoming, DeliveryMonitor monitor, Conveyor conveyor) {
-        var dispatcher = new MonitoringDispatcher<>(monitor, conveyor, inboxOfCmds, inboxOfEvents);
-
-        if (batchListener == null) {
-            for (var incomingMessage : incoming) {
-                dispatcher.dispatch(incomingMessage);
-            }
-        } else {
-            deliverInBatch(incoming, dispatcher, batchListener);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,34 +82,21 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
      */
     @Override
     @Experimental
-    @SuppressWarnings("ResultOfMethodCallIgnored" /* See the documentation. */)
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     public void deliverDirectly(InboxMessage message) {
-        if (message.hasCommand()) {
-            inboxOfCmds.deliver(message);
-        } else {
-            inboxOfEvents.deliver(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onDuplicate(InboxMessage message) {
-        if(message.hasCommand()) {
-            inboxOfCmds.notifyOfDuplicated(message);
-        } else {
-            inboxOfEvents.notifyOfDuplicated(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void deliverInBatch(List<InboxMessage> incoming,
-                                MonitoringDispatcher<I> dispatcher,
-                                BatchDeliveryListener<I> batchDispatcher) {
+    private void deliverInBatch(List<InboxMessage> incoming, MonitoringDispatcher<I> dispatcher, BatchDeliveryListener<I> batchDispatcher) {
         var batches = Batch.byInboxId(incoming, dispatcher, this::asEnvelope);
-
         for (var batch : batches) {
             var tenant = batch.inboxId.tenant();
-            TenantAwareRunner.with(tenant).run(
-                    () -> batch.deliverWith(batchDispatcher)
-            );
+            TenantAwareRunner.with(tenant).run(() -> batch.deliverWith(batchDispatcher));
         }
     }
 
@@ -140,15 +118,14 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
     private static class MonitoringDispatcher<I> {
 
         private final DeliveryMonitor monitor;
+
         private final Conveyor conveyor;
+
         private final InboxOfCommands<I> inboxOfCommands;
+
         private final InboxOfEvents<I> inboxOfEvents;
 
-
-        private MonitoringDispatcher(DeliveryMonitor monitor,
-                                     Conveyor conveyor,
-                                     InboxOfCommands<I> inboxOfCommands,
-                                     InboxOfEvents<I> inboxOfEvents) {
+        private MonitoringDispatcher(DeliveryMonitor monitor, Conveyor conveyor, InboxOfCommands<I> inboxOfCommands, InboxOfEvents<I> inboxOfEvents) {
             this.monitor = monitor;
             this.conveyor = conveyor;
             this.inboxOfCommands = inboxOfCommands;
@@ -157,22 +134,18 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
 
         private void dispatch(InboxMessage message) {
             var outcome = doDispatch(message);
-            if(outcome.hasError()) {
+            if (outcome.hasError()) {
                 var error = outcome.getError();
-                var reception =
-                        new FailedReception(message, error, conveyor, () -> dispatch(message));
+                var reception = new FailedReception(message, error, conveyor, () -> dispatch(message));
                 var action = monitor.onReceptionFailure(reception);
                 action.execute();
             }
         }
 
         private DispatchOutcome doDispatch(InboxMessage message) {
-            return message.hasCommand()
-                   ? inboxOfCommands.deliver(message)
-                   : inboxOfEvents.deliver(message);
+            return message.hasCommand() ? inboxOfCommands.deliver(message) : inboxOfEvents.deliver(message);
         }
     }
-
 
     /**
      * The batch of messages headed to the same target.
@@ -183,7 +156,9 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
     private static class Batch<I> {
 
         private final IdInTenant<InboxId> inboxId;
+
         private final List<InboxMessage> messages = new ArrayList<>();
+
         private final MonitoringDispatcher<I> dispatcher;
 
         private Batch(InboxId inboxId, TenantId tenantId, MonitoringDispatcher<I> dispatcher) {
@@ -196,14 +171,10 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
          *
          * <p>The resulting order of messages through all batches is preserved.
          */
-        private static <I> List<Batch<I>>
-        byInboxId(List<InboxMessage> messages,
-                  MonitoringDispatcher<I> dispatcher,
-                  Function<InboxMessage, SignalEnvelope<?, ?, ?>> toEnvelope) {
+        private static <I> List<Batch<I>> byInboxId(List<InboxMessage> messages, MonitoringDispatcher<I> dispatcher, Function<InboxMessage, SignalEnvelope<?, ?, ?>> toEnvelope) {
             List<Batch<I>> batches = new ArrayList<>();
             Batch<I> currentBatch = null;
             for (var message : messages) {
-
                 var msgInboxId = message.getInboxId();
                 var envelope = toEnvelope.apply(message);
                 var tenantId = envelope.tenantId();
@@ -223,13 +194,8 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
             return batches;
         }
 
-        private static <I> boolean matchesBatch(Batch<I> currentBatch,
-                                                InboxId msgInboxId,
-                                                TenantId tenantId) {
-            return (currentBatch.inboxId.value()
-                                        .equals(msgInboxId)
-                    && currentBatch.inboxId.tenant()
-                                           .equals(tenantId));
+        private static <I> boolean matchesBatch(Batch<I> currentBatch, InboxId msgInboxId, TenantId tenantId) {
+            return (currentBatch.inboxId.value().equals(msgInboxId) && currentBatch.inboxId.tenant().equals(tenantId));
         }
 
         private void addMessage(InboxMessage message) {
@@ -238,10 +204,9 @@ final class TargetDelivery<I> implements ShardedMessageDelivery<InboxMessage> {
 
         private void deliverWith(BatchDeliveryListener<I> listener) {
             if (messages.size() > 1) {
-                var packedId = inboxId.value()
-                                      .getEntityId()
-                                      .getId();
-                @SuppressWarnings("unchecked")      // Only IDs of type `I` are stored.
+                var packedId = inboxId.value().getEntityId().getId();
+                // Only IDs of type `I` are stored.
+                @SuppressWarnings("unchecked")
                 var id = (I) Identifier.unpack(packedId);
                 listener.onStart(id);
                 try {

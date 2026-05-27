@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EntityState;
 import io.spine.client.Filter.Operator;
 import io.spine.query.EntityColumn;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.client.Filter.Operator.EQUAL;
 import static io.spine.client.Filter.Operator.GREATER_OR_EQUAL;
@@ -68,9 +65,7 @@ public final class QueryFilter extends TypedFilter<EntityState<?>> {
      *         the type of the column values
      */
     public static <V> QueryFilter eq(EntityColumn<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        return new QueryFilter(column, value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,10 +82,7 @@ public final class QueryFilter extends TypedFilter<EntityState<?>> {
      *         the type of the column values
      */
     public static <V> QueryFilter gt(EntityColumn<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new QueryFilter(column, value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,10 +99,7 @@ public final class QueryFilter extends TypedFilter<EntityState<?>> {
      *         the type of the column values
      */
     public static <V> QueryFilter lt(EntityColumn<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new QueryFilter(column, value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,10 +116,7 @@ public final class QueryFilter extends TypedFilter<EntityState<?>> {
      *         the type of the column values
      */
     public static <V> QueryFilter ge(EntityColumn<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new QueryFilter(column, value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,9 +133,6 @@ public final class QueryFilter extends TypedFilter<EntityState<?>> {
      *         the type of the column values
      */
     public static <V> QueryFilter le(EntityColumn<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new QueryFilter(column, value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

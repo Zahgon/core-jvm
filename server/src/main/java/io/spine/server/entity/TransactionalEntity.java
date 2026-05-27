@@ -32,7 +32,6 @@ import io.spine.core.Event;
 import io.spine.core.Version;
 import io.spine.validation.ValidatingBuilder;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static java.util.Objects.requireNonNull;
@@ -52,9 +51,7 @@ import static java.util.Objects.requireNonNull;
  * @param <B>
  *         the type of the builders for the entity state
  */
-public abstract
-class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuilder<S>>
-        extends AbstractEntity<I, S> {
+public abstract class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuilder<S>> extends AbstractEntity<I, S> {
 
     private final RecentHistory recentHistory = new RecentHistory();
 
@@ -64,8 +61,8 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      */
     private volatile boolean stateChanged;
 
-    private volatile
-    @Nullable Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> transaction;
+    @Nullable
+    private volatile Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> transaction;
 
     /**
      * Creates a new instance.
@@ -87,21 +84,21 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      * Obtains recent history of events of this entity.
      */
     protected RecentHistory recentHistory() {
-        return recentHistory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds events to the {@linkplain #recentHistory() recent history}.
      */
     protected void appendToRecentHistory(Iterable<Event> events) {
-        recentHistory.addAll(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears {@linkplain #recentHistory() recent history}.
      */
     protected void clearRecentHistory() {
-        recentHistory.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,9 +107,10 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      * <p>The developers of descending types may wish to override this method to implement
      * some common logic on modifying the entity state.
      */
-    @SuppressWarnings("NoopMethodInAbstractClass")  // The method does nothing by default.
+    // The method does nothing by default.
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void onBeforeCommit() {
-        // do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,12 +124,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      */
     @Internal
     public final boolean changed() {
-        var lifecycleFlagsChanged = lifecycleFlagsChanged();
-        Transaction<?, ?, ?, ?> tx = this.transaction;
-        var stateChanged = tx != null
-                           ? tx.stateChanged()
-                           : this.stateChanged;
-        return stateChanged || lifecycleFlagsChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +136,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      * @throws IllegalStateException if the method is called not within a transaction
      */
     protected B builder() {
-        return tx().builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +144,8 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      *
      * @throws IllegalStateException if the transaction is null or not active
      */
-    @SuppressWarnings("ConstantConditions") // we check tx is non-null explicitly
+    // we check tx is non-null explicitly
+    @SuppressWarnings("ConstantConditions")
     private Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> ensureTransaction() {
         if (!isTransactionInProgress()) {
             throw new IllegalStateException(missingTxMessage());
@@ -164,7 +158,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      * modification call is made.
      */
     protected String missingTxMessage() {
-        return "Cannot modify entity state: transaction is not available.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,7 +168,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      *         if the entity is not in the modification phase
      */
     protected Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> tx() {
-        return ensureTransaction();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,28 +178,16 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      */
     @Internal
     protected final boolean isTransactionInProgress() {
-        Transaction<?, ?, ?, ?> tx = this.transaction;
-        var result = tx != null && tx.isActive();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"ObjectEquality", "ReferenceEquality", "PMD.CompareObjectsWithEquals"}
-            /* The refs must to point to the same object; see below. */)
+    @SuppressWarnings({ "ObjectEquality", "ReferenceEquality", "PMD.CompareObjectsWithEquals" })
     final void injectTransaction(Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> tx) {
-        checkNotNull(tx);
-        /*
-            To ensure we are not hijacked, we must be sure that the transaction
-            is injected to the very same object and wrapped into the transaction.
-        */
-        checkState(tx.entity() == this,
-                   "Transaction injected to this %s" +
-                           " is wrapped around a different entity: `%s`.", this, tx.entity());
-
-        this.transaction = tx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final void releaseTransaction() {
-        this.transaction = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,15 +199,16 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      * @see #tx()
      */
     @VisibleForTesting
-    final @Nullable Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> transaction() {
-        return transaction;
+    @Nullable
+    final Transaction<I, ? extends TransactionalEntity<I, S, B>, S, B> transaction() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Updates own {@code stateChanged} flag from the underlying transaction.
      */
     final void updateStateChanged() {
-        this.stateChanged = tx().stateChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,7 +218,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      * of active transaction}.
      */
     protected final void setInitialState(S initialState, Version version) {
-        tx().initAll(initialState, version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,10 +228,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      */
     @Override
     public final LifecycleFlags getLifecycleFlags() {
-        if (isTransactionInProgress()) {
-            return tx().lifecycleFlags();
-        }
-        return super.getLifecycleFlags();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,7 +239,7 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      */
     @Override
     protected final void setArchived(boolean archived) {
-        tx().setArchived(archived);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,6 +250,6 @@ class TransactionalEntity<I, S extends EntityState<I>, B extends ValidatingBuild
      */
     @Override
     protected final void setDeleted(boolean deleted) {
-        tx().setDeleted(deleted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

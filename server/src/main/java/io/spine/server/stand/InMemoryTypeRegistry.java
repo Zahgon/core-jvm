@@ -31,13 +31,11 @@ import io.spine.server.entity.Entity;
 import io.spine.server.entity.QueryableRepository;
 import io.spine.server.entity.Repository;
 import io.spine.type.TypeUrl;
-
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-
 import static java.util.Collections.synchronizedSet;
 import static java.util.Optional.ofNullable;
 
@@ -51,61 +49,48 @@ final class InMemoryTypeRegistry implements TypeRegistry {
      * The mapping between {@code TypeUrl} instances and repositories providing
      * the entities of this type.
      */
-    private final ConcurrentMap<TypeUrl, QueryableRepository<?, ?>> repositories =
-            new ConcurrentHashMap<>();
+    private final ConcurrentMap<TypeUrl, QueryableRepository<?, ?>> repositories = new ConcurrentHashMap<>();
 
     private final Set<TypeUrl> aggregateTypes = synchronizedSet(new HashSet<>());
 
-    /** Prevents instantiation from the outside. */
+    /**
+     * Prevents instantiation from the outside.
+     */
     private InMemoryTypeRegistry() {
     }
 
     static TypeRegistry newInstance() {
-        return new InMemoryTypeRegistry();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("ChainOfInstanceofChecks")
     public <I, E extends Entity<I, ?>> void register(Repository<I, E> repository) {
-        var entityType = repository.entityStateType();
-
-        if (repository instanceof QueryableRepository) {
-            @SuppressWarnings("unchecked")  /* Guaranteed by the `QueryableRepository` contract. */
-            var recordRepo = (QueryableRepository<I, ?>) repository;
-            repositories.put(entityType, recordRepo);
-        }
-        if (repository instanceof AggregateRepository) {
-            @SuppressWarnings("unchecked")
-            AggregateRepository<I, ?, ?> aggRepository = (AggregateRepository<I, ?, ?>) repository;
-            aggregateTypes.add(aggRepository.entityStateType());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<QueryableRepository<?, ?>> recordRepositoryOf(TypeUrl type) {
-        var repo = repositories.get(type);
-        Optional<QueryableRepository<?, ?>> result = ofNullable(repo);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<TypeUrl> aggregateTypes() {
-        var result = ImmutableSet.copyOf(aggregateTypes);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<TypeUrl> allTypes() {
-        return ImmutableSet.copyOf(repositories.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return !repositories.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        repositories.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

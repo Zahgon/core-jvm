@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.FieldMask;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkArgument;
 
 /**
@@ -58,21 +56,9 @@ final class ResponseFormats {
      *         the maximum number of records to return in the scope of response,
      *         or {@code null} if no particular limit should be applied
      */
-    @SuppressWarnings("ResultOfMethodCallIgnored")      // Conditionally configuring the builder.
-    static ResponseFormat responseFormat(@Nullable FieldMask mask,
-                                         @Nullable OrderBy ordering,
-                                         @Nullable Integer limit) {
-        var result = ResponseFormat.newBuilder();
-        if (mask != null) {
-            result.setFieldMask(mask);
-        }
-        if (ordering != null) {
-            result.addOrderBy(ordering);
-        }
-        if (limit != null) {
-            checkArgument(limit > 0, "Limit must be positive, if set.");
-            result.setLimit(limit);
-        }
-        return result.build();
+    // Conditionally configuring the builder.
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    static ResponseFormat responseFormat(@Nullable FieldMask mask, @Nullable OrderBy ordering, @Nullable Integer limit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

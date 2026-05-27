@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.storage;
 
 import com.google.errorprone.annotations.Immutable;
 import io.spine.query.Column;
 import io.spine.query.RecordColumn;
 import io.spine.server.entity.EntityRecord;
-
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -70,12 +67,8 @@ final class AsEntityRecordColumn {
      * @return a view on the column
      */
     @SuppressWarnings("Immutable")
-    static <V> RecordColumn<EntityRecord, V>
-    apply(Column<?, ?> original, Class<V> typeOfValues, Function<EntityRecord, V> getter) {
-        checkNotNull(original);
-        checkNotNull(typeOfValues);
-        var columnName = columnName(original);
-        return RecordColumn.create(columnName, typeOfValues, getter::apply);
+    static <V> RecordColumn<EntityRecord, V> apply(Column<?, ?> original, Class<V> typeOfValues, Function<EntityRecord, V> getter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,8 +83,7 @@ final class AsEntityRecordColumn {
      * @return a view on the column
      */
     static <V> RecordColumn<EntityRecord, V> apply(Column<?, V> original) {
-        var type = original.type();
-        return apply(original, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,14 +101,12 @@ final class AsEntityRecordColumn {
      *         the type of the column values
      * @return a view on the column
      */
-    private static <V> RecordColumn<EntityRecord, V>
-    apply(Column<?, ?> original, Class<V> typeOfValues) {
+    private static <V> RecordColumn<EntityRecord, V> apply(Column<?, ?> original, Class<V> typeOfValues) {
         return apply(original, typeOfValues, new NoGetter<>());
     }
 
     private static String columnName(Column<?, ?> original) {
-        return original.name()
-                       .value();
+        return original.name().value();
     }
 
     /**
@@ -130,7 +120,7 @@ final class AsEntityRecordColumn {
 
         @Override
         public V apply(EntityRecord record) {
-            throw newIllegalStateException("`EntityRecordColumn`s do not have getters.");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.ImmutableSetMultimap;
 import com.google.common.collect.Multimap;
 import io.spine.type.MessageClass;
-
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -46,9 +43,13 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class ReceptorScan<R extends Receptor<?, ?, ?, ?>> {
 
     private final Class<?> declaringClass;
+
     private final ReceptorSignature<R, ?> signature;
+
     private final Multimap<DispatchKey, R> receptors;
+
     private final Map<DispatchKey, R> seenMethods;
+
     private final Map<MessageClass<?>, Receptor<?, ?, ?, ?>> messageToHandler;
 
     /**
@@ -62,13 +63,8 @@ final class ReceptorScan<R extends Receptor<?, ?, ?, ?>> {
      *         the receptor {@linkplain ReceptorSignature signature}
      * @return the map with receptors of the given type
      */
-    static <R extends Receptor<?, ?, ?, ?>> ImmutableSetMultimap<DispatchKey, R>
-    findMethodsBy(Class<?> declaringClass, ReceptorSignature<R, ?> signature) {
-        checkNotNull(declaringClass);
-        checkNotNull(signature);
-        var operation = new ReceptorScan<>(declaringClass, signature);
-        var result = operation.perform();
-        return result;
+    static <R extends Receptor<?, ?, ?, ?>> ImmutableSetMultimap<DispatchKey, R> findMethodsBy(Class<?> declaringClass, ReceptorSignature<R, ?> signature) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ReceptorScan(Class<?> declaringClass, ReceptorSignature<R, ?> signature) {
@@ -95,8 +91,7 @@ final class ReceptorScan<R extends Receptor<?, ?, ?, ?>> {
     }
 
     private void scanMethod(Method method) {
-        signature.classify(method)
-                 .ifPresent(this::remember);
+        signature.classify(method).ifPresent(this::remember);
     }
 
     private void remember(R receptor) {
@@ -108,13 +103,10 @@ final class ReceptorScan<R extends Receptor<?, ?, ?, ?>> {
     private void checkNotRemembered(R receptor) {
         var key = receptor.key();
         if (seenMethods.containsKey(key)) {
-            var alreadyPresent = seenMethods.get(key)
-                                            .rawMethod();
+            var alreadyPresent = seenMethods.get(key).rawMethod();
             var methodName = alreadyPresent.getName();
             var duplicateMethodName = receptor.rawMethod().getName();
-            throw new DuplicateReceptorError(
-                    declaringClass, key, methodName, duplicateMethodName
-            );
+            throw new DuplicateReceptorError(declaringClass, key, methodName, duplicateMethodName);
         } else {
             seenMethods.put(key, receptor);
         }
@@ -126,7 +118,6 @@ final class ReceptorScan<R extends Receptor<?, ?, ?, ?>> {
             return;
         }
         var receptorClass = receptor.messageClass();
-
         // It is OK to keep only the last filtering handler in the map (and not all of them)
         // because filtered fields are required to be the same.
         var existingReceptor = messageToHandler.put(receptorClass, receptor);
@@ -141,9 +132,7 @@ final class ReceptorScan<R extends Receptor<?, ?, ?, ?>> {
             // different values. It allows to split logic into smaller methods instead of having
             // if-else chains (that branch by different values) inside a bigger receptor method.
             //
-            throw new HandlerFieldFilterClashError(
-                    declaringClass, receptor.rawMethod(), existingReceptor.rawMethod()
-            );
+            throw new HandlerFieldFilterClashError(declaringClass, receptor.rawMethod(), existingReceptor.rawMethod());
         }
     }
 }

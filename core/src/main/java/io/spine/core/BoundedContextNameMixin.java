@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import io.spine.annotation.GeneratedMixin;
 import io.spine.annotation.Internal;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -42,7 +40,7 @@ interface BoundedContextNameMixin extends BoundedContextNameOrBuilder {
      * Obtains the name of the Bounded Context.
      */
     default String value() {
-        return getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,11 +51,7 @@ interface BoundedContextNameMixin extends BoundedContextNameOrBuilder {
      */
     @Internal
     default BoundedContextName toSystem() {
-        var value = value() + "_System";
-        var result = BoundedContextName.newBuilder()
-                .setValue(value)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +63,6 @@ interface BoundedContextNameMixin extends BoundedContextNameOrBuilder {
      *         domain context, {@code false} otherwise
      */
     default boolean isSystemOf(BoundedContextName name) {
-        checkNotNull(name);
-        return name.toSystem()
-                   .equals(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

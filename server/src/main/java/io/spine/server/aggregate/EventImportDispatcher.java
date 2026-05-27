@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,7 +32,6 @@ import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.event.EventDispatcher;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -60,18 +58,17 @@ public final class EventImportDispatcher<I> implements EventDispatcher, WithLogg
     }
 
     static <I> EventImportDispatcher<I> of(AggregateRepository<I, ?, ?> repository) {
-        checkNotNull(repository);
-        return new EventImportDispatcher<>(repository);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> messageClasses() {
-        return repository.importableEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEventClasses() {
-        return eventClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,11 +76,11 @@ public final class EventImportDispatcher<I> implements EventDispatcher, WithLogg
      */
     @Override
     public ImmutableSet<EventClass> externalEventClasses() {
-        return EventClass.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DispatchOutcome dispatch(EventEnvelope event) {
-        return repository.importEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

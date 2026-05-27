@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.protobuf.Message;
 import io.spine.query.ColumnName;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -51,6 +48,7 @@ import static io.spine.util.Exceptions.newIllegalStateException;
 public final class RecordWithColumns<I, R extends Message> {
 
     private final I id;
+
     private final R record;
 
     /**
@@ -71,26 +69,16 @@ public final class RecordWithColumns<I, R extends Message> {
      * Creates a new record extracting the column values from the passed record,
      * and setting the passed identifier value as the record identifier.
      */
-    public static <I, R extends Message>
-    RecordWithColumns<I, R> create(I identifier, R record, RecordSpec<I, R> recordSpec) {
-        checkNotNull(identifier);
-        checkNotNull(record);
-        checkNotNull(recordSpec);
-        var storageFields = recordSpec.valuesIn(record);
-        return of(identifier, record, storageFields);
+    public static <I, R extends Message> RecordWithColumns<I, R> create(I identifier, R record, RecordSpec<I, R> recordSpec) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new record-with-columns,
      * filling the column values by extracting them from the passed record.
      */
-    public static <I, R extends Message>
-    RecordWithColumns<I, R> create(R record, RecordSpec<I, R> recordSpec) {
-        checkNotNull(record);
-        checkNotNull(recordSpec);
-        var storageFields = recordSpec.valuesIn(record);
-        var identifier = recordSpec.idValueIn(record);
-        return of(identifier, record, storageFields);
+    public static <I, R extends Message> RecordWithColumns<I, R> create(R record, RecordSpec<I, R> recordSpec) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,14 +87,13 @@ public final class RecordWithColumns<I, R extends Message> {
      * <p>Such instance of {@code RecordWithColumns} will contain no storage fields.
      */
     public static <I, R extends Message> RecordWithColumns<I, R> of(I id, R record) {
-        return new RecordWithColumns<>(id, record, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance from the passed record and storage fields.
      */
-    private static <I, R extends Message>
-    RecordWithColumns<I, R> of(I identifier, R record, Map<ColumnName, Object> storageFields) {
+    private static <I, R extends Message> RecordWithColumns<I, R> of(I identifier, R record, Map<ColumnName, Object> storageFields) {
         return new RecordWithColumns<>(identifier, record, storageFields);
     }
 
@@ -114,14 +101,14 @@ public final class RecordWithColumns<I, R extends Message> {
      * Returns the identifier of the record.
      */
     public I id() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the message of the record.
      */
     public R record() {
-        return record;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +117,7 @@ public final class RecordWithColumns<I, R extends Message> {
      * @return the storage field names
      */
     public ImmutableSet<ColumnName> columnNames() {
-        return ImmutableSet.copyOf(storageFields.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,8 +137,9 @@ public final class RecordWithColumns<I, R extends Message> {
      * @throws IllegalStateException
      *         if there is no column with the specified name
      */
-    public @Nullable Object columnValue(ColumnName columnName) {
-        return columnValue(columnName, DefaultColumnMapping.INSTANCE);
+    @Nullable
+    public Object columnValue(ColumnName columnName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,21 +148,7 @@ public final class RecordWithColumns<I, R extends Message> {
      * <p>The specified column mapping will be used to do the column value conversion.
      */
     public <V> V columnValue(ColumnName columnName, ColumnMapping<V> columnMapping) {
-        checkNotNull(columnName);
-        checkNotNull(columnMapping);
-        if (!storageFields.containsKey(columnName)) {
-            throw newIllegalStateException("Column with the name `%s` was not found.",
-                                           columnName);
-        }
-        var columnValue = storageFields.get(columnName);
-        if (columnValue == null) {
-            var result = columnMapping.ofNull()
-                                      .apply(null);
-            return result;
-        }
-        var result = columnMapping.of(columnValue.getClass())
-                                  .applyTo(columnValue);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,33 +156,23 @@ public final class RecordWithColumns<I, R extends Message> {
      * associated with this record.
      */
     public boolean hasColumns() {
-        return !storageFields.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Determines if there is a column with the specified name among the storage fields.
      */
     public boolean hasColumn(ColumnName name) {
-        var result = storageFields.containsKey(name);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof RecordWithColumns)) {
-            return false;
-        }
-        var columns = (RecordWithColumns<?, ?>) o;
-        return Objects.equals(id, columns.id) &&
-                Objects.equals(record, columns.record) &&
-                Objects.equals(storageFields, columns.storageFields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, record, storageFields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

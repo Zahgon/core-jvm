@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import io.spine.annotation.Internal;
 import io.spine.server.delivery.CommandEndpoint;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.type.CommandEnvelope;
-
 import static io.spine.server.command.DispatchCommand.operationFor;
 
 /**
@@ -39,34 +37,27 @@ import static io.spine.server.command.DispatchCommand.operationFor;
  * @param <I> the type of process manager IDs
  * @param <P> the type of process managers
  */
-@SuppressWarnings("unchecked") // Operations on repository are logically checked.
+// Operations on repository are logically checked.
+@SuppressWarnings("unchecked")
 @Internal
-public class PmCommandEndpoint<I, P extends ProcessManager<I, ?, ?>>
-        extends PmEndpoint<I, P, CommandEnvelope>
-        implements CommandEndpoint<I> {
+public class PmCommandEndpoint<I, P extends ProcessManager<I, ?, ?>> extends PmEndpoint<I, P, CommandEnvelope> implements CommandEndpoint<I> {
 
     protected PmCommandEndpoint(ProcessManagerRepository<I, P, ?> repository, CommandEnvelope cmd) {
         super(repository, cmd);
     }
 
-    static <I, P extends ProcessManager<I, ?, ?>>
-    PmCommandEndpoint<I, P> of(ProcessManagerRepository<I, P, ?> repository,
-                               CommandEnvelope event) {
-        return new PmCommandEndpoint<>(repository, event);
+    static <I, P extends ProcessManager<I, ?, ?>> PmCommandEndpoint<I, P> of(ProcessManagerRepository<I, P, ?> repository, CommandEnvelope event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void afterDispatched(I entityId) {
-        repository().lifecycleOf(entityId)
-                    .onDispatchCommand(envelope().command());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DispatchOutcome invokeDispatcher(P processManager) {
-        var lifecycle = repository().lifecycleOf(processManager.id());
-        var dispatch = operationFor(lifecycle, processManager, envelope());
-        PmTransaction<I, ?, ?> tx = (PmTransaction<I, ?, ?>) processManager.tx();
-        return tx.perform(dispatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,6 +66,6 @@ public class PmCommandEndpoint<I, P extends ProcessManager<I, ?, ?>>
      */
     @Override
     protected void onEmptyResult(P processManager) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

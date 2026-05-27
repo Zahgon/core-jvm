@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command;
 
 import io.spine.annotation.Internal;
@@ -32,7 +31,6 @@ import io.spine.server.dispatch.DispatchOutcomeHandler;
 import io.spine.server.dispatch.Success;
 import io.spine.server.entity.EntityLifecycle;
 import io.spine.server.type.CommandEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -48,25 +46,19 @@ import static com.google.common.base.Preconditions.checkNotNull;
 public final class DispatchCommand<I> {
 
     private final EntityLifecycle lifecycle;
+
     private final AssigneeEntity<I, ?, ?> entity;
+
     private final CommandEnvelope command;
 
-    private DispatchCommand(EntityLifecycle lifecycle,
-                            AssigneeEntity<I, ?, ?> entity,
-                            CommandEnvelope command) {
+    private DispatchCommand(EntityLifecycle lifecycle, AssigneeEntity<I, ?, ?> entity, CommandEnvelope command) {
         this.lifecycle = lifecycle;
         this.entity = entity;
         this.command = command;
     }
 
-    public static <I> DispatchCommand<I> operationFor(EntityLifecycle lifecycle,
-                                                      AssigneeEntity<I, ?, ?> entity,
-                                                      CommandEnvelope command) {
-        checkNotNull(lifecycle);
-        checkNotNull(entity);
-        checkNotNull(command);
-
-        return new DispatchCommand<>(lifecycle, entity, command);
+    public static <I> DispatchCommand<I> operationFor(EntityLifecycle lifecycle, AssigneeEntity<I, ?, ?> entity, CommandEnvelope command) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,11 +75,7 @@ public final class DispatchCommand<I> {
      * @return the produced events including the rejections thrown by the command assignee method
      */
     public DispatchOutcome perform() {
-        return DispatchOutcomeHandler
-                .from(entity.dispatchCommand(command))
-                .onRejection(rejection -> lifecycle.onCommandRejected(command.id(), rejection))
-                .onSuccess(this::onCommandHandler)
-                .handle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onCommandHandler(Success success) {
@@ -97,10 +85,10 @@ public final class DispatchCommand<I> {
     }
 
     public AssigneeEntity<I, ?, ?> entity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandEnvelope command() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

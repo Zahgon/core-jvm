@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.model;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
@@ -40,10 +39,8 @@ import io.spine.system.server.EntityTypeName;
 import io.spine.type.MessageType;
 import io.spine.type.TypeUrl;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.lang.reflect.Constructor;
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -52,180 +49,158 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  *
  * @param <E> the type of entities
  */
-@SuppressWarnings("SynchronizeOnThis") // Double-check idiom for lazy init.
+// Double-check idiom for lazy init.
+@SuppressWarnings("SynchronizeOnThis")
 public class EntityClass<E extends Entity<?, ?>> extends ModelClass<E> {
 
-    /** The class of entity IDs. */
+    /**
+     * The class of entity IDs.
+     */
     private final Class<?> idClass;
 
-    /** The class of the entity state. */
+    /**
+     * The class of the entity state.
+     */
     private final Class<? extends EntityState<?>> stateClass;
 
-    /** Type of the entity state. */
+    /**
+     * Type of the entity state.
+     */
     private final TypeUrl entityStateType;
 
-    /** Provides info on operations that can see entities of this class. */
+    /**
+     * Provides info on operations that can see entities of this class.
+     */
     private final EntityVisibility visibility;
 
-    /** The default state of entities of this class. */
+    /**
+     * The default state of entities of this class.
+     */
     @LazyInit
-    private volatile @MonotonicNonNull EntityState<?> defaultState;
+    @MonotonicNonNull
+    private volatile EntityState<?> defaultState;
 
     @LazyInit
-    private volatile @MonotonicNonNull EntityFactory<E> factory;
+    @MonotonicNonNull
+    private volatile EntityFactory<E> factory;
 
-    /** Creates a new instance of the model class for the passed class of entities. */
+    /**
+     * Creates a new instance of the model class for the passed class of entities.
+     */
     protected EntityClass(Class<E> cls) {
         super(cls);
         this.idClass = idClass(cls);
         this.stateClass = stateClassOf(cls);
         this.entityStateType = TypeUrl.of(stateClass);
-        this.visibility = EntityVisibility.of(stateClass)
-                                          .orElseThrow(() -> noOptionDefined(cls));
+        this.visibility = EntityVisibility.of(stateClass).orElseThrow(() -> noOptionDefined(cls));
     }
 
     private IllegalStateException noOptionDefined(Class<E> cls) {
-        throw newIllegalStateException("The state message of type `%s` " +
-                                               "corresponding to the entity `%s` " +
-                                               "has no `entity` option defined.", stateClass, cls);
+        throw newIllegalStateException("The state message of type `%s` " + "corresponding to the entity `%s` " + "has no `entity` option defined.", stateClass, cls);
     }
 
     /**
      * Obtains an entity class for the passed raw class.
      */
     public static <E extends Entity<?, ?>> EntityClass<E> asEntityClass(Class<E> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (EntityClass<E>) get(cls, EntityClass.class, () -> new EntityClass<>(cls));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates new entity.
      */
     public E create(Object constructionArgument) {
-        checkNotNull(constructionArgument);
-        var result = factory().create(constructionArgument);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the factory for creating entities.
      */
     public final EntityFactory<E> factory() {
-        if (factory == null) {
-            factory = createFactory();
-        }
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance of the factory for creating entities.
      */
     protected EntityFactory<E> createFactory() {
-        return new DefaultEntityFactory<>(rawClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the default state for this class of entities.
      */
     public final EntityState<?> defaultState() {
-        var result = defaultState;
-        if (result == null) {
-            synchronized (this) {
-                result = defaultState;
-                if (result == null) {
-                    var stateClass = stateClass();
-                    defaultState = Messages.getDefaultInstance(stateClass);
-                    result = defaultState;
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains constructor for the entities of this class.
      */
     public final Constructor<E> constructor() {
-        return factory().constructor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the class of IDs used by the entities of this class.
      */
     public final Class<?> idClass() {
-        return idClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the class of the state of entities of this class.
      */
     public final Class<? extends EntityState<?>> stateClass() {
-        return stateClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the entity state type.
      */
     public final MessageType stateType() {
-        var descriptor = defaultState().getDescriptorForType();
-        var result = new MessageType(descriptor);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the visibility of this entity type as declared in the Protobuf definition.
      */
     public final EntityVisibility visibility() {
-        return visibility;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the name of this class as an {@link EntityTypeName}.
      */
     public final EntityTypeName typeName() {
-        return EntityTypeName.newBuilder()
-                .setJavaClassName(rawClass().getCanonicalName())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the raw class of the entities.
      */
-    @SuppressWarnings("unchecked") // The cast is protected by the generic param of this class.
+    // The cast is protected by the generic param of this class.
+    @SuppressWarnings("unchecked")
     @Override
     public Class<E> rawClass() {
-        return (Class<E>) super.rawClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains type URL of the state of entities of this class.
      */
     public final TypeUrl stateTypeUrl() {
-        return entityStateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof EntityClass)) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        var that = (EntityClass<?>) o;
-        return Objects.equals(idClass, that.idClass) &&
-                Objects.equals(stateClass, that.stateClass) &&
-                Objects.equals(entityStateType, that.entityStateType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), idClass, stateClass, entityStateType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,14 +220,7 @@ public class EntityClass<E extends Entity<?, ?>> extends ModelClass<E> {
      * @throws ModelError if unsupported ID class passed
      */
     public static <I> Class<I> idClass(Class<? extends Entity<?, ?>> cls) {
-        @SuppressWarnings("unchecked") // The type is preserved by the Entity type declaration.
-        var idClass = (Class<I>) Entity.GenericParameter.ID.argumentIn(cls);
-        try {
-            Identifier.checkSupported(idClass);
-        } catch (IllegalArgumentException e) {
-            throw new ModelError(e);
-        }
-        return idClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -262,10 +230,7 @@ public class EntityClass<E extends Entity<?, ?>> extends ModelClass<E> {
      * public API. It is used internally by other framework routines and not designed for efficient
      * execution by Spine users.
      */
-    public static <S extends EntityState<?>> Class<S>
-    stateClassOf(Class<? extends Entity<?, ?>> entityClass) {
-        @SuppressWarnings("unchecked") // The type is preserved by the Entity type declaration.
-        var result = (Class<S>) Entity.GenericParameter.STATE.argumentIn(entityClass);
-        return result;
+    public static <S extends EntityState<?>> Class<S> stateClassOf(Class<? extends Entity<?, ?>> entityClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

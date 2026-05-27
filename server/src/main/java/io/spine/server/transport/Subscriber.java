@@ -29,9 +29,7 @@ import com.google.common.collect.ImmutableSet;
 import io.grpc.stub.StreamObserver;
 import io.spine.annotation.SPI;
 import io.spine.server.integration.ExternalMessage;
-
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Sets.newConcurrentHashSet;
 
@@ -59,7 +57,7 @@ public abstract class Subscriber extends AbstractChannel {
      * @return observers for this subscriber
      */
     public Iterable<StreamObserver<ExternalMessage>> observers() {
-        return ImmutableSet.copyOf(observers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,8 +66,7 @@ public abstract class Subscriber extends AbstractChannel {
      * @param observer the observer to register
      */
     public void addObserver(StreamObserver<ExternalMessage> observer) {
-        checkNotNull(observer);
-        observers.add(observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,13 +77,12 @@ public abstract class Subscriber extends AbstractChannel {
      * @param observer the observer to remove
      */
     public void removeObserver(StreamObserver<ExternalMessage> observer) {
-        checkNotNull(observer);
-        observers.remove(observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStale() {
-        return observers.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,20 +91,15 @@ public abstract class Subscriber extends AbstractChannel {
      * @param message the subscription update to pass to the observers for this channel
      */
     public void onMessage(ExternalMessage message) {
-        callObservers(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void callObservers(ExternalMessage message) {
-        for (var observer : observers()) {
-            observer.onNext(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        for (var observer : observers) {
-            observer.onCompleted();
-        }
-        observers.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

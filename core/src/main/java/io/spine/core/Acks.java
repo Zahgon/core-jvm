@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import io.spine.protobuf.AnyPacker;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.type.ProtoTexts.shortDebugString;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
@@ -37,7 +35,9 @@ import static io.spine.util.Exceptions.newIllegalArgumentException;
  */
 public final class Acks {
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private Acks() {
     }
 
@@ -48,14 +48,6 @@ public final class Acks {
      *         if the acknowledgement does not contain a command ID
      */
     public static CommandId toCommandId(Ack ack) {
-        checkNotNull(ack);
-        var unpacked = AnyPacker.unpack(ack.getMessageId());
-        if (!(unpacked instanceof CommandId commandId)) {
-            throw newIllegalArgumentException(
-                    "Unable to get a command ID from the acknowledgement: `%s`.",
-                    shortDebugString(ack)
-            );
-        }
-        return commandId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

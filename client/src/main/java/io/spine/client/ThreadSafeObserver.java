@@ -23,13 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.grpc.stub.StreamObserver;
-
 import javax.annotation.concurrent.ThreadSafe;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -58,16 +55,16 @@ public final class ThreadSafeObserver<V> implements StreamObserver<V> {
 
     @Override
     public synchronized void onNext(V value) {
-        wrapped.onNext(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void onError(Throwable t) {
-        wrapped.onError(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void onCompleted() {
-        wrapped.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command;
 
 import com.google.common.collect.ImmutableSet;
@@ -37,7 +36,6 @@ import io.spine.server.event.EventBus;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
-
 import static io.spine.server.command.model.AssigneeClass.asCommandAssigneeClass;
 
 /**
@@ -65,9 +63,7 @@ import static io.spine.server.command.model.AssigneeClass.asCommandAssigneeClass
  * @see io.spine.server.aggregate.Aggregate Aggregate
  * @see CommandDispatcher
  */
-public abstract class AbstractAssignee
-        extends AbstractCommandDispatcher
-        implements Assignee {
+public abstract class AbstractAssignee extends AbstractCommandDispatcher implements Assignee {
 
     private final AssigneeClass<?> thisClass = asCommandAssigneeClass(getClass());
 
@@ -81,31 +77,22 @@ public abstract class AbstractAssignee
      */
     @Override
     public DispatchOutcome dispatch(CommandEnvelope envelope) {
-        var method = thisClass.receptorOf(envelope);
-        var outcome = method.invoke(this, envelope);
-        DispatchOutcomeHandler
-                .from(outcome)
-                .onEvents(this::postEvents)
-                .onError(error -> onError(envelope, error))
-                .onRejection(rejection -> onRejection(envelope, rejection))
-                .handle();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-        context.stand().registerTypeSupplier(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> producedEvents() {
-        return thisClass.commandOutput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<CommandClass> messageClasses() {
-        return thisClass.commands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,6 +100,6 @@ public abstract class AbstractAssignee
      */
     @Override
     public Version version() {
-        return Version.getDefaultInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

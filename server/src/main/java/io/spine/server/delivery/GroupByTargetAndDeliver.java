@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.server.model.ModelError;
-
 import java.util.List;
 
 /**
@@ -37,12 +35,12 @@ import java.util.List;
 final class GroupByTargetAndDeliver implements DeliveryAction {
 
     private final InboxDeliveries inboxDeliveries;
+
     private final DeliveryMonitor monitor;
+
     private final Conveyor conveyor;
 
-    GroupByTargetAndDeliver(InboxDeliveries deliveries,
-                            DeliveryMonitor monitor,
-                            Conveyor conveyor) {
+    GroupByTargetAndDeliver(InboxDeliveries deliveries, DeliveryMonitor monitor, Conveyor conveyor) {
         inboxDeliveries = deliveries;
         this.monitor = monitor;
         this.conveyor = conveyor;
@@ -66,19 +64,6 @@ final class GroupByTargetAndDeliver implements DeliveryAction {
      */
     @Override
     public DeliveryErrors executeFor(List<InboxMessage> messages) {
-        List<Segment> segments = Segment.groupByTargetType(messages);
-        var errors = DeliveryErrors.newBuilder();
-        for (var segment : segments) {
-            var delivery = inboxDeliveries.get(segment.typeUrl());
-            List<InboxMessage> deliveryPackage = segment.messages();
-            try {
-                delivery.deliver(deliveryPackage, monitor, conveyor);
-            } catch (RuntimeException exception) {
-                errors.addException(exception);
-            } catch (@SuppressWarnings("ErrorNotRethrown") /* False-positive */ ModelError error) {
-                errors.addError(error);
-            }
-        }
-        return errors.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

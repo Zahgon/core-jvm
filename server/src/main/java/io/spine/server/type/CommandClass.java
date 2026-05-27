@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.type;
 
 import com.google.common.collect.ImmutableSet;
@@ -34,10 +33,8 @@ import io.spine.core.Command;
 import io.spine.core.Commands;
 import io.spine.type.MessageClass;
 import io.spine.type.TypeUrl;
-
 import java.io.Serial;
 import java.util.Arrays;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -63,7 +60,7 @@ public final class CommandClass extends MessageClass<CommandMessage> {
      * @return new instance
      */
     public static CommandClass from(Class<? extends CommandMessage> value) {
-        return new CommandClass(checkNotNull(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,20 +76,14 @@ public final class CommandClass extends MessageClass<CommandMessage> {
      * @return new instance
      */
     public static CommandClass of(Message commandOrMessage) {
-        var commandMessage = Commands.ensureMessage(commandOrMessage);
-        var typeUrl = TypeUrl.of(commandMessage.getDefaultInstanceForType());
-        return new CommandClass(commandMessage.getClass(), typeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a set of {@code CommandClass} from the passed set.
      */
     public static ImmutableSet<CommandClass> setOf(Iterable<Class<? extends CommandMessage>> classes) {
-        ImmutableSet.Builder<CommandClass> builder = ImmutableSet.builder();
-        for (var cls : classes) {
-            builder.add(from(cls));
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,6 +91,6 @@ public final class CommandClass extends MessageClass<CommandMessage> {
      */
     @SafeVarargs
     public static ImmutableSet<CommandClass> setOf(Class<? extends CommandMessage>... classes) {
-        return setOf(Arrays.asList(classes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.annotation.Experimental;
@@ -32,7 +31,6 @@ import io.spine.base.AggregateState;
 import io.spine.reflect.GenericTypeIndex;
 import io.spine.server.aggregate.model.AggregatePartClass;
 import io.spine.validation.ValidatingBuilder;
-
 import static io.spine.server.aggregate.model.AggregatePartClass.asAggregatePartClass;
 
 /**
@@ -66,11 +64,7 @@ import static io.spine.server.aggregate.model.AggregatePartClass.asAggregatePart
  * @see Aggregate
  */
 @Experimental
-public abstract class AggregatePart<I,
-                                    S extends AggregateState<I>,
-                                    B extends ValidatingBuilder<S>,
-                                    R extends AggregateRoot<I>>
-                      extends Aggregate<I, S, B> {
+public abstract class AggregatePart<I, S extends AggregateState<I>, B extends ValidatingBuilder<S>, R extends AggregateRoot<I>> extends Aggregate<I, S, B> {
 
     private final R root;
 
@@ -89,13 +83,13 @@ public abstract class AggregatePart<I,
      */
     @Override
     protected AggregatePartClass<?> thisClass() {
-        return (AggregatePartClass<?>) super.thisClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public final AggregatePartClass<?> modelClass() {
-        return asAggregatePartClass(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,8 +103,7 @@ public abstract class AggregatePart<I,
      *                               the ID type of the {@code root}
      */
     protected <P extends AggregateState<I>> P partState(Class<P> partStateClass) {
-        var partState = root.partState(partStateClass);
-        return partState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,16 +111,21 @@ public abstract class AggregatePart<I,
      */
     public enum GenericParameter implements GenericTypeIndex<AggregatePart<?, ?, ?, ?>> {
 
-        /** The index of the generic type {@code <I>}. */
+        /**
+         * The index of the generic type {@code <I>}.
+         */
         ID(0),
-
-        /** The index of the generic type {@code <S>}. */
+        /**
+         * The index of the generic type {@code <S>}.
+         */
         STATE(1),
-
-        /** The index of the generic type {@code <B>}. */
+        /**
+         * The index of the generic type {@code <B>}.
+         */
         STATE_BUILDER(2),
-
-        /** The index of the generic type {@code <R>}. */
+        /**
+         * The index of the generic type {@code <R>}.
+         */
         AGGREGATE_ROOT(3);
 
         private final int index;
@@ -138,7 +136,7 @@ public abstract class AggregatePart<I,
 
         @Override
         public int index() {
-            return this.index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.errorprone.annotations.Immutable;
@@ -34,9 +33,7 @@ import io.spine.annotation.Internal;
 import io.spine.base.CommandMessage;
 import io.spine.protobuf.Messages;
 import io.spine.validation.FieldAwareMessage;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.protobuf.Messages.isNotDefault;
 
@@ -45,17 +42,14 @@ import static io.spine.protobuf.Messages.isNotDefault;
  */
 @GeneratedMixin
 @Immutable
-interface CommandMixin
-        extends Signal<CommandId, CommandMessage, CommandContext>,
-                CommandOrBuilder,
-                FieldAwareMessage {
+interface CommandMixin extends Signal<CommandId, CommandMessage, CommandContext>, CommandOrBuilder, FieldAwareMessage {
 
     /**
      * Obtains the time when the command was created.
      */
     @Override
     default Timestamp timestamp() {
-        return actorContext().getTimestamp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,22 +64,17 @@ interface CommandMixin
 
     @Override
     default ActorContext actorContext() {
-        return context().getActorContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default MessageId rootMessage() {
-        var rootId = context().getOrigin().root();
-        return isNotDefault(rootId)
-               ? rootId
-               : messageId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Optional<Origin> origin() {
-        var parent = context().getOrigin();
-        return Optional.of(parent)
-                       .filter(Messages::isNotDefault);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,30 +84,12 @@ interface CommandMixin
      *         {@code false} otherwise
      */
     default boolean isScheduled() {
-        var schedule = context().getSchedule();
-        var delay = schedule.getDelay();
-        if (isNotDefault(delay)) {
-            checkState(delay.getSeconds() > 0,
-                       "Command delay seconds must be a positive value.");
-            return true;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     default Object readValue(Descriptors.FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getId();
-            case 1:
-                return getMessage();
-            case 2:
-                return getContext();
-            case 3:
-                return getSystemProperties();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

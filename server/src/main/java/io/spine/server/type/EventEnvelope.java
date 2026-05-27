@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.type;
 
 import io.spine.base.EventMessage;
@@ -36,20 +35,15 @@ import io.spine.server.enrich.EnrichmentService;
 import io.spine.type.MessageClass;
 import io.spine.type.TypeName;
 import io.spine.type.TypeUrl;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
  * The holder of an {@code Event} which provides convenient access to its properties.
  */
-public final class EventEnvelope
-        extends AbstractMessageEnvelope<EventId, Event, EventContext>
-        implements
-        SignalEnvelope<EventId, Event, EventContext>,
-        EnvelopeWithOrigin<EventId, Event, EventContext>,
-        EnrichableMessageEnvelope<EventId, Event, EventMessage, EventContext, EventEnvelope> {
+public final class EventEnvelope extends AbstractMessageEnvelope<EventId, Event, EventContext> implements SignalEnvelope<EventId, Event, EventContext>, EnvelopeWithOrigin<EventId, Event, EventContext>, EnrichableMessageEnvelope<EventId, Event, EventMessage, EventContext, EventEnvelope> {
 
     private final EventClass eventClass;
+
     private final boolean rejection;
 
     private EventEnvelope(Event event) {
@@ -62,8 +56,7 @@ public final class EventEnvelope
      * Creates instance for the passed event.
      */
     public static EventEnvelope of(Event event) {
-        checkNotNull(event);
-        return new EventEnvelope(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,8 +64,7 @@ public final class EventEnvelope
      */
     @Override
     public EventId id() {
-        var result = outerObject().getId();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +72,7 @@ public final class EventEnvelope
      */
     @Override
     public TenantId tenantId() {
-        return actorContext().getTenantId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,14 +80,14 @@ public final class EventEnvelope
      */
     @Override
     public EventMessage message() {
-        return outerObject().enclosedMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the type URL of the event message.
      */
     public TypeUrl typeUrl() {
-        return message().typeUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +95,7 @@ public final class EventEnvelope
      */
     @Override
     public EventClass messageClass() {
-        return this.eventClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,15 +103,14 @@ public final class EventEnvelope
      */
     @Override
     public EventContext context() {
-        return outerObject().context();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the type of the event message.
      */
     public TypeName messageTypeName() {
-        var result = TypeName.of(message());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,21 +121,14 @@ public final class EventEnvelope
      */
     @Override
     public MessageClass<?> originClass() {
-        if (isRejection()) {
-            var rejection = context().getRejection();
-            var commandMessage = rejection.getCommand()
-                                          .enclosedMessage();
-            return CommandClass.of(commandMessage);
-        } else {
-            return EmptyClass.instance();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns {@code true} if the wrapped event is a rejection, {@code false} otherwise.
      */
     public boolean isRejection() {
-        return rejection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,34 +137,26 @@ public final class EventEnvelope
      * {@code false} otherwise.
      */
     public boolean isEntityStateUpdate() {
-        return eventClass.isEntityStateChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns {@code true} is the wrapped event is external, {@code false} otherwise.
      */
     public boolean isExternal() {
-        var external = context().getExternal();
-        return external;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventEnvelope toEnriched(EnrichmentService<EventMessage, EventContext> service) {
-        if (!isEnrichmentEnabled()) {
-            return this;
-        }
-        var enrichment = service.createEnrichment(message(), this.context());
-        var result = enrichment.map(this::withEnrichment)
-                               .orElse(this);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if the enrichment of the message is enabled.
      */
     public final boolean isEnrichmentEnabled() {
-        var result = enrichment().getModeCase() != Enrichment.ModeCase.DO_NOT_ENRICH;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Enrichment enrichment() {
@@ -188,13 +164,8 @@ public final class EventEnvelope
     }
 
     private EventEnvelope withEnrichment(Enrichment enrichment) {
-        var context = this.context()
-                .toBuilder()
-                .setEnrichment(enrichment)
-                .build();
-        var enrichedCopy = outerObject().toBuilder()
-                .setContext(context)
-                .build();
+        var context = this.context().toBuilder().setEnrichment(enrichment).build();
+        var enrichedCopy = outerObject().toBuilder().setContext(context).build();
         return of(enrichedCopy);
     }
 }

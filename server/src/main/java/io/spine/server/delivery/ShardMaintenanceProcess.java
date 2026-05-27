@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.Internal;
@@ -37,7 +36,6 @@ import io.spine.server.event.React;
 import io.spine.server.stand.Stand;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
-
 import static io.spine.server.dispatch.DispatchOutcomes.sentToInbox;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -69,24 +67,16 @@ final class ShardMaintenanceProcess extends AbstractEventReactor {
      * {@linkplain ShardProcessingRequested#getIndex() specified shard} have been processed
      * by the {@link Delivery}.
      */
-    @SuppressWarnings("unused")     // see the Javadoc.
+    // see the Javadoc.
+    @SuppressWarnings("unused")
     @React
     ShardProcessed on(ShardProcessingRequested event) {
-        var now = Time.currentTime();
-        var processed = ShardProcessed.newBuilder()
-                .setIndex(event.getIndex())
-                .setProcess(event.getProcess())
-                .setRunInfo(event.getRunInfo())
-                .build();
-        return processed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DispatchOutcome dispatch(EventEnvelope event) {
-        var message = (ShardEvent) event.message();
-        inbox.send(event)
-             .toReactor(message.getIndex());
-        return sentToInbox(event, message.getIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +86,7 @@ final class ShardMaintenanceProcess extends AbstractEventReactor {
     @Internal
     @Override
     protected void registerIn(Stand stand) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,17 +102,17 @@ final class ShardMaintenanceProcess extends AbstractEventReactor {
 
         @Override
         public DispatchOutcome dispatchTo(ShardIndex targetId) {
-            return ShardMaintenanceProcess.super.dispatch(envelope);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onDuplicate(ShardIndex target, EventEnvelope envelope) {
-            // do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Repository<ShardIndex, ?> repository() {
-            throw newIllegalStateException("`ShardMaintenanceProcess` has no repository.");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

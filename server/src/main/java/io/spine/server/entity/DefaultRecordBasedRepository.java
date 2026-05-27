@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.errorprone.annotations.OverridingMethodsMustInvokeSuper;
@@ -43,13 +42,11 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
  * @param <S>
  *         the type of the entity state
  */
-public abstract class DefaultRecordBasedRepository<I,
-                                                   E extends AbstractEntity<I, S>,
-                                                   S extends EntityState<I>>
-                extends RecordBasedRepository<I, E, S> {
+public abstract class DefaultRecordBasedRepository<I, E extends AbstractEntity<I, S>, S extends EntityState<I>> extends RecordBasedRepository<I, E, S> {
 
     @LazyInit
-    private @MonotonicNonNull StorageConverter<I, E, S> storageConverter;
+    @MonotonicNonNull
+    private StorageConverter<I, E, S> storageConverter;
 
     /**
      * Creates a new instance with the {@linkplain #entityFactory() factory} of entities of class
@@ -62,17 +59,12 @@ public abstract class DefaultRecordBasedRepository<I,
 
     @Override
     protected EntityFactory<E> entityFactory() {
-        return entityModelClass().factory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final StorageConverter<I, E, S> storageConverter() {
-        if (storageConverter == null) {
-            var entityClass = entityModelClass();
-            var stateType = entityClass.stateTypeUrl();
-            storageConverter = DefaultConverter.forAllFields(stateType, entityFactory());
-        }
-        return storageConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,8 +77,6 @@ public abstract class DefaultRecordBasedRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-        @SuppressWarnings("unused") // Trigger the method to initialize the converter.
-        var unused = storageConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

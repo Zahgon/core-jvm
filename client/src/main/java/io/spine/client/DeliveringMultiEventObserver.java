@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableMap;
@@ -32,7 +31,6 @@ import io.spine.base.EventMessage;
 import io.spine.core.Event;
 import io.spine.logging.WithLogging;
 import org.jspecify.annotations.Nullable;
-
 import static java.util.Objects.requireNonNull;
 
 /**
@@ -44,6 +42,7 @@ import static java.util.Objects.requireNonNull;
 final class DeliveringMultiEventObserver implements StreamObserver<Event>, WithLogging {
 
     private final ImmutableMap<Class<? extends EventMessage>, StreamObserver<Event>> observers;
+
     private final ErrorHandler streamingErrorHandler;
 
     /**
@@ -57,8 +56,7 @@ final class DeliveringMultiEventObserver implements StreamObserver<Event>, WithL
      *         events is expected. If {@code null} is passed, default implementation would
      *         log the error.
      */
-    DeliveringMultiEventObserver(MultiEventConsumers consumers,
-                                 @Nullable ErrorHandler streamingErrorHandler) {
+    DeliveringMultiEventObserver(MultiEventConsumers consumers, @Nullable ErrorHandler streamingErrorHandler) {
         this.observers = consumers.toObservers();
         this.streamingErrorHandler = nullToDefault(streamingErrorHandler);
     }
@@ -67,27 +65,27 @@ final class DeliveringMultiEventObserver implements StreamObserver<Event>, WithL
         if (handler != null) {
             return handler;
         }
-        return throwable -> logger().atError()
-                                    .withCause(throwable)
-                                    .log(() -> "Error receiving event.");
+        return throwable -> logger().atError().withCause(throwable).log(() -> "Error receiving event.");
     }
 
     @Override
     public void onNext(Event e) {
-        var observer = observers.get(e.type());
-        requireNonNull(observer);
-        observer.onNext(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Passes the {@code Throwable} to the configured error handler. */
+    /**
+     * Passes the {@code Throwable} to the configured error handler.
+     */
     @Override
     public void onError(Throwable t) {
-        streamingErrorHandler.accept(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Does nothing. */
+    /**
+     * Does nothing.
+     */
     @Override
     public void onCompleted() {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

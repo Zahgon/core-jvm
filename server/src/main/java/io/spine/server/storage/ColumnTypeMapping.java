@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import io.spine.annotation.Internal;
-
 import java.util.function.Function;
 
 /**
@@ -49,13 +47,13 @@ public interface ColumnTypeMapping<T, R> extends Function<T, R> {
      * explicitly (e.g. in case of wildcard arguments).
      */
     @Internal
-    @SuppressWarnings("unchecked") // See doc.
+    // See doc.
+    @SuppressWarnings("unchecked")
     default R applyTo(Object object) {
-        var value = (T) object;
-        return apply(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> ColumnTypeMapping<T, T> identity() {
-        return t -> t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

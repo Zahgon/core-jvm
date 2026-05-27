@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.server.transport.ChannelId;
@@ -46,16 +45,14 @@ abstract class SingleChannelExchange extends AbstractExchange {
      * Returns the subscriber of this exchange.
      */
     final Subscriber subscriber() {
-        var result = subscriber(channel());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the publisher of this exchange.
      */
     final Publisher publisher() {
-        var result = publisher(channel());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.migration.mirror;
 
 import io.spine.annotation.SPI;
@@ -72,7 +71,7 @@ public class MirrorMigrationMonitor {
      * Number of records, processed in a single request during the migration.
      */
     public int batchSize() {
-        return batchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,14 +97,14 @@ public class MirrorMigrationMonitor {
      *         the last completed step
      */
     public boolean shouldContinueAfter(MirrorsMigrated migrated) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Called when the migration is started.
      */
     public void onMigrationStarted() {
-        // do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,14 +120,14 @@ public class MirrorMigrationMonitor {
      * </ol>
      */
     public void onMigrationCompleted() {
-        // do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Called when the next batch is started.
      */
     public void onBatchStarted() {
-        // do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,6 +137,6 @@ public class MirrorMigrationMonitor {
      *         number of mirrors, migrated within the last batch
      */
     public void onBatchCompleted(MirrorsMigrated migrated) {
-        // do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

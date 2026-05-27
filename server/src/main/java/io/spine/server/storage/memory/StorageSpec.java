@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.memory;
 
 import com.google.common.base.MoreObjects;
 import io.spine.core.BoundedContextName;
 import io.spine.type.TypeUrl;
-
 import java.io.Serializable;
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Preconditions2.checkNotDefaultArg;
 
@@ -44,22 +41,23 @@ import static io.spine.util.Preconditions2.checkNotDefaultArg;
 public final class StorageSpec<I> implements Serializable {
 
     private static final long serialVersionUID = 0L;
-    
-    @SuppressWarnings("DuplicateStringLiteralInspection") // Such a popular noun!
+
+    // Such a popular noun!
+    @SuppressWarnings("DuplicateStringLiteralInspection")
     private static final String FLD_BOUNDED_CONTEXT_NAME = "context";
+
     private static final String FLD_ENTITY_STATE_URL = "entityStateUrl";
+
     private static final String FLD_ID_CLASS = "idClass";
 
     private final BoundedContextName context;
+
     private final TypeUrl entityStateUrl;
+
     private final Class<I> idClass;
 
-    public static <I>
-    StorageSpec<I> of(BoundedContextName context, TypeUrl entityStateUrl, Class<I> idClass) {
-        checkNotDefaultArg(context);
-        checkNotNull(entityStateUrl);
-        checkNotNull(idClass);
-        return new StorageSpec<>(context, entityStateUrl, idClass);
+    public static <I> StorageSpec<I> of(BoundedContextName context, TypeUrl entityStateUrl, Class<I> idClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StorageSpec(BoundedContextName context, TypeUrl entityStateUrl, Class<I> idClass) {
@@ -72,47 +70,35 @@ public final class StorageSpec<I> implements Serializable {
      * Obtains the name of the context served by the storage.
      */
     public BoundedContextName context() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the URL of the entity state type.
      */
     public TypeUrl entityStateUrl() {
-        return entityStateUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the class of identifiers used by the storage.
      */
     public Class<I> idClass() {
-        return idClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(context, entityStateUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        var other = (StorageSpec<?>) obj;
-        return Objects.equals(this.context, other.context)
-                && Objects.equals(this.entityStateUrl, other.entityStateUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add(FLD_BOUNDED_CONTEXT_NAME, context)
-                          .add(FLD_ENTITY_STATE_URL, entityStateUrl.value())
-                          .add(FLD_ID_CLASS, idClass.getName())
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

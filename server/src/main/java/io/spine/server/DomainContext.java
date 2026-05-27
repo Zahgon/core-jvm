@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import io.spine.server.entity.Repository;
 import io.spine.system.server.SystemClient;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -59,17 +57,12 @@ final class DomainContext extends BoundedContext {
     }
 
     static DomainContext newInstance(BoundedContextBuilder builder, SystemClient system) {
-        checkNotNull(builder);
-        checkNotNull(system);
-
-        var result = new DomainContext(builder, system);
-        result.init();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SystemClient systemClient() {
-        return system;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +72,6 @@ final class DomainContext extends BoundedContext {
      */
     @Override
     public void close() {
-        super.close();
-        system.closeSystemContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

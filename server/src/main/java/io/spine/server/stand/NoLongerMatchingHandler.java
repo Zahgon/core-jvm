@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import io.spine.base.EntityState;
@@ -32,7 +31,6 @@ import io.spine.client.Subscription;
 import io.spine.client.SubscriptionUpdate;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
-
 import java.util.Optional;
 
 /**
@@ -51,16 +49,9 @@ abstract class NoLongerMatchingHandler extends AbstractEntityUpdateHandler {
     }
 
     @Override
-    @SuppressWarnings("PMD.CollapsibleIfStatements" /* For better readability. */)
+    @SuppressWarnings("PMD.CollapsibleIfStatements")
     final Optional<SubscriptionUpdate> detectUpdate(EventEnvelope event) {
-        SubscriptionUpdate result = null;
-        if (typeMatches(event)) {
-            if (includeAll() ||
-                    (idMatches(event) && stateMatches(lastKnownStateFrom(event)))) {
-                result = noLongerMatching(event);
-            }
-        }
-        return Optional.ofNullable(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

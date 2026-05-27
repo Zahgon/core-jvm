@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.errorprone.annotations.Immutable;
@@ -36,7 +35,6 @@ import io.spine.option.OptionsProto;
 import io.spine.server.entity.model.EntityClass;
 import io.spine.validation.ValidatingBuilder;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -48,25 +46,12 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class IdField {
 
     private static final Option<Boolean, FieldDescriptor> requiredOption = new Required();
-    private final @Nullable FieldDeclaration declaration;
+
+    @Nullable
+    private final FieldDeclaration declaration;
 
     static IdField of(EntityClass<?> entityClass) {
-        var defaultState = entityClass.defaultState();
-        var fields = defaultState.getDescriptorForType().getFields();
-        if (fields.isEmpty()) {
-            /* The entity state is an empty message.
-               This is weird for production purposes but can be used for test stubs. */
-            return new IdField(null);
-        } else {
-            var firstField = fields.get(0);
-            var fieldClass = defaultState.getField(firstField)
-                                         .getClass();
-            var declaration =
-                    fieldClass.equals(entityClass.idClass())
-                    ? new FieldDeclaration(firstField)
-                    : null;
-            return new IdField(declaration);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IdField(@Nullable FieldDeclaration declaration) {
@@ -89,19 +74,8 @@ final class IdField {
      * <p>Conventionally, an entity state ID assumed a required field.
      * So, if there is no option set, we assume that the field is required.
      */
-    <I, S extends EntityState<I>, B extends ValidatingBuilder<S>>
-    void initBuilder(B builder, I id) {
-        checkNotNull(builder);
-        checkNotNull(id);
-        if (!declared()) {
-            return;
-        }
-        var idField = declaration.descriptor();
-        boolean isRequired = requiredOption.valueFrom(idField)
-                                           .orElse(true);
-        if (isRequired) {
-            builder.setField(idField, id);
-        }
+    <I, S extends EntityState<I>, B extends ValidatingBuilder<S>> void initBuilder(B builder, I id) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

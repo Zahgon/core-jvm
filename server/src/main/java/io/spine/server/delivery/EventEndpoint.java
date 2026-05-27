@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.server.type.EventEnvelope;
@@ -38,7 +37,6 @@ public interface EventEndpoint<I> extends MessageEndpoint<I, EventEnvelope> {
 
     @Override
     default void onDuplicate(I target, EventEnvelope envelope) {
-        repository().lifecycleOf(target)
-                    .onDuplicateEvent(envelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

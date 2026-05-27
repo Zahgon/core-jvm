@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import io.spine.annotation.Experimental;
@@ -45,16 +44,12 @@ import io.spine.validation.ValidatingBuilder;
  *         the type of validation builders for the process manager's state
  */
 @Experimental
-public abstract class ProcessManagerMigration<I,
-                                              P extends ProcessManager<I, S, B>,
-                                              S extends ProcessManagerState<I>,
-                                              B extends ValidatingBuilder<S>>
-        extends Migration<I, P, S, B> {
+public abstract class ProcessManagerMigration<I, P extends ProcessManager<I, S, B>, S extends ProcessManagerState<I>, B extends ValidatingBuilder<S>> extends Migration<I, P, S, B> {
 
-    @SuppressWarnings("unchecked") // Logically correct.
+    // Logically correct.
+    @SuppressWarnings("unchecked")
     @Override
     protected Transaction<I, P, S, B> startTransaction(P entity) {
-        var tx = (Transaction<I, P, S, B>) new PmTransaction<>(entity);
-        return tx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

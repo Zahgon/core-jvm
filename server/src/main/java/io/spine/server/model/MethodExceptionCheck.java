@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableList;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.Method;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -45,15 +42,15 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class MethodExceptionCheck {
 
     private final Method method;
-    private final @Nullable Class<? extends Throwable> allowedThrowable;
+
+    @Nullable
+    private final Class<? extends Throwable> allowedThrowable;
 
     /**
      * Creates new instance of the check for the passed method and allowed {@code Throwable}.
      */
-    static MethodExceptionCheck check(Method method,
-                                      @Nullable Class<? extends Throwable> allowedThrowable) {
-        checkNotNull(method);
-        return new MethodExceptionCheck(method, allowedThrowable);
+    static MethodExceptionCheck check(Method method, @Nullable Class<? extends Throwable> allowedThrowable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MethodExceptionCheck(Method method, @Nullable Class<? extends Throwable> throwable) {
@@ -68,19 +65,6 @@ final class MethodExceptionCheck {
      *         an empty list if the method does not declare such exceptions
      */
     ImmutableList<Class<? extends Throwable>> findProhibited() {
-        var thrownExceptions = method.getExceptionTypes();
-        if (thrownExceptions.length == 0) {
-            return ImmutableList.of();
-        }
-        ImmutableList.Builder<Class<? extends Throwable>> result = ImmutableList.builder();
-        for (var exceptionType : thrownExceptions) {
-            if (allowedThrowable == null || !allowedThrowable.isAssignableFrom(exceptionType)) {
-                @SuppressWarnings("unchecked")  // As all exceptions extend `Throwable`.
-                var asThrowableCls =
-                        (Class<? extends Throwable>) exceptionType;
-                result.add(asThrowableCls);
-            }
-        }
-        return result.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

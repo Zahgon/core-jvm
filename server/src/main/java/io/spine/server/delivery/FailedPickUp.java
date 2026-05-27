@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.Internal;
 import io.spine.annotation.SPI;
-
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -46,7 +43,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * users to provide a custom behaviour for pickup failures in the {@linkplain DeliveryMonitor}
  * in addition to predefined behaviours provided by the inheritors of this class.
  */
-@SuppressWarnings("AbstractClassWithoutAbstractMethods" /* To emphasize the design intention. */)
+@SuppressWarnings("AbstractClassWithoutAbstractMethods")
 public abstract class FailedPickUp {
 
     private final ShardIndex shard;
@@ -68,7 +65,7 @@ public abstract class FailedPickUp {
      * Returns an {@code Action} that will retry the delivery from the shard.
      */
     public final Action retry() {
-        return retryDelivery::get;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,14 +73,14 @@ public abstract class FailedPickUp {
      * to finish without any processing done.
      */
     public Action doNothing() {
-        return Optional::empty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an index of the shard which failed to pick up.
      */
     public final ShardIndex shard() {
-        return shard;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,6 +123,5 @@ public abstract class FailedPickUp {
     @Internal
     @FunctionalInterface
     interface RetryDelivery extends Supplier<Optional<DeliveryStats>> {
-
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -31,29 +30,28 @@ import io.spine.server.event.EventSubscriber;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.type.EmptyClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 
 /**
  * A wrapper for an event subscriber method.
  */
 @Immutable
-public final class EventSubscriberMethod extends SubscriberMethod
-        implements RejectionHandler<EventSubscriber, EmptyClass> {
+public final class EventSubscriberMethod extends SubscriberMethod implements RejectionHandler<EventSubscriber, EmptyClass> {
 
-    /** Creates a new instance. */
+    /**
+     * Creates a new instance.
+     */
     EventSubscriberMethod(Method method, ParameterSpec<EventEnvelope> parameterSpec) {
         super(method, parameterSpec);
     }
 
     @Override
     public EventAcceptingMethodParams parameterSpec() {
-        return (EventAcceptingMethodParams) super.parameterSpec();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void checkAttributesMatch(EventEnvelope event) throws IllegalArgumentException {
-        super.checkAttributesMatch(event);
-        ensureExternalMatch(event.isExternal());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

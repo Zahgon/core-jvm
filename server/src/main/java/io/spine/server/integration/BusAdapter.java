@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import com.google.protobuf.Message;
@@ -34,7 +33,6 @@ import io.spine.core.Event;
 import io.spine.server.event.EventBus;
 import io.spine.server.event.EventDispatcher;
 import io.spine.server.type.EventClass;
-
 import static io.spine.core.Events.toExternal;
 
 /**
@@ -55,17 +53,15 @@ final class BusAdapter {
     }
 
     void dispatch(Event event, StreamObserver<Ack> ackObserver) {
-        targetBus.post(toExternal(event), ackObserver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void register(Class<? extends Message> messageClass) {
-        var dispatcher = createDispatcher(messageClass);
-        targetBus.register(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void unregister(Class<? extends Message> messageClass) {
-        var dispatcher = createDispatcher(messageClass);
-        targetBus.unregister(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +76,8 @@ final class BusAdapter {
      * @return a dispatcher for the local bus
      */
     private EventDispatcher createDispatcher(Class<? extends Message> messageClass) {
-        @SuppressWarnings("unchecked") // Logically checked.
+        // Logically checked.
+        @SuppressWarnings("unchecked")
         var eventClass = (Class<? extends EventMessage>) messageClass;
         var eventType = EventClass.from(eventClass);
         EventDispatcher result = new DomesticEventPublisher(broker, eventType);

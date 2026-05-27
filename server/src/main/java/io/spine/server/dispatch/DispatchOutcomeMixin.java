@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.dispatch;
 
 import com.google.protobuf.Descriptors.FieldDescriptor;
@@ -38,26 +37,13 @@ interface DispatchOutcomeMixin extends DispatchOutcomeOrBuilder, FieldAwareMessa
 
     @Override
     default Object readValue(FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getPropagatedSignal();
-            case 1:
-                return getSuccess();
-            case 2:
-                return getError();
-            case 3:
-                return getInterrupted();
-            case 4:
-                return getIgnored();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Determines whether the outcome is a rejection outcome.
      */
     default boolean hasRejection() {
-        return hasSuccess() && getSuccess().hasRejection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 /**
@@ -40,16 +39,16 @@ public enum NoOpSystemClient implements SystemClient {
 
     @Override
     public NoOpSystemWriteSide writeSide() {
-        return NoOpSystemWriteSide.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public NoOpSystemReadSide readSide() {
-        return NoOpSystemReadSide.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeSystemContext() {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

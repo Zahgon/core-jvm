@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -39,9 +38,7 @@ import io.spine.server.model.ParameterSpec;
 import io.spine.server.model.ReceptorSignature;
 import io.spine.server.model.ReturnTypes;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
-
 import static io.spine.server.model.ReturnTypes.onlyVoid;
 import static io.spine.server.model.TypeMatcher.classImplementing;
 
@@ -56,22 +53,22 @@ final class EventApplierSignature extends ReceptorSignature<Applier, EventEnvelo
 
     @Override
     protected ReturnTypes returnTypes() {
-        return onlyVoid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Applier create(Method method, ParameterSpec<EventEnvelope> params) {
-        return new Applier(method, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ImmutableSet<AccessModifier> modifier() {
-        return ImmutableSet.of(AccessModifier.PRIVATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AllowedParams<EventEnvelope> params() {
-        return EventApplierParams.ALLOWED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +76,7 @@ final class EventApplierSignature extends ReceptorSignature<Applier, EventEnvelo
      */
     @Override
     public boolean mayReturnIgnored() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,16 +87,18 @@ final class EventApplierSignature extends ReceptorSignature<Applier, EventEnvelo
     enum EventApplierParams implements ParameterSpec<EventEnvelope> {
 
         MESSAGE {
+
             @Override
             public boolean matches(MethodParams params) {
-                return params.is(classImplementing(EventMessage.class));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
             public ExtractedArguments extractArguments(EventEnvelope event) {
-                return ExtractedArguments.ofOne(event.message());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         private static final AllowedParams<EventEnvelope> ALLOWED = new AllowedParams<>(MESSAGE);
     }

@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EntityState;
 import io.spine.core.EmptyContext;
-
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -40,16 +37,14 @@ import static com.google.common.base.Preconditions.checkNotNull;
  *         the type of the entity state
  */
 @FunctionalInterface
-public interface StateConsumer<S extends EntityState<?>>
-        extends Consumer<S>, MessageConsumer<S, EmptyContext> {
+public interface StateConsumer<S extends EntityState<?>> extends Consumer<S>, MessageConsumer<S, EmptyContext> {
 
     static <S extends EntityState<?>> StateConsumer<S> from(Consumer<S> consumer) {
-        checkNotNull(consumer);
-        return DelegatingConsumer.ofState(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default void accept(S s, EmptyContext ignored) {
-        accept(s);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

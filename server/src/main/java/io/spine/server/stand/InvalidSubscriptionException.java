@@ -43,14 +43,12 @@ public class InvalidSubscriptionException extends InvalidRequestException {
      * @param subscription the related subscription
      * @param error        the error occurred
      */
-    protected InvalidSubscriptionException(String messageText,
-                                           Subscription subscription,
-                                           Error error) {
+    protected InvalidSubscriptionException(String messageText, Subscription subscription, Error error) {
         super(messageText, subscription, error);
     }
 
     @Override
     public Subscription getRequest() {
-        return (Subscription) super.getRequest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

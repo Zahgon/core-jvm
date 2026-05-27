@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -38,6 +36,7 @@ import java.util.List;
 final class Segment {
 
     private final String typeUrl;
+
     private final List<InboxMessage> messages = new ArrayList<>();
 
     /**
@@ -59,30 +58,7 @@ final class Segment {
      * @return an ordered list of {@code Segment}s
      */
     static ImmutableList<Segment> groupByTargetType(Collection<InboxMessage> source) {
-        ImmutableList.Builder<Segment> builder = ImmutableList.builder();
-
-        if (source.isEmpty()) {
-            return ImmutableList.of();
-        }
-        Segment segment = null;
-        for (var message : source) {
-            var typeUrl = message.getInboxId()
-                                 .getTypeUrl();
-            if (segment == null) {
-                segment = new Segment(typeUrl);
-            } else {
-                if (!segment.typeUrl().equals(typeUrl)) {
-                    builder.add(segment);
-                    segment = new Segment(typeUrl);
-                }
-            }
-            segment.add(message);
-        }
-        if (segment.hasMessages()) {
-            builder.add(segment);
-        }
-        var result = builder.build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,14 +66,14 @@ final class Segment {
      * to be delivered.
      */
     String typeUrl() {
-        return typeUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the messages of this segment.
      */
     ImmutableList<InboxMessage> messages() {
-        return ImmutableList.copyOf(messages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

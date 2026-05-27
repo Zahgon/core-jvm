@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.errorprone.annotations.OverridingMethodsMustInvokeSuper;
@@ -32,7 +31,6 @@ import io.spine.annotation.Internal;
 import io.spine.base.AggregateState;
 import io.spine.server.BoundedContext;
 import io.spine.server.aggregate.model.AggregatePartClass;
-
 import static io.spine.server.aggregate.model.AggregatePartClass.asAggregatePartClass;
 
 /**
@@ -48,11 +46,7 @@ import static io.spine.server.aggregate.model.AggregatePartClass.asAggregatePart
  *         the type of the aggregate root associated with the type of parts
  */
 @Experimental
-public abstract class AggregatePartRepository<I,
-                                              A extends AggregatePart<I, S, ?, R>,
-                                              S extends AggregateState<I>,
-                                              R extends AggregateRoot<I>>
-                      extends AggregateRepository<I, A, S> {
+public abstract class AggregatePartRepository<I, A extends AggregatePart<I, S, ?, R>, S extends AggregateState<I>, R extends AggregateRoot<I>> extends AggregateRepository<I, A, S> {
 
     /**
      * Creates a new instance.
@@ -69,27 +63,22 @@ public abstract class AggregatePartRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-        context.internalAccess()
-               .aggregateRootDirectory()
-               .register(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A create(I id) {
-        var root = createAggregateRoot(id);
-        var result = createAggregatePart(root);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     protected final AggregatePartClass<A> toModelClass(Class<A> cls) {
-        return asAggregatePartClass(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     AggregatePartClass<A> aggregatePartClass() {
-        return (AggregatePartClass<A>) entityModelClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AggregateRoot<I> createAggregateRoot(I id) {

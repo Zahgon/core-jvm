@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.GeneratedMixin;
 import io.spine.annotation.Internal;
 import io.spine.core.TenantId;
-
 import static io.spine.base.Identifier.newUuid;
 
 /**
@@ -41,16 +39,14 @@ public interface InboxMessageMixin extends ShardedRecord, InboxMessageOrBuilder 
 
     @Override
     default ShardIndex shardIndex() {
-        return getId().getIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the {@link TenantId} for the original {@linkplain #getPayloadCase() signal payload}.
      */
     default TenantId tenant() {
-        return hasCommand()
-                       ? getCommand().tenant()
-                       : getEvent().tenant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,9 +54,6 @@ public interface InboxMessageMixin extends ShardedRecord, InboxMessageOrBuilder 
      * index as parts.
      */
     static InboxMessageId generateIdWith(ShardIndex index) {
-        return InboxMessageId.newBuilder()
-                             .setUuid(newUuid())
-                             .setIndex(index)
-                             .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableList;
@@ -37,10 +36,8 @@ import io.spine.server.entity.EntityMessageEndpoint;
 import io.spine.server.entity.LifecycleFlags;
 import io.spine.server.entity.TransactionListener;
 import io.spine.server.type.SignalEnvelope;
-
 import java.util.Collection;
 import java.util.Map;
-
 import static com.google.common.base.Functions.identity;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableMap.toImmutableMap;
@@ -56,10 +53,7 @@ import static io.spine.protobuf.AnyPacker.unpack;
  * @param <M>
  *         the type of message envelopes
  */
-abstract class AggregateEndpoint<I,
-                                 A extends Aggregate<I, ?, ?>,
-                                 M extends SignalEnvelope<?, ?, ?>>
-        extends EntityMessageEndpoint<I, A, M> {
+abstract class AggregateEndpoint<I, A extends Aggregate<I, ?, ?>, M extends SignalEnvelope<?, ?, ?>> extends EntityMessageEndpoint<I, A, M> {
 
     AggregateEndpoint(AggregateRepository<I, A, ?> repository, M envelope) {
         super(repository, envelope);
@@ -67,25 +61,14 @@ abstract class AggregateEndpoint<I,
 
     @Override
     protected final DispatchOutcome performDispatch(I aggregateId) {
-        var aggregate = loadOrCreate(aggregateId);
-        var flagsBefore = aggregate.lifecycleFlags();
-        var outcome = handleAndApplyEvents(aggregate);
-        if (outcome.hasSuccess()) {
-            storeAndPost(aggregate, outcome, flagsBefore);
-        } else if (outcome.hasError()) {
-            var error = outcome.getError();
-            repository().lifecycleOf(aggregateId)
-                        .onDispatchingFailed(envelope(), error);
-        }
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void storeAndPost(A aggregate, DispatchOutcome outcome, LifecycleFlags flagsBefore) {
         var success = outcome.getSuccess();
         var flagsAfter = aggregate.lifecycleFlags();
         var withEvents = success.hasEvents();
-        if (withEvents ||
-                (flagsAfter != null && !flagsBefore.equals(flagsAfter))) {
+        if (withEvents || (flagsAfter != null && !flagsBefore.equals(flagsAfter))) {
             store(aggregate);
         }
         if (withEvents) {
@@ -113,11 +96,7 @@ abstract class AggregateEndpoint<I,
 
     @CanIgnoreReturnValue
     final DispatchOutcome handleAndApplyEvents(A aggregate) {
-        var outcome = invokeDispatcher(aggregate);
-        var successfulOutcome = outcome.getSuccess();
-        return successfulOutcome.hasEvents()
-               ? applyProducedEvents(aggregate, outcome)
-               : outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,9 +110,7 @@ abstract class AggregateEndpoint<I,
      *         the erroneous outcome of applying an event
      */
     private DispatchOutcome applyProducedEvents(A aggregate, DispatchOutcome commandOutcome) {
-        var events = commandOutcome.getSuccess()
-                                   .getProducedEvents()
-                                   .getEventList();
+        var events = commandOutcome.getSuccess().getProducedEvents().getEventList();
         AggregateTransaction<I, ?, ?> tx = startTransaction(aggregate);
         var snapshotTrigger = repository().snapshotTrigger();
         var batchDispatchOutcome = aggregate.apply(events, snapshotTrigger);
@@ -157,23 +134,16 @@ abstract class AggregateEndpoint<I,
      *         again, as it comes in a valid state and the versions are all fine.
      *         Triggering the extra validation is CPU-costly here.
      */
-    private static DispatchOutcome
-    correctProducedEvents(DispatchOutcome commandOutcome, BatchDispatchOutcome eventDispatch) {
+    private static DispatchOutcome correctProducedEvents(DispatchOutcome commandOutcome, BatchDispatchOutcome eventDispatch) {
         var correctedCommandOutcome = commandOutcome.toBuilder();
-        var eventsBuilder = correctedCommandOutcome.getSuccessBuilder()
-                                                   .getProducedEventsBuilder();
-        Map<EventId, Event.Builder> correctedEvents = eventsBuilder
-                .getEventBuilderList()
-                .stream()
-                .collect(toImmutableMap(Event.Builder::getId, identity()));
+        var eventsBuilder = correctedCommandOutcome.getSuccessBuilder().getProducedEventsBuilder();
+        Map<EventId, Event.Builder> correctedEvents = eventsBuilder.getEventBuilderList().stream().collect(toImmutableMap(Event.Builder::getId, identity()));
         for (var outcome : eventDispatch.getOutcomeList()) {
-            var signalId = outcome.getPropagatedSignal()
-                                  .getId();
+            var signalId = outcome.getPropagatedSignal().getId();
             var eventId = unpack(signalId, EventId.class);
             var event = checkNotNull(correctedEvents.get(eventId));
             var signalVersion = outcome.getPropagatedSignal().getVersion();
-            event.getContextBuilder()
-                 .setVersion(signalVersion);
+            event.getContextBuilder().setVersion(signalVersion);
         }
         return correctedCommandOutcome.build();
     }
@@ -186,36 +156,29 @@ abstract class AggregateEndpoint<I,
      * @return the first found outcome with an error
      */
     private static DispatchOutcome firstErroneousOutcome(BatchDispatchOutcome outcome) {
-        var erroneous = outcome.getOutcomeList()
-                .stream()
-                .filter(DispatchOutcome::hasError)
-                .findFirst()
-                .orElseThrow(() -> new IllegalStateException(
-                        "Dispatch was marked failed but no error occurred."
-                ));
+        var erroneous = outcome.getOutcomeList().stream().filter(DispatchOutcome::hasError).findFirst().orElseThrow(() -> new IllegalStateException("Dispatch was marked failed but no error occurred."));
         return erroneous;
     }
 
     private AggregateTransaction<I, ?, ?> startTransaction(A aggregate) {
         AggregateTransaction<I, ?, ?> tx = AggregateTransaction.start(aggregate);
-        TransactionListener<I> listener =
-                EntityLifecycleMonitor.newInstance(repository(), aggregate.id());
+        TransactionListener<I> listener = EntityLifecycleMonitor.newInstance(repository(), aggregate.id());
         tx.setListener(listener);
         return tx;
     }
 
     @Override
     protected final void onModified(A entity) {
-        repository().store(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final boolean isModified(A aggregate) {
-        return aggregate.hasUncommittedEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final AggregateRepository<I, A, ?> repository() {
-        return (AggregateRepository<I, A, ?>) super.repository();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

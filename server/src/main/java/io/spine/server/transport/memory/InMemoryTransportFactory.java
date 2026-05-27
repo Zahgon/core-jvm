@@ -31,9 +31,7 @@ import io.spine.server.transport.ChannelId;
 import io.spine.server.transport.Publisher;
 import io.spine.server.transport.Subscriber;
 import io.spine.server.transport.TransportFactory;
-
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Multimaps.synchronizedMultimap;
 
@@ -48,13 +46,16 @@ public class InMemoryTransportFactory implements TransportFactory {
     /**
      * An in-memory storage of subscribers per message class.
      */
-    private final Multimap<ChannelId, Subscriber> subscribers =
-            synchronizedMultimap(HashMultimap.create());
+    private final Multimap<ChannelId, Subscriber> subscribers = synchronizedMultimap(HashMultimap.create());
 
-    /** Turns {@code true} upon {@linkplain #close()} closing} the factory. */
+    /**
+     * Turns {@code true} upon {@linkplain #close()} closing} the factory.
+     */
     private boolean closed;
 
-    /** Prevent direct instantiation from outside the inheritance tree. */
+    /**
+     * Prevent direct instantiation from outside the inheritance tree.
+     */
     protected InMemoryTransportFactory() {
     }
 
@@ -64,22 +65,17 @@ public class InMemoryTransportFactory implements TransportFactory {
      * @return a new instance of this factory
      */
     public static InMemoryTransportFactory newInstance() {
-        return new InMemoryTransportFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final synchronized Publisher createPublisher(ChannelId id) {
-        checkNotNull(id);
-        var result = new InMemoryPublisher(id, providerOf(subscribers()));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final synchronized Subscriber createSubscriber(ChannelId id) {
-        checkNotNull(id);
-        var subscriber = newSubscriber(id);
-        subscribers().put(id, subscriber);
-        return subscriber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,8 +89,7 @@ public class InMemoryTransportFactory implements TransportFactory {
      * @return an instance of subscribe
      */
     protected Subscriber newSubscriber(ChannelId id) {
-        checkNotNull(id);
-        return new InMemorySubscriber(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,8 +100,7 @@ public class InMemoryTransportFactory implements TransportFactory {
      *         currently registered subscribers
      * @return a provider function allowing to fetch subscribers by the message type
      */
-    private static Function<ChannelId, Iterable<Subscriber>>
-    providerOf(Multimap<ChannelId, Subscriber> subscribers) {
+    private static Function<ChannelId, Iterable<Subscriber>> providerOf(Multimap<ChannelId, Subscriber> subscribers) {
         return channelId -> {
             checkNotNull(channelId);
             return subscribers.get(channelId);
@@ -115,7 +109,7 @@ public class InMemoryTransportFactory implements TransportFactory {
 
     @Override
     public synchronized boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized Multimap<ChannelId, Subscriber> subscribers() {
@@ -125,7 +119,6 @@ public class InMemoryTransportFactory implements TransportFactory {
 
     @Override
     public synchronized void close() {
-        closed = true;
-        subscribers.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

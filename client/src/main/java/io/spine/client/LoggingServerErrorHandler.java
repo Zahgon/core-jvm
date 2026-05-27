@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.base.Error;
 import io.spine.logging.Logger;
-
 import static io.spine.type.ProtoTexts.shortDebugString;
 import static java.lang.String.format;
 
@@ -44,7 +42,6 @@ final class LoggingServerErrorHandler extends LoggingHandler implements ServerEr
 
     @Override
     public void accept(Message message, Error error) {
-        error().log(() -> format(
-                messageFormat(), shortDebugString(message), shortDebugString(error)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

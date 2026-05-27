@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.base.MoreObjects;
 import com.google.errorprone.annotations.Immutable;
-
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -45,11 +42,11 @@ import static com.google.common.base.Preconditions.checkNotNull;
 public final class Timeout {
 
     private final long value;
+
     private final TimeUnit unit;
 
     static Timeout of(long value, TimeUnit unit) {
-        checkNotNull(unit);
-        return new Timeout(value, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Timeout(long value, TimeUnit unit) {
@@ -58,37 +55,27 @@ public final class Timeout {
     }
 
     long value() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TimeUnit unit() {
-        return unit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var timeout = (Timeout) o;
-        return value == timeout.value &&
-                unit == timeout.unit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(value, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings("DuplicateStringLiteralInspection") // local field name semantics
+    // local field name semantics
+    @SuppressWarnings("DuplicateStringLiteralInspection")
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("value", value)
-                          .add("unit", unit)
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

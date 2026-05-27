@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableMap;
@@ -36,11 +35,9 @@ import io.spine.core.Event;
 import io.spine.core.EventContext;
 import io.spine.logging.WithLogging;
 import org.jspecify.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -51,11 +48,10 @@ import static com.google.common.base.Preconditions.checkNotNull;
  */
 final class MultiEventConsumers implements WithLogging {
 
-    private final
-    ImmutableMap<Class<? extends EventMessage>, EventConsumers<? extends EventMessage>> map;
+    private final ImmutableMap<Class<? extends EventMessage>, EventConsumers<? extends EventMessage>> map;
 
     static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MultiEventConsumers(Builder builder) {
@@ -66,22 +62,21 @@ final class MultiEventConsumers implements WithLogging {
      * Obtains the set of consumed event types.
      */
     ImmutableSet<Class<? extends EventMessage>> eventTypes() {
-        return map.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns {@code true} if no event consumers were collected, {@code false} otherwise.
      */
     boolean isEmpty() {
-        var result = eventTypes().isEmpty();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains all the consumers grouped by type of consumed events. */
+    /**
+     * Obtains all the consumers grouped by type of consumed events.
+     */
     ImmutableMap<Class<? extends EventMessage>, StreamObserver<Event>> toObservers() {
-        @SuppressWarnings("ConstantConditions") // `null` values are prevented when gathering.
-        var observers = Maps.transformValues(map, EventConsumers::toObserver);
-        return ImmutableMap.copyOf(observers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +87,7 @@ final class MultiEventConsumers implements WithLogging {
      *         If null the error will be simply logged.
      */
     StreamObserver<Event> toObserver(@Nullable ErrorHandler handler) {
-        return new DeliveringMultiEventObserver(this, handler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,44 +95,42 @@ final class MultiEventConsumers implements WithLogging {
      */
     static final class Builder {
 
-        /** Maps a type of an event to the builder of {@code EventConsumers} of such events. */
-        private final
-        Map<Class<? extends EventMessage>, EventConsumers.Builder<? extends EventMessage>> map =
-                new HashMap<>();
+        /**
+         * Maps a type of an event to the builder of {@code EventConsumers} of such events.
+         */
+        private final Map<Class<? extends EventMessage>, EventConsumers.Builder<? extends EventMessage>> map = new HashMap<>();
 
-        /** The handler for streaming errors that may occur during gRPC calls. */
-        private @Nullable ErrorHandler streamingErrorHandler;
+        /**
+         * The handler for streaming errors that may occur during gRPC calls.
+         */
+        @Nullable
+        private ErrorHandler streamingErrorHandler;
 
-        /** The common handler for errors of all consumed event types that may occur. */
-        private @Nullable ConsumerErrorHandler<EventMessage> consumingErrorHandler;
+        /**
+         * The common handler for errors of all consumed event types that may occur.
+         */
+        @Nullable
+        private ConsumerErrorHandler<EventMessage> consumingErrorHandler;
 
         @CanIgnoreReturnValue
-        <E extends EventMessage>
-        Builder observe(Class<E> eventType, Consumer<E> consumer) {
-            checkNotNull(eventType);
-            checkNotNull(consumer);
-            var ec = EventConsumer.from(consumer);
-            return doPut(eventType, ec);
+        <E extends EventMessage> Builder observe(Class<E> eventType, Consumer<E> consumer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Adds the consumer of the event message and its context.
          */
         @CanIgnoreReturnValue
-        <E extends EventMessage>
-        Builder observe(Class<E> eventType, EventConsumer<E> consumer) {
-            checkNotNull(eventType);
-            checkNotNull(consumer);
-            return doPut(eventType, consumer);
+        <E extends EventMessage> Builder observe(Class<E> eventType, EventConsumer<E> consumer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CanIgnoreReturnValue
-        private <E extends EventMessage>
-        Builder doPut(Class<E> eventType, EventConsumer<E> ec) {
+        private <E extends EventMessage> Builder doPut(Class<E> eventType, EventConsumer<E> ec) {
             if (map.containsKey(eventType)) {
                 @SuppressWarnings("unchecked")
-                // The cast is protected by generic params of this method.
-                var builder = (EventConsumers.Builder<E>) map.get(eventType);
+                var // The cast is protected by generic params of this method.
+                builder = (EventConsumers.Builder<E>) map.get(eventType);
                 builder.add(ec);
             } else {
                 map.put(eventType, EventConsumers.<E>newBuilder().add(ec));
@@ -148,20 +141,15 @@ final class MultiEventConsumers implements WithLogging {
         /**
          * Produces a map from an event type to consumers of those events.
          */
-        private ImmutableMap<Class<? extends EventMessage>, EventConsumers<? extends EventMessage>>
-        toMap() {
-            ImmutableMap.Builder<Class<? extends EventMessage>,
-                                 EventConsumers<? extends EventMessage>>
-            builder = ImmutableMap.builder();
+        private ImmutableMap<Class<? extends EventMessage>, EventConsumers<? extends EventMessage>> toMap() {
+            ImmutableMap.Builder<Class<? extends EventMessage>, EventConsumers<? extends EventMessage>> builder = ImmutableMap.builder();
             for (var eventType : map.keySet()) {
                 var consumers = map.get(eventType);
                 if (streamingErrorHandler != null) {
                     consumers.onStreamingError(streamingErrorHandler);
                 }
                 if (consumingErrorHandler != null) {
-                    consumers.onConsumingError(
-                            new DelegatingEventConsumerHandler<>(consumingErrorHandler)
-                    );
+                    consumers.onConsumingError(new DelegatingEventConsumerHandler<>(consumingErrorHandler));
                 }
                 builder.put(eventType, consumers.build());
             }
@@ -178,8 +166,7 @@ final class MultiEventConsumers implements WithLogging {
          */
         @CanIgnoreReturnValue
         Builder onStreamingError(ErrorHandler handler) {
-            streamingErrorHandler = checkNotNull(handler);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -191,14 +178,14 @@ final class MultiEventConsumers implements WithLogging {
          */
         @CanIgnoreReturnValue
         Builder onConsumingError(ConsumerErrorHandler<EventMessage> handler) {
-            consumingErrorHandler = checkNotNull(handler);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         /**
          * Creates the new instance.
          */
         MultiEventConsumers build() {
-            return new MultiEventConsumers(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -210,8 +197,7 @@ final class MultiEventConsumers implements WithLogging {
      *         the type of events observed by an instance of {@code EventConsumers}
      * @see Builder#toMap()
      */
-    private static final class DelegatingEventConsumerHandler<E extends EventMessage>
-            implements ConsumerErrorHandler<E> {
+    private static final class DelegatingEventConsumerHandler<E extends EventMessage> implements ConsumerErrorHandler<E> {
 
         private final ConsumerErrorHandler<EventMessage> delegate;
 
@@ -221,10 +207,7 @@ final class MultiEventConsumers implements WithLogging {
 
         @Override
         public void accept(MessageConsumer<E, ?> consumer, Throwable throwable) {
-            @SuppressWarnings("unchecked")
-            // The cast is protected by generic params of `EventConsumers`.
-            var cast = (MessageConsumer<EventMessage, EventContext>) consumer;
-            delegate.accept(cast, throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

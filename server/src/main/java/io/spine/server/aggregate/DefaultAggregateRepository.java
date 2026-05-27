@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.annotation.Internal;
 import io.spine.base.AggregateState;
 import io.spine.server.DefaultRepository;
 import io.spine.server.aggregate.model.AggregateClass;
-
 import static io.spine.server.aggregate.model.AggregateClass.asAggregateClass;
 
 /**
@@ -45,11 +43,7 @@ import static io.spine.server.aggregate.model.AggregateClass.asAggregateClass;
  * @see io.spine.server.DefaultRepository
  */
 @Internal
-public final class DefaultAggregateRepository<I,
-                                              A extends Aggregate<I, S, ?>,
-                                              S extends AggregateState<I>>
-        extends AggregateRepository<I, A, S>
-        implements DefaultRepository {
+public final class DefaultAggregateRepository<I, A extends Aggregate<I, S, ?>, S extends AggregateState<I>> extends AggregateRepository<I, A, S> implements DefaultRepository {
 
     private final AggregateClass<A> modelClass;
 
@@ -66,11 +60,11 @@ public final class DefaultAggregateRepository<I,
      */
     @Override
     public AggregateClass<A> entityModelClass() {
-        return modelClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return logName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import io.spine.core.ContractFor;
@@ -32,13 +31,11 @@ import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KClass;
 import kotlin.reflect.KVisibility;
 import org.jetbrains.annotations.Contract;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.string.Diags.backtick;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
@@ -50,29 +47,28 @@ import static kotlin.reflect.KVisibility.INTERNAL;
 /**
  * The predicate for {@linkplain Modifier access modifiers} of {@linkplain Method methods}.
  */
-@SuppressWarnings("WeakerAccess" /* Is made for documentation purposes and future references*/)
+@SuppressWarnings("WeakerAccess")
 public final class AccessModifier implements Predicate<Method> {
 
     public static final String MODIFIER_PUBLIC = "public";
+
     public static final String MODIFIER_PRIVATE = "private";
+
     public static final String MODIFIER_PROTECTED = "protected";
-    @SuppressWarnings("DuplicateStringLiteralInspection") // in the generated code.
+
+    // in the generated code.
+    @SuppressWarnings("DuplicateStringLiteralInspection")
     public static final String MODIFIER_INTERNAL = "internal";
 
-    public static final AccessModifier PUBLIC =
-            onJavaMethod(Modifier::isPublic, MODIFIER_PUBLIC);
+    public static final AccessModifier PUBLIC = onJavaMethod(Modifier::isPublic, MODIFIER_PUBLIC);
 
-    public static final AccessModifier PROTECTED =
-            onJavaMethod(Modifier::isProtected, backtick(MODIFIER_PROTECTED));
+    public static final AccessModifier PROTECTED = onJavaMethod(Modifier::isProtected, backtick(MODIFIER_PROTECTED));
 
-    public static final AccessModifier PACKAGE_PRIVATE =
-            onJavaMethod(AccessModifier::isPackagePrivate, "package-private");
+    public static final AccessModifier PACKAGE_PRIVATE = onJavaMethod(AccessModifier::isPackagePrivate, "package-private");
 
-    public static final AccessModifier PRIVATE =
-            onJavaMethod(Modifier::isPrivate, backtick(MODIFIER_PRIVATE));
+    public static final AccessModifier PRIVATE = onJavaMethod(Modifier::isPrivate, backtick(MODIFIER_PRIVATE));
 
-    public static final AccessModifier KOTLIN_INTERNAL =
-            new AccessModifier(AccessModifier::isInternal, backtick(MODIFIER_INTERNAL));
+    public static final AccessModifier KOTLIN_INTERNAL = new AccessModifier(AccessModifier::isInternal, backtick(MODIFIER_INTERNAL));
 
     /**
      * A protected method which overrides a method from a superclass.
@@ -82,8 +78,7 @@ public final class AccessModifier implements Predicate<Method> {
      * <p>The purpose of this modifier is to allow inheritance for
      * {@linkplain ContractFor contract methods} without discouraging users with warning logs.
      */
-    public static final AccessModifier PROTECTED_CONTRACT =
-            new AccessModifier(AccessModifier::protectedAndDerived, "`protected` with `@Override`");
+    public static final AccessModifier PROTECTED_CONTRACT = new AccessModifier(AccessModifier::protectedAndDerived, "`protected` with `@Override`");
 
     /**
      * The predicate which determines if the method has a matching modifier or not.
@@ -131,24 +126,16 @@ public final class AccessModifier implements Predicate<Method> {
     private static void validateContract(Method contract, Method implementation) {
         var annotation = contract.getAnnotation(ContractFor.class);
         if (annotation == null) {
-            throw new ModelError(
-                    "Handler method `%s` overrides `%s` which is not marked with `@ContractFor`.",
-                    implementation, contract
-            );
+            throw new ModelError("Handler method `%s` overrides `%s` which is not marked with `@ContractFor`.", implementation, contract);
         }
         var target = annotation.handler();
         if (!implementation.isAnnotationPresent(target)) {
-            throw new ModelError(
-                    "Handler method `%s` overrides the contract `%s` but is not marked with `@%s`.",
-                    implementation, contract, target.getSimpleName()
-            );
+            throw new ModelError("Handler method `%s` overrides the contract `%s` but is not marked with `@%s`.", implementation, contract, target.getSimpleName());
         }
     }
 
     private static boolean isPackagePrivate(int methodModifier) {
-        return !(isPublic(methodModifier)
-                        || isProtected(methodModifier)
-                        || isPrivate(methodModifier));
+        return !(isPublic(methodModifier) || isProtected(methodModifier) || isPrivate(methodModifier));
     }
 
     /**
@@ -204,21 +191,7 @@ public final class AccessModifier implements Predicate<Method> {
      * @return the access modifier of the given method
      */
     static AccessModifier fromMethod(Method method) {
-        checkNotNull(method);
-        var matchedModifier = Stream
-                .of(PRIVATE,
-                    PACKAGE_PRIVATE,
-                    PROTECTED_CONTRACT,
-                    PROTECTED,
-                    KOTLIN_INTERNAL,
-                    PUBLIC)
-                .filter(modifier -> modifier.test(method))
-                .findFirst()
-                .orElseThrow(() -> newIllegalArgumentException(
-                        "Could not determine the access level of the method `%s`.",
-                        method
-                ));
-        return matchedModifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,11 +204,11 @@ public final class AccessModifier implements Predicate<Method> {
      */
     @Override
     public boolean test(Method method) {
-        return delegate.test(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

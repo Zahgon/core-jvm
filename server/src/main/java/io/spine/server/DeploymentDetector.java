@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import io.spine.annotation.VisibleForTesting;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Strings.emptyToNull;
 import static io.spine.server.DeploymentType.APPENGINE_CLOUD;
 import static io.spine.server.DeploymentType.APPENGINE_EMULATOR;
@@ -39,15 +36,17 @@ import static io.spine.server.DeploymentType.STANDALONE;
 import static java.util.Optional.ofNullable;
 
 /**
- * The default implementation of {@linkplain DeploymentType deployment type} 
+ * The default implementation of {@linkplain DeploymentType deployment type}
  * {@linkplain Supplier supplier}.
  */
 final class DeploymentDetector implements Supplier<DeploymentType> {
 
     @VisibleForTesting
     static final String APP_ENGINE_ENVIRONMENT_PATH = "com.google.appengine.runtime.environment";
+
     @VisibleForTesting
     static final String APP_ENGINE_ENVIRONMENT_PRODUCTION_VALUE = "Production";
+
     @VisibleForTesting
     static final String APP_ENGINE_ENVIRONMENT_DEVELOPMENT_VALUE = "Development";
 
@@ -56,22 +55,22 @@ final class DeploymentDetector implements Supplier<DeploymentType> {
      *
      * <p>Value is never changed after it is initially set.
      */
-    private @MonotonicNonNull DeploymentType deploymentType;
+    @MonotonicNonNull
+    private DeploymentType deploymentType;
 
-    /** Prevent instantiation from outside. */
+    /**
+     * Prevent instantiation from outside.
+     */
     private DeploymentDetector() {
     }
 
     public static Supplier<DeploymentType> newInstance() {
-        return new DeploymentDetector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DeploymentType get() {
-        if (deploymentType == null) {
-            deploymentType = detect();
-        }
-        return deploymentType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static DeploymentType detect() {
@@ -87,8 +86,9 @@ final class DeploymentDetector implements Supplier<DeploymentType> {
         return STANDALONE;
     }
 
-    @SuppressWarnings("AccessOfSystemProperties") /*  Based on system property. */
-    private static Optional<String> getProperty(String path) {
+    @SuppressWarnings("AccessOfSystemProperties")
+    private static /*  Based on system property. */
+    Optional<String> getProperty(String path) {
         return ofNullable(emptyToNull(System.getProperty(path)));
     }
 }

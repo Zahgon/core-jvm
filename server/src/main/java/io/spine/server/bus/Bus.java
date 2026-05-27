@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.common.collect.ImmutableList;
@@ -41,12 +40,10 @@ import io.spine.server.Closeable;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.server.type.SignalEnvelope;
 import io.spine.type.MessageClass;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Suppliers.memoize;
 import static io.spine.server.bus.MessageIdExtensions.acknowledge;
@@ -63,17 +60,18 @@ import static java.util.Collections.singleton;
  * @param <D> the type of dispatches used by this bus
  */
 @Internal
-@SuppressWarnings("ClassWithTooManyMethods") // OK for the abstract bus.
-public abstract class Bus<T extends Signal<?, ?, ?>,
-                          E extends SignalEnvelope<?, T, ?>,
-                          C extends MessageClass<? extends Message>,
-                          D extends MessageDispatcher<C, E>>
-        implements Closeable, WithLogging {
+// OK for the abstract bus.
+@SuppressWarnings("ClassWithTooManyMethods")
+public abstract class Bus<T extends Signal<?, ?, ?>, E extends SignalEnvelope<?, T, ?>, C extends MessageClass<? extends Message>, D extends MessageDispatcher<C, E>> implements Closeable, WithLogging {
 
-    /** Dispatchers of messages by their class. */
+    /**
+     * Dispatchers of messages by their class.
+     */
     private final DispatcherRegistry<C, E, D> registry;
 
-    /** Listeners of the messages posted to the bus. */
+    /**
+     * Listeners of the messages posted to the bus.
+     */
     private final Listeners<E> listeners;
 
     /**
@@ -99,8 +97,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      *         exposed} by the dispatcher is empty
      */
     public void register(D dispatcher) {
-        checkNotNull(dispatcher);
-        registry.register(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,32 +106,28 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      * @param dispatcher the dispatcher to unregister
      */
     public void unregister(D dispatcher) {
-        checkNotNull(dispatcher);
-        registry.unregister(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Stops dispatching messages the given dispatcher delegate.
      */
     public void unregister(DispatcherDelegate<C, E> delegate) {
-        checkNotNull(delegate);
-        registry.unregister(delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds the given listener to the bus.
      */
     public void add(Listener<E> listener) {
-        checkNotNull(listener);
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Removes the given listener from the bus.
      */
     public void remove(Listener<E> listener) {
-        checkNotNull(listener);
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,9 +138,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      * @see #post(Iterable, StreamObserver) for posing multiple messages at once
      */
     public final void post(T message, StreamObserver<Ack> observer) {
-        checkNotDefaultArg(message);
-        checkNotNull(observer);
-        post(singleton(message), observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,11 +169,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      * @param observer the observer to receive the outcome of the operation
      */
     public final void post(Iterable<T> messages, StreamObserver<Ack> observer) {
-        checkNotNull(messages);
-        checkNotNull(observer);
-        messages.forEach(message -> listeners.accept(toEnvelope(message)));
-        var wrappedObserver = prepareObserver(messages, observer);
-        filterAndPost(messages, wrappedObserver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void filterAndPost(Iterable<T> messages, StreamObserver<Ack> observer) {
@@ -219,9 +206,8 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      * @param source   the source {@link StreamObserver} to be transformed
      * @return a transformed observer of {@link Ack} streams
      */
-    protected
-    StreamObserver<Ack> prepareObserver(Iterable<T> messages, StreamObserver<Ack> source) {
-        return source;
+    protected StreamObserver<Ack> prepareObserver(Iterable<T> messages, StreamObserver<Ack> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +217,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      */
     @Override
     public final boolean isOpen() {
-        return filterChain().isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,8 +225,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      */
     @Override
     public void close() {
-        filterChain().close();
-        registry.unregisterAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,7 +242,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      * Obtains the dispatcher registry.
      */
     protected DispatcherRegistry<C, E, D> registry() {
-        return registry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,12 +254,12 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
 
     @VisibleForTesting
     public boolean hasFilter(BusFilter<E> filter) {
-        return filterChain().contains(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     public boolean hasListener(Listener<E> listener) {
-        return listeners.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -370,7 +355,8 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      *         the observer to be notified of the operation result
      * @see #dispatch(SignalEnvelope)
      */
-    @SuppressWarnings("ProhibitedExceptionThrown") // Rethrow a caught exception.
+    // Rethrow a caught exception.
+    @SuppressWarnings("ProhibitedExceptionThrown")
     private void doPost(Iterable<E> envelopes, StreamObserver<Ack> observer) {
         for (var envelope : envelopes) {
             var signalId = envelope.id();
@@ -382,11 +368,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
             } catch (Mistake m) {
                 throw m;
             } catch (Throwable t) {
-                logger().atError().withCause(t).log(() -> format(
-                        "Unable to dispatch `%s` with ID `%s`.",
-                        envelope.messageClass(),
-                        signalId.value())
-                );
+                logger().atError().withCause(t).log(() -> format("Unable to dispatch `%s` with ID `%s`.", envelope.messageClass(), signalId.value()));
                 throw t;
             } finally {
                 onDispatched(signalId);
@@ -404,9 +386,10 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      *         the ID of the signal being dispatched
      * @see #onDispatched(SignalId)
      */
-    @SuppressWarnings("NoopMethodInAbstractClass")      // Sets a default behavior.
+    // Sets a default behavior.
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void onDispatchingStarted(SignalId signal) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,9 +405,10 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      *         the ID of the dispatched signal
      * @see #onDispatchingStarted(SignalId)
      */
-    @SuppressWarnings("NoopMethodInAbstractClass")      // Sets a default behavior.
+    // Sets a default behavior.
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void onDispatched(SignalId signal) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -446,11 +430,7 @@ public abstract class Bus<T extends Signal<?, ?, ?>,
      */
     @OverridingMethodsMustInvokeSuper
     protected Iterable<BusFilter<E>> setupFilters(Iterable<BusFilter<E>> filters) {
-        return ImmutableList.<BusFilter<E>>builder()
-                .add(new ValidatingFilter<>(validator()))
-                .add(new DeadMessageFilter<>(deadMessageHandler(), registry()))
-                .addAll(filters)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private FilterChain<E> createFilterChain(Iterable<BusFilter<E>> filters) {

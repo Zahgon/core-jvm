@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.logging.Logger;
-
 import java.util.function.BiConsumer;
 
 /**
@@ -39,8 +37,7 @@ import java.util.function.BiConsumer;
  * @see SubscribingRequest#onConsumingError(ConsumerErrorHandler)
  */
 @FunctionalInterface
-public interface ConsumerErrorHandler<M extends Message>
-        extends BiConsumer<MessageConsumer<M, ?>, Throwable> {
+public interface ConsumerErrorHandler<M extends Message> extends BiConsumer<MessageConsumer<M, ?>, Throwable> {
 
     /**
      * Obtains the handler which logs the fact of the error using
@@ -55,11 +52,9 @@ public interface ConsumerErrorHandler<M extends Message>
      *         the type of the messages delivered to the consumer
      * @return the logging error handler
      */
-    @SuppressWarnings("NonApiType") // https://github.com/SpineEventEngine/core-java/issues/1526
-    static <M extends Message>
-    ConsumerErrorHandler<M> logError(Logger logger,
-                                     String messageFormat,
-                                     Class<? extends Message> type) {
-        return new LoggingConsumerErrorHandler<>(logger, messageFormat, type);
+    // https://github.com/SpineEventEngine/core-java/issues/1526
+    @SuppressWarnings("NonApiType")
+    static <M extends Message> ConsumerErrorHandler<M> logError(Logger logger, String messageFormat, Class<? extends Message> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

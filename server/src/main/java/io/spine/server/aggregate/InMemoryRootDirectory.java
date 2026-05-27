@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.HashMultimap;
@@ -31,9 +30,7 @@ import com.google.common.collect.SetMultimap;
 import io.spine.annotation.Internal;
 import io.spine.base.EntityState;
 import io.spine.type.TypeUrl;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Multimaps.synchronizedSetMultimap;
 
@@ -43,31 +40,15 @@ import static com.google.common.collect.Multimaps.synchronizedSetMultimap;
 @Internal
 public final class InMemoryRootDirectory implements AggregateRootDirectory {
 
-    private final SetMultimap<Class<? extends AggregateRoot<?>>,
-                              AggregatePartRepository<?, ?, ?, ?>>
-    repositories = synchronizedSetMultimap(HashMultimap.create());
+    private final SetMultimap<Class<? extends AggregateRoot<?>>, AggregatePartRepository<?, ?, ?, ?>> repositories = synchronizedSetMultimap(HashMultimap.create());
 
     @Override
     public void register(AggregatePartRepository<?, ?, ?, ?> repository) {
-        checkNotNull(repository);
-
-        var rootClass = repository.aggregatePartClass().rootClass();
-        repositories.put(rootClass, repository);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Optional<? extends AggregatePartRepository<?, ?, ?, ?>>
-    findPart(Class<? extends AggregateRoot<?>> rootClass,
-             Class<? extends EntityState<?>> partStateClass) {
-        var parts = repositories.get(rootClass);
-        if (parts.isEmpty()) {
-            return Optional.empty();
-        } else {
-            var targetType = TypeUrl.of(partStateClass);
-            var repository = parts.stream()
-                    .filter(repo -> repo.entityStateType().equals(targetType))
-                    .findAny();
-            return repository;
-        }
+    public Optional<? extends AggregatePartRepository<?, ?, ?, ?>> findPart(Class<? extends AggregateRoot<?>> rootClass, Class<? extends EntityState<?>> partStateClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

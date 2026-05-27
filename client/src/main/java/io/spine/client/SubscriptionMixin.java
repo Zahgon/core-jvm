@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.Immutable;
 import io.spine.base.EventMessage;
 import io.spine.type.TypeUrl;
-
 import static java.lang.String.format;
 
 /**
@@ -42,20 +40,14 @@ public interface SubscriptionMixin extends SubscriptionOrBuilder {
      * Obtains the URL of the target type.
      */
     default TypeUrl targetType() {
-        var topic = getTopic();
-        var typeAsString = topic.getTarget().getType();
-        var result = TypeUrl.parse(typeAsString);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if the subscription target is events.
      */
     default boolean ofEvent() {
-        var target = targetType();
-        var javaClass = target.toJavaClass();
-        var result = EventMessage.class.isAssignableFrom(javaClass);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,9 +59,6 @@ public interface SubscriptionMixin extends SubscriptionOrBuilder {
      * @return a printable {@code String} with core subscription data
      */
     default String toShortString() {
-        var id = getId().getValue();
-        var type = getTopic().getTarget().getType();
-        var result = format("(ID: `%s`, target: `%s`)", id, type);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

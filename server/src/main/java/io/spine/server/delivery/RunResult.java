@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 /**
@@ -33,6 +32,7 @@ package io.spine.server.delivery;
 class RunResult {
 
     private final int deliveredMsgCount;
+
     private final boolean stoppedByMonitor;
 
     RunResult(int count, boolean stoppedByMonitor) {
@@ -47,13 +47,13 @@ class RunResult {
      * the {@code DeliveryMonitor} stopped the execution.
      */
     boolean shouldRunAgain() {
-        return !stoppedByMonitor && deliveredMsgCount > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the number of delivered messages.
      */
     int deliveredCount() {
-        return this.deliveredMsgCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

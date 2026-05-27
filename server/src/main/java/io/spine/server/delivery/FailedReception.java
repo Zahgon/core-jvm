@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.SPI;
@@ -48,8 +47,11 @@ import io.spine.base.Error;
 public final class FailedReception {
 
     private final InboxMessage message;
+
     private final Error error;
+
     private final Conveyor conveyor;
+
     private final RepeatDispatching repeat;
 
     /**
@@ -66,10 +68,7 @@ public final class FailedReception {
      *         a callback invoked to repeat the dispatching
      *         of the {@code InboxMessage} immediately
      */
-    FailedReception(InboxMessage message,
-                    Error error,
-                    Conveyor conveyor,
-                    RepeatDispatching repeat) {
+    FailedReception(InboxMessage message, Error error, Conveyor conveyor, RepeatDispatching repeat) {
         this.message = message;
         this.error = error;
         this.conveyor = conveyor;
@@ -80,14 +79,14 @@ public final class FailedReception {
      * Returns the original {@code InboxMessage}.
      */
     public InboxMessage message() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the failure.
      */
     public Error error() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,17 +96,17 @@ public final class FailedReception {
      * <p>The message will be automatically removed from its inbox
      * at the end of the delivery stage.
      */
-    @SuppressWarnings("WeakerAccess" /* Part of the public API. */)
+    @SuppressWarnings("WeakerAccess")
     public Action markDelivered() {
-        return () -> conveyor.markDelivered(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an action immediately repeats the dispatching of the message.
      */
-    @SuppressWarnings("WeakerAccess" /* Part of the public API. */)
+    @SuppressWarnings("WeakerAccess")
     public Action repeatDispatching() {
-        return repeat::dispatchAgain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

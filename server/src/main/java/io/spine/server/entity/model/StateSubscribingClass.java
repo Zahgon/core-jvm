@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -51,8 +50,6 @@ public interface StateSubscribingClass {
      * entity states, either domestic or external.
      */
     default boolean subscribesToStates() {
-        var dispatchesDomestic = !domesticStates().isEmpty();
-        var dispatchesExternal = !externalStates().isEmpty();
-        return dispatchesDomestic || dispatchesExternal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

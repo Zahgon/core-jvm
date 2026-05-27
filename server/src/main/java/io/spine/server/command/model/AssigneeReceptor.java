@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import io.spine.server.command.Assignee;
@@ -35,17 +34,13 @@ import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.Method;
-
 import static java.lang.String.format;
 
 /**
  * The wrapper for a method assigned to handle commands.
  */
-public final class AssigneeReceptor
-        extends CommandReceptor<Assignee, EventClass>
-        implements EventEmitter<Assignee, CommandClass, CommandEnvelope> {
+public final class AssigneeReceptor extends CommandReceptor<Assignee, EventClass> implements EventEmitter<Assignee, CommandClass, CommandEnvelope> {
 
     /**
      * Creates a new instance to wrap {@code method} on {@code target}.
@@ -58,20 +53,7 @@ public final class AssigneeReceptor
     }
 
     @Override
-    public Success toSuccessfulOutcome(@Nullable Object rawResult,
-                                       Assignee target,
-                                       CommandEnvelope handledSignal) {
-        var outcome =
-                EventEmitter.super.toSuccessfulOutcome(rawResult, target, handledSignal);
-        if (outcome.getProducedEvents().getEventCount() == 0) {
-            var errorMessage = format(
-                    "Command-handling method %s did not produce any events when processing command %s",
-                    this,
-                    handledSignal.id()
-            );
-            throw new IllegalOutcomeException(errorMessage);
-        } else {
-            return outcome;
-        }
+    public Success toSuccessfulOutcome(@Nullable Object rawResult, Assignee target, CommandEnvelope handledSignal) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

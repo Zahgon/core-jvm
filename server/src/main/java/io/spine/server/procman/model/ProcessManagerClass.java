@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -40,9 +39,7 @@ import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Sets.union;
 
@@ -52,11 +49,10 @@ import static com.google.common.collect.Sets.union;
  * @param <P>
  *         the type of process managers
  */
-public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>>
-        extends AssigneeEntityClass<P>
-        implements ReactingClass, CommandingClass {
+public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>> extends AssigneeEntityClass<P> implements ReactingClass, CommandingClass {
 
     private final ReactorClassDelegate<P> reactorDelegate;
+
     private final CommanderClass<P> commanderDelegate;
 
     private ProcessManagerClass(Class<P> cls) {
@@ -68,62 +64,50 @@ public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>>
     /**
      * Obtains the process manager class for the passed raw class.
      */
-    public static <P extends ProcessManager<?, ?, ?>>
-    ProcessManagerClass<P> asProcessManagerClass(Class<P> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (ProcessManagerClass<P>)
-                get(cls, ProcessManagerClass.class, () -> new ProcessManagerClass<>(cls));
-        return result;
+    public static <P extends ProcessManager<?, ?, ?>> ProcessManagerClass<P> asProcessManagerClass(Class<P> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<CommandClass> commands() {
-        var result = union(super.commands(), commanderDelegate.commands());
-        return result.immutableCopy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> events() {
-        var result = union(reactorDelegate.events(), commanderDelegate.events());
-        return result.immutableCopy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEvents() {
-        var result =
-                union(reactorDelegate.domesticEvents(), commanderDelegate.domesticEvents());
-        return result.immutableCopy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEvents() {
-        var result = union(reactorDelegate.externalEvents(), commanderDelegate.externalEvents());
-        return result.immutableCopy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains event classes produced by this process manager class.
      */
     public ImmutableSet<EventClass> outgoingEvents() {
-        var methodResults = union(commandOutput(), reactionOutput());
-        var result = union(methodResults, rejections());
-        return result.immutableCopy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<EventReactorMethod> reactorOf(EventEnvelope event) {
-        return reactorDelegate.reactorOf(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> reactionOutput() {
-        return reactorDelegate.reactionOutput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<CommandClass> outgoingCommands() {
-        return commanderDelegate.outgoingCommands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +115,7 @@ public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>>
      * one or more other commands.
      */
     public CommandSubstituter commanderOf(CommandEnvelope command) {
-        return commanderDelegate.receptorOf(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +123,7 @@ public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>>
      * event with the passed class.
      */
     public Optional<CommandingReaction> commanderOf(EventEnvelope event) {
-        return commanderDelegate.commanderOn(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,14 +131,14 @@ public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>>
      * commands in response to a command of the passed class.
      */
     public boolean substitutesCommand(CommandClass commandClass) {
-        return commanderDelegate.substitutesCommand(commandClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if the class of process managers react on an event of the passed class.
      */
     public boolean reactsOnEvent(EventClass eventClass) {
-        return reactorDelegate.contains(eventClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,6 +146,6 @@ public final class ProcessManagerClass<P extends ProcessManager<?, ?, ?>>
      * an event of the passed class.
      */
     public boolean producesCommandsOn(EventClass eventClass) {
-        return commanderDelegate.producesCommandsOn(eventClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

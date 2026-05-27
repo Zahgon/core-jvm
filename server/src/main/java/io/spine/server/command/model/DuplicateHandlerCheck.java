@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.collect.ImmutableMap;
@@ -35,9 +34,7 @@ import io.spine.server.command.AbstractCommander;
 import io.spine.server.model.Model;
 import io.spine.server.model.ModelClass;
 import io.spine.server.procman.ProcessManager;
-
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.server.aggregate.model.AggregateClass.asAggregateClass;
 import static io.spine.server.command.model.AssigneeClass.asCommandAssigneeClass;
@@ -49,30 +46,20 @@ import static java.lang.String.format;
 /**
  * Ensures that there are no duplicating command-handling methods among the passed classes.
  */
-@SuppressWarnings("unused") // Use by `model-tools`.
+// Use by `model-tools`.
+@SuppressWarnings("unused")
 public final class DuplicateHandlerCheck implements WithLogging {
 
     /**
      * Maps a raw class to a function that creates an appropriate model class, which in turn
      * appends itself to the corresponding model.
      */
-    @SuppressWarnings({
-            "unchecked", // The cast is preserved by correct key-value pairs.
-            "CheckReturnValue" /* Returned values for asXxxClass() are ignored because we use
+    @SuppressWarnings({ // The cast is preserved by correct key-value pairs.
+    "unchecked", "CheckReturnValue", /* Returned values for asXxxClass() are ignored because we use
                                   these methods only for verification of the classes. */
-            , "rawtypes" /* For code brevity. */
+    "rawtypes" /* For code brevity. */
     })
-    private final ImmutableMap<Class<?>, Appender> appenders =
-            ImmutableMap.<Class<?>, Appender>builder()
-                    .put(Aggregate.class,
-                         (c) -> asAggregateClass((Class<? extends Aggregate>) c))
-                    .put(ProcessManager.class,
-                         (c) -> asProcessManagerClass((Class<? extends ProcessManager>) c))
-                    .put(AbstractAssignee.class,
-                         (c) -> asCommandAssigneeClass((Class<? extends AbstractAssignee>) c))
-                    .put(AbstractCommander.class,
-                         (c) -> asCommanderClass((Class<? extends AbstractCommander>) c))
-                    .build();
+    private final ImmutableMap<Class<?>, Appender> appenders = ImmutableMap.<Class<?>, Appender>builder().put(Aggregate.class, (c) -> asAggregateClass((Class<? extends Aggregate>) c)).put(ProcessManager.class, (c) -> asProcessManagerClass((Class<? extends ProcessManager>) c)).put(AbstractAssignee.class, (c) -> asCommandAssigneeClass((Class<? extends AbstractAssignee>) c)).put(AbstractCommander.class, (c) -> asCommanderClass((Class<? extends AbstractCommander>) c)).build();
 
     /**
      * Prevents instantiation from outside.
@@ -84,18 +71,14 @@ public final class DuplicateHandlerCheck implements WithLogging {
      * Creates a new instance of the check.
      */
     public static DuplicateHandlerCheck newInstance() {
-        return new DuplicateHandlerCheck();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Performs the check for the passed classes.
      */
     public void check(Iterable<Class<?>> classes) {
-        logger().atDebug().log(() -> "Dropping models...");
-        Model.dropAllModels();
-        for (var cls : classes) {
-            add(cls);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,19 +89,7 @@ public final class DuplicateHandlerCheck implements WithLogging {
      * known to the Model.
      */
     public void add(Class<?> cls) {
-        for (var keyClass : appenders.keySet()) {
-            if (keyClass.isAssignableFrom(cls)) {
-                var appender = appenders.get(keyClass);
-                checkState(appender != null, "No appender found for `%s`.", keyClass.getName());
-                appender.apply(cls);
-                logger().atDebug().log(() -> format("`%s` has been added to the Model.", cls));
-                return;
-            }
-        }
-
-        throw newIllegalArgumentException(
-                "Class `%s` is not a command handling type.", cls.getName()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

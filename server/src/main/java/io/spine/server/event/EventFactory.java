@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.protobuf.Any;
@@ -33,7 +32,6 @@ import io.spine.core.Event;
 import io.spine.core.Version;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.validation.ValidationException;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.event.EventOrigin.fromAnotherMessage;
 import static io.spine.validation.Validate.check;
@@ -57,10 +55,7 @@ public class EventFactory extends EventFactoryBase {
      * @return new event factory
      */
     public static EventFactory on(MessageEnvelope<?, ?, ?> origin, Any producerId) {
-        checkNotNull(origin);
-        checkNotNull(producerId);
-        var eventOrigin = fromAnotherMessage(origin);
-        return new EventFactory(eventOrigin, producerId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,12 +68,7 @@ public class EventFactory extends EventFactoryBase {
      * @return new event factory
      */
     public static EventFactory forImport(ActorContext actorContext, Any producerId) {
-        checkNotNull(actorContext);
-        checkNotNull(producerId);
-        check(actorContext);
-
-        var origin = EventOrigin.forImport(actorContext);
-        return new EventFactory(origin, producerId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,10 +87,8 @@ public class EventFactory extends EventFactoryBase {
      *         if the passed message does not satisfy the validation constraints
      * @see #createEvent(EventMessage)
      */
-    public Event createEvent(EventMessage msg, Version version)
-            throws ValidationException {
-        var context = createContext(version);
-        return assemble(msg, context);
+    public Event createEvent(EventMessage msg, Version version) throws ValidationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +99,6 @@ public class EventFactory extends EventFactoryBase {
      * @see #createEvent(EventMessage, Version)
      */
     public Event createEvent(EventMessage msg) throws ValidationException {
-        var context = createContext(null);
-        return assemble(msg, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

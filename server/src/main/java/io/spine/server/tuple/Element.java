@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.protobuf.Empty;
@@ -31,7 +30,6 @@ import com.google.protobuf.Message;
 import io.spine.base.EventMessage;
 import io.spine.server.event.NoReaction;
 import io.spine.server.model.Nothing;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -39,7 +37,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Optional;
-
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 import static io.spine.util.Exceptions.newIllegalStateException;
 import static io.spine.util.Preconditions2.checkNotDefaultArg;
@@ -56,15 +53,14 @@ final class Element implements Serializable {
     private static final long serialVersionUID = 0L;
 
     private Object value;
+
     private Type type;
 
     /**
      * Creates a tuple element with a value which can be {@link Message},
      * {@link Optional}, or {@link Either}.
      */
-    @SuppressWarnings({
-            "ChainOfInstanceofChecks",
-            "deprecation" /* Keep using `Nothing` for backward compatibility. */
+    @SuppressWarnings({ "ChainOfInstanceofChecks", "deprecation" /* Keep using `Nothing` for backward compatibility. */
     })
     Element(Object value) {
         if (value instanceof Either) {
@@ -80,54 +76,33 @@ final class Element implements Serializable {
             }
             this.type = Type.MESSAGE;
         } else {
-            throw newIllegalArgumentException(
-                    "Tuple element of unsupported type passed: `%s`.", value
-            );
+            throw newIllegalArgumentException("Tuple element of unsupported type passed: `%s`.", value);
         }
-
         this.value = value;
     }
 
     /**
      * Obtains the value of the element by its index and casts it to the type {@code <T>}.
      */
-    @SuppressWarnings("TypeParameterUnusedInFormals") // See Javadoc.
+    // See Javadoc.
+    @SuppressWarnings("TypeParameterUnusedInFormals")
     static <T> T value(Tuple tuple, IndexOf index) {
-        @SuppressWarnings("unchecked") // The caller is responsible for the correct type.
-        var value = (T) tuple.get(index.value());
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Ensures that the passed message is not default or is an instance of {@link Empty}.
      */
     private static void checkNotDefault(Message value) {
-        checkNotDefaultArg(
-                value,
-                "Tuples cannot contain default values. Default value of `%s` encountered.",
-                value.getClass().getName()
-        );
+        checkNotDefaultArg(value, "Tuples cannot contain default values. Default value of `%s` encountered.", value.getClass().getName());
     }
 
     Object value() {
-        return this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Message toMessage() {
-        switch (type) {
-            case MESSAGE:
-                return (Message) value;
-            case EITHER:
-                return ((Either) value).value();
-            case OPTIONAL: {
-                var optional = (Optional<?>) value;
-                var result = optional.map(o -> (Message) o)
-                                     .orElseGet(Empty::getDefaultInstance);
-                return result;
-            }
-            default:
-                throw uncoveredType();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IllegalStateException uncoveredType() {
@@ -141,7 +116,8 @@ final class Element implements Serializable {
         if (type != Type.OPTIONAL) {
             obj = (Serializable) value;
             out.writeObject(obj);
-        } else /* (type == Type.OPTIONAL) */ {
+        } else /* (type == Type.OPTIONAL) */
+        {
             var optionalValue = (Optional<?>) value;
             obj = (Serializable) optionalValue.orElse(null);
         }
@@ -160,36 +136,28 @@ final class Element implements Serializable {
     }
 
     @SuppressWarnings("NonFinalFieldReferencedInHashCode")
-        // The fields are non-final to support serialization.
-        // Otherwise, they are set only in the constructor.
+    // The fields are non-final to support serialization.
+    // Otherwise, they are set only in the constructor.
     @Override
     public int hashCode() {
-        return Objects.hash(value, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("NonFinalFieldReferenceInEquals")
-        // The fields are non-final to support serialization.
-        // Otherwise, they are set only in the constructor.
+    // The fields are non-final to support serialization.
+    // Otherwise, they are set only in the constructor.
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        var other = (Element) obj;
-        return Objects.equals(this.value, other.value)
-                && this.type == other.type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private enum Type {
-        MESSAGE,
-        OPTIONAL,
-        EITHER
+
+        MESSAGE, OPTIONAL, EITHER
     }
 
     interface AValue<T extends Message> {
+
         /**
          * Obtains the first element of the tuple.
          */
@@ -209,6 +177,7 @@ final class Element implements Serializable {
     }
 
     interface BValue<T> extends OptionalValue {
+
         /**
          * Obtains the second element of the tuple.
          */
@@ -221,6 +190,7 @@ final class Element implements Serializable {
     }
 
     interface CValue<T> extends OptionalValue {
+
         /**
          * Obtains the third element of the tuple.
          */
@@ -233,6 +203,7 @@ final class Element implements Serializable {
     }
 
     interface DValue<T> extends OptionalValue {
+
         /**
          * Obtains the fourth element of the tuple.
          */
@@ -245,6 +216,7 @@ final class Element implements Serializable {
     }
 
     interface EValue<T> extends OptionalValue {
+
         /**
          * Obtains the fifth element of the tuple.
          */

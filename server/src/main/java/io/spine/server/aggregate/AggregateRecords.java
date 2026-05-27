@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.protobuf.util.Timestamps;
@@ -32,7 +31,6 @@ import io.spine.core.Event;
 import io.spine.protobuf.AnyPacker;
 import io.spine.server.entity.EntityRecord;
 import io.spine.string.Stringifiers;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.protobuf.util.Timestamps.checkValid;
@@ -62,26 +60,7 @@ final class AggregateRecords {
      * @return a new record
      */
     static <I> AggregateEventRecord newEventRecord(I aggregateId, Event event) {
-        checkNotNull(aggregateId);
-        checkNotNull(event);
-        checkArgument(event.hasContext(), "Event context must be set.");
-        checkArgument(event.hasMessage(), "Event message must be set.");
-
-        var eventIdStr = Identifier.toString(event.getId());
-        checkNotEmptyOrBlank(eventIdStr, "Event ID cannot be empty or blank.");
-
-        var context = event.context();
-        var timestamp = checkValid(context.getTimestamp());
-        var packedId = Identifier.pack(aggregateId);
-
-        var recordId = eventRecordId(eventIdStr);
-        var result = AggregateEventRecord.newBuilder()
-                .setId(recordId)
-                .setAggregateId(packedId)
-                .setTimestamp(timestamp)
-                .setEvent(event)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,22 +75,7 @@ final class AggregateRecords {
      * @return a new record
      */
     static <I> AggregateEventRecord newEventRecord(I aggregateId, Snapshot snapshot) {
-        checkNotNull(aggregateId);
-        checkNotNull(snapshot);
-        var value = checkValid(snapshot.getTimestamp());
-
-        var stringId = Stringifiers.toString(aggregateId);
-        var snapshotTimestamp = Timestamps.toString(snapshot.getTimestamp());
-        var snapshotColumnName = AggregateEventRecordColumn.snapshot.name().value();
-        var snapshotId = format("%s_%s_%s", snapshotColumnName, stringId, snapshotTimestamp);
-        var recordId = eventRecordId(snapshotId);
-        var result = AggregateEventRecord.newBuilder()
-                .setId(recordId)
-                .setAggregateId(Identifier.pack(aggregateId))
-                .setTimestamp(value)
-                .setSnapshot(snapshot)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,26 +91,10 @@ final class AggregateRecords {
      * @return a new record
      */
     static <I> EntityRecord newStateRecord(Aggregate<I, ?, ?> aggregate, boolean includeState) {
-        checkNotNull(aggregate);
-
-        var flags = aggregate.lifecycleFlags();
-        var id = aggregate.id();
-        var version = aggregate.version();
-
-        var builder = EntityRecord.newBuilder()
-                .setEntityId(Identifier.pack(id))
-                .setLifecycleFlags(flags)
-                .setVersion(version);
-        if (includeState) {
-            var state = aggregate.state();
-            builder.setState(AnyPacker.pack(state));
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static AggregateEventRecordId eventRecordId(String snapshotId) {
-        return AggregateEventRecordId.newBuilder()
-                                     .setValue(snapshotId)
-                                     .build();
+        return AggregateEventRecordId.newBuilder().setValue(snapshotId).build();
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 /**
@@ -33,6 +32,7 @@ package io.spine.server.delivery;
 public final class DeliveryStats {
 
     private final ShardIndex index;
+
     private final int deliveredCount;
 
     DeliveryStats(ShardIndex index, int deliveredCount) {
@@ -44,13 +44,13 @@ public final class DeliveryStats {
      * Returns the index of the shard for which this statistics is calculated.
      */
     public ShardIndex shardIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the total number of messages delivered.
      */
     public int deliveredCount() {
-        return deliveredCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

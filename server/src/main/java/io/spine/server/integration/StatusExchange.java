@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.core.BoundedContextName;
 import io.spine.server.transport.ChannelId;
 import io.spine.type.TypeUrl;
-
 import java.util.function.Consumer;
-
 import static io.spine.protobuf.AnyPacker.unpack;
 import static io.spine.server.transport.MessageChannel.channelIdFor;
 
@@ -56,7 +53,7 @@ final class StatusExchange extends SingleChannelExchange {
 
     @Override
     ChannelId channel() {
-        return CHANNEL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,18 +61,14 @@ final class StatusExchange extends SingleChannelExchange {
      * and available for communication.
      */
     void declareOnlineStatus() {
-        var notification = BoundedContextOnline.newBuilder()
-                .setContext(context())
-                .build();
-        var message = ExternalMessages.of(notification);
-        publisher().publish(message.getId(), message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Reacts upon {@link BoundedContextOnline} message by calling the passed {@code callback}.
      */
     void onBoundedContextOnline(Consumer<BoundedContextOnline> callback) {
-        subscriber().addObserver(new Observer(context(), callback));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,8 +85,7 @@ final class StatusExchange extends SingleChannelExchange {
 
         @Override
         protected void handle(ExternalMessage message) {
-            var msg = asOriginal(message);
-            callback.accept(msg);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static BoundedContextOnline asOriginal(ExternalMessage message) {

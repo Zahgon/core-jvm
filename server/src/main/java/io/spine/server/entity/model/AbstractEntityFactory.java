@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.model;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
@@ -31,11 +30,9 @@ import io.spine.server.entity.Entity;
 import io.spine.server.entity.EntityFactory;
 import io.spine.server.model.ModelError;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.lang.reflect.Constructor;
 import java.util.Objects;
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -44,15 +41,19 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <E>
  *         the type of produced entities
  */
-public abstract class AbstractEntityFactory<E extends Entity<?, ?>> implements EntityFactory<E>  {
+public abstract class AbstractEntityFactory<E extends Entity<?, ?>> implements EntityFactory<E> {
 
     @Serial
     private static final long serialVersionUID = 0L;
 
-    /** The class of entities this factory creates. */
+    /**
+     * The class of entities this factory creates.
+     */
     private final Class<E> entityClass;
 
-    /** The class of entity identifiers. */
+    /**
+     * The class of entity identifiers.
+     */
     private final Class<?> idClass;
 
     /**
@@ -64,8 +65,10 @@ public abstract class AbstractEntityFactory<E extends Entity<?, ?>> implements E
      * @see #constructor()
      */
     @LazyInit
-    @SuppressWarnings("Immutable") // effectively
-    private transient volatile @MonotonicNonNull Constructor<E> constructor;
+    // effectively
+    @SuppressWarnings("Immutable")
+    @MonotonicNonNull
+    private transient volatile Constructor<E> constructor;
 
     protected AbstractEntityFactory(Class<E> entityClass) {
         checkNotNull(entityClass);
@@ -77,30 +80,21 @@ public abstract class AbstractEntityFactory<E extends Entity<?, ?>> implements E
      * Obtains the class of entities created by the factory.
      */
     protected final Class<E> entityClass() {
-        return entityClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the class of identifiers of entities that this factory creates.
      */
     protected final Class<?> idClass() {
-        return idClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    @SuppressWarnings("SynchronizeOnThis") // Double-check idiom for lazy init.
+    // Double-check idiom for lazy init.
+    @SuppressWarnings("SynchronizeOnThis")
     public final Constructor<E> constructor() {
-        var result = constructor;
-        if (result == null) {
-            synchronized (this) {
-                result = constructor;
-                if (result == null) {
-                    constructor = findConstructor();
-                    result = constructor;
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,19 +106,11 @@ public abstract class AbstractEntityFactory<E extends Entity<?, ?>> implements E
 
     @Override
     public int hashCode() {
-        return Objects.hash(idClass, entityClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof AbstractEntityFactory)) {
-            return false;
-        }
-        final var other = (AbstractEntityFactory<?>) obj;
-        return Objects.equals(this.idClass, other.idClass)
-                && Objects.equals(this.entityClass, other.entityClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -38,7 +37,6 @@ import io.spine.server.model.VoidMethod;
 import io.spine.server.type.EmptyClass;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 import java.util.Set;
 import java.util.function.Function;
@@ -46,14 +44,9 @@ import java.util.function.Function;
 /**
  * A wrapper for event applier method.
  */
-@SuppressWarnings("rawtypes") // Generic params are of no importance in this context.
-public final class Applier
-        extends AbstractReceptor<Aggregate,
-                                 EventMessage,
-                                 EventClass,
-                                 EventEnvelope,
-                                 EmptyClass>
-        implements VoidMethod<Aggregate, EventClass, EventEnvelope> {
+// Generic params are of no importance in this context.
+@SuppressWarnings("rawtypes")
+public final class Applier extends AbstractReceptor<Aggregate, EventMessage, EventClass, EventEnvelope, EmptyClass> implements VoidMethod<Aggregate, EventClass, EventEnvelope> {
 
     /**
      * Creates a new instance to wrap {@code method} on {@code target}.
@@ -72,20 +65,20 @@ public final class Applier
      */
     @Override
     protected Set<Function<Method, Attribute<?>>> attributeSuppliers() {
-        return Sets.union(super.attributeSuppliers(), ImmutableSet.of(AllowImportAttribute::of));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventClass messageClass() {
-        return EventClass.from(rawMessageClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean allowsImport() {
-        return attributes().contains(AllowImportAttribute.ALLOW);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ArgumentFilter createFilter() {
-        return ArgumentFilter.acceptingAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

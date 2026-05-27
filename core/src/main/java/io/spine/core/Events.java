@@ -32,9 +32,7 @@ import io.spine.annotation.SPI;
 import io.spine.base.EventMessage;
 import io.spine.string.Stringifier;
 import io.spine.string.StringifierRegistry;
-
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.base.Identifier.newUuid;
@@ -47,15 +45,18 @@ import static io.spine.util.Preconditions2.checkNotDefaultArg;
 @SPI
 public final class Events {
 
-    /** The stringifier for event IDs. */
+    /**
+     * The stringifier for event IDs.
+     */
     private static final Stringifier<EventId> idStringifier = new EventIdStringifier();
 
     static {
-        StringifierRegistry.instance()
-                           .register(idStringifier(), EventId.class);
+        StringifierRegistry.instance().register(idStringifier(), EventId.class);
     }
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private Events() {
     }
 
@@ -65,10 +66,7 @@ public final class Events {
      * @return new UUID-based event ID
      */
     public static EventId generateId() {
-        var value = newUuid();
-        return EventId.newBuilder()
-                      .setValue(value)
-                      .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,19 +74,14 @@ public final class Events {
      * otherwise returns the passed message.
      */
     public static EventMessage ensureMessage(Message eventOrMessage) {
-        checkNotNull(eventOrMessage);
-        if (eventOrMessage instanceof Event) {
-            return ((Event) eventOrMessage).enclosedMessage();
-        }
-        var unpacked = ensureUnpacked(eventOrMessage);
-        return (EventMessage) unpacked;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the stringifier for event IDs.
      */
     public static Stringifier<EventId> idStringifier() {
-        return idStringifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +109,7 @@ public final class Events {
      * @return empty {@link Iterable}
      */
     public static <M extends EventMessage> Iterable<M> nothing() {
-        return ImmutableList.of();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,19 +118,14 @@ public final class Events {
      * <p>The order of the events is preserved in the output list.
      */
     public static ImmutableList<Event> toExternal(List<Event> events) {
-        return events
-                .stream()
-                .map(Events::toExternal)
-                .collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Marks the given event as {@code external}.
      */
     public static Event toExternal(Event event) {
-        var externalEvent = event.toBuilder();
-        externalEvent.getContextBuilder().setExternal(true);
-        return externalEvent.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,16 +135,12 @@ public final class Events {
 
         @Override
         protected String toString(EventId eventId) {
-            var result = eventId.getValue();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected EventId fromString(String str) {
-            var result = EventId.newBuilder()
-                    .setValue(str)
-                    .build();
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

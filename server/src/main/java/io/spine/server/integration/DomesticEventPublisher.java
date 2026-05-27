@@ -31,7 +31,6 @@ import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.event.EventDispatcher;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.dispatch.DispatchOutcomes.publishedToRemote;
 
@@ -46,6 +45,7 @@ import static io.spine.server.dispatch.DispatchOutcomes.publishedToRemote;
 final class DomesticEventPublisher implements EventDispatcher {
 
     private final ImmutableSet<EventClass> eventClasses;
+
     private final IntegrationBroker broker;
 
     DomesticEventPublisher(IntegrationBroker broker, EventClass messageClass) {
@@ -55,39 +55,31 @@ final class DomesticEventPublisher implements EventDispatcher {
 
     @Override
     public ImmutableSet<EventClass> messageClasses() {
-        return eventClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DispatchOutcome dispatch(EventEnvelope event) {
-        broker.publish(event);
-        return publishedToRemote(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEventClasses() {
-        return eventClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEventClasses() {
-        return EventClass.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof DomesticEventPublisher)) {
-            return false;
-        }
-        var publisher = (DomesticEventPublisher) o;
-        return Objects.equal(eventClasses, publisher.eventClasses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(eventClasses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

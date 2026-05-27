@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
@@ -32,9 +31,7 @@ import io.spine.base.EventMessage;
 import io.spine.base.MessageContext;
 import io.spine.core.EmptyContext;
 import io.spine.core.EventContext;
-
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -45,19 +42,16 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <C>
  *         the type of message context for the consumed messages
  */
-abstract class DelegatingConsumer<M extends Message, C extends MessageContext>
-        implements MessageConsumer<M, C> {
+abstract class DelegatingConsumer<M extends Message, C extends MessageContext> implements MessageConsumer<M, C> {
 
     private final Consumer<M> delegate;
 
     static <E extends EventMessage> EventConsumer<E> ofEvent(Consumer<E> consumer) {
-        checkNotNull(consumer);
-        return new DelegatingEventConsumer<>(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <S extends EntityState<?>> StateConsumer<S> ofState(Consumer<S> consumer) {
-        checkNotNull(consumer);
-        return new DelegatingStateConsumer<>(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DelegatingConsumer(Consumer<M> delegate) {
@@ -72,20 +66,22 @@ abstract class DelegatingConsumer<M extends Message, C extends MessageContext>
      * Otherwise, the method returns the passed instance.
      */
     static Object toRealConsumer(MessageConsumer<?, ?> consumer) {
-        return consumer instanceof DelegatingConsumer
-               ? ((DelegatingConsumer<?, ?>) consumer).delegate()
-               : consumer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains the consumer of the event message to which this consumer delegates. */
+    /**
+     * Obtains the consumer of the event message to which this consumer delegates.
+     */
     private Consumer<M> delegate() {
         return delegate;
     }
 
-    /** Passes the event message to the associated consumer. */
+    /**
+     * Passes the event message to the associated consumer.
+     */
     @Override
     public void accept(M m, C context) {
-        delegate.accept(m);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,9 +90,7 @@ abstract class DelegatingConsumer<M extends Message, C extends MessageContext>
      * @param <E>
      *         the type of consumed events
      */
-    private static final class DelegatingEventConsumer<E extends EventMessage>
-            extends DelegatingConsumer<E, EventContext>
-            implements EventConsumer<E> {
+    private static final class DelegatingEventConsumer<E extends EventMessage> extends DelegatingConsumer<E, EventContext> implements EventConsumer<E> {
 
         private DelegatingEventConsumer(Consumer<E> delegate) {
             super(delegate);
@@ -109,9 +103,7 @@ abstract class DelegatingConsumer<M extends Message, C extends MessageContext>
      * @param <S>
      *         the type of consumed {@code Entity} states
      */
-    private static final class DelegatingStateConsumer<S extends EntityState<?>>
-            extends DelegatingConsumer<S, EmptyContext>
-            implements StateConsumer<S> {
+    private static final class DelegatingStateConsumer<S extends EntityState<?>> extends DelegatingConsumer<S, EmptyContext> implements StateConsumer<S> {
 
         private DelegatingStateConsumer(Consumer<S> delegate) {
             super(delegate);
@@ -119,7 +111,7 @@ abstract class DelegatingConsumer<M extends Message, C extends MessageContext>
 
         @Override
         public void accept(S s) {
-            accept(s, EmptyContext.getDefaultInstance());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -44,10 +44,7 @@ import io.spine.validation.ValidatingBuilder;
  * @param <B> the type of {@code ValidatingBuilder} for the aggregate state
  */
 @Internal
-public class AggregateTransaction<I,
-                                  S extends AggregateState<I>,
-                                  B extends ValidatingBuilder<S>>
-        extends EventPlayingTransaction<I, Aggregate<I, S, B>, S, B> {
+public class AggregateTransaction<I, S extends AggregateState<I>, B extends ValidatingBuilder<S>> extends EventPlayingTransaction<I, Aggregate<I, S, B>, S, B> {
 
     @VisibleForTesting
     AggregateTransaction(Aggregate<I, S, B> aggregate) {
@@ -66,14 +63,12 @@ public class AggregateTransaction<I,
      * @return the new transaction instance
      */
     static <I> AggregateTransaction<I, ?, ?> start(Aggregate<I, ?, ?> aggregate) {
-        @SuppressWarnings("RedundantExplicitVariableType")  /* To enable wildcard instantiation. */
-        AggregateTransaction<I, ?, ?> tx = new AggregateTransaction<>(aggregate);
-        return tx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final DispatchOutcome dispatch(Aggregate<I, S, B> aggregate, EventEnvelope event) {
-        return aggregate.invokeApplier(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,14 +78,12 @@ public class AggregateTransaction<I,
      */
     @Override
     public DispatchOutcome play(EventEnvelope event) {
-        var outcome = super.play(event);
-        entity().onAfterEventPlayed(event);
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected VersionIncrement createVersionIncrement(EventEnvelope event) {
-        return VersionIncrement.fromEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,13 +93,13 @@ public class AggregateTransaction<I,
      */
     @Override
     protected final LifecycleFlags lifecycleFlags() {
-        return super.lifecycleFlags();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the current version of the "dirty" entity being modified in scope of the transaction.
      */
     final Version currentVersion() {
-        return version();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

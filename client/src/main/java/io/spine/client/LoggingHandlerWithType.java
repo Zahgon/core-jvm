@@ -23,30 +23,27 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.logging.Logger;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
  * Abstract base for logging handlers that contain information about a type.
  */
-@SuppressWarnings("NonApiType") // https://github.com/SpineEventEngine/core-java/issues/1526
+// https://github.com/SpineEventEngine/core-java/issues/1526
+@SuppressWarnings("NonApiType")
 abstract class LoggingHandlerWithType extends LoggingHandler {
 
     private final Class<? extends Message> type;
 
-    LoggingHandlerWithType(Logger logger,
-                           String messageFormat,
-                           Class<? extends Message> type) {
+    LoggingHandlerWithType(Logger logger, String messageFormat, Class<? extends Message> type) {
         super(logger, messageFormat);
         this.type = checkNotNull(type);
     }
 
     final String typeName() {
-        return type.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

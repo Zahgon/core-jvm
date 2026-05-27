@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EventMessageField;
 import io.spine.core.Event;
 import io.spine.core.EventContextField;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.client.Filter.Operator.EQUAL;
 import static io.spine.client.Filter.Operator.GREATER_OR_EQUAL;
@@ -87,9 +84,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter eq(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return new EventFilter(field, value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,9 +96,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter eq(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return new EventFilter(field, value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,10 +111,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter gt(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,10 +126,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter gt(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,10 +141,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter lt(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,10 +156,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter lt(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,10 +171,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter ge(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,10 +186,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter ge(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -226,10 +201,7 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter le(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,28 +216,17 @@ public final class EventFilter extends TypedFilter<Event> {
      *         the expected value
      */
     public static EventFilter le(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return new EventFilter(field, value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean test(Event event) {
-        if (byContext) {
-            // Since we reference the context field with `context` prefix, we need to pass
-            // the whole `Event` instance.
-            return filter().test(event);
-        }
-        return filter().test(event.enclosedMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isContextFilter(Filter filter) {
-        var contextFieldName = Event.Field.context()
-                                          .getField()
-                                          .toString();
-        var firstInPath = filter.getFieldPath()
-                                .getFieldName(0);
+        var contextFieldName = Event.Field.context().getField().toString();
+        var firstInPath = filter.getFieldPath().getFieldName(0);
         var result = contextFieldName.equals(firstInPath);
         return result;
     }

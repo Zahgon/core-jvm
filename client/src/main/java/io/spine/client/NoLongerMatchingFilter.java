@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.grpc.stub.StreamObserver;
-
 import static io.spine.client.EntityStateUpdate.KindCase.NO_LONGER_MATCHING;
 
 /**
@@ -48,14 +46,7 @@ final class NoLongerMatchingFilter implements StreamObserver<SubscriptionUpdate>
 
     @Override
     public void onNext(SubscriptionUpdate value) {
-        if (value.hasEntityUpdates()) {
-            var updates = value.getEntityUpdates()
-                               .getUpdateList();
-            var stream = updates.stream();
-            stream.filter(NoLongerMatchingFilter::isNoLongerMatching)
-                  .map(EntityStateUpdate::getId)
-                  .forEach(consumer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isNoLongerMatching(EntityStateUpdate update) {
@@ -64,11 +55,11 @@ final class NoLongerMatchingFilter implements StreamObserver<SubscriptionUpdate>
 
     @Override
     public void onError(Throwable t) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

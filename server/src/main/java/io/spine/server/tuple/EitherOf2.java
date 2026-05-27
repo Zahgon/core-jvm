@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.protobuf.Message;
 import io.spine.server.tuple.Element.AValue;
 import io.spine.server.tuple.Element.BValue;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -40,9 +37,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <A> the type of the first alternative
  * @param <B> the type of the second alternative
  */
-public final class EitherOf2<A extends Message, B extends Message>
-        extends Either
-        implements AValue<A>, BValue<B> {
+public final class EitherOf2<A extends Message, B extends Message> extends Either implements AValue<A>, BValue<B> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -55,18 +50,14 @@ public final class EitherOf2<A extends Message, B extends Message>
      * Creates a new instance with {@code <A>} value.
      */
     public static <A extends Message, B extends Message> EitherOf2<A, B> withA(A a) {
-        checkNotNull(a);
-        var result = new EitherOf2<A, B>(a, IndexOf.A);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance with {@code <B>} value.
      */
     public static <A extends Message, B extends Message> EitherOf2<A, B> withB(B b) {
-        checkNotNull(b);
-        var result = new EitherOf2<A, B>(b, IndexOf.B);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +69,7 @@ public final class EitherOf2<A extends Message, B extends Message>
      */
     @Override
     public A getA() {
-        return get(this, IndexOf.A);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +79,7 @@ public final class EitherOf2<A extends Message, B extends Message>
      */
     @Override
     public boolean hasA() {
-        return IndexOf.A.is(index());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +91,7 @@ public final class EitherOf2<A extends Message, B extends Message>
      */
     @Override
     public B getB() {
-        return get(this, IndexOf.B);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,6 +101,6 @@ public final class EitherOf2<A extends Message, B extends Message>
      */
     @Override
     public boolean hasB() {
-        return IndexOf.B.is(index());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

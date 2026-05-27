@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate.model;
 
 import io.spine.server.aggregate.AggregatePart;
 import io.spine.server.aggregate.AggregateRoot;
 import io.spine.server.entity.model.AbstractEntityFactory;
 import io.spine.server.model.ModelError;
-
 import java.io.Serial;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 
@@ -62,13 +59,7 @@ final class PartFactory<A extends AggregatePart<?, ?, ?, ?>> extends AbstractEnt
      */
     @Override
     public A create(Object root) {
-        var ctor = constructor();
-        try {
-            var aggregatePart = ctor.newInstance(root);
-            return aggregatePart;
-        } catch (InvocationTargetException | InstantiationException | IllegalAccessException e) {
-            throw new IllegalStateException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,24 +88,11 @@ final class PartFactory<A extends AggregatePart<?, ?, ?, ?>> extends AbstractEnt
      */
     @Override
     protected Constructor<A> findConstructor() {
-        Class<? extends A> cls = entityClass();
-        Constructor<? extends A> ctor;
-        try {
-            ctor = cls.getDeclaredConstructor(rootClass);
-            ctor.setAccessible(true);
-        } catch (NoSuchMethodException ignored) {
-            throw noSuchConstructor(cls, rootClass);
-        }
-        @SuppressWarnings("unchecked") // The cast is protected by generic params.
-        var result = (Constructor<A>) ctor;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ModelError noSuchConstructor(Class<?> partClass, Class<?> rootClass) {
-        var errMsg = format(
-                "`%s` class must declare a constructor with one parameter of the `%s` type.",
-                partClass.getName(),
-                rootClass.getName());
+        var errMsg = format("`%s` class must declare a constructor with one parameter of the `%s` type.", partClass.getName(), rootClass.getName());
         var cause = new NoSuchMethodException(errMsg);
         throw new ModelError(cause);
     }
@@ -122,20 +100,11 @@ final class PartFactory<A extends AggregatePart<?, ?, ?, ?>> extends AbstractEnt
     @Override
     @SuppressWarnings("PMD.SimplifyBooleanReturns")
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof PartFactory<?> factory)) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-        return rootClass.equals(factory.rootClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), rootClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

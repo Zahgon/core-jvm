@@ -30,7 +30,6 @@ import io.spine.base.Error;
 import io.spine.base.EventMessage;
 import io.spine.client.Topic;
 import io.spine.client.TopicValidationError;
-
 import static io.spine.client.TopicValidationError.INVALID_TOPIC;
 import static io.spine.client.TopicValidationError.UNSUPPORTED_TOPIC_TARGET;
 import static io.spine.option.EntityOption.Visibility.SUBSCRIBE;
@@ -47,44 +46,31 @@ final class TopicValidator extends AbstractTargetValidator<Topic> {
 
     @Override
     protected TopicValidationError invalidMessageErrorCode() {
-        return INVALID_TOPIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ProtocolMessageEnum unsupportedTargetErrorCode() {
-        return UNSUPPORTED_TOPIC_TARGET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected InvalidTopicException invalidMessageException(String exceptionMsg,
-                                                            Topic topic,
-                                                            Error error) {
-        return new InvalidTopicException(exceptionMsg, topic, error);
+    protected InvalidTopicException invalidMessageException(String exceptionMsg, Topic topic, Error error) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isSupported(Topic request) {
-        var target = request.getTarget();
-        var supportedEntityTopic = typeRegistryContains(target) && visibilitySufficient(target);
-        if (supportedEntityTopic) {
-            return true;
-        } else {
-            var targetClass = target.type().getMessageClass();
-            var supportedEventTopic = EventMessage.class.isAssignableFrom(targetClass);
-            return supportedEventTopic;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected InvalidRequestException unsupportedException(Topic request,
-                                                           Error error) {
-        var messageText = errorMessage(request);
-        return new InvalidTopicException(messageText, request, error);
+    protected InvalidRequestException unsupportedException(Topic request, Error error) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String errorMessage(Topic request) {
-        var targetType = getTypeOf(request.getTarget());
-        return format("The topic target type is not supported: %s", targetType.typeName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -36,7 +36,6 @@ import io.spine.core.UserId;
 import io.spine.time.ZoneId;
 import io.spine.time.ZoneIds;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.base.Time.currentTime;
 
@@ -60,7 +59,8 @@ public class ActorRequestFactory {
      *
      * <p>This field is null in a single tenant application.
      */
-    private final @Nullable TenantId tenantId;
+    @Nullable
+    private final TenantId tenantId;
 
     protected ActorRequestFactory(Builder builder) {
         this.actor = builder.actor;
@@ -72,26 +72,21 @@ public class ActorRequestFactory {
      * Creates a builder for a new request factory.
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an instance by the passed {@code ActorContext}.
      */
     public static ActorRequestFactory fromContext(ActorContext actorContext) {
-        checkNotNull(actorContext);
-        var builder = newBuilder()
-                .setActor(actorContext.getActor())
-                .setTenantId(actorContext.getTenantId())
-                .setZoneId(actorContext.getZoneId());
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the ID of the user on behalf of whom the requests are created.
      */
     public UserId actor() {
-        return actor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,15 +104,16 @@ public class ActorRequestFactory {
      * Obtains the ID of the time zone in which the actor works.
      */
     public ZoneId zoneId() {
-        return zoneId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the ID of the tenant to which the actor belongs or {@code null}
      * for single-tenant execution context.
      */
-    public @Nullable TenantId tenantId() {
-        return tenantId;
+    @Nullable
+    public TenantId tenantId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,10 +125,7 @@ public class ActorRequestFactory {
     public ActorRequestFactory switchTimeZone(io.spine.time.ZoneOffset ignored, ZoneId zoneId) {
         checkNotNull(ignored);
         checkNotNull(zoneId);
-        var result = newBuilder().setActor(actor())
-                            .setZoneId(zoneId)
-                            .setTenantId(tenantId())
-                            .build();
+        var result = newBuilder().setActor(actor()).setZoneId(zoneId).setTenantId(tenantId()).build();
         return result;
     }
 
@@ -144,12 +137,7 @@ public class ActorRequestFactory {
      * @return new factory at the new time zone
      */
     public ActorRequestFactory switchTimeZone(ZoneId zoneId) {
-        checkNotNull(zoneId);
-        var result = newBuilder().setActor(actor())
-                            .setZoneId(zoneId)
-                            .setTenantId(tenantId())
-                            .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,7 +147,7 @@ public class ActorRequestFactory {
      * @return an instance of {@link QueryFactory}
      */
     public QueryFactory query() {
-        return new QueryFactory(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +157,7 @@ public class ActorRequestFactory {
      * @return an instance of {@link TopicFactory}
      */
     public TopicFactory topic() {
-        return new TopicFactory(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +167,7 @@ public class ActorRequestFactory {
      * @return an instance of {@link CommandFactory}
      */
     public CommandFactory command() {
-        return new CommandFactory(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +177,7 @@ public class ActorRequestFactory {
      */
     @VisibleForTesting
     protected CommandContext createCommandContext() {
-        return command().createContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,16 +187,10 @@ public class ActorRequestFactory {
      * {@linkplain io.spine.base.Time#currentTime() current time}.
      */
     @Internal
-    @SuppressWarnings("CheckReturnValue") // calling builder
+    // calling builder
+    @SuppressWarnings("CheckReturnValue")
     public final ActorContext newActorContext() {
-        var builder = ActorContext.newBuilder()
-                .setActor(actor)
-                .setTimestamp(currentTime())
-                .setZoneId(zoneId);
-        if (tenantId != null) {
-            builder.setTenantId(tenantId);
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,9 +199,11 @@ public class ActorRequestFactory {
     public static class Builder {
 
         private UserId actor;
+
         private ZoneId zoneId;
 
-        private @Nullable TenantId tenantId;
+        @Nullable
+        private TenantId tenantId;
 
         /**
          * Checks whether the actor has been set.
@@ -227,7 +211,7 @@ public class ActorRequestFactory {
          * @return {@code true} if the actor was set, {@code false} otherwise
          */
         public boolean hasActor() {
-            return actor != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -237,7 +221,7 @@ public class ActorRequestFactory {
          * @throws NullPointerException if the actor was not set
          */
         public UserId getActor() {
-            return checkNotNull(actor);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -247,8 +231,7 @@ public class ActorRequestFactory {
          */
         @CanIgnoreReturnValue
         public Builder setActor(UserId actor) {
-            this.actor = checkNotNull(actor);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -258,7 +241,8 @@ public class ActorRequestFactory {
          * @deprecated This method returns {@code null}. Use {@link #getZoneId()} and {@link #hasZoneId()} instead.
          */
         @Deprecated
-        public @Nullable ZoneId zoneId() {
+        @Nullable
+        public ZoneId zoneId() {
             return zoneId;
         }
 
@@ -268,7 +252,7 @@ public class ActorRequestFactory {
          * @return {@code true} if the zone ID was set, {@code false} otherwise
          */
         public boolean hasZoneId() {
-            return zoneId != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -278,7 +262,7 @@ public class ActorRequestFactory {
          * @throws NullPointerException if the zone ID was not set
          */
         public ZoneId getZoneId() {
-            return checkNotNull(zoneId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -288,8 +272,7 @@ public class ActorRequestFactory {
          */
         @CanIgnoreReturnValue
         public Builder setZoneId(ZoneId zoneId) {
-            this.zoneId = checkNotNull(zoneId);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -299,7 +282,8 @@ public class ActorRequestFactory {
          * @deprecated This method returns {@code null}. Use {@link #getTenantId()} and {@link #hasTenantId()} instead.
          */
         @Deprecated
-        public @Nullable TenantId tenantId() {
+        @Nullable
+        public TenantId tenantId() {
             return tenantId;
         }
 
@@ -309,7 +293,7 @@ public class ActorRequestFactory {
          * @return {@code true} if the tenant ID was set, {@code false} otherwise
          */
         public boolean hasTenantId() {
-            return tenantId != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -319,7 +303,7 @@ public class ActorRequestFactory {
          * @throws NullPointerException if the tenant ID was not set
          */
         public TenantId getTenantId() {
-            return checkNotNull(tenantId);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -329,8 +313,7 @@ public class ActorRequestFactory {
          */
         @CanIgnoreReturnValue
         public Builder setTenantId(@Nullable TenantId tenantId) {
-            this.tenantId = tenantId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -342,12 +325,7 @@ public class ActorRequestFactory {
          * @return a new instance of the factory
          */
         public ActorRequestFactory build() {
-            checkNotNull(actor, "`actor` must be defined");
-            var currentZone = Time.currentTimeZone();
-            if (zoneId == null) {
-                setZoneId(ZoneIds.of(currentZone));
-            }
-            return new ActorRequestFactory(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

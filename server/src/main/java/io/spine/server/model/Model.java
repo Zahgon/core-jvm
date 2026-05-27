@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.cache.Cache;
@@ -36,12 +35,10 @@ import io.spine.core.BoundedContextName;
 import io.spine.core.BoundedContextNames;
 import io.spine.reflect.PackageInfo;
 import io.spine.security.InvocationGuard;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Supplier;
-
 import static com.google.common.collect.Maps.newConcurrentMap;
 import static io.spine.util.Exceptions.illegalStateWithCauseOf;
 
@@ -61,17 +58,21 @@ public class Model {
      *
      * @see #findContext(Class)
      */
-    private static final Cache<ClassName, Optional<BoundedContextName>> knownContexts =
-            CacheBuilder.newBuilder().maximumSize(500).build();
+    private static final Cache<ClassName, Optional<BoundedContextName>> knownContexts = CacheBuilder.newBuilder().maximumSize(500).build();
 
-    /** The name of the Bounded Context to which this instance belongs. */
+    /**
+     * The name of the Bounded Context to which this instance belongs.
+     */
     private final BoundedContextName context;
 
-    /** Maps a raw Java class to a {@code ModelClass}. */
+    /**
+     * Maps a raw Java class to a {@code ModelClass}.
+     */
     private final ClassMap classes = new ClassMap();
 
     /**
-     * Creates a new instance for the Bounded Context with the passed name. */
+     * Creates a new instance for the Bounded Context with the passed name.
+     */
     private Model(BoundedContextName context) {
         this.context = context;
     }
@@ -86,31 +87,7 @@ public class Model {
      * @see BoundedContext
      */
     public static synchronized <T> Model inContextOf(Class<? extends T> rawClass) {
-        var model = models.get(rawClass);
-        if (model != null) {
-            return model;
-        }
-        var optional = findContext(rawClass);
-
-        // If no name of a Bounded Context found, assume the default name.
-        // This is a safety net for newcomers and our tests.
-        // We may want to make this check strict and require specifying Bounded Context names.
-        var context = optional.orElseGet(BoundedContextNames::assumingTests);
-
-        // Try to find a Model if it already exists.
-        var alreadyAvailable = models.values()
-                .stream()
-                .filter((m) -> m.context.equals(context))
-                .findAny();
-        if (alreadyAvailable.isPresent()) {
-            return alreadyAvailable.get();
-        }
-
-        // Since a model is not found, create for new Bounded Context and associated with the
-        // passed raw class.
-        var newModel = new Model(context);
-        models.put(rawClass, newModel);
-        return newModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,30 +96,14 @@ public class Model {
      */
     @VisibleForTesting
     static <T> Optional<BoundedContextName> findContext(Class<? extends T> rawClass) {
-        var className = ClassName.of(rawClass);
-        try {
-            return knownContexts.get(className, () -> {
-                Optional<BoundedContextName> result;
-
-                var pkg = PackageInfo.of(rawClass);
-                var annotation = pkg.findAnnotation(BoundedContext.class);
-                if (annotation.isEmpty()) {
-                    result = Optional.empty();
-                } else {
-                    var nameAsString = annotation.get().value();
-                    var contextName = BoundedContextNames.newName(nameAsString);
-                    result = Optional.of(contextName);
-                }
-                return result;
-            });
-        } catch (ExecutionException e) {
-            throw illegalStateWithCauseOf(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains the name of the bounded context which encapsulates this model. */
+    /**
+     * Obtains the name of the bounded context which encapsulates this model.
+     */
     public BoundedContextName contextName() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,12 +138,7 @@ public class Model {
      */
     @VisibleForTesting
     public static synchronized void dropAllModels() {
-        InvocationGuard.allowOnly(
-                "io.spine.server.model.ModelTest",
-                "io.spine.testing.server.model.ModelTests",
-                "io.spine.server.command.model.DuplicateHandlerCheck"
-        );
-        reset();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,11 +147,7 @@ public class Model {
      * <p>If the model does not have the model class yet, it would be obtained
      * from the passed supplier and remembered.
      */
-    <T, M extends ModelClass<T>>
-    ModelClass<T> getClass(Class<? extends T> cls,
-                           Class<M> classOfModelClass,
-                           Supplier<ModelClass<T>> supplier) {
-        var result = classes.get(cls, classOfModelClass, supplier);
-        return result;
+    <T, M extends ModelClass<T>> ModelClass<T> getClass(Class<? extends T> cls, Class<M> classOfModelClass, Supplier<ModelClass<T>> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

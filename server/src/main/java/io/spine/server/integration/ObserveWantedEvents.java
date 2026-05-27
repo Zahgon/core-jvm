@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import com.google.common.collect.HashMultimap;
@@ -31,10 +30,8 @@ import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Multimap;
 import io.spine.core.BoundedContextName;
 import io.spine.server.Closeable;
-
 import java.util.Collection;
 import java.util.Set;
-
 import static com.google.common.collect.Multimaps.synchronizedSetMultimap;
 import static io.spine.protobuf.AnyPacker.unpack;
 
@@ -47,7 +44,9 @@ import static io.spine.protobuf.AnyPacker.unpack;
 final class ObserveWantedEvents extends AbstractChannelObserver implements Closeable {
 
     private final BoundedContextName boundedContextName;
+
     private final BusAdapter bus;
+
     private volatile boolean closed = false;
 
     /**
@@ -58,8 +57,7 @@ final class ObserveWantedEvents extends AbstractChannelObserver implements Close
      * <p>This instance is potentially accessed from different threads.
      * Therefore, it is made concurrency-friendly.
      */
-    private final Multimap<ExternalEventType, BoundedContextName> requestedTypes =
-            synchronizedSetMultimap(HashMultimap.create());
+    private final Multimap<ExternalEventType, BoundedContextName> requestedTypes = synchronizedSetMultimap(HashMultimap.create());
 
     ObserveWantedEvents(BoundedContextName context, BusAdapter bus) {
         super(context, ExternalEventsWanted.class);
@@ -74,21 +72,10 @@ final class ObserveWantedEvents extends AbstractChannelObserver implements Close
      */
     @Override
     public void handle(ExternalMessage message) {
-        var origin = message.getBoundedContextName();
-        if (origin.equals(contextName())) {
-            return;
-        }
-        var request = unpack(
-                message.getOriginalMessage(),
-                ExternalEventsWanted.class
-        );
-        var externalTypes = request.getTypeList();
-        addNewSubscriptions(externalTypes, origin);
-        clearStaleSubscriptions(externalTypes, origin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void addNewSubscriptions(Iterable<ExternalEventType> types,
-                                     BoundedContextName origin) {
+    private void addNewSubscriptions(Iterable<ExternalEventType> types, BoundedContextName origin) {
         for (var newType : types) {
             var contextsWithSameRequest = requestedTypes.get(newType);
             if (contextsWithSameRequest.isEmpty()) {
@@ -105,15 +92,12 @@ final class ObserveWantedEvents extends AbstractChannelObserver implements Close
         bus.register(messageClass);
     }
 
-    private void clearStaleSubscriptions(Collection<ExternalEventType> types,
-                                         BoundedContextName origin) {
+    private void clearStaleSubscriptions(Collection<ExternalEventType> types, BoundedContextName origin) {
         var toRemove = findStale(types, origin);
         for (var itemForRemoval : toRemove) {
-            var wereNonEmpty = !requestedTypes.get(itemForRemoval)
-                                              .isEmpty();
+            var wereNonEmpty = !requestedTypes.get(itemForRemoval).isEmpty();
             requestedTypes.remove(itemForRemoval, origin);
-            var emptyNow = requestedTypes.get(itemForRemoval)
-                                         .isEmpty();
+            var emptyNow = requestedTypes.get(itemForRemoval).isEmpty();
             if (wereNonEmpty && emptyNow) {
                 unregisterInAdapter(itemForRemoval);
             }
@@ -125,17 +109,11 @@ final class ObserveWantedEvents extends AbstractChannelObserver implements Close
         bus.unregister(messageClass);
     }
 
-    private Set<ExternalEventType> findStale(Collection<ExternalEventType> types,
-                                             BoundedContextName origin) {
+    private Set<ExternalEventType> findStale(Collection<ExternalEventType> types, BoundedContextName origin) {
         ImmutableSet.Builder<ExternalEventType> result = ImmutableSet.builder();
-
         for (var previouslyRequestedType : requestedTypes.keySet()) {
-            var contextsThatRequested =
-                    requestedTypes.get(previouslyRequestedType);
-
-            if (contextsThatRequested.contains(origin) &&
-                    !types.contains(previouslyRequestedType)) {
-
+            var contextsThatRequested = requestedTypes.get(previouslyRequestedType);
+            if (contextsThatRequested.contains(origin) && !types.contains(previouslyRequestedType)) {
                 // The `previouslyRequestedType` item is no longer requested
                 // by the bounded context with the `origin` name.
                 result.add(previouslyRequestedType);
@@ -146,14 +124,12 @@ final class ObserveWantedEvents extends AbstractChannelObserver implements Close
 
     @Override
     public String toString() {
-        return String.format(
-                "Observer of `RequestedEventType`s. Bounded Context name = `%s`.",
-                boundedContextName.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,13 +137,6 @@ final class ObserveWantedEvents extends AbstractChannelObserver implements Close
      */
     @Override
     public synchronized void close() {
-        if (closed) {
-            return;
-        }
-        for (var currentlyRequestedMessage : requestedTypes.keySet()) {
-            unregisterInAdapter(currentlyRequestedMessage);
-        }
-        requestedTypes.clear();
-        closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

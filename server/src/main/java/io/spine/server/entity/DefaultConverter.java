@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.protobuf.FieldMask;
 import io.spine.base.EntityState;
 import io.spine.type.TypeUrl;
-
 import java.io.Serial;
 
 /**
@@ -42,8 +40,7 @@ import java.io.Serial;
  * @param <S>
  *         the type of entity states
  */
-final class DefaultConverter<I, E extends AbstractEntity<I, S>, S extends EntityState<I>>
-        extends StorageConverter<I, E, S> {
+final class DefaultConverter<I, E extends AbstractEntity<I, S>, S extends EntityState<I>> extends StorageConverter<I, E, S> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -52,22 +49,18 @@ final class DefaultConverter<I, E extends AbstractEntity<I, S>, S extends Entity
         super(stateType, factory, fieldMask);
     }
 
-    static <I, E extends AbstractEntity<I, S>, S extends EntityState<I>>
-    StorageConverter<I, E, S> forAllFields(TypeUrl stateType, EntityFactory<E> factory) {
-        var allFields = FieldMask.getDefaultInstance();
-        return new DefaultConverter<>(stateType, factory, allFields);
+    static <I, E extends AbstractEntity<I, S>, S extends EntityState<I>> StorageConverter<I, E, S> forAllFields(TypeUrl stateType, EntityFactory<E> factory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public StorageConverter<I, E, S> withFieldMask(FieldMask fieldMask) {
-        var stateType = entityStateType();
-        var factory = entityFactory();
-        return new DefaultConverter<>(stateType, factory, fieldMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void updateBuilder(EntityRecord.Builder builder, E entity) {
-        // Do nothing here.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +75,6 @@ final class DefaultConverter<I, E extends AbstractEntity<I, S>, S extends Entity
      */
     @Override
     protected void injectState(E entity, S state, EntityRecord entityRecord) {
-        entity.updateState(state, entityRecord.getVersion());
-        entity.setLifecycleFlags(entityRecord.lifecycleFlags());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

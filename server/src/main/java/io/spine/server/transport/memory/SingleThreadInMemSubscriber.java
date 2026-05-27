@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.transport.memory;
 
 import io.spine.base.Identifier;
@@ -31,12 +30,10 @@ import io.spine.logging.WithLogging;
 import io.spine.server.integration.ExternalMessage;
 import io.spine.server.transport.ChannelId;
 import org.jspecify.annotations.Nullable;
-
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Function;
-
 import static java.lang.String.format;
 
 /**
@@ -56,11 +53,11 @@ final class SingleThreadInMemSubscriber extends InMemorySubscriber implements Wi
         super(id);
     }
 
-    @SuppressWarnings("FutureReturnValueIgnored") // Error handling is done manually.
+    // Error handling is done manually.
+    @SuppressWarnings("FutureReturnValueIgnored")
     @Override
     public void onMessage(ExternalMessage message) {
-        CompletableFuture.runAsync(() -> callObservers(message), executor)
-                         .exceptionally(throwable -> logError(throwable, message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,17 +65,14 @@ final class SingleThreadInMemSubscriber extends InMemorySubscriber implements Wi
      *
      * @return {@code null} always
      */
-    private @Nullable Void logError(Throwable throwable, ExternalMessage message) {
-        logger().atError().withCause(throwable).log(() -> format(
-                "Error dispatching an external message `%s` with ID `%s`.",
-                message.getOriginalMessage().getTypeUrl(),
-                Identifier.unpack(message.getId())));
+    @Nullable
+    private Void logError(Throwable throwable, ExternalMessage message) {
+        logger().atError().withCause(throwable).log(() -> format("Error dispatching an external message `%s` with ID `%s`.", message.getOriginalMessage().getTypeUrl(), Identifier.unpack(message.getId())));
         return null;
     }
 
     @Override
     public void close() {
-        super.close();
-        executor.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

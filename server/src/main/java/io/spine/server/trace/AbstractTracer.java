@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.trace;
 
 import io.spine.core.Signal;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,6 +41,6 @@ public abstract class AbstractTracer implements Tracer {
 
     @Override
     public Signal<?, ?, ?> signal() {
-        return signal;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

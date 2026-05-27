@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.Timestamp;
@@ -36,8 +35,8 @@ import io.spine.base.Time;
  */
 final class CleanupStation extends Station {
 
-    private static final DeliveryErrors NO_ERRORS = DeliveryErrors.newBuilder()
-                                                                  .build();
+    private static final DeliveryErrors NO_ERRORS = DeliveryErrors.newBuilder().build();
+
     private static final Result NOTHING_DELIVERED = new Result(0, NO_ERRORS);
 
     /**
@@ -49,15 +48,7 @@ final class CleanupStation extends Station {
      */
     @Override
     public Result process(Conveyor conveyor) {
-        for (var message : conveyor) {
-            if (message.getStatus() == InboxMessageStatus.DELIVERED) {
-                var keepUntil = message.getKeepUntil();
-                if (keepUntil.equals(Timestamp.getDefaultInstance()) || isInPast(keepUntil)) {
-                    conveyor.remove(message);
-                }
-            }
-        }
-        return NOTHING_DELIVERED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isInPast(Timestamp keepUntil) {

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.memory;
 
 import com.google.protobuf.Message;
@@ -44,25 +43,24 @@ public final class InMemoryStorageFactory implements StorageFactory {
      * @return a new instance of the factory
      */
     public static InMemoryStorageFactory newInstance() {
-        return new InMemoryStorageFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InMemoryStorageFactory() {
     }
 
     @Override
-    public <I, M extends Message> InMemoryRecordStorage<I, M>
-    createRecordStorage(ContextSpec context, RecordSpec<I, M> spec) {
-        return new InMemoryRecordStorage<>(context, spec);
+    public <I, M extends Message> InMemoryRecordStorage<I, M> createRecordStorage(ContextSpec context, RecordSpec<I, M> spec) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableSet;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.io.Serial;
 import java.util.Set;
-
 import static java.lang.String.format;
 
 /**
@@ -46,7 +43,9 @@ public final class CatchUpAlreadyStartedException extends IllegalStateException 
     private static final long serialVersionUID = 0L;
 
     private final TypeUrl projectionStateType;
-    private final @Nullable ImmutableSet<Object> requestedIds;
+
+    @Nullable
+    private final ImmutableSet<Object> requestedIds;
 
     CatchUpAlreadyStartedException(TypeUrl type, @Nullable Set<?> ids) {
         super();
@@ -56,18 +55,14 @@ public final class CatchUpAlreadyStartedException extends IllegalStateException 
 
     @Override
     public String getMessage() {
-        var message = format(
-                "Cannot start the catch-up for the `%s` Projection, `%s`. " +
-                        "Another catch-up is already in progress.",
-                projectionStateType, targetsAsString());
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the type URL of the projection for which the catch-up was requested.
      */
     public TypeUrl projectionStateType() {
-        return projectionStateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,14 +71,13 @@ public final class CatchUpAlreadyStartedException extends IllegalStateException 
      * <p>If all the projection entities were specified as a target, returns an empty {@code Set}.
      */
     public ImmutableSet<Object> requestedIds() {
-        return requestedIds == null? ImmutableSet.of() : requestedIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String targetsAsString() {
         if (requestedIds == null) {
             return "[all instances]";
         }
-        return Joiner.on(',')
-                     .join(requestedIds);
+        return Joiner.on(',').join(requestedIds);
     }
 }

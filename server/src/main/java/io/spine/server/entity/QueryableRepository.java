@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -31,9 +30,7 @@ import io.spine.base.EntityState;
 import io.spine.client.ResponseFormat;
 import io.spine.client.TargetFilters;
 import io.spine.query.EntityQuery;
-
 import java.util.Iterator;
-
 import static io.spine.protobuf.AnyPacker.unpack;
 
 /**
@@ -89,8 +86,9 @@ public interface QueryableRepository<I, S extends EntityState<I>> {
      *         record storing the packed state of type {@code S}
      * @return unpacked {@code Entity} state
      */
-    @SuppressWarnings("unchecked")  /* Ensured by the repository contract. */
-    default S stateFrom(EntityRecord record) {
-        return (S) unpack(record.getState());
+    @SuppressWarnings("unchecked")
+    default /* Ensured by the repository contract. */
+    S stateFrom(EntityRecord record) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

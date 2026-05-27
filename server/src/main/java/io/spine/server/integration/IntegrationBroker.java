@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.annotation.Internal;
@@ -119,32 +118,27 @@ import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 public final class IntegrationBroker implements ContextAware, Closeable {
 
     private final SubscriberHub subscriberHub;
+
     private final PublisherHub publisherHub;
 
-    private @MonotonicNonNull BoundedContextName contextName;
+    @MonotonicNonNull
+    private BoundedContextName contextName;
 
-    private @MonotonicNonNull ConfigExchange config;
-    private @MonotonicNonNull EventsExchange events;
+    @MonotonicNonNull
+    private ConfigExchange config;
+
+    @MonotonicNonNull
+    private EventsExchange events;
 
     public IntegrationBroker() {
-        var transportFactory = ServerEnvironment
-                .instance()
-                .transportFactory();
+        var transportFactory = ServerEnvironment.instance().transportFactory();
         this.subscriberHub = new SubscriberHub(transportFactory);
         this.publisherHub = new PublisherHub(transportFactory);
     }
 
     @Override
     public void registerWith(BoundedContext context) {
-        checkNotRegistered();
-        this.contextName = context.name();
-
-        var bus = new BusAdapter(this, context.eventBus());
-        var link = new TransportLink(contextName, subscriberHub, publisherHub);
-        config = new ConfigExchange(link);
-        events = new EventsExchange(link, bus);
-        config.transmitRequestedEventsFrom(bus);
-        runStatusExchange(link);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void runStatusExchange(TransportLink link) {
@@ -155,7 +149,7 @@ public final class IntegrationBroker implements ContextAware, Closeable {
 
     @Override
     public boolean isRegistered() {
-        return contextName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +160,7 @@ public final class IntegrationBroker implements ContextAware, Closeable {
      */
     @Internal
     public void publish(EventEnvelope event) {
-        events.publish(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,8 +170,7 @@ public final class IntegrationBroker implements ContextAware, Closeable {
      *         the dispatcher to register
      */
     public void register(EventDispatcher dispatcher) {
-        events.register(dispatcher);
-        config.notifyTypesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,8 +181,7 @@ public final class IntegrationBroker implements ContextAware, Closeable {
      *         the dispatcher to unregister
      */
     public void unregister(EventDispatcher dispatcher) {
-        events.unregister(dispatcher);
-        subscriberHub.closeStaleChannels();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,20 +189,16 @@ public final class IntegrationBroker implements ContextAware, Closeable {
      */
     @Override
     public void close() {
-        if (config != null) {
-            config.close();
-        }
-        subscriberHub.close();
-        publisherHub.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return subscriberHub.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "`IntegrationBroker` of <" + contextName.getValue() + '>';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

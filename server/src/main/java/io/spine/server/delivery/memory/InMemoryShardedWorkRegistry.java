@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery.memory;
 
 import com.google.protobuf.Duration;
@@ -34,11 +33,9 @@ import io.spine.server.delivery.ShardIndex;
 import io.spine.server.delivery.ShardSessionRecord;
 import io.spine.server.delivery.ShardedWorkRegistry;
 import io.spine.server.delivery.WorkerId;
-
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Optional;
-
 import static com.google.common.collect.Iterators.unmodifiableIterator;
 import static com.google.common.collect.Maps.newConcurrentMap;
 
@@ -54,13 +51,12 @@ public final class InMemoryShardedWorkRegistry extends AbstractWorkRegistry {
 
     @Override
     public synchronized PickUpOutcome pickUp(ShardIndex index, NodeId node) {
-        return super.pickUp(index, node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void release(ShardSessionRecord session) {
-        var record = workByNode.get(session.getIndex());
-        clearNode(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,36 +69,31 @@ public final class InMemoryShardedWorkRegistry extends AbstractWorkRegistry {
      */
     @Override
     protected WorkerId currentWorkerFor(NodeId node) {
-        var currentThread = Thread.currentThread().getId();
-        var worker = WorkerId.newBuilder()
-                .setNodeId(node)
-                .setValue(String.valueOf(currentThread))
-                .build();
-        return worker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized Iterable<ShardIndex> releaseExpiredSessions(Duration inactivityPeriod) {
-        return super.releaseExpiredSessions(inactivityPeriod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected synchronized void clearNode(ShardSessionRecord session) {
-        super.clearNode(session);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<ShardSessionRecord> allRecords() {
-        return unmodifiableIterator(workByNode.values().iterator());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void write(ShardSessionRecord session) {
-        workByNode.put(session.getIndex(), session);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Optional<ShardSessionRecord> find(ShardIndex index) {
-        return Optional.ofNullable(workByNode.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

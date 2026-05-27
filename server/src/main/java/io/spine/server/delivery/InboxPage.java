@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.Timestamp;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 
 /**
@@ -42,9 +40,11 @@ import java.util.Optional;
 public final class InboxPage implements Page<InboxMessage> {
 
     private final Lookup lookup;
+
     private final ImmutableList<InboxMessage> contents;
 
-    private @MonotonicNonNull Timestamp whenLastRead = null;
+    @MonotonicNonNull
+    private Timestamp whenLastRead = null;
 
     /**
      * Creates a new page with the specified way to read the next messages.
@@ -71,20 +71,19 @@ public final class InboxPage implements Page<InboxMessage> {
     private ImmutableList<InboxMessage> readNext() {
         var contents = lookup.readAll(whenLastRead);
         if (!contents.isEmpty()) {
-            this.whenLastRead = contents.get(contents.size() - 1)
-                                        .getWhenReceived();
+            this.whenLastRead = contents.get(contents.size() - 1).getWhenReceived();
         }
         return contents;
     }
 
     @Override
     public ImmutableList<InboxMessage> contents() {
-        return contents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return contents().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,12 +94,7 @@ public final class InboxPage implements Page<InboxMessage> {
      */
     @Override
     public Optional<Page<InboxMessage>> next() {
-        var moreContent = readNext();
-        if (moreContent.isEmpty()) {
-            return Optional.empty();
-        }
-        var nextPage = new InboxPage(this, moreContent);
-        return Optional.of(nextPage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

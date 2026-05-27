@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -36,7 +35,6 @@ import io.spine.server.model.ReceptorSignature;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.MessageClass;
-
 import java.util.Optional;
 
 /**
@@ -50,16 +48,18 @@ import java.util.Optional;
  * @param <R>
  *         the type of the receptors
  */
-public class EventReceivingClassDelegate<T extends EventReceiver,
-                                         P extends MessageClass<?>,
-                                         R extends Receptor<?, EventClass, ?, P>>
-        extends ModelClass<T> {
+public class EventReceivingClassDelegate<T extends EventReceiver, P extends MessageClass<?>, R extends Receptor<?, EventClass, ?, P>> extends ModelClass<T> {
 
     private final ReceptorMap<EventClass, P, R> receptors;
+
     private final ImmutableSet<EventClass> events;
+
     private final ImmutableSet<EventClass> domesticEvents;
+
     private final ImmutableSet<EventClass> externalEvents;
+
     private final ImmutableSet<StateClass<?>> domesticStates;
+
     private final ImmutableSet<StateClass<?>> externalStates;
 
     /**
@@ -77,49 +77,49 @@ public class EventReceivingClassDelegate<T extends EventReceiver,
     }
 
     public boolean contains(EventClass eventClass) {
-        return receptors.containsClass(eventClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains all event classes handled by the delegating class.
      */
     public ImmutableSet<EventClass> events() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains domestic event classes handled by the delegating class.
      */
     public ImmutableSet<EventClass> domesticEvents() {
-        return domesticEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains external event classes handled by the delegating class.
      */
     public ImmutableSet<EventClass> externalEvents() {
-        return externalEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains domestic entity states to which the delegating class is subscribed.
      */
     public ImmutableSet<StateClass<?>> domesticStates() {
-        return domesticStates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains external entity states to which the delegating class is subscribed.
      */
     public ImmutableSet<StateClass<?>> externalStates() {
-        return externalStates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the classes of messages produced by handler methods of this class.
      */
     public ImmutableSet<P> producedTypes() {
-        return receptors.producedTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +130,7 @@ public class EventReceivingClassDelegate<T extends EventReceiver,
      * @return event handler method or {@code Optional.empty()} if there is no such method
      */
     public Optional<R> findReceptorOf(EventEnvelope event) {
-        return receptors.findReceptorFor(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,12 +142,7 @@ public class EventReceivingClassDelegate<T extends EventReceiver,
             return ImmutableSet.of();
         }
         var stateHandlers = receptors.receptorsOf(updateEvent);
-        var result = stateHandlers.stream()
-                .filter(h -> h instanceof StateSubscriberMethod)
-                .map(h -> (StateSubscriberMethod) h)
-                .filter(external ? Receptor::isExternal : Receptor::isDomestic)
-                .map(StateSubscriberMethod::stateClass)
-                .collect(ImmutableSet.<StateClass<?>>toImmutableSet());
+        var result = stateHandlers.stream().filter(h -> h instanceof StateSubscriberMethod).map(h -> (StateSubscriberMethod) h).filter(external ? Receptor::isExternal : Receptor::isDomestic).map(StateSubscriberMethod::stateClass).collect(ImmutableSet.<StateClass<?>>toImmutableSet());
         return result;
     }
 }

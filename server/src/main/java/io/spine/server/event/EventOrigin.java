@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import io.spine.annotation.Internal;
@@ -33,7 +32,6 @@ import io.spine.core.EventContext;
 import io.spine.core.Origin;
 import io.spine.server.type.MessageEnvelope;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -48,11 +46,13 @@ import static com.google.common.base.Preconditions.checkNotNull;
 @Internal
 public final class EventOrigin {
 
-    private final @Nullable Origin otherMessage;
-    private final @Nullable ActorContext importOrigin;
+    @Nullable
+    private final Origin otherMessage;
 
-    private EventOrigin(@Nullable Origin otherMessage,
-                        @Nullable ActorContext importOrigin) {
+    @Nullable
+    private final ActorContext importOrigin;
+
+    private EventOrigin(@Nullable Origin otherMessage, @Nullable ActorContext importOrigin) {
         this.otherMessage = otherMessage;
         this.importOrigin = importOrigin;
     }
@@ -64,17 +64,14 @@ public final class EventOrigin {
      *         the parent message
      */
     public static EventOrigin fromAnotherMessage(MessageEnvelope<?, ?, ?> envelope) {
-        checkNotNull(envelope);
-        var origin = envelope.asMessageOrigin();
-        return new EventOrigin(origin, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an {@code EventOrigin} from a pre-assembled {@link Origin}.
      */
     public static EventOrigin from(Origin origin) {
-        checkNotNull(origin);
-        return new EventOrigin(origin, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,8 +81,7 @@ public final class EventOrigin {
      *         the context the actor importing the event
      */
     public static EventOrigin forImport(ActorContext actor) {
-        checkNotNull(actor);
-        return new EventOrigin(null, actor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,16 +94,6 @@ public final class EventOrigin {
      * @return new {@code EventContext} builder
      */
     EventContext.Builder contextBuilder() {
-        var builder = EventContext.newBuilder();
-        if (otherMessage != null) {
-            builder.setPastMessage(otherMessage)
-                   .setTimestamp(Time.currentTime());
-        } else if (importOrigin != null) {
-            builder.setImportContext(importOrigin)
-                   .setTimestamp(importOrigin.getTimestamp());
-        } else {
-            throw new IllegalStateException("Event origin is undefined.");
-        }
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

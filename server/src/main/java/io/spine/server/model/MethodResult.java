@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableList;
@@ -35,10 +34,8 @@ import io.spine.server.event.NoReaction;
 import io.spine.server.command.DoNothing;
 import io.spine.type.TypeName;
 import org.jspecify.annotations.Nullable;
-
 import java.util.List;
 import java.util.Optional;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static java.lang.String.format;
 
@@ -50,24 +47,19 @@ import static java.lang.String.format;
  */
 final class MethodResult {
 
-    @SuppressWarnings("InlineFormatString") // Too long to inline.
-    private static final String RETURNED_REJECTION_ERROR_TEMPLATE =
-            "Rejection %s returned from a handler method. Rejections must be thrown instead.";
+    // Too long to inline.
+    @SuppressWarnings("InlineFormatString")
+    private static final String RETURNED_REJECTION_ERROR_TEMPLATE = "Rejection %s returned from a handler method. Rejections must be thrown instead.";
 
     /**
      * The ignored message types.
      *
      * <p>Messages of these types should not be posted to the system.
      */
-    @SuppressWarnings("deprecation") /* keeping `Nothing` and `io.spine.server.model.DoNothing`
+    @SuppressWarnings("deprecation")
+    private static final ImmutableSet<? extends Message> /* keeping `Nothing` and `io.spine.server.model.DoNothing`
         for backward compatibility. */
-    private static final ImmutableSet<? extends Message> IGNORED_MESSAGES = ImmutableSet.of(
-            Nothing.getDefaultInstance(),
-            NoReaction.getDefaultInstance(),
-            DoNothing.getDefaultInstance(),
-            io.spine.server.model.DoNothing.getDefaultInstance(),
-            Empty.getDefaultInstance()
-    );
+    IGNORED_MESSAGES = ImmutableSet.of(Nothing.getDefaultInstance(), NoReaction.getDefaultInstance(), DoNothing.getDefaultInstance(), io.spine.server.model.DoNothing.getDefaultInstance(), Empty.getDefaultInstance());
 
     private final ImmutableList<Message> messages;
 
@@ -79,14 +71,11 @@ final class MethodResult {
      * Tells if this result is empty.
      */
     boolean isEmpty() {
-        return messages.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static MethodResult from(@Nullable Object rawMethodOutput) {
-        var messages = toMessages(rawMethodOutput);
-        messages.forEach(MethodResult::checkNotRejection);
-        var filtered = filterIgnored(messages);
-        return new MethodResult(filtered);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Message> toMessages(@Nullable Object output) {
@@ -95,8 +84,7 @@ final class MethodResult {
         } else if (output instanceof Optional) {
             // Allow `Optional` for event reactions and command generation in response to events.
             var optional = (Optional<?>) output;
-            return optional.map(MethodResult::singleton)
-                           .orElse(ImmutableList.of());
+            return optional.map(MethodResult::singleton).orElse(ImmutableList.of());
         } else if (output instanceof Iterable) {
             @SuppressWarnings("unchecked")
             var messages = (Iterable<Message>) output;
@@ -116,10 +104,7 @@ final class MethodResult {
      * Filters the list removing instances of the {@linkplain #IGNORED_MESSAGES ignored types}.
      */
     private static ImmutableList<Message> filterIgnored(List<Message> messages) {
-        var result = messages
-                .stream()
-                .filter(message -> !IGNORED_MESSAGES.contains(message))
-                .collect(toImmutableList());
+        var result = messages.stream().filter(message -> !IGNORED_MESSAGES.contains(message)).collect(toImmutableList());
         return result;
     }
 
@@ -127,9 +112,7 @@ final class MethodResult {
      * Tells if a result of a given {@code resultType} should be ignored.
      */
     static boolean isIgnored(Class<? extends Message> resultType) {
-        return IGNORED_MESSAGES.stream()
-                               .anyMatch(m -> m.getClass()
-                                               .isAssignableFrom(resultType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,18 +124,13 @@ final class MethodResult {
      *         the type of the messages
      * @return list of messages
      */
-    <T extends Message> ImmutableList<T> messages(
-            @SuppressWarnings("unused") Class<T> messageType) {
-        @SuppressWarnings("unchecked")
-        var castMessages = (ImmutableList<T>) this.messages;
-        return castMessages;
+    <T extends Message> ImmutableList<T> messages(@SuppressWarnings("unused") Class<T> messageType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void checkNotRejection(Message message) {
         if (message instanceof RejectionMessage) {
-            throw new IllegalOutcomeException(format(
-                    RETURNED_REJECTION_ERROR_TEMPLATE, TypeName.of(message)
-            ));
+            throw new IllegalOutcomeException(format(RETURNED_REJECTION_ERROR_TEMPLATE, TypeName.of(message)));
         }
     }
 }

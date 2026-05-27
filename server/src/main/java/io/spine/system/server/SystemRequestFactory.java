@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.client.ActorRequestFactory;
 import io.spine.core.TenantId;
 import io.spine.server.tenant.TenantFunction;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.system.server.DefaultSystemWriteSide.SYSTEM_USER;
 import static java.util.Objects.requireNonNull;
@@ -42,7 +40,9 @@ final class SystemRequestFactory {
 
     private static final ActorRequestFactory SINGLE_TENANT = newFactoryFor(null);
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private SystemRequestFactory() {
     }
 
@@ -54,17 +54,15 @@ final class SystemRequestFactory {
      * the ID of the current tenant.
      */
     static ActorRequestFactory instance(boolean multitenant) {
-        return multitenant
-               ? newForCurrentTenant()
-               : SINGLE_TENANT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ActorRequestFactory newForCurrentTenant() {
         var createFactory = new TenantFunction<ActorRequestFactory>(true) {
+
             @Override
             public ActorRequestFactory apply(TenantId tenantId) {
-                checkNotNull(tenantId);
-                return newFactoryFor(tenantId);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
         var result = createFactory.execute();
@@ -73,9 +71,6 @@ final class SystemRequestFactory {
     }
 
     private static ActorRequestFactory newFactoryFor(@Nullable TenantId tenantId) {
-        return ActorRequestFactory.newBuilder()
-                .setActor(SYSTEM_USER)
-                .setTenantId(tenantId)
-                .build();
+        return ActorRequestFactory.newBuilder().setActor(SYSTEM_USER).setTenantId(tenantId).build();
     }
 }

@@ -34,7 +34,6 @@ import io.spine.validation.Validate;
 import io.spine.validation.ValidationError;
 import io.spine.validation.ViolationText;
 import org.jspecify.annotations.Nullable;
-
 import static java.lang.String.format;
 
 /**
@@ -61,8 +60,7 @@ abstract class RequestValidator<M extends Message> {
      *
      * <p>Allows the descendants to create exceptions of custom types.
      */
-    protected abstract
-    InvalidRequestException invalidMessageException(String exceptionMsg, M request, Error error);
+    protected abstract InvalidRequestException invalidMessageException(String exceptionMsg, M request, Error error);
 
     /**
      * Determines if this request is supported by the system.
@@ -97,9 +95,7 @@ abstract class RequestValidator<M extends Message> {
      *         if the passed request is not valid
      */
     void validate(M request) throws InvalidRequestException {
-        handleValidationResult(validateMessage(request));
-        handleValidationResult(checkSupported(request));
-        handleValidationResult(validateOwnRules(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,21 +118,15 @@ abstract class RequestValidator<M extends Message> {
      * @param request the request to check for support
      * @return an instance of exception or null if the request is supported.
      */
-    private @Nullable InvalidRequestException checkSupported(M request) {
+    @Nullable
+    private InvalidRequestException checkSupported(M request) {
         if (isSupported(request)) {
             return null;
         }
-
         var unsupportedErrorCode = unsupportedTargetErrorCode();
         var errorMessage = errorMessage(request);
-        var errorTypeName = unsupportedErrorCode.getDescriptorForType()
-                                                .getFullName();
-        var error = Error.newBuilder()
-                .setType(errorTypeName)
-                .setCode(unsupportedErrorCode.getNumber())
-                .setMessage(errorMessage)
-                .build();
-
+        var errorTypeName = unsupportedErrorCode.getDescriptorForType().getFullName();
+        var error = Error.newBuilder().setType(errorTypeName).setCode(unsupportedErrorCode.getNumber()).setMessage(errorMessage).build();
         var exception = unsupportedException(request, error);
         return exception;
     }
@@ -147,32 +137,26 @@ abstract class RequestValidator<M extends Message> {
      * @param request the request message to validate
      * @return an instance of exception or null if the request message is valid.
      */
-    private @Nullable InvalidRequestException validateMessage(M request) {
+    @Nullable
+    private InvalidRequestException validateMessage(M request) {
         var violations = Validate.violationsOf(request);
         if (violations.isEmpty()) {
             return null;
         }
-        var validationError = ValidationError.newBuilder()
-                .addAllConstraintViolation(violations)
-                .build();
+        var validationError = ValidationError.newBuilder().addAllConstraintViolation(violations).build();
         var errorCode = invalidMessageErrorCode();
-        var typeName = errorCode.getDescriptorForType()
-                                .getFullName();
+        var typeName = errorCode.getDescriptorForType().getFullName();
         var errorMessage = errorConstraintsViolated(request);
         var violationsText = ViolationText.ofAll(violations);
         var errorText = format("%s %s", errorMessage, violationsText);
-        var error = Error.newBuilder()
-                .setType(typeName)
-                .setCode(errorCode.getNumber())
-                .setDetails(AnyPacker.pack(validationError))
-                .setMessage(errorText)
-                .build();
+        var error = Error.newBuilder().setType(typeName).setCode(errorCode.getNumber()).setDetails(AnyPacker.pack(validationError)).setMessage(errorText).build();
         var exceptionMsg = formatExceptionMessage(request, validationError);
         var exception = invalidMessageException(exceptionMsg, request, error);
         return exception;
     }
 
-    private @Nullable InvalidRequestException validateOwnRules(M request) {
+    @Nullable
+    private InvalidRequestException validateOwnRules(M request) {
         var error = checkOwnRules(request);
         if (error == null) {
             return null;
@@ -188,8 +172,9 @@ abstract class RequestValidator<M extends Message> {
      *         the request message to validate
      * @return an {@code Error} if the request is invalid, {@code null} otherwise
      */
-    protected @Nullable Error checkOwnRules(M request) {
-        return null;
+    @Nullable
+    protected Error checkOwnRules(M request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String formatExceptionMessage(M request, ValidationError error) {
@@ -197,7 +182,6 @@ abstract class RequestValidator<M extends Message> {
     }
 
     private String errorConstraintsViolated(M request) {
-        return format("`%s` message does not satisfy the validation constraints.",
-                      TypeName.of(request));
+        return format("`%s` message does not satisfy the validation constraints.", TypeName.of(request));
     }
 }

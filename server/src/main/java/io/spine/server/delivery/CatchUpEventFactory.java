@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.base.EventMessage;
@@ -36,7 +35,6 @@ import io.spine.protobuf.AnyPacker;
 import io.spine.server.event.EventFactory;
 import io.spine.server.tenant.TenantFunction;
 import io.spine.type.TypeUrl;
-
 import static java.lang.String.format;
 
 /**
@@ -58,32 +56,28 @@ final class CatchUpEventFactory {
      * one of the options on how to do that.
      */
     Event createEvent(EventMessage message) {
-        return factory.createEvent(message, Versions.zero());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static EventFactory newEventFactory(TypeUrl stateType, boolean multitenant) {
         var userIdValue = format("`CatchUpEventFactory` for `%s`", stateType.value());
-        var onBehalfOf = UserId.newBuilder()
-                .setValue(userIdValue)
-                .build();
+        var onBehalfOf = UserId.newBuilder().setValue(userIdValue).build();
         var requestFactory = requestFactory(onBehalfOf, multitenant);
         var producerId = AnyPacker.pack(onBehalfOf);
         var actorContext = requestFactory.newActorContext();
         return EventFactory.forImport(actorContext, producerId);
     }
 
-    @SuppressWarnings("ConstantConditions") /* The method never returns `null`. */
-    private static ActorRequestFactory requestFactory(UserId actor, boolean multitenant) {
-        var function =
-                new TenantFunction<ActorRequestFactory>(multitenant) {
-                    @Override
-                    public ActorRequestFactory apply(TenantId id) {
-                        return ActorRequestFactory.newBuilder()
-                                .setActor(actor)
-                                .setTenantId(id)
-                                .build();
-                    }
-                };
+    @SuppressWarnings("ConstantConditions")
+    private static /* The method never returns `null`. */
+    ActorRequestFactory requestFactory(UserId actor, boolean multitenant) {
+        var function = new TenantFunction<ActorRequestFactory>(multitenant) {
+
+            @Override
+            public ActorRequestFactory apply(TenantId id) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
         return function.execute();
     }
 }

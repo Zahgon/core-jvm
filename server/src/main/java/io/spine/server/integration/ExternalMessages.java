@@ -32,7 +32,6 @@ import io.spine.base.Identifier;
 import io.spine.core.BoundedContextName;
 import io.spine.core.Event;
 import io.spine.protobuf.AnyPacker;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -41,7 +40,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
 @Internal
 final class ExternalMessages {
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private ExternalMessages() {
     }
 
@@ -55,11 +56,7 @@ final class ExternalMessages {
      * @return the external message wrapping the given event
      */
     static ExternalMessage of(Event event, BoundedContextName origin) {
-        checkNotNull(event);
-        checkNotNull(origin);
-
-        var result = of(event.getId(), event, origin);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,11 +69,7 @@ final class ExternalMessages {
      * @return the external message wrapping the given request
      */
     static ExternalMessage of(ExternalEventsWanted request, BoundedContextName origin) {
-        checkNotNull(request);
-        checkNotNull(origin);
-
-        var result = of(generateId(), request, origin);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,9 +80,7 @@ final class ExternalMessages {
      * @return the external message wrapping the given notification
      */
     static ExternalMessage of(BoundedContextOnline notification) {
-        checkNotNull(notification);
-        var result = of(generateId(), notification, notification.getContext());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static StringValue generateId() {
@@ -100,12 +91,7 @@ final class ExternalMessages {
     private static ExternalMessage of(Message id, Message message, BoundedContextName origin) {
         var packedId = Identifier.pack(id);
         var packedMessage = AnyPacker.pack(message);
-
-        var result = ExternalMessage.newBuilder()
-                .setId(packedId)
-                .setOriginalMessage(packedMessage)
-                .setBoundedContextName(origin)
-                .build();
+        var result = ExternalMessage.newBuilder().setId(packedId).setOriginalMessage(packedMessage).setBoundedContextName(origin).build();
         return result;
     }
 }

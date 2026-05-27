@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.protobuf.Message;
 import io.spine.server.tuple.Element.AValue;
-
 import java.io.Serial;
-
 import static io.spine.server.tuple.Element.value;
 
 /**
@@ -54,8 +51,7 @@ public class Single<A extends Message> extends Tuple implements AValue<A> {
      * Creates a new {@code Single} instance containing the specified value.
      */
     public static <A extends Message> Single<A> of(A a) {
-        checkNotNullOrEmpty(Single.class, a);
-        return new Single<>(a);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +59,7 @@ public class Single<A extends Message> extends Tuple implements AValue<A> {
      */
     @Override
     public A getA() {
-        return value(this, IndexOf.A);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,6 +67,6 @@ public class Single<A extends Message> extends Tuple implements AValue<A> {
      */
     @Override
     public boolean hasA() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

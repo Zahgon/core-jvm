@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.base.Identifier;
 import io.spine.core.Version;
 import io.spine.query.RecordQueryBuilder;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Iterator;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.aggregate.AggregateEventRecordColumn.aggregate_id;
 import static io.spine.server.aggregate.AggregateEventRecordColumn.created;
@@ -67,24 +64,13 @@ final class HistoryBackwardOperation<I> {
      *         this parameter is optional, end-users should pass {@code null}
      *         if no such a conditional restriction is required
      */
-    Iterator<AggregateEventRecord>
-    read(I aggregateId, int batchSize, @Nullable Version startingFrom) {
-        var builder = historyBackwardQuery(aggregateId);
-        if (startingFrom != null) {
-            builder.where(version)
-                   .isLessThan(startingFrom.getNumber());
-        }
-        var query = inChronologicalOrder(builder, batchSize).build();
-        var iterator = eventStorage.readAll(query);
-        return iterator;
+    Iterator<AggregateEventRecord> read(I aggregateId, int batchSize, @Nullable Version startingFrom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private RecordQueryBuilder<AggregateEventRecordId, AggregateEventRecord>
-    historyBackwardQuery(I id) {
+    private RecordQueryBuilder<AggregateEventRecordId, AggregateEventRecord> historyBackwardQuery(I id) {
         var packedId = Identifier.pack(id);
-        return eventStorage.queryBuilder()
-                           .where(aggregate_id)
-                           .is(packedId);
+        return eventStorage.queryBuilder().where(aggregate_id).is(packedId);
     }
 
     /**
@@ -102,14 +88,7 @@ final class HistoryBackwardOperation<I> {
      *         the type of the query builder
      * @return the query builder with the chronological criteria and, optionally, limit appended
      */
-    static <B extends RecordQueryBuilder<AggregateEventRecordId, AggregateEventRecord>> B
-    inChronologicalOrder(B builder, @Nullable Integer limit) {
-        checkNotNull(builder);
-        builder.sortDescendingBy(version)
-               .sortDescendingBy(created);
-        if (limit != null) {
-            builder.limit(limit);
-        }
-        return builder;
+    static <B extends RecordQueryBuilder<AggregateEventRecordId, AggregateEventRecord>> B inChronologicalOrder(B builder, @Nullable Integer limit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

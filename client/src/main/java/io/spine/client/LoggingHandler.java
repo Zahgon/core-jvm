@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.logging.Logger;
@@ -37,6 +36,7 @@ import io.spine.logging.LoggingApi;
 abstract class LoggingHandler {
 
     private final Logger logger;
+
     private final String messageFormat;
 
     /**
@@ -52,16 +52,20 @@ abstract class LoggingHandler {
     }
 
     final String messageFormat() {
-        return messageFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains logging API at {@code sever} level. */
+    /**
+     * Obtains logging API at {@code sever} level.
+     */
     protected final LoggingApi<?> error() {
-        return logger.atError();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains logging API at {@code sever} level and initializes it with the passed cause. */
+    /**
+     * Obtains logging API at {@code sever} level and initializes it with the passed cause.
+     */
     protected final LoggingApi<?> error(Throwable cause) {
-        return error().withCause(cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

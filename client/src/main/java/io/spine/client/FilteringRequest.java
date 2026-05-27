@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.protobuf.Message;
-
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Suppliers.memoize;
 
@@ -52,20 +49,21 @@ import static com.google.common.base.Suppliers.memoize;
  *         the type of this client request (which wraps over type {@code <A>} for
  *         return type covariance
  */
-public abstract class
-FilteringRequest<M extends Message,
-                 R extends Message,
-                 A extends TargetBuilder<R, A>,
-                 B extends FilteringRequest<M, R, A, B>>
-        extends ClientRequestBase {
+public abstract class FilteringRequest<M extends Message, R extends Message, A extends TargetBuilder<R, A>, B extends FilteringRequest<M, R, A, B>> extends ClientRequestBase {
 
-    /** The type of messages returned by the request. */
+    /**
+     * The type of messages returned by the request.
+     */
     private final Class<M> messageType;
 
-    /** The request factory configured with the tenant ID and current user ID. */
+    /**
+     * The request factory configured with the tenant ID and current user ID.
+     */
     private final ActorRequestFactory factory;
 
-    /** Provides the {@linkplain #builderFn() builder} for the request. */
+    /**
+     * Provides the {@linkplain #builderFn() builder} for the request.
+     */
     private final Supplier<A> builder;
 
     FilteringRequest(ClientRequest parent, Class<M> type) {
@@ -86,16 +84,18 @@ FilteringRequest<M extends Message,
      */
     abstract B self();
 
-    /** Obtains the type of the messages returned by the request. */
+    /**
+     * Obtains the type of the messages returned by the request.
+     */
     final Class<M> messageType() {
-        return messageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the builder for the request.
      */
     final A builder() {
-        return builder.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
@@ -115,7 +115,7 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B byId(Iterable<?> ids) {
-        return withIds(ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +123,7 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B byId(Message... ids) {
-        return withIds(Arrays.asList(ids));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,7 +131,7 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B byId(Long... ids) {
-        return withIds(Arrays.asList(ids));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +139,7 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B byId(Integer... ids) {
-        return withIds(Arrays.asList(ids));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,7 +147,7 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B byId(String... ids) {
-        return withIds(Arrays.asList(ids));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,8 +181,7 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B withMask(Iterable<String> fieldNames) {
-        builder().withMask(fieldNames);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,7 +189,6 @@ FilteringRequest<M extends Message,
      */
     @CanIgnoreReturnValue
     public B withMask(String... fieldNames) {
-        builder().withMask(fieldNames);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -31,10 +31,8 @@ import io.spine.annotation.SPI;
 import io.spine.core.BoundedContextName;
 import io.spine.logging.WithLogging;
 import io.spine.server.transport.Subscriber;
-
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -44,11 +42,12 @@ import static java.lang.String.format;
  * Base routines for the {@linkplain Subscriber#addObserver(StreamObserver) subscriber observers}.
  */
 @SPI
-public abstract class AbstractChannelObserver
-        implements StreamObserver<ExternalMessage>, WithLogging {
+public abstract class AbstractChannelObserver implements StreamObserver<ExternalMessage>, WithLogging {
 
     private final BoundedContextName boundedContextName;
+
     private final Class<? extends Message> messageClass;
+
     private final AtomicBoolean completed = new AtomicBoolean(false);
 
     /**
@@ -60,8 +59,7 @@ public abstract class AbstractChannelObserver
      *         the type of the observed messages, which are transferred wrapped
      *         into {@code ExternalMessage}
      */
-    protected AbstractChannelObserver(BoundedContextName context,
-                                      Class<? extends Message> messageClass) {
+    protected AbstractChannelObserver(BoundedContextName context, Class<? extends Message> messageClass) {
         this.boundedContextName = context;
         this.messageClass = messageClass;
     }
@@ -78,62 +76,33 @@ public abstract class AbstractChannelObserver
 
     @Override
     public void onError(Throwable t) {
-        var wasCompleted = !completed.compareAndSet(false, true);
-        if (wasCompleted) {
-            logger().atWarning().log(() -> format(
-                    "Observer for `%s` received an error despite being closed.",
-                    messageClass.getName()));
-        }
-        throw newIllegalStateException("Error caught when observing the incoming " +
-                                               "messages of type %s", messageClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        var wasNotCompleted = completed.compareAndSet(false, true);
-        checkState(wasNotCompleted, "Observer of `%s` is already closed.", messageClass.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void onNext(ExternalMessage message) {
-        checkNotNull(message);
-        var messageClass = message.getClass().getName();
-        var originalMessage = message.getOriginalMessage().getTypeUrl();
-        checkState(!completed.get(),
-                   "Channel `%s` received message (%s[%s]) despite being closed.",
-                   this,
-                   messageClass,
-                   originalMessage);
-        var source = message.getBoundedContextName();
-        var sameContext = boundedContextName.equals(source)
-                || boundedContextName.isSystemOf(source)
-                || source.isSystemOf(boundedContextName);
-        if (!sameContext) {
-            handle(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the name of the Bounded Context in scope of which this observer exists.
      */
     protected final BoundedContextName contextName() {
-        return boundedContextName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof AbstractChannelObserver that)) {
-            return false;
-        }
-        return Objects.equals(boundedContextName, that.boundedContextName) &&
-                Objects.equals(messageClass, that.messageClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(boundedContextName, messageClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

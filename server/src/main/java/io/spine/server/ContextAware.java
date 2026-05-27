@@ -23,13 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import io.spine.annotation.Internal;
-
 import javax.annotation.OverridingMethodsMustInvokeSuper;
-
 import static com.google.common.base.Preconditions.checkState;
 
 /**
@@ -64,7 +61,7 @@ public interface ContextAware {
      */
     @OverridingMethodsMustInvokeSuper
     default void unregister() {
-        checkRegistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +70,7 @@ public interface ContextAware {
      * <p>Throws an {@code IllegalStateException} if not registered.
      */
     default void checkRegistered() {
-        checkState(isRegistered(), "%s is NOT registered.", this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,6 +79,6 @@ public interface ContextAware {
      * <p>Throws an {@code IllegalStateException} if already registered.
      */
     default void checkNotRegistered() {
-        checkState(!isRegistered(), "`%s` is already registered.", this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

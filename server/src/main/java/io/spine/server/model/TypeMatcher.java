@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -31,11 +30,9 @@ import com.google.common.reflect.TypeToken;
 import com.google.errorprone.annotations.Immutable;
 import com.google.protobuf.Message;
 import io.spine.annotation.Internal;
-
 import java.lang.reflect.TypeVariable;
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -51,17 +48,14 @@ public interface TypeMatcher extends Predicate<Class<?>> {
      * implementing the given interface.
      */
     static TypeMatcher classImplementing(Class<?> iface) {
-        checkNotNull(iface);
-        checkArgument(iface.isInterface());
-        return input -> !input.isInterface() && iface.isAssignableFrom(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a type matcher which matches the type is equal to the passed type.
      */
     static TypeMatcher exactly(Class<?> type) {
-        checkNotNull(type);
-        return input -> input.equals(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,36 +98,10 @@ public interface TypeMatcher extends Predicate<Class<?>> {
      *      <li> Generic parameters with wildcard are <em>not</em> supported.
      * </ul>
      */
-    @SuppressWarnings("PMD.SimplifyBooleanReturns") // Here we chose readability over compactness.
+    // Here we chose readability over compactness.
+    @SuppressWarnings("PMD.SimplifyBooleanReturns")
     static boolean matches(TypeToken<?> expected, TypeToken<?> actual) {
-        checkNotNull(expected);
-        checkNotNull(actual);
-        if (expected.equals(actual)) {
-            return true;
-        }
-
-        var rawExpected = expected.getRawType();
-        var rawActual = actual.getRawType();
-        if (!rawExpected.isAssignableFrom(rawActual)) {
-            return false;
-        }
-
-        TypeVariable<? extends Class<?>>[] expectedTypeParams = rawExpected.getTypeParameters();
-        var expectedParamCount = expectedTypeParams.length;
-        if (expectedParamCount == 0) {
-            return true;
-        }
-
-        TypeVariable<? extends Class<?>>[] actualTypeParams = rawActual.getTypeParameters();
-
-        if (expectedParamCount == 1) {
-            var expectedGenericType = expected.resolveType(expectedTypeParams[0]);
-            return matchActualGenericsToOne(actual, expectedGenericType);
-        } else if (expectedParamCount != actualTypeParams.length) {
-            return false;
-        } else {
-            return matchOneToOne(expected, actual);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,59 +112,26 @@ public interface TypeMatcher extends Predicate<Class<?>> {
      * returns the type of {@code Optional} itself.
      */
     static TypeToken<?> resolve(TypeToken<?> type, TypeVariable<? extends Class<?>> param) {
-        checkNotNull(type);
-        checkNotNull(param);
-        var actualGenericType = type.resolveType(param);
-        var rawType = actualGenericType.getRawType();
-        TypeVariable<? extends Class<?>>[] parameters = rawType.getTypeParameters();
-        if (Optional.class.isAssignableFrom(rawType) && parameters.length == 1) {
-            actualGenericType = actualGenericType.resolveType(parameters[0]);
-        }
-        return actualGenericType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells whether the {@code type} is not the same nor a descendant as {@code expectedSuper}.
      */
     static boolean differs(TypeToken<?> type, TypeToken<?> expectedSuper) {
-        checkNotNull(type);
-        checkNotNull(expectedSuper);
-        return !type.equals(expectedSuper) && !type.isSubtypeOf(expectedSuper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static boolean matchOneToOne(TypeToken<?> expected, TypeToken<?> actual) {
-        checkNotNull(expected);
-        checkNotNull(actual);
-        var expectedTypeParams = genericTypesOf(expected);
-        var actualTypeParams = genericTypesOf(actual);
-        for (var paramIndex = 0; paramIndex < expectedTypeParams.length; paramIndex++) {
-            var expectedGeneric = resolve(expected, expectedTypeParams[paramIndex]);
-            var actualGeneric = resolve(actual, actualTypeParams[paramIndex]);
-            if (differs(actualGeneric, expectedGeneric)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static TypeVariable<? extends Class<?>>[] genericTypesOf(TypeToken<?> type) {
-        checkNotNull(type);
-        return type.getRawType()
-                   .getTypeParameters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static boolean
-    matchActualGenericsToOne(TypeToken<?> whoseGenerics, TypeToken<?> expectedGenericType) {
-        checkNotNull(whoseGenerics);
-        checkNotNull(expectedGenericType);
-        var actualTypeParams = genericTypesOf(whoseGenerics);
-        for (var param : actualTypeParams) {
-            var actualGenericType = resolve(whoseGenerics, param);
-            if (differs(actualGenericType, expectedGenericType)) {
-                return false;
-            }
-        }
-        return true;
+    static boolean matchActualGenericsToOne(TypeToken<?> whoseGenerics, TypeToken<?> expectedGenericType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,28 +143,12 @@ public interface TypeMatcher extends Predicate<Class<?>> {
      * {@code Class<TaskAssigned>}.
      */
     static ImmutableSet<Class<? extends Message>> messagesFitting(TypeToken<?> type) {
-        checkNotNull(type);
-        var rawType = type.getRawType();
-        TypeVariable<? extends Class<?>>[] parameters = rawType.getTypeParameters();
-        if (0 == parameters.length) {
-            return type.isSubtypeOf(Message.class)
-                   ? ImmutableSet.of(asMessageType(rawType))
-                   : ImmutableSet.of();
-        }
-
-        ImmutableSet.Builder<Class<? extends Message>> builder = ImmutableSet.builder();
-        for (var parameter : parameters) {
-            var genericType = resolve(type, parameter);
-            if (genericType.isSubtypeOf(Message.class)) {
-                builder.add(asMessageType(genericType.getRawType()));
-            }
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("unchecked")  // Previously checked {@code cls} is a {@code Message} subtype.
+    // Previously checked {@code cls} is a {@code Message} subtype.
+    @SuppressWarnings("unchecked")
     static Class<? extends Message> asMessageType(Class<?> cls) {
-        checkNotNull(cls);
-        return (Class<? extends Message>) cls;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

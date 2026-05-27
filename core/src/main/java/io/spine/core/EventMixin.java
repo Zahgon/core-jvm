@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.common.collect.ImmutableSet;
@@ -35,21 +34,18 @@ import io.spine.base.EventMessage;
 import io.spine.protobuf.Messages;
 import io.spine.type.KnownMessage;
 import io.spine.validation.FieldAwareMessage;
-
 import java.util.Optional;
-
 import static io.spine.protobuf.Messages.isDefault;
 
 /**
  * Mixin interface for event objects.
  */
 @Immutable
-interface EventMixin
-        extends Signal<EventId, EventMessage, EventContext>, FieldAwareMessage, KnownMessage {
+interface EventMixin extends Signal<EventId, EventMessage, EventContext>, FieldAwareMessage, KnownMessage {
 
     @Override
     default Timestamp timestamp() {
-        return context().getTimestamp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,16 +66,12 @@ interface EventMixin
      */
     @Override
     default MessageId rootMessage() {
-        return context()
-                .rootMessage()
-                .orElseGet(this::messageId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Optional<Origin> origin() {
-        var parent = context().getPastMessage();
-        return Optional.of(parent)
-                       .filter(Messages::isNotDefault);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,9 +88,7 @@ interface EventMixin
      */
     @Deprecated
     default CommandId rootCommandId() throws IllegalStateException {
-        return context().getPastMessage()
-                        .root()
-                        .asCommandId();
+        return context().getPastMessage().root().asCommandId();
     }
 
     /**
@@ -107,9 +97,7 @@ interface EventMixin
      * @return {@code true} if the given event is a rejection, {@code false} otherwise
      */
     default boolean isRejection() {
-        var context = context();
-        var result = context.hasRejection() || !isDefault(context.getRejection());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,10 +119,11 @@ interface EventMixin
      *
      * @return the event without enrichments
      */
-    @SuppressWarnings("ClassReferencesSubclass") // `Event` is the only case of this mixin.
+    // `Event` is the only case of this mixin.
+    @SuppressWarnings("ClassReferencesSubclass")
     @Internal
     default Event clearEnrichments() {
-        return Enrichments.clear((Event) this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,10 +144,11 @@ interface EventMixin
      *
      * @return the event without enrichments
      */
-    @SuppressWarnings("ClassReferencesSubclass") // `Event` is the only case of this mixin.
+    // `Event` is the only case of this mixin.
+    @SuppressWarnings("ClassReferencesSubclass")
     @Internal
     default Event clearAllEnrichments() {
-        return Enrichments.clearAll((Event) this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,38 +167,26 @@ interface EventMixin
     @Override
     @Internal
     default ActorContext actorContext() {
-        var eventContext = context();
-        var result = eventContext.actorContext();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default MessageId messageId() {
-        return identityBuilder()
-                .setVersion(context().getVersion())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a one-element set with this instance.
      */
-    @SuppressWarnings("ClassReferencesSubclass") // which is the only impl.
+    // which is the only impl.
+    @SuppressWarnings("ClassReferencesSubclass")
     default ImmutableSet<Event> toSet() {
-        return ImmutableSet.of((Event) this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     default Object readValue(Descriptors.FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getId();
-            case 1:
-                return getMessage();
-            case 2:
-                return getContext();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

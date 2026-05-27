@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Any;
 import io.spine.base.Identifier;
 import io.spine.protobuf.AnyPacker;
-
 import java.util.function.Consumer;
 
 /**
@@ -46,6 +44,7 @@ import java.util.function.Consumer;
 final class NoLongerMatchingConsumer<I> implements Consumer<Any> {
 
     private final Class<I> idClass;
+
     private final Consumer<I> delegate;
 
     /**
@@ -63,9 +62,6 @@ final class NoLongerMatchingConsumer<I> implements Consumer<Any> {
 
     @Override
     public void accept(Any packedId) {
-        var entityId = AnyPacker.unpack(packedId, EntityId.class);
-        var any = entityId.getId();
-        var unpacked = Identifier.unpack(any, idClass);
-        delegate.accept(unpacked);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

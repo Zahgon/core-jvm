@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.common.base.Objects;
@@ -31,7 +30,6 @@ import io.spine.annotation.Internal;
 import io.spine.annotation.SPI;
 import io.spine.annotation.VisibleForTesting;
 import io.spine.core.BoundedContextName;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.core.BoundedContextNames.newName;
 
@@ -44,7 +42,9 @@ import static io.spine.core.BoundedContextNames.newName;
 public final class ContextSpec {
 
     private final BoundedContextName name;
+
     private final boolean multitenant;
+
     private final boolean storeEvents;
 
     private ContextSpec(BoundedContextName name, boolean multitenant, boolean storeEvents) {
@@ -58,7 +58,7 @@ public final class ContextSpec {
      */
     @VisibleForTesting
     public static ContextSpec singleTenant(String name) {
-        return createDomain(name, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +66,7 @@ public final class ContextSpec {
      */
     @VisibleForTesting
     public static ContextSpec multitenant(String name) {
-        return createDomain(name, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ContextSpec createDomain(String name, boolean multitenant) {
@@ -79,14 +79,14 @@ public final class ContextSpec {
      * Obtains the context name.
      */
     public BoundedContextName name() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if the context is multitenant or not.
      */
     public boolean isMultitenant() {
-        return multitenant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,14 +99,14 @@ public final class ContextSpec {
      */
     @Internal
     public boolean storesEvents() {
-        return storeEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Converts this spec into the System spec for the counterpart of this domain context.
      */
     ContextSpec toSystem() {
-        return new ContextSpec(name.toSystem(), multitenant, storeEvents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +114,7 @@ public final class ContextSpec {
      * {@linkplain #storesEvents() store events}.
      */
     ContextSpec notStoringEvents() {
-        return new ContextSpec(name, multitenant, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,37 +122,21 @@ public final class ContextSpec {
      * this instance if it is single-tenant.
      */
     public ContextSpec toSingleTenant() {
-        if (isMultitenant()) {
-            var result = singleTenant(name.getValue());
-            return result;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ContextSpec)) {
-            return false;
-        }
-        var spec = (ContextSpec) o;
-        return isMultitenant() == spec.isMultitenant() &&
-                storeEvents == spec.storeEvents &&
-                Objects.equal(name, spec.name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(name, isMultitenant(), storeEvents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        var tenancy = multitenant
-                      ? "Multitenant"
-                      : "Single tenant";
-        return String.format("%s context %s", tenancy, name.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

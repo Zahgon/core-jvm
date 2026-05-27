@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.core.TenantId;
 import io.spine.server.Closeable;
 import io.spine.server.ServerEnvironment;
-
 import java.util.Set;
 
 /**
@@ -59,11 +57,7 @@ public interface TenantIndex extends Closeable {
      * Creates default implementation of {@code TenantIndex} for a multi-tenant context.
      */
     static TenantIndex defaultMultitenant() {
-        var factory = ServerEnvironment.instance()
-                                       .storageFactory();
-        @SuppressWarnings("ClassReferencesSubclass") // OK for this default impl.
-        var tenantRepo = new DefaultTenantStorage(factory);
-        return tenantRepo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,6 +67,6 @@ public interface TenantIndex extends Closeable {
      * value, which a single-tenant application does not need to use.
      */
     static TenantIndex singleTenant() {
-        return SingleTenantIndex.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

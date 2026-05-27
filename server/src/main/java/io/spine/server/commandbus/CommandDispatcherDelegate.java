@@ -62,8 +62,7 @@ import io.spine.server.type.CommandEnvelope;
  * @see DelegatingCommandDispatcher
  */
 @Internal
-public interface CommandDispatcherDelegate
-        extends DispatcherDelegate<CommandClass, CommandEnvelope> {
+public interface CommandDispatcherDelegate extends DispatcherDelegate<CommandClass, CommandEnvelope> {
 
     /**
      * Obtains the classes of dispatched commands.
@@ -79,6 +78,6 @@ public interface CommandDispatcherDelegate
      * Tells if this instance dispatches at least one command.
      */
     default boolean dispatchesCommands() {
-        return !commandClasses().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

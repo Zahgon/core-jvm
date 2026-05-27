@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 /**
@@ -37,28 +36,29 @@ public interface WithLifecycle {
      * @apiNote This method is provided for mixing in with the generated code.
      * @see #lifecycleFlags()
      */
-    @SuppressWarnings("override") // not marked in the generated code
+    // not marked in the generated code
+    @SuppressWarnings("override")
     LifecycleFlags getLifecycleFlags();
 
     /**
      * Obtains current lifecycle flags.
      */
     default LifecycleFlags lifecycleFlags() {
-        return getLifecycleFlags();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Shows if current instance is marked as archived or not.
      */
     default boolean isArchived() {
-        return lifecycleFlags().getArchived();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Shows if current instance is marked as deleted or not.
      */
     default boolean isDeleted() {
-        return lifecycleFlags().getDeleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,6 +67,6 @@ public interface WithLifecycle {
      * @return {@code false} if any of the attributes is set, {@code true} otherwise
      */
     default boolean isActive() {
-        return !(isArchived() || isDeleted());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

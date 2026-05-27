@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 /**
@@ -40,22 +39,18 @@ enum IndexOf {
      * The index of the first element in tuples.
      */
     A(0),
-
     /**
      * The index of the second element in tuples.
      */
     B(1),
-
     /**
      * The index of the third element in tuples.
      */
     C(2),
-
     /**
      * The index of the fourth element in tuples.
      */
     D(3),
-
     /**
      * The index of the fifth element in tuples.
      */
@@ -71,13 +66,13 @@ enum IndexOf {
      * Returns the index value.
      */
     int value() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells whether the passed value equals to the index value of this instance.
      */
     boolean is(int value) {
-        return value == this.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

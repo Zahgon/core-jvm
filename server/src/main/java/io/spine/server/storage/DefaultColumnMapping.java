@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Message;
 import org.jspecify.annotations.Nullable;
-
 import static io.spine.server.storage.ColumnTypeMapping.identity;
 
 /**
@@ -51,51 +49,51 @@ public final class DefaultColumnMapping extends AbstractColumnMapping<Object> {
 
     @Override
     protected ColumnTypeMapping<String, String> ofString() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Integer, Integer> ofInteger() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Long, Long> ofLong() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Float, Float> ofFloat() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Double, Double> ofDouble() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Boolean, Boolean> ofBoolean() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<ByteString, ByteString> ofByteString() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Enum<?>, Enum<?>> ofEnum() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ColumnTypeMapping<Message, Message> ofMessage() {
-        return identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ColumnTypeMapping<? extends @Nullable Object, ? extends @Nullable Object> ofNull() {
-        return o -> null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.protobuf.AnyPacker;
@@ -31,7 +30,6 @@ import io.spine.server.event.EventDispatcher;
 import io.spine.server.transport.ChannelId;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import static io.spine.server.transport.MessageChannel.channelIdFor;
 
 /**
@@ -65,14 +63,7 @@ final class EventsExchange extends AbstractExchange {
      *         event to publish
      */
     void publish(EventEnvelope event) {
-        var channelId = toChannelId(event.messageClass());
-        var wantedByOthers = !subscriptionChannels().contains(channelId);
-        if (wantedByOthers) {
-            var outerObject = event.outerObject();
-            var msg = ExternalMessages.of(outerObject, context());
-            var publisher = publisher(channelId);
-            publisher.publish(AnyPacker.pack(event.id()), msg);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,13 +74,7 @@ final class EventsExchange extends AbstractExchange {
      *         the dispatcher to register
      */
     void register(EventDispatcher dispatcher) {
-        Iterable<EventClass> receivedTypes = dispatcher.externalEventClasses();
-        for (var cls : receivedTypes) {
-            var channelId = toChannelId(cls);
-            var subscriber = subscriber(channelId);
-            var observer = observerFor(cls);
-            subscriber.addObserver(observer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,13 +85,7 @@ final class EventsExchange extends AbstractExchange {
      *         the dispatcher to unregister
      */
     void unregister(EventDispatcher dispatcher) {
-        Iterable<EventClass> externalEvents = dispatcher.externalEventClasses();
-        for (var cls : externalEvents) {
-            var channelId = toChannelId(cls);
-            var subscriber = subscriber(channelId);
-            var observer = observerFor(cls);
-            subscriber.removeObserver(observer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

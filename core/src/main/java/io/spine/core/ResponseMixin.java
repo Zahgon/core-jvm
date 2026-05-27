@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.errorprone.annotations.Immutable;
@@ -41,14 +40,14 @@ interface ResponseMixin extends ResponseOrBuilder {
      * Verifies if this response has the {@link Status.StatusCase#OK OK} status.
      */
     default boolean isOk() {
-        return getStatus().getStatusCase() == Status.StatusCase.OK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if this response has the {@link Status.StatusCase#ERROR ERROR} status.
      */
     default boolean isError() {
-        return getStatus().getStatusCase() == Status.StatusCase.ERROR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,6 +55,6 @@ interface ResponseMixin extends ResponseOrBuilder {
      * an error.
      */
     default Error error() {
-        return getStatus().getError();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

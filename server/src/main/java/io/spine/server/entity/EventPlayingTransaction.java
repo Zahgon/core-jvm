@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -48,12 +47,7 @@ import io.spine.validation.ValidatingBuilder;
  *         the type of a {@code ValidatingBuilder} for the entity state
  */
 @Internal
-public abstract
-class EventPlayingTransaction<I,
-                              E extends TransactionalEntity<I, S, B>,
-                              S extends EntityState<I>,
-                              B extends ValidatingBuilder<S>>
-        extends Transaction<I, E, S, B> {
+public abstract class EventPlayingTransaction<I, E extends TransactionalEntity<I, S, B>, S extends EntityState<I>, B extends ValidatingBuilder<S>> extends Transaction<I, E, S, B> {
 
     protected EventPlayingTransaction(E entity) {
         super(entity);
@@ -68,10 +62,7 @@ class EventPlayingTransaction<I,
      */
     @VisibleForTesting
     public DispatchOutcome play(EventEnvelope event) {
-        var increment = createVersionIncrement(event);
-        var dsp = new EventDispatch<>(this::dispatch, entity(), event);
-        Phase<I> phase = new EventDispatchingPhase<>(this, dsp, increment);
-        return propagate(phase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.base.EntityState;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -69,7 +66,9 @@ public final class QueryBuilder extends TargetBuilder<Query, QueryBuilder> {
     private final QueryFactory queryFactory;
 
     private String orderingColumn;
+
     private OrderBy.Direction direction;
+
     private int limit = 0;
 
     QueryBuilder(Class<? extends EntityState<?>> targetType, QueryFactory queryFactory) {
@@ -87,16 +86,7 @@ public final class QueryBuilder extends TargetBuilder<Query, QueryBuilder> {
      */
     @CanIgnoreReturnValue
     public QueryBuilder orderBy(String column, OrderBy.Direction direction) {
-        checkNotNull(column);
-        checkNotNull(direction);
-        checkArgument(
-                direction != OD_UNKNOWN && direction != UNRECOGNIZED,
-                "Invalid ordering direction"
-        );
-
-        this.orderingColumn = column;
-        this.direction = direction;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,9 +97,7 @@ public final class QueryBuilder extends TargetBuilder<Query, QueryBuilder> {
      */
     @CanIgnoreReturnValue
     public QueryBuilder limit(int count) {
-        checkLimit(count);
-        this.limit = count;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,35 +116,22 @@ public final class QueryBuilder extends TargetBuilder<Query, QueryBuilder> {
      * @return the built {@link Query}
      */
     @Override
-    @SuppressWarnings("OptionalIsPresent")  // For better readability.
+    // For better readability.
+    @SuppressWarnings("OptionalIsPresent")
     public Query build() {
-        var orderBy = orderBy();
-        var target = buildTarget();
-        var mask = composeMask();
-
-        if (limit > 0) {
-            checkState(orderBy.isPresent(), "Limit cannot be set for unordered Queries.");
-            return queryFactory.composeQuery(target, orderBy.get(), limit, mask);
-        }
-        if (orderBy.isPresent()) {
-            return queryFactory.composeQuery(target, orderBy.get(), mask);
-        }
-        return queryFactory.composeQuery(target, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<OrderBy> orderBy() {
         if (orderingColumn == null) {
             return Optional.empty();
         }
-        var result = OrderBy.newBuilder()
-                .setColumn(orderingColumn)
-                .setDirection(direction)
-                .build();
+        var result = OrderBy.newBuilder().setColumn(orderingColumn).setDirection(direction).build();
         return Optional.of(result);
     }
 
     @Override
     QueryBuilder self() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

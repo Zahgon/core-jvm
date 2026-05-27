@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.grpc;
 
 import com.google.protobuf.InvalidProtocolBufferException;
@@ -32,9 +31,7 @@ import io.spine.annotation.Internal;
 import io.spine.annotation.VisibleForTesting;
 import io.spine.base.Error;
 import io.spine.util.Exceptions;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.grpc.Metadata.BINARY_BYTE_MARSHALLER;
 
@@ -65,10 +62,7 @@ public final class MetadataConverter {
      * @return the metadata containing error
      */
     public static Metadata toMetadata(Error error) {
-        checkNotNull(error);
-        var metadata = new Metadata();
-        metadata.put(KEY, error.toByteArray());
-        return metadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,18 +73,6 @@ public final class MetadataConverter {
      *         if there is no error.
      */
     public static Optional<Error> toError(Metadata metadata) {
-        checkNotNull(metadata);
-        var bytes = metadata.get(KEY);
-
-        if (bytes == null) {
-            return Optional.empty();
-        }
-
-        try {
-            var error = Error.parseFrom(bytes);
-            return Optional.of(error);
-        } catch (InvalidProtocolBufferException e) {
-            throw Exceptions.illegalStateWithCauseOf(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -45,9 +44,7 @@ public final class RuntimeFailure extends FailedPickUp {
      * @param retry
      *         a way to retry delivery
      */
-    RuntimeFailure(ShardIndex shard,
-                   RuntimeException exception,
-                   RetryDelivery retry) {
+    RuntimeFailure(ShardIndex shard, RuntimeException exception, RetryDelivery retry) {
         super(shard, retry);
         checkNotNull(exception);
         this.exception = exception;
@@ -57,15 +54,13 @@ public final class RuntimeFailure extends FailedPickUp {
      * Returns an {@code Action} that re-throws the occurred exception.
      */
     public Action propagate() {
-        return () -> {
-            throw exception;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the occurred exception.
      */
     public RuntimeException exception() {
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

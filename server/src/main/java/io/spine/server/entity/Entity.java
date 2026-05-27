@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.base.EntityState;
@@ -62,7 +61,7 @@ public interface Entity<I, S extends EntityState<I>> extends WithLifecycle {
      *         human-readable form in debug and error messages.
      */
     default String idAsString() {
-        return Stringifiers.toString(id());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,7 +94,6 @@ public interface Entity<I, S extends EntityState<I>> extends WithLifecycle {
          * the {@link Entity} interface.
          */
         ID(0),
-
         /**
          * The index of the declaration of the generic parameter type {@code <S>}
          * in the {@link Entity} interface.
@@ -110,7 +108,7 @@ public interface Entity<I, S extends EntityState<I>> extends WithLifecycle {
 
         @Override
         public int index() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

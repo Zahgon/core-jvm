@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
@@ -44,11 +43,9 @@ import io.spine.server.delivery.memory.InMemoryShardedWorkRegistry;
 import io.spine.server.projection.ProjectionRepository;
 import io.spine.string.Stringifiers;
 import io.spine.type.TypeUrl;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
@@ -222,7 +219,8 @@ import static java.util.Collections.synchronizedList;
  * {@code BoundedContext}. Such a registration is performed automatically when the context is
  * {@linkplain  io.spine.server.BoundedContextBuilder#build() built}.
  */
-@SuppressWarnings({"OverlyCoupledClass", "ClassWithTooManyMethods"}) // It's fine for a centerpiece.
+// It's fine for a centerpiece.
+@SuppressWarnings({ "OverlyCoupledClass", "ClassWithTooManyMethods" })
 public final class Delivery implements WithLogging {
 
     /**
@@ -237,8 +235,7 @@ public final class Delivery implements WithLogging {
      *
      * <p>This name is used to initialize the storage implementations.
      */
-    private static final BoundedContextName SYSTEM_DELIVERY =
-            BoundedContextNames.newName("__System_Delivery__");
+    private static final BoundedContextName SYSTEM_DELIVERY = BoundedContextNames.newName("__System_Delivery__");
 
     /**
      * The strategy of assigning a shard index for a message that is delivered to a particular
@@ -311,8 +308,7 @@ public final class Delivery implements WithLogging {
      *
      * <p>Responsible for sending the notifications to the shard observers.
      */
-    private final DeliveryDispatchListener dispatchListener =
-            new DeliveryDispatchListener(this::onNewMessage);
+    private final DeliveryDispatchListener dispatchListener = new DeliveryDispatchListener(this::onNewMessage);
 
     Delivery(DeliveryBuilder builder) {
         this.strategy = builder.getStrategy();
@@ -332,7 +328,7 @@ public final class Delivery implements WithLogging {
      * Creates an instance of new {@code Builder} of {@code Delivery}.
      */
     public static DeliveryBuilder newBuilder() {
-        return new DeliveryBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,7 +345,7 @@ public final class Delivery implements WithLogging {
      * @see #localAsync() to create an asynchronous version of the local {@code Delivery}
      */
     public static Delivery local() {
-        return localWithShardsAndWindow(1, LOCAL_DEDUPLICATION_WINDOW);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,11 +363,7 @@ public final class Delivery implements WithLogging {
      * @see #local() to create a syncrhonous version of the local {@code Delivery}
      */
     public static Delivery localAsync() {
-        var delivery = newBuilder()
-                .setStrategy(UniformAcrossAllShards.singleShard())
-                .build();
-        delivery.subscribe(new LocalDispatchingObserver(true));
-        return delivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,22 +372,12 @@ public final class Delivery implements WithLogging {
      */
     @VisibleForTesting
     static Delivery localWithShardsAndWindow(int shardCount, Duration deduplicationWindow) {
-        checkArgument(shardCount > 0, "Shard count must be positive");
-        checkNotNull(deduplicationWindow);
-
-        var strategy = UniformAcrossAllShards.forNumber(shardCount);
-        return localWithStrategyAndWindow(strategy, deduplicationWindow);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
-    static Delivery localWithStrategyAndWindow(DeliveryStrategy strategy,
-                                               Duration deduplicationWindow) {
-        var delivery = newBuilder()
-                .setDeduplicationWindow(deduplicationWindow)
-                .setStrategy(strategy)
-                .build();
-        delivery.subscribe(new LocalDispatchingObserver());
-        return delivery;
+    static Delivery localWithStrategyAndWindow(DeliveryStrategy strategy, Duration deduplicationWindow) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -419,15 +401,7 @@ public final class Delivery implements WithLogging {
      */
     @Experimental
     public static Delivery direct() {
-        var delivery = newBuilder()
-                .setStrategy(UniformAcrossAllShards.singleShard())
-                .setInboxStorage(NoOpInboxStorage.instance())
-                .build();
-        delivery.subscribe(update -> {
-            var action = delivery.deliveries.get(update);
-            action.deliverDirectly(update);
-        });
-        return delivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,36 +432,7 @@ public final class Delivery implements WithLogging {
      */
     @CanIgnoreReturnValue
     public Optional<DeliveryStats> deliverMessagesFrom(ShardIndex index) {
-        var currentNode = ServerEnvironment.instance()
-                                           .nodeId();
-        PickUpOutcome outcome;
-        try {
-            outcome = workRegistry.pickUp(index, currentNode);
-        } catch (RuntimeException e) {
-            return onRuntimeFailure(index, e);
-        }
-        if (outcome.hasAlreadyPicked()) {
-            return onAlreadyPickedUp(index, outcome.getAlreadyPicked());
-        }
-        var session = outcome.getSession();
-        monitor.onDeliveryStarted(index);
-
-        RunResult runResult;
-        var totalDelivered = 0;
-        try {
-            do {
-                runResult = runDelivery(session);
-                totalDelivered += runResult.deliveredCount();
-            } while (runResult.shouldRunAgain());
-        } finally {
-            workRegistry.release(session);
-        }
-        var stats = new DeliveryStats(index, totalDelivered);
-        monitor.onDeliveryCompleted(stats);
-        var lateMessage = inboxStorage.newestMessageToDeliver(index);
-        lateMessage.ifPresent(this::onNewMessage);
-
-        return Optional.of(stats);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,8 +446,7 @@ public final class Delivery implements WithLogging {
      */
     private Optional<DeliveryStats> onRuntimeFailure(ShardIndex shard, RuntimeException e) {
         var failure = new RuntimeFailure(shard, e, () -> deliverMessagesFrom(shard));
-        var result = monitor.onShardPickUpFailure(failure)
-                            .execute();
+        var result = monitor.onShardPickUpFailure(failure).execute();
         return result;
     }
 
@@ -517,8 +461,7 @@ public final class Delivery implements WithLogging {
      */
     private Optional<DeliveryStats> onAlreadyPickedUp(ShardIndex shard, ShardAlreadyPickedUp pickedUp) {
         var failure = new AlreadyPickedUp(shard, pickedUp, () -> deliverMessagesFrom(shard));
-        var result = monitor.onShardAlreadyPicked(failure)
-                            .execute();
+        var result = monitor.onShardAlreadyPicked(failure).execute();
         return result;
     }
 
@@ -535,10 +478,8 @@ public final class Delivery implements WithLogging {
      */
     private RunResult runDelivery(ShardSessionRecord session) {
         var index = session.getIndex();
-
         var startingPage = inboxStorage.readAll(index, pageSize);
         var maybePage = Optional.of(startingPage);
-
         var shouldContinue = true;
         List<DeliveryStage> stages = new ArrayList<>();
         Iterable<CatchUp> catchUpJobs = refreshCatchUpJobs();
@@ -551,16 +492,13 @@ public final class Delivery implements WithLogging {
                 shouldContinue = monitorTellsToContinueAfter(stage);
             }
             if (shouldContinue) {
-                if(messages.size() < pageSize) {
+                if (messages.size() < pageSize) {
                     catchUpJobs = refreshCatchUpJobs();
                 }
                 maybePage = currentPage.next();
             }
         }
-
-        int totalMessagesDelivered = stages.stream()
-                                           .map(DeliveryStage::getMessagesDelivered)
-                                           .reduce(0, Integer::sum);
+        int totalMessagesDelivered = stages.stream().map(DeliveryStage::getMessagesDelivered).reduce(0, Integer::sum);
         return new RunResult(totalMessagesDelivered, !shouldContinue);
     }
 
@@ -568,9 +506,7 @@ public final class Delivery implements WithLogging {
         return ImmutableList.copyOf(catchUpStorage.readAll());
     }
 
-    private DeliveryStage deliverMessages(ImmutableList<InboxMessage> messages,
-                                          ShardIndex index,
-                                          Iterable<CatchUp> catchUpJobs) {
+    private DeliveryStage deliverMessages(ImmutableList<InboxMessage> messages, ShardIndex index, Iterable<CatchUp> catchUpJobs) {
         var conveyor = new Conveyor(messages, deliveredMessagesCache);
         DeliveryAction action = new GroupByTargetAndDeliver(deliveries, monitor, conveyor);
         List<Station> stations = conveyorStationsFor(catchUpJobs, action);
@@ -589,33 +525,22 @@ public final class Delivery implements WithLogging {
      */
     private DeliveryStage launch(Conveyor conveyor, Iterable<Station> stations, ShardIndex index) {
         var deliveredInBatch = 0;
-
         for (var station : stations) {
             var result = station.process(conveyor);
-            result.errors()
-                  .throwIfAny();
+            result.errors().throwIfAny();
             deliveredInBatch += result.deliveredCount();
         }
         notifyOfDuplicatesIn(conveyor);
         conveyor.flushTo(inboxStorage);
-
         return newStage(index, deliveredInBatch);
     }
 
-    private ImmutableList<Station> conveyorStationsFor(Iterable<CatchUp> catchUpJobs,
-                                                       DeliveryAction action) {
-        return ImmutableList.of(
-                new MaintenanceStation(deliveryInfoWith(catchUpJobs)),
-                new CatchUpStation(action, catchUpJobs),
-                new LiveDeliveryStation(action, deduplicationWindow),
-                new CleanupStation()
-        );
+    private ImmutableList<Station> conveyorStationsFor(Iterable<CatchUp> catchUpJobs, DeliveryAction action) {
+        return ImmutableList.of(new MaintenanceStation(deliveryInfoWith(catchUpJobs)), new CatchUpStation(action, catchUpJobs), new LiveDeliveryStation(action, deduplicationWindow), new CleanupStation());
     }
 
     private static DeliveryRunInfo deliveryInfoWith(Iterable<CatchUp> catchUpJobs) {
-        return DeliveryRunInfo.newBuilder()
-                              .addAllCatchUpJob(catchUpJobs)
-                              .build();
+        return DeliveryRunInfo.newBuilder().addAllCatchUpJob(catchUpJobs).build();
     }
 
     private void notifyOfDuplicatesIn(Conveyor conveyor) {
@@ -627,11 +552,7 @@ public final class Delivery implements WithLogging {
     }
 
     private static DeliveryStage newStage(ShardIndex index, int deliveredInBatch) {
-        return DeliveryStage
-                .newBuilder()
-                .setIndex(index)
-                .setMessagesDelivered(deliveredInBatch)
-                .build();
+        return DeliveryStage.newBuilder().setIndex(index).setMessagesDelivered(deliveredInBatch).build();
     }
 
     private boolean monitorTellsToContinueAfter(DeliveryStage stage) {
@@ -651,9 +572,7 @@ public final class Delivery implements WithLogging {
             try {
                 observer.onMessage(message);
             } catch (Exception e) {
-                logger().atError().withCause(e).log(() -> format(
-                        "Error calling a shard observer with the message `%s`.",
-                        Stringifiers.toString(message)));
+                logger().atError().withCause(e).log(() -> format("Error calling a shard observer with the message `%s`.", Stringifiers.toString(message)));
             }
         }
     }
@@ -668,7 +587,7 @@ public final class Delivery implements WithLogging {
      * @return the builder for the {@code Inbox}
      */
     public <I> Inbox.Builder<I> newInbox(TypeUrl entityType) {
-        return Inbox.newBuilder(entityType, inboxWriter());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -681,10 +600,7 @@ public final class Delivery implements WithLogging {
      * @return new builder for the {@code CatchUpProcess}
      */
     public <I> CatchUpProcessBuilder<I> newCatchUpProcess(ProjectionRepository<I, ?, ?> repo) {
-        var builder = CatchUpProcess.newBuilder(repo);
-        CatchUpRepositories.cache().put(repo);
-        return builder.setStorage(catchUpStorage)
-                      .setPageSize(catchUpPageSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -698,8 +614,7 @@ public final class Delivery implements WithLogging {
      */
     @Internal
     public void registerDispatchersIn(BoundedContext context) {
-        context.internalAccess()
-               .registerEventDispatcher(new ShardMaintenanceProcess(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -708,7 +623,7 @@ public final class Delivery implements WithLogging {
      */
     @Internal
     public MulticastDispatchListener dispatchListener() {
-        return dispatchListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -721,7 +636,7 @@ public final class Delivery implements WithLogging {
      *         an observer to notify of updates.
      */
     public void subscribe(ShardObserver observer) {
-        shardObservers.add(observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -730,7 +645,7 @@ public final class Delivery implements WithLogging {
      * are dispatched to their targets.
      */
     void register(Inbox<?> inbox) {
-        deliveries.register(inbox);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -744,7 +659,7 @@ public final class Delivery implements WithLogging {
      * @return the index of the shard for the message
      */
     ShardIndex whichShardFor(Object entityId, TypeUrl entityStateType) {
-        return strategy.determineIndex(entityId, entityStateType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -752,7 +667,7 @@ public final class Delivery implements WithLogging {
      * delivery callbacks} previously registered by this {@code Inbox}.
      */
     void unregister(Inbox<?> inbox) {
-        deliveries.unregister(inbox);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -760,7 +675,7 @@ public final class Delivery implements WithLogging {
      */
     @VisibleForTesting
     InboxStorage inboxStorage() {
-        return inboxStorage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -768,16 +683,16 @@ public final class Delivery implements WithLogging {
      */
     @VisibleForTesting
     CatchUpStorage catchUpStorage() {
-        return catchUpStorage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int shardCount() {
-        return strategy.shardCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     ImmutableList<ShardObserver> shardObservers() {
-        return ImmutableList.copyOf(shardObservers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InboxWriter inboxWriter() {
@@ -785,7 +700,7 @@ public final class Delivery implements WithLogging {
 
             @Override
             protected void onShardUpdated(InboxMessage message) {
-                Delivery.this.dispatchListener.notifyOf(message);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
@@ -800,12 +715,10 @@ public final class Delivery implements WithLogging {
      * @param multitenant
      *         whether the Bounded Context supports multi-tenancy
      */
-    @SuppressWarnings({"TestOnlyProblems" /* The called code is not test-only. */,
-            "WeakerAccess" /* Used in descendant libraries to configure storage. */})
+    @SuppressWarnings({ "TestOnlyProblems", /* The called code is not test-only. */
+    "WeakerAccess" /* Used in descendant libraries to configure storage. */
+    })
     public static ContextSpec contextSpec(boolean multitenant) {
-        var name = SYSTEM_DELIVERY.value();
-        return multitenant ?
-               ContextSpec.multitenant(name) :
-               ContextSpec.singleTenant(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

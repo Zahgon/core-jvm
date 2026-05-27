@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import io.spine.annotation.Internal;
@@ -32,7 +31,6 @@ import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.dispatch.Ignore;
 import io.spine.server.model.ModelClass;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 
@@ -60,16 +58,6 @@ public final class Ignored {
      * @return {@code ignored} outcome
      */
     public static DispatchOutcome ignored(ModelClass<?> handler, EventEnvelope event) {
-        checkNotNull(handler);
-        checkNotNull(event);
-        var reason = format(
-                "`@%s` filters in `%s` rejected event %s[%s]",
-                Where.class.getSimpleName(), handler, event.messageTypeName(), event.id().value()
-        );
-        return DispatchOutcome
-                .newBuilder()
-                .setPropagatedSignal(event.messageId())
-                .setIgnored(Ignore.newBuilder().setReason(reason))
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

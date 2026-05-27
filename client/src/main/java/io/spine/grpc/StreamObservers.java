@@ -34,9 +34,7 @@ import io.spine.base.Error;
 import io.spine.core.Response;
 import io.spine.core.Responses;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.core.Responses.ok;
 
@@ -46,7 +44,9 @@ import static io.spine.core.Responses.ok;
  */
 public final class StreamObservers {
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private StreamObservers() {
     }
 
@@ -60,7 +60,7 @@ public final class StreamObservers {
      * @return an instance of {@code StreamObserver} which does nothing
      */
     public static <T> StreamObserver<T> noOpObserver() {
-        return new NoOpObserver<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +69,7 @@ public final class StreamObservers {
      * {@linkplain StreamObserver#onCompleted() completes} the response.
      */
     public static void ack(StreamObserver<Response> responseObserver) {
-        responseObserver.onNext(ok());
-        responseObserver.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +81,7 @@ public final class StreamObservers {
      */
     @Internal
     public static <T> StreamObserver<T> forwardErrorsOnly(StreamObserver<?> delegate) {
-        return new ErrorForwardingObserver<>(delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,7 +92,7 @@ public final class StreamObservers {
      */
     @Internal
     public static <T> MemoizingObserver<T> memoizingObserver() {
-        return new MemoizingObserver<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,20 +108,10 @@ public final class StreamObservers {
      * @param throwable the {@code Throwable} to extract an {@link Error}
      * @return the extracted error or {@code Optional.empty()} if the extraction failed
      */
-    @SuppressWarnings("ChainOfInstanceofChecks") // Only way to check an exact throwable type.
+    // Only way to check an exact throwable type.
+    @SuppressWarnings("ChainOfInstanceofChecks")
     public static Optional<Error> fromStreamError(Throwable throwable) {
-        checkNotNull(throwable);
-        if (throwable instanceof StatusRuntimeException) {
-            @Nullable Metadata metadata = ((StatusRuntimeException) throwable).getTrailers();
-            return metadata == null
-                   ? Optional.empty()
-                   : MetadataConverter.toError(metadata);
-        }
-        if (throwable instanceof StatusException) {
-            var metadata = ((StatusException) throwable).getTrailers();
-            return MetadataConverter.toError(metadata);
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,22 +123,22 @@ public final class StreamObservers {
 
         @Override
         public void onNext(T value) {
-            // Do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onError(Throwable t) {
-            // Do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onCompleted() {
-            // Do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "StreamObservers.noOpObserver()";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -165,24 +154,25 @@ public final class StreamObservers {
             super(cast(delegate));
         }
 
-        @SuppressWarnings("unchecked") // OK since the generic API is never used.
+        // OK since the generic API is never used.
+        @SuppressWarnings("unchecked")
         private static <T> StreamObserver<T> cast(StreamObserver<?> delegate) {
             return (StreamObserver<T>) checkNotNull(delegate);
         }
 
         @Override
         public void onNext(T value) {
-            // do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onCompleted() {
-            // do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "StreamObservers.forwardErrorsOnly()";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

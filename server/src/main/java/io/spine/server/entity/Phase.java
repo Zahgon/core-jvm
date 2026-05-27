@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -32,7 +31,6 @@ import io.spine.core.SignalId;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.dispatch.DispatchOutcomeHandler;
 import io.spine.server.dispatch.Success;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -57,6 +55,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 public abstract class Phase<I> {
 
     private final Transaction<I, ?, ?, ?> transaction;
+
     private final VersionIncrement versionIncrement;
 
     Phase(Transaction<I, ?, ?, ?> transaction, VersionIncrement increment) {
@@ -70,10 +69,7 @@ public abstract class Phase<I> {
      * @return the result of the task execution
      */
     final DispatchOutcome propagate() {
-        var outcome = performDispatch();
-        return DispatchOutcomeHandler.from(outcome)
-                .onSuccess(this::incrementTransaction)
-                .handle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void incrementTransaction(Success success) {

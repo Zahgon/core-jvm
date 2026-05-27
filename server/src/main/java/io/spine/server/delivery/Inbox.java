@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -33,7 +32,6 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.delivery.InboxLabel.CATCH_UP;
@@ -56,10 +54,15 @@ import static io.spine.server.delivery.InboxLabel.UPDATE_SUBSCRIBER;
 public final class Inbox<I> {
 
     private final TypeUrl entityStateType;
+
     private final InboxOfCommands<I> commandPart;
+
     private final InboxOfEvents<I> eventPart;
+
     private final Delivery delivery;
-    private final @Nullable BatchDeliveryListener<I> batchDispatcher;
+
+    @Nullable
+    private final BatchDeliveryListener<I> batchDispatcher;
 
     private Inbox(Builder<I> builder, Delivery delivery) {
         this.entityStateType = builder.entityStateType;
@@ -76,7 +79,7 @@ public final class Inbox<I> {
      *         the type URL of a consumer
      */
     static <I> Builder<I> newBuilder(TypeUrl typeUrl, InboxWriter writer) {
-        return new Builder<>(typeUrl, writer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,8 +91,7 @@ public final class Inbox<I> {
      * @return the choice of destination for an event message available in this {@code Inbox}
      */
     public EventDestinations send(EventEnvelope event) {
-        checkNotNull(event);
-        return new EventDestinations(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,15 +103,14 @@ public final class Inbox<I> {
      * @return the choice of destination for a command message available in this {@code Inbox}
      */
     public CommandDestinations send(CommandEnvelope command) {
-        checkNotNull(command);
-        return new CommandDestinations(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the state type of entities served by this {@code Inbox}.
      */
     public TypeUrl entityStateType() {
-        return entityStateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +118,7 @@ public final class Inbox<I> {
      * to the endpoints configured for this {@code Inbox} instance.
      */
     public ShardedMessageDelivery<InboxMessage> delivery() {
-        return new TargetDelivery<>(commandPart, eventPart, batchDispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +128,7 @@ public final class Inbox<I> {
      * entities served by this {@code Inbox}.
      */
     public void unregister() {
-        delivery.unregister(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,10 +140,15 @@ public final class Inbox<I> {
     public static final class Builder<I> {
 
         private final TypeUrl entityStateType;
+
         private final InboxWriter writer;
+
         private final Endpoints<I, EventEnvelope> eventEndpoints = new Endpoints<>();
+
         private final Endpoints<I, CommandEnvelope> commandEndpoints = new Endpoints<>();
-        private @Nullable BatchDeliveryListener<I> batchDispatcher;
+
+        @Nullable
+        private BatchDeliveryListener<I> batchDispatcher;
 
         /**
          * Creates an instance of {@code Builder} for the given {@code Inbox} consumer entity type.
@@ -162,12 +168,8 @@ public final class Inbox<I> {
          * marks it with the certain label.
          */
         @CanIgnoreReturnValue
-        public Builder<I> addEventEndpoint(InboxLabel label,
-                                           LazyEndpoint<I, EventEnvelope> lazyEndpoint) {
-            checkNotNull(label);
-            checkNotNull(lazyEndpoint);
-            eventEndpoints.add(label, lazyEndpoint);
-            return this;
+        public Builder<I> addEventEndpoint(InboxLabel label, LazyEndpoint<I, EventEnvelope> lazyEndpoint) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -175,12 +177,8 @@ public final class Inbox<I> {
          * marks it with the certain label.
          */
         @CanIgnoreReturnValue
-        public Builder<I> addCommandEndpoint(InboxLabel label,
-                                             LazyEndpoint<I, CommandEnvelope> lazyEndpoint) {
-            checkNotNull(label);
-            checkNotNull(lazyEndpoint);
-            commandEndpoints.add(label, lazyEndpoint);
-            return this;
+        public Builder<I> addCommandEndpoint(InboxLabel label, LazyEndpoint<I, CommandEnvelope> lazyEndpoint) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -188,8 +186,7 @@ public final class Inbox<I> {
          */
         @CanIgnoreReturnValue
         public Builder<I> withBatchListener(BatchDeliveryListener<I> dispatcher) {
-            this.batchDispatcher = checkNotNull(dispatcher);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -197,30 +194,23 @@ public final class Inbox<I> {
          * server-wide {@code Delivery}.
          */
         public Inbox<I> build() {
-            var delivery = ServerEnvironment.instance()
-                                            .delivery();
-            checkNotNull(entityStateType, "Entity state type must be set.");
-            checkArgument(!eventEndpoints.isEmpty() || !commandEndpoints.isEmpty(),
-                          "There must be at least one event or command endpoint.");
-            var inbox = new Inbox<>(this, delivery);
-            delivery.register(inbox);
-            return inbox;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         Endpoints<I, EventEnvelope> eventEndpoints() {
-            return eventEndpoints;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         Endpoints<I, CommandEnvelope> commandEndpoints() {
-            return commandEndpoints;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         InboxWriter writer() {
-            return writer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         TypeUrl entityStateType() {
-            return entityStateType;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -239,28 +229,28 @@ public final class Inbox<I> {
          * Sends to the reacting receptor of the entity with the specified ID.
          */
         public void toReactor(I entityId) {
-            eventPart.store(event, entityId, REACT_UPON_EVENT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Sends to the event-importing receptor of the entity with the specified ID.
          */
         public void toImporter(I entityId) {
-            eventPart.store(event, entityId, IMPORT_EVENT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Sends to the event-subscribing receptor of the entity with the specified ID.
          */
         public void toSubscriber(I entityId) {
-            eventPart.store(event, entityId, UPDATE_SUBSCRIBER);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Sends to the catch-up receptor of the entity with the specified ID.
          */
         public void toCatchUp(I entityId) {
-            eventPart.store(event, entityId, CATCH_UP);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -279,7 +269,7 @@ public final class Inbox<I> {
          * Sends to the command handling method of the entity with the specified ID.
          */
         public void toHandler(I entityId) {
-            commandPart.store(command, entityId, HANDLE_COMMAND);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -32,7 +31,6 @@ import io.spine.server.type.EmptyClass;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.type.MessageClass;
 import org.jspecify.annotations.Nullable;
-
 import static java.lang.String.format;
 
 /**
@@ -46,21 +44,10 @@ import static java.lang.String.format;
  *         the type of the {@link MessageEnvelope} wrapping the method arguments
  */
 @Immutable
-public interface VoidMethod<T,
-                            C extends MessageClass<?>,
-                            E extends MessageEnvelope<?, ?, ?>>
-        extends Receptor<T, C, E, EmptyClass> {
+public interface VoidMethod<T, C extends MessageClass<?>, E extends MessageEnvelope<?, ?, ?>> extends Receptor<T, C, E, EmptyClass> {
 
     @Override
     default Success toSuccessfulOutcome(@Nullable Object result, T target, E handledSignal) {
-        if (result != null) {
-            var errorMessage = format(
-                    "Method `%s` should NOT produce any result. Produced: `%s`.",
-                    this,
-                    result
-            );
-            throw new IllegalOutcomeException(errorMessage);
-        }
-        return Success.getDefaultInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

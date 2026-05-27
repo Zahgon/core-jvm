@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate.model;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
@@ -32,9 +31,7 @@ import io.spine.server.aggregate.AggregatePart;
 import io.spine.server.aggregate.AggregateRoot;
 import io.spine.server.entity.EntityFactory;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.lang.reflect.InvocationTargetException;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.aggregate.AggregatePart.GenericParameter.AGGREGATE_ROOT;
 
@@ -43,14 +40,18 @@ import static io.spine.server.aggregate.AggregatePart.GenericParameter.AGGREGATE
  *
  * @param <A> the type of aggregate parts.
  */
-public final class AggregatePartClass<A extends AggregatePart<?, ?, ?, ?>>
-        extends AggregateClass<A> {
+public final class AggregatePartClass<A extends AggregatePart<?, ?, ?, ?>> extends AggregateClass<A> {
 
-    /** The model class of the aggregate root to which the aggregate part belongs. */
+    /**
+     * The model class of the aggregate root to which the aggregate part belongs.
+     */
     @LazyInit
-    private transient volatile @MonotonicNonNull Class<? extends AggregateRoot<?>> rootClass;
+    @MonotonicNonNull
+    private transient volatile Class<? extends AggregateRoot<?>> rootClass;
 
-    /** Creates new instance. */
+    /**
+     * Creates new instance.
+     */
     private AggregatePartClass(Class<A> cls) {
         super(cls);
     }
@@ -58,24 +59,17 @@ public final class AggregatePartClass<A extends AggregatePart<?, ?, ?, ?>>
     /**
      * Obtains an aggregate part class for the passed raw class.
      */
-    public static <A extends AggregatePart<?, ?, ?, ?>>
-    AggregatePartClass<A> asAggregatePartClass(Class<A> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (AggregatePartClass<A>)
-                get(cls, AggregatePartClass.class, () -> new AggregatePartClass<>(cls));
-        return result;
+    public static <A extends AggregatePart<?, ?, ?, ?>> AggregatePartClass<A> asAggregatePartClass(Class<A> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the aggregate root class of this part class.
      */
-    @SuppressWarnings("unchecked") // The type is ensured by the class declaration.
+    // The type is ensured by the class declaration.
+    @SuppressWarnings("unchecked")
     public Class<? extends AggregateRoot<?>> rootClass() {
-        if (rootClass == null) {
-            rootClass = (Class<? extends AggregateRoot<?>>) AGGREGATE_ROOT.argumentIn(rawClass());
-        }
-        return rootClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,29 +77,15 @@ public final class AggregatePartClass<A extends AggregatePart<?, ?, ?, ?>>
      */
     @Override
     protected EntityFactory<A> createFactory() {
-        return new PartFactory<>(rawClass(), rootClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new {@code AggregateRoot} within the passed Bounded Context.
      */
     @SuppressWarnings("TypeParameterUnusedInFormals")
-    // The returned type _is_ bound with the type of identifiers.
-    public <I, R extends AggregateRoot<I>> R createRoot(BoundedContext bc, I aggregateId) {
-        checkNotNull(bc);
-        checkNotNull(aggregateId);
-        @SuppressWarnings("unchecked") // Protected by generic parameters of the calling code.
-        var rootClass = (Class<R>) rootClass();
-        R result;
-        try {
-            var ctor = rootClass.getDeclaredConstructor(BoundedContext.class,
-                                                        aggregateId.getClass());
-            ctor.setAccessible(true);
-            result = ctor.newInstance(bc, aggregateId);
-        } catch (NoSuchMethodException | InvocationTargetException |
-                InstantiationException | IllegalAccessException e) {
-            throw new IllegalStateException(e);
-        }
-        return result;
+    public <// The returned type _is_ bound with the type of identifiers.
+    I, R extends AggregateRoot<I>> R createRoot(BoundedContext bc, I aggregateId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

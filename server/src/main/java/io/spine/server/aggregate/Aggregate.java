@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableSet;
@@ -47,11 +46,9 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.validation.ValidatingBuilder;
-
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.Predicate;
-
 import static com.google.common.collect.Iterators.any;
 import static io.spine.base.Time.currentTime;
 import static io.spine.protobuf.AnyPacker.unpack;
@@ -134,11 +131,7 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  * @param <B>
  *         the type of the aggregate state builder
  */
-public abstract class Aggregate<I,
-                                S extends AggregateState<I>,
-                                B extends ValidatingBuilder<S>>
-        extends AssigneeEntity<I, S, B>
-        implements EventPlayer, EventReactor, HasLifecycleColumns<I, S> {
+public abstract class Aggregate<I, S extends AggregateState<I>, B extends ValidatingBuilder<S>> extends AssigneeEntity<I, S, B> implements EventPlayer, EventReactor, HasLifecycleColumns<I, S> {
 
     private final UncommittedHistory uncommittedHistory = new UncommittedHistory(this::toSnapshot);
 
@@ -209,13 +202,13 @@ public abstract class Aggregate<I,
      */
     @Override
     protected AggregateClass<?> thisClass() {
-        return (AggregateClass<?>) super.thisClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public AggregateClass<?> modelClass() {
-        return asAggregateClass(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +221,7 @@ public abstract class Aggregate<I,
      */
     @Override
     protected final B builder() {
-        return super.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,12 +237,7 @@ public abstract class Aggregate<I,
      */
     @Override
     protected void ensureAccessToState() {
-        if (applierWatcher.inProgress()) {
-            throw newIllegalStateException(
-                    "Aggregate `state()` method must not be used from `@Apply`-marked method." +
-                            " Use `builder()` instead. The issue detected in `%s` aggregate class.",
-                    getClass().getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,18 +252,7 @@ public abstract class Aggregate<I,
      */
     @Override
     protected DispatchOutcome dispatchCommand(CommandEnvelope command) {
-        var error = idempotencyGuard.check(command);
-        if (error.isPresent()) {
-            var outcome = DispatchOutcome.newBuilder()
-                    .setPropagatedSignal(command.messageId())
-                    .setError(error.get())
-                    .build();
-            return outcome;
-        } else {
-            var method = thisClass().receptorOf(command);
-            var outcome = method.invoke(this, command);
-            return outcome;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,20 +267,7 @@ public abstract class Aggregate<I,
      *         an empty list if the aggregate state does not change because of the event
      */
     DispatchOutcome reactOn(EventEnvelope event) {
-        var error = idempotencyGuard.check(event);
-        if (error.isPresent()) {
-            var outcome = DispatchOutcome.newBuilder()
-                    .setPropagatedSignal(event.messageId())
-                    .setError(error.get())
-                    .build();
-            return outcome;
-        }
-        var method = thisClass().reactorOf(event);
-        if (method.isEmpty()) {
-            return ignored(thisClass(), event);
-        }
-        return method.get().invoke(this, event);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,22 +277,18 @@ public abstract class Aggregate<I,
      *         the event to apply
      */
     final DispatchOutcome invokeApplier(EventEnvelope event) {
-        var method = thisClass().applierOf(event);
-        var outcome = applierWatcher.perform(() -> method.invoke(this, event));
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final BatchDispatchOutcome play(Iterable<Event> events) {
-        return EventPlayer
-                .forTransactionOf(this)
-                .play(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     public ImmutableSet<EventClass> producedEvents() {
-        return modelClass().outgoingEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,15 +305,7 @@ public abstract class Aggregate<I,
      *         the thrown instance
      */
     final BatchDispatchOutcome replay(AggregateHistory history) {
-        var snapshot = history.getSnapshot();
-        if (isNotDefault(snapshot)) {
-            restore(snapshot);
-        }
-        var events = history.getEventList();
-        var batchDispatchOutcome = play(events);
-        uncommittedHistory.onAggregateRestored(history);
-        appendToRecentHistory(events);
-        return batchDispatchOutcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,12 +337,7 @@ public abstract class Aggregate<I,
      * @return the exact list of {@code events} but with adjusted versions
      */
     final BatchDispatchOutcome apply(List<Event> events, int snapshotTrigger) {
-        var versionSequence = new VersionSequence(version());
-        var versionedEvents = versionSequence.update(events);
-        uncommittedHistory.startTracking(snapshotTrigger);
-        var result = play(versionedEvents);
-        uncommittedHistory.stopTracking();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,7 +348,7 @@ public abstract class Aggregate<I,
      * recorded as a part of the aggregate's {@link UncommittedHistory}.
      */
     final void onAfterEventPlayed(EventEnvelope event) {
-        uncommittedHistory.track(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,14 +361,7 @@ public abstract class Aggregate<I,
      *         the snapshot with the state to restore
      */
     final void restore(Snapshot snapshot) {
-        @SuppressWarnings("unchecked") /* The cast is safe since the snapshot is created
-            with the state of this aggregate, which is bound by the type <S>. */
-        var stateToRestore = (S) unpack(snapshot.getState());
-        var versionFromSnapshot = snapshot.getVersion();
-        setInitialState(stateToRestore, versionFromSnapshot);
-        var lifecycle = snapshot.getLifecycle();
-        setArchived(lifecycle.getArchived());
-        setDeleted(lifecycle.getDeleted());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,21 +371,21 @@ public abstract class Aggregate<I,
      */
     @VisibleForTesting
     UncommittedEvents getUncommittedEvents() {
-        return uncommittedHistory.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if there are any uncommitted events.
      */
     boolean hasUncommittedEvents() {
-        return uncommittedHistory.hasEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the uncommitted events and snapshots for this aggregate.
      */
     UncommittedHistory uncommittedHistory() {
-        return uncommittedHistory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -453,10 +393,7 @@ public abstract class Aggregate<I,
      * the {@link io.spine.server.entity.RecentHistory RecentHistory} and clears them.
      */
     final void commitEvents() {
-        List<Event> recentEvents = uncommittedHistory.events()
-                                                     .list();
-        appendToRecentHistory(recentEvents);
-        uncommittedHistory.commit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -464,8 +401,7 @@ public abstract class Aggregate<I,
      */
     @Override
     protected final String missingTxMessage() {
-        return "Modification of aggregate state or its lifecycle flags is not available this way." +
-                " Make sure to modify those only from an event applier method.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -477,27 +413,7 @@ public abstract class Aggregate<I,
      * @return new snapshot
      */
     final Snapshot toSnapshot() {
-        S state;
-        Version version;
-        LifecycleFlags lifecycle;
-        if (isTransactionInProgress()) {
-            AggregateTransaction<?, ?, ?> tx = (AggregateTransaction<?, ?, ?>) tx();
-            state = builder().buildPartial();
-            version = tx.currentVersion();
-            lifecycle = tx.lifecycleFlags();
-        } else {
-            state = state();
-            version = version();
-            lifecycle = lifecycleFlags();
-        }
-
-        var packedState = AnyPacker.pack(state);
-        var builder = Snapshot.newBuilder()
-                .setState(packedState)
-                .setVersion(version)
-                .setTimestamp(currentTime())
-                .setLifecycle(lifecycle);
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -507,7 +423,7 @@ public abstract class Aggregate<I,
      */
     @Override
     protected final void clearRecentHistory() {
-        super.clearRecentHistory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -518,7 +434,7 @@ public abstract class Aggregate<I,
     @VisibleForTesting
     @Override
     protected final RecentHistory recentHistory() {
-        return super.recentHistory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -532,16 +448,14 @@ public abstract class Aggregate<I,
      * @return new iterator instance
      */
     protected final Iterator<Event> historyBackward() {
-        return recentHistory().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if the aggregate history contains an event which satisfies the passed predicate.
      */
     protected final boolean historyContains(Predicate<Event> predicate) {
-        var iterator = historyBackward();
-        var found = any(iterator, predicate::test);
-        return found;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -552,6 +466,6 @@ public abstract class Aggregate<I,
     @Override
     @VisibleForTesting
     protected final int versionNumber() {
-        return super.versionNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

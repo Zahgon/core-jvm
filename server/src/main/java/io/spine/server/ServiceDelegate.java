@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,9 +32,7 @@ import io.spine.logging.WithLogging;
 import io.spine.type.TypeUrl;
 import io.spine.type.UnpublishedLanguageException;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.type.MessageExtsKt.isInternal;
 import static java.lang.String.format;
@@ -63,6 +60,7 @@ import static java.lang.String.format;
 abstract class ServiceDelegate<T, R> implements WithLogging {
 
     private final BindableService service;
+
     private final TypeDictionary types;
 
     /**
@@ -77,16 +75,7 @@ abstract class ServiceDelegate<T, R> implements WithLogging {
      * Handles the posted request.
      */
     final void serve(T request, StreamObserver<R> observer, @Nullable Object params) {
-        if (detectInternal(request)) {
-            handleInternal(request, observer);
-            return;
-        }
-        var type = enclosedMessageType(request);
-        var boundedContext = find(type);
-        boundedContext.ifPresentOrElse(
-            ctx -> serve(ctx, request, observer, params),
-            () -> serveNoContext(request, observer, params)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,27 +101,20 @@ abstract class ServiceDelegate<T, R> implements WithLogging {
      *         optional implementation-dependent parameters, or {@code null} if the service
      *         implementation does not need additional parameters
      */
-    protected abstract void serve(BoundedContext context,
-                                  T request,
-                                  StreamObserver<R> observer,
-                                  @Nullable Object params);
+    protected abstract void serve(BoundedContext context, T request, StreamObserver<R> observer, @Nullable Object params);
 
     /**
      * Handles the case when no bounded context was found for the incoming request.
      *
      * <p>Implementations may return an error to the given observer.
      */
-    protected abstract void serveNoContext(T request,
-                                           StreamObserver<R> observer,
-                                           @Nullable Object params);
+    protected abstract void serveNoContext(T request, StreamObserver<R> observer, @Nullable Object params);
 
     /**
      * Verifies that the given request contains a message marked as "internal".
      */
     protected boolean detectInternal(T request) {
-        var msgClass = enclosedMessageType(request).getMessageClass();
-        var result = isInternal(msgClass);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -142,32 +124,27 @@ abstract class ServiceDelegate<T, R> implements WithLogging {
      * the given observer.
      */
     protected void handleInternal(T request, StreamObserver<R> observer) {
-        var targetType = enclosedMessageType(request);
-        var unpublishedLanguage = new UnpublishedLanguageException(targetType.typeName());
-        logger().atError().withCause(unpublishedLanguage).log(() -> format(
-                "Unpublished type (`%s`) posted to `%s`.", targetType, serviceName()));
-        observer.onError(unpublishedLanguage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Finds a bounded context to which the given type belongs.
      */
     final Optional<BoundedContext> find(TypeUrl type) {
-        return types.find(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the simple class name of the associated service for diagnostic messages.
      */
     final String serviceName() {
-        var result = service.getClass().getSimpleName();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains all the bounded contexts known to the service.
      */
     final ImmutableSet<BoundedContext> contexts() {
-        return ImmutableSet.copyOf(types.contexts());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

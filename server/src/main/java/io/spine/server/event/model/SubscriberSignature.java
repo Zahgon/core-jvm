@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ObjectArrays;
@@ -33,9 +32,7 @@ import io.spine.server.model.AllowedParams;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.model.ReturnTypes;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
-
 import static io.spine.server.model.ReturnTypes.onlyVoid;
 
 /**
@@ -48,9 +45,9 @@ public class SubscriberSignature extends EventAcceptingSignature<SubscriberMetho
     private static ParameterSpec<EventEnvelope>[] combinedSpecs() {
         ParameterSpec<EventEnvelope>[] eventParams = EventAcceptingMethodParams.values();
         ParameterSpec<EventEnvelope>[] stateParams = StateSubscriberSpec.values();
-        @SuppressWarnings("unchecked") // ensured by the content of the merged arrays.
-        ParameterSpec<EventEnvelope>[] result =
-                ObjectArrays.concat(eventParams, stateParams, ParameterSpec.class);
+        // ensured by the content of the merged arrays.
+        @SuppressWarnings("unchecked")
+        ParameterSpec<EventEnvelope>[] result = ObjectArrays.concat(eventParams, stateParams, ParameterSpec.class);
         return result;
     }
 
@@ -60,19 +57,17 @@ public class SubscriberSignature extends EventAcceptingSignature<SubscriberMetho
 
     @Override
     protected ReturnTypes returnTypes() {
-        return onlyVoid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AllowedParams<EventEnvelope> params() {
-        return PARAMS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SubscriberMethod create(Method method, ParameterSpec<EventEnvelope> params) {
-        return isEntitySubscriber(method)
-               ? new StateSubscriberMethod(method, params)
-               : new EventSubscriberMethod(method, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +75,7 @@ public class SubscriberSignature extends EventAcceptingSignature<SubscriberMetho
      */
     @Override
     public boolean mayReturnIgnored() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isEntitySubscriber(Method method) {

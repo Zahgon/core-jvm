@@ -31,7 +31,6 @@ import io.spine.base.Error;
 import io.spine.client.Query;
 import io.spine.client.QueryValidationError;
 import org.jspecify.annotations.Nullable;
-
 import static io.spine.client.QueryValidationError.INVALID_QUERY;
 import static io.spine.client.QueryValidationError.UNSUPPORTED_QUERY_TARGET;
 import static io.spine.option.EntityOption.Visibility.QUERY;
@@ -47,59 +46,38 @@ final class QueryValidator extends AbstractTargetValidator<Query> {
     }
 
     @Override
-    protected @Nullable Error checkOwnRules(Query request) {
-        var format = request.getFormat();
-        var limit = format.getLimit();
-        if (limit > 0) {
-            var orderByMissing = format.getOrderByCount() == 0;
-            if (orderByMissing) {
-                var limitValue = Value.newBuilder()
-                        .setNumberValue(limit)
-                        .build();
-                @SuppressWarnings("DuplicateStringLiteralInspection") // "limit" is used in tests.
-                var error = Error.newBuilder()
-                        .setType(QueryValidationError.class.getSimpleName())
-                        .setCode(INVALID_QUERY.getNumber())
-                        .setMessage("Query limit cannot be set without ordering.")
-                        .putAttributes("limit", limitValue)
-                        .build();
-                return error;
-            }
-        }
-        return null;
+    @Nullable
+    protected Error checkOwnRules(Query request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected QueryValidationError invalidMessageErrorCode() {
-        return INVALID_QUERY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ProtocolMessageEnum unsupportedTargetErrorCode() {
-        return UNSUPPORTED_QUERY_TARGET;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected InvalidQueryException
-    invalidMessageException(String exceptionMsg, Query request, Error error) {
-        return new InvalidQueryException(exceptionMsg, request, error);
+    protected InvalidQueryException invalidMessageException(String exceptionMsg, Query request, Error error) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isSupported(Query request) {
-        var target = request.getTarget();
-        return typeRegistryContains(target) && visibilitySufficient(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected InvalidRequestException unsupportedException(Query request, Error error) {
-        var message = errorMessage(request);
-        return new InvalidQueryException(message, request, error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String errorMessage(Query request) {
-        var targetType = getTypeOf(request.getTarget());
-        return format("The query target type is not supported: %s", targetType.typeName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

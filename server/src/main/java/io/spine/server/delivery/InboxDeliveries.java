@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import java.util.Map;
-
 import static com.google.common.base.Preconditions.checkState;
 import static com.google.common.collect.Maps.newConcurrentMap;
 
@@ -46,10 +44,7 @@ final class InboxDeliveries {
      *         if there is no delivery found
      */
     ShardedMessageDelivery<InboxMessage> get(String typeUrl) {
-        var result = contents.get(typeUrl);
-        checkState(result != null,
-                   "Cannot find the registered Inbox for the type URL `%s`.", typeUrl);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,17 +54,14 @@ final class InboxDeliveries {
      *         if there is no delivery found
      */
     ShardedMessageDelivery<InboxMessage> get(InboxMessage message) {
-        var typeUrl = message.getInboxId()
-                             .getTypeUrl();
-        return get(typeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Registers the given {@code Inbox}.
      */
     void register(Inbox<?> inbox) {
-        var entityType = inbox.entityStateType();
-        contents.put(entityType.value(), inbox.delivery());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +70,6 @@ final class InboxDeliveries {
      * <p>If there was no such {@code Inbox} registered, does nothing.
      */
     void unregister(Inbox<?> inbox) {
-        var entityType = inbox.entityStateType();
-        contents.remove(entityType.value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

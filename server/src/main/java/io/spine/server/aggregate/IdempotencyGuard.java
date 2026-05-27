@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.base.Error;
@@ -32,10 +31,8 @@ import io.spine.core.Event;
 import io.spine.core.EventValidationError;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import static io.spine.core.CommandValidationError.DUPLICATE_COMMAND_VALUE;
 import static io.spine.core.EventValidationError.DUPLICATE_EVENT_VALUE;
 import static java.lang.String.format;
@@ -60,21 +57,7 @@ final class IdempotencyGuard {
      *         {@code Optional.empty()} otherwise
      */
     Optional<Error> check(CommandEnvelope command) {
-        if (didHandleRecently(command)) {
-            var errorMessage = format(
-                    "Command %s[%s] is a duplicate.",
-                    command.messageClass(),
-                    command.id().value()
-            );
-            var error = Error.newBuilder()
-                    .setType(CommandValidationError.class.getSimpleName())
-                    .setCode(DUPLICATE_COMMAND_VALUE)
-                    .setMessage(errorMessage)
-                    .build();
-            return Optional.of(error);
-        } else {
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,21 +69,7 @@ final class IdempotencyGuard {
      *         {@code Optional.empty()} otherwise
      */
     Optional<Error> check(EventEnvelope event) {
-        if (didHandleRecently(event)) {
-            var errorMessage = format(
-                    "Event %s[%s] is a duplicate.",
-                    event.messageClass(),
-                    event.id().value()
-            );
-            var error = Error.newBuilder()
-                    .setType(EventValidationError.class.getSimpleName())
-                    .setCode(DUPLICATE_EVENT_VALUE)
-                    .setMessage(errorMessage)
-                    .build();
-            return Optional.of(error);
-        } else {
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,15 +87,8 @@ final class IdempotencyGuard {
      */
     private boolean didHandleRecently(EventEnvelope event) {
         var eventId = event.id();
-        Predicate<Event> causedByEvent = e -> e.context()
-                                               .getPastMessage()
-                                               .messageId()
-                                               .isEvent();
-        Predicate<Event> originHasGivenId = e -> e.context()
-                                                  .getPastMessage()
-                                                  .messageId()
-                                                  .asEventId()
-                                                  .equals(eventId);
+        Predicate<Event> causedByEvent = e -> e.context().getPastMessage().messageId().isEvent();
+        Predicate<Event> originHasGivenId = e -> e.context().getPastMessage().messageId().asEventId().equals(eventId);
         var found = aggregate.historyContains(causedByEvent.and(originHasGivenId));
         return found;
     }
@@ -146,15 +108,8 @@ final class IdempotencyGuard {
      */
     private boolean didHandleRecently(CommandEnvelope command) {
         var commandId = command.id();
-        Predicate<Event> causedByCommand = e -> e.context()
-                                                 .getPastMessage()
-                                                 .messageId()
-                                                 .isCommand();
-        Predicate<Event> originHasGivenId = e -> e.context()
-                                                  .getPastMessage()
-                                                  .messageId()
-                                                  .asCommandId()
-                                                  .equals(commandId);
+        Predicate<Event> causedByCommand = e -> e.context().getPastMessage().messageId().isCommand();
+        Predicate<Event> originHasGivenId = e -> e.context().getPastMessage().messageId().asCommandId().equals(commandId);
         var found = aggregate.historyContains(causedByCommand.and(originHasGivenId));
         return found;
     }

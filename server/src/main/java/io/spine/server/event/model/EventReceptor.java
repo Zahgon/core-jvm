@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import io.spine.base.EventMessage;
@@ -34,7 +33,6 @@ import io.spine.server.model.ParameterSpec;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.MessageClass;
-
 import java.lang.reflect.Method;
 
 /**
@@ -45,9 +43,7 @@ import java.lang.reflect.Method;
  * @param <R>
  *         the type of the produced message classes
  */
-public abstract class EventReceptor<T, R extends MessageClass<?>>
-        extends AbstractReceptor<T, EventMessage, EventClass, EventEnvelope, R>
-        implements RejectionHandler<T, R> {
+public abstract class EventReceptor<T, R extends MessageClass<?>> extends AbstractReceptor<T, EventMessage, EventClass, EventEnvelope, R> implements RejectionHandler<T, R> {
 
     /**
      * Creates a new instance to wrap {@code method} on {@code target}.
@@ -61,21 +57,17 @@ public abstract class EventReceptor<T, R extends MessageClass<?>>
 
     @Override
     public EventAcceptingMethodParams parameterSpec() {
-        return (EventAcceptingMethodParams) super.parameterSpec();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DispatchKey key() {
-        return RejectionHandler.super.key();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodParams params() {
-        if (RejectionHandler.super.handlesRejection()) {
-            var result = MethodParams.of(rawMethod());
-            return result;
-        }
-        return super.params();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,7 +85,6 @@ public abstract class EventReceptor<T, R extends MessageClass<?>>
      */
     @Override
     protected void checkAttributesMatch(EventEnvelope event) {
-        var external = event.context().getExternal();
-        ensureExternalMatch(external);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

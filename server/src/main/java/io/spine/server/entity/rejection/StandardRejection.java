@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.rejection;
 
 import com.google.errorprone.annotations.Immutable;
@@ -48,7 +47,6 @@ public interface StandardRejection extends RejectionMessage {
      * Obtains the ID of the entity from the {@linkplain #getEntityId() packed form}.
      */
     default Object entityId() {
-        Object result = AnyPacker.unpack(getEntityId());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

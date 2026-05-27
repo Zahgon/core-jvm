@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -39,7 +38,6 @@ import io.spine.server.log.ReceptorLifecycle;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.type.MessageClass;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -49,7 +47,6 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Suppliers.memoize;
 import static io.spine.base.Errors.causeOf;
@@ -77,19 +74,17 @@ import static java.util.stream.Collectors.joining;
  *         the type of the produced message classes
  */
 @Immutable
-public abstract
-class AbstractReceptor<T,
-                       M extends Message,
-                       C extends MessageClass<M>,
-                       E extends MessageEnvelope<?, ? extends Signal<?, ?, ?>, ?>,
-                       R extends MessageClass<?>>
-        implements Receptor<T, C, E, R> {
+public abstract class AbstractReceptor<T, M extends Message, C extends MessageClass<M>, E extends MessageEnvelope<?, ? extends Signal<?, ?, ?>, ?>, R extends MessageClass<?>> implements Receptor<T, C, E, R> {
 
-    /** The method to be called. */
+    /**
+     * The method to be called.
+     */
     @SuppressWarnings("Immutable")
     private final Method method;
 
-    /** The class of the first parameter. */
+    /**
+     * The class of the first parameter.
+     */
     private final Class<M> messageClass;
 
     /**
@@ -102,7 +97,7 @@ class AbstractReceptor<T,
      * <p>This field is initialized in {@link #discoverAttributes()} to allow derived classes to
      * {@linkplain #attributeSuppliers() customize} the set of supported method attributes.
      */
-    @SuppressWarnings({"Immutable", "NonFinalFieldInImmutable"})
+    @SuppressWarnings({ "Immutable", "NonFinalFieldInImmutable" })
     private ImmutableSet<Attribute<?>> attributes;
 
     /**
@@ -118,10 +113,12 @@ class AbstractReceptor<T,
      *
      * <p>Does <em>not</em> contain interfaces.
      */
-    @SuppressWarnings("Immutable") // Memoizing supplier is effectively immutable.
+    // Memoizing supplier is effectively immutable.
+    @SuppressWarnings("Immutable")
     private final Supplier<ImmutableSet<R>> producedTypes;
 
-    @SuppressWarnings("Immutable") // because this `Supplier` is effectively immutable.
+    // because this `Supplier` is effectively immutable.
+    @SuppressWarnings("Immutable")
     private final Supplier<ArgumentFilter> filter = memoize(this::createFilter);
 
     /**
@@ -151,12 +148,7 @@ class AbstractReceptor<T,
      */
     @Override
     public final void discoverAttributes() {
-        ImmutableSet.Builder<Attribute<?>> builder = ImmutableSet.builder();
-        for (var fn : attributeSuppliers()) {
-            var attr = fn.apply(method);
-            builder.add(attr);
-        }
-        attributes = builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,21 +158,16 @@ class AbstractReceptor<T,
      * a {@link ModelError} is thrown.
      */
     protected ArgumentFilter createFilter() {
-        return ArgumentFilter.createFilter(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ArgumentFilter filter() {
-        return filter.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static Method checkNotFiltered(Method method, String label) {
-        if (ArgumentFilter.presentOn(method)) {
-            throw new ModelError(
-                    "A %s method cannot declare argument filters but `%s` does.", label, method
-            );
-        }
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,11 +182,11 @@ class AbstractReceptor<T,
      */
     @OverridingMethodsMustInvokeSuper
     protected Set<Function<Method, Attribute<?>>> attributeSuppliers() {
-        return ImmutableSet.of(ExternalAttribute::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Class<? extends M> rawMessageClass() {
-        return messageClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,14 +202,12 @@ class AbstractReceptor<T,
      *         if the first parameter is not a class implementing {@link Message}
      */
     protected static <M extends Message> Class<M> firstParamType(Method receptor) {
-        @SuppressWarnings("unchecked" /* See Javadoc for the `receptor` parameter. */)
-        var result = (Class<M>) receptor.getParameterTypes()[0];
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Method rawMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int modifiers() {
@@ -233,12 +218,12 @@ class AbstractReceptor<T,
      * Obtains the specification of parameters for this method.
      */
     protected ParameterSpec<E> parameterSpec() {
-        return parameterSpec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<R> producedMessages() {
-        return producedTypes.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,8 +231,7 @@ class AbstractReceptor<T,
      * {@code false} otherwise.
      */
     protected final boolean isPublic() {
-        var result = Modifier.isPublic(modifiers());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -255,13 +239,12 @@ class AbstractReceptor<T,
      * {@code false} otherwise.
      */
     protected final boolean isPrivate() {
-        var result = Modifier.isPrivate(modifiers());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<Attribute<?>> attributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ImmutableSet<Attribute<?>> discoverAttributes(Method method) {
@@ -284,56 +267,15 @@ class AbstractReceptor<T,
      *         upon their creation. Such an approach allows improving the overall performance of
      *         the signal propagation.
      */
-    @SuppressWarnings({
-            "ChainOfInstanceofChecks" /* We need to separate exceptions. */,
-            "ThrowInsideCatchBlockWhichIgnoresCaughtException",
-            /* Rethrowing `Mistake`. See Javadoc. */
+    @SuppressWarnings({ "ChainOfInstanceofChecks", /* We need to separate exceptions. */
+    "ThrowInsideCatchBlockWhichIgnoresCaughtException" /* Rethrowing `Mistake`. See Javadoc. */
     })
     @Override
     public DispatchOutcome invoke(T target, E envelope) {
-        checkNotNull(target);
-        checkNotNull(envelope);
-        checkAttributesMatch(envelope);
-        var signal = envelope.outerObject().messageId();
-        var outcome = DispatchOutcome.newBuilder()
-                .setPropagatedSignal(signal);
-        @SuppressWarnings("unchecked") // The cast is protected by the receptor creation.
-        var lifecycle = target instanceof ReceptorLifecycle
-                        ? (ReceptorLifecycle<T>) target
-                        : null;
-        if (lifecycle != null) {
-            lifecycle.beforeInvoke(this);
-        }
-        try {
-            var success = doInvoke(target, envelope);
-            outcome.setSuccess(success);
-        } catch (IllegalOutcomeException e) {
-            var error = fromThrowable(e);
-            outcome.setError(error);
-        } catch (InvocationTargetException e) {
-            var cause = e.getCause();
-            checkNotNull(cause);
-            if (cause instanceof Mistake) {
-                throw (Mistake) cause;
-            } else if (cause instanceof RejectionThrowable) {
-                var success = asRejection(target, envelope, (RejectionThrowable) cause);
-                outcome.setSuccess(success);
-            } else {
-                var error = causeOf(cause);
-                outcome.setError(error);
-            }
-        } catch (IllegalArgumentException | IllegalAccessException e) {
-            throw illegalStateWithCauseOf(e);
-        } finally {
-            if (lifecycle != null) {
-                lifecycle.afterInvoke(this);
-            }
-        }
-        return outcome.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Success doInvoke(T target, E envelope)
-            throws IllegalAccessException, InvocationTargetException {
+    private Success doInvoke(T target, E envelope) throws IllegalAccessException, InvocationTargetException {
         var arguments = parameterSpec.extractArguments(envelope);
         var rawOutput = arguments.invokeMethod(method, target);
         return toSuccessfulOutcome(rawOutput, target, envelope);
@@ -350,7 +292,7 @@ class AbstractReceptor<T,
     }
 
     protected Optional<Success> handleRejection(T target, E origin, RejectionThrowable throwable) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -364,9 +306,10 @@ class AbstractReceptor<T,
      *         if the annotation arguments do not match the message of the passed envelope.
      * @param envelope the envelope with the massed to handle
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // Optional for descendants.
+    // Optional for descendants.
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void checkAttributesMatch(E envelope) throws IllegalArgumentException {
-        // Do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -378,39 +321,22 @@ class AbstractReceptor<T,
      * @return full name of the subscriber
      */
     public String getFullName() {
-        var template = "%s.%s(%s)";
-        var className = method.getDeclaringClass()
-                              .getName();
-        var methodName = method.getName();
-        var parameterTypes =
-                Stream.of(method.getParameterTypes())
-                      .map(Class::getSimpleName)
-                      .collect(joining(", "));
-        var result = format(template, className, methodName, parameterTypes);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MethodParams params() {
-        return MethodParams.ofType(messageClass().value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        var prime = 31;
-        return (prime * method.hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof AbstractReceptor)) {
-            return false;
-        }
-        var other = (AbstractReceptor<?, ?, ?, ?, ?>) obj;
-        return Objects.equals(this.method, other.method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -420,6 +346,6 @@ class AbstractReceptor<T,
      */
     @Override
     public String toString() {
-        return getFullName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

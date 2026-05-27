@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.logging.Logger;
-
 import static io.spine.client.DelegatingConsumer.toRealConsumer;
 import static java.lang.String.format;
 
@@ -38,9 +36,7 @@ import static java.lang.String.format;
  * @param <M>
  *         the type of the messages delivered to the consumer
  */
-final class LoggingConsumerErrorHandler<M extends Message>
-        extends LoggingHandlerWithType
-        implements ConsumerErrorHandler<M> {
+final class LoggingConsumerErrorHandler<M extends Message> extends LoggingHandlerWithType implements ConsumerErrorHandler<M> {
 
     /**
      * Creates new instance of the logging handler.
@@ -53,15 +49,12 @@ final class LoggingConsumerErrorHandler<M extends Message>
      * @param type
      *         the type of the message which caused the error
      */
-    LoggingConsumerErrorHandler(Logger logger,
-                                String messageFormat,
-                                Class<? extends Message> type) {
+    LoggingConsumerErrorHandler(Logger logger, String messageFormat, Class<? extends Message> type) {
         super(logger, messageFormat, type);
     }
 
     @Override
     public void accept(MessageConsumer<M, ?> consumer, Throwable throwable) {
-        var consumerToReport = toRealConsumer(consumer);
-        error(throwable).log(() -> format(messageFormat(), consumerToReport, typeName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

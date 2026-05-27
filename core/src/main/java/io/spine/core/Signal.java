@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.errorprone.annotations.Immutable;
@@ -37,9 +36,7 @@ import io.spine.protobuf.AnyPacker;
 import io.spine.type.KnownMessage;
 import io.spine.type.SerializableMessage;
 import io.spine.type.TypeUrl;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.protobuf.AnyPacker.pack;
 
@@ -63,10 +60,7 @@ import static io.spine.protobuf.AnyPacker.pack;
 @SPI
 @Immutable
 @GeneratedMixin
-public interface Signal<I extends SignalId,
-                        M extends KnownMessage,
-                        C extends MessageContext>
-        extends SerializableMessage, WithActor, WithTime {
+public interface Signal<I extends SignalId, M extends KnownMessage, C extends MessageContext> extends SerializableMessage, WithActor, WithTime {
 
     /**
      * Obtains the identifier of the message.
@@ -89,7 +83,7 @@ public interface Signal<I extends SignalId,
      * Obtains the identifier of the message.
      */
     default I id() {
-        return getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,9 +91,7 @@ public interface Signal<I extends SignalId,
      * enclosed} {@code Message}.
      */
     default Class<? extends M> type() {
-        @SuppressWarnings("unchecked") // Safe as we obtain it from an instance of <M>.
-        var type = (Class<? extends M>) enclosedMessage().getClass();
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,24 +99,24 @@ public interface Signal<I extends SignalId,
      *
      * @see #getMessage()
      */
-    @SuppressWarnings("unchecked") // protected by generic params of extending interfaces
+    // protected by generic params of extending interfaces
+    @SuppressWarnings("unchecked")
     default M enclosedMessage() {
-        var enclosed = AnyPacker.unpack(getMessage());
-        return (M) enclosed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the context of the enclosed message.
      */
     default C context() {
-        return getContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the type URL of the enclosed message.
      */
     default TypeUrl enclosedTypeUrl() {
-        return enclosedMessage().typeUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,17 +124,14 @@ public interface Signal<I extends SignalId,
      * is the super-type of the message.
      */
     default boolean is(Class<? extends Message> enclosedMessageClass) {
-        checkNotNull(enclosedMessageClass);
-        Message enclosed = enclosedMessage();
-        var result = enclosedMessageClass.isAssignableFrom(enclosed.getClass());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the ID of this message.
      */
     default MessageId messageId() {
-        return identityBuilder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,9 +140,7 @@ public interface Signal<I extends SignalId,
      */
     @Internal
     default MessageId.Builder identityBuilder() {
-        return MessageId.newBuilder()
-                .setId(pack(id()))
-                .setTypeUrl(enclosedTypeUrl().value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,11 +149,7 @@ public interface Signal<I extends SignalId,
      * <p>This origin is assigned to any signal message produced as a reaction to this one.
      */
     default Origin asMessageOrigin() {
-        var originBuilder = Origin.newBuilder()
-                .setActorContext(actorContext())
-                .setMessage(messageId());
-        origin().ifPresent(originBuilder::setGrandOrigin);
-        return originBuilder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,6 +169,6 @@ public interface Signal<I extends SignalId,
     MessageId rootMessage();
 
     default Optional<MessageId> parent() {
-        return origin().map(Origin::messageId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

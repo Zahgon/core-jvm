@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.Timestamp;
 import io.spine.annotation.GeneratedMixin;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,29 +40,18 @@ public interface PickUpOutcomeMixin extends PickUpOutcomeOrBuilder {
      * Creates a new {@code PickUpOutcome} of successfully picked up shard
      * with the given {@code ShardSessionRecord}.
      */
-    @SuppressWarnings("ClassReferencesSubclass" /* This is a mixin of the type. */)
+    @SuppressWarnings("ClassReferencesSubclass")
     static PickUpOutcome pickedUp(ShardSessionRecord session) {
-        checkNotNull(session);
-        return PickUpOutcome.newBuilder()
-                .setSession(session)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new {@code PickUpOutcome} indicating that the shard is already picked up
      * by the given worker in {@code pickedUp} message.
      */
-    @SuppressWarnings("ClassReferencesSubclass" /* This is a mixin of the type. */)
+    @SuppressWarnings("ClassReferencesSubclass")
     static PickUpOutcome alreadyPicked(WorkerId worker, Timestamp whenPicked) {
-        checkNotNull(worker);
-        checkNotNull(whenPicked);
-        var pickedUp = ShardAlreadyPickedUp.newBuilder()
-                .setWorker(worker)
-                .setWhenPicked(whenPicked)
-                .build();
-        return PickUpOutcome.newBuilder()
-                .setAlreadyPicked(pickedUp)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,11 +59,7 @@ public interface PickUpOutcomeMixin extends PickUpOutcomeOrBuilder {
      * picked up, or empty {@code Optional} otherwise.
      */
     default Optional<ShardSessionRecord> session() {
-        var session = getSession();
-        if (ShardSessionRecord.getDefaultInstance().equals(session)) {
-            return Optional.empty();
-        }
-        return Optional.of(session);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,10 +67,6 @@ public interface PickUpOutcomeMixin extends PickUpOutcomeOrBuilder {
      * picked up as it's already picked up by another worker, or empty {@code Optional} otherwise.
      */
     default Optional<ShardAlreadyPickedUp> alreadyPicked() {
-        var pickedUp = getAlreadyPicked();
-        if (ShardAlreadyPickedUp.getDefaultInstance().equals(pickedUp)) {
-            return Optional.empty();
-        }
-        return Optional.of(pickedUp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

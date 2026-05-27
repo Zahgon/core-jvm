@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.common.base.MoreObjects;
@@ -33,7 +32,6 @@ import io.spine.server.bus.DelegatingDispatcher;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,9 +41,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @see EventDispatcherDelegate
  */
 @Internal
-public final class DelegatingEventDispatcher
-        implements EventDispatcher,
-                   DelegatingDispatcher<EventClass, EventEnvelope> {
+public final class DelegatingEventDispatcher implements EventDispatcher, DelegatingDispatcher<EventClass, EventEnvelope> {
 
     /**
      * A target delegate.
@@ -60,8 +56,7 @@ public final class DelegatingEventDispatcher
      * @return new instance
      */
     public static DelegatingEventDispatcher of(EventDispatcherDelegate delegate) {
-        checkNotNull(delegate);
-        return new DelegatingEventDispatcher(delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DelegatingEventDispatcher(EventDispatcherDelegate delegate) {
@@ -70,32 +65,32 @@ public final class DelegatingEventDispatcher
 
     @Override
     public ImmutableSet<EventClass> messageClasses() {
-        return delegate.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEventClasses() {
-        return delegate.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEventClasses() {
-        return delegate.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DispatchOutcome dispatch(EventEnvelope event) {
-        return delegate.dispatchEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDispatch(EventEnvelope envelope) {
-        return delegate.canDispatchEvent(envelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventDispatcherDelegate delegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,8 +101,6 @@ public final class DelegatingEventDispatcher
      */
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("eventDelegate", delegate.getClass())
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

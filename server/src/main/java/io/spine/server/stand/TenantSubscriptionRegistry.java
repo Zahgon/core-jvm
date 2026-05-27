@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.common.collect.HashMultimap;
@@ -35,14 +34,12 @@ import io.spine.client.Subscriptions;
 import io.spine.client.Topic;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Supplier;
-
 import static com.google.common.collect.Multimaps.synchronizedSetMultimap;
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
@@ -52,59 +49,30 @@ import static java.util.Objects.requireNonNull;
  */
 final class TenantSubscriptionRegistry implements SubscriptionRegistry {
 
-    private final SetMultimap<TypeUrl, SubscriptionRecord> typeToRecord =
-            synchronizedSetMultimap(HashMultimap.create());
-    private final Map<Subscription, SubscriptionRecord> subscriptionToAttrs =
-            new ConcurrentHashMap<>();
+    private final SetMultimap<TypeUrl, SubscriptionRecord> typeToRecord = synchronizedSetMultimap(HashMultimap.create());
+
+    private final Map<Subscription, SubscriptionRecord> subscriptionToAttrs = new ConcurrentHashMap<>();
+
     private final Lock lock = new ReentrantLock();
 
     @Override
     public void activate(Subscription subscription, SubscriptionCallback callback) {
-        lockAndRun(() -> {
-            var knownSubscription = asKnownSubscription(subscription);
-            requireNonNull(knownSubscription,
-                           () -> format(
-                                   "Cannot find the subscription with ID `%s` in the registry.",
-                                   subscription.getId()));
-            var subscriptionRecord = subscriptionToAttrs.get(knownSubscription);
-            subscriptionRecord.activate(callback);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscription add(Topic topic) {
-        var subscription = Subscriptions.from(topic);
-        add(subscription);
-        return subscription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(Subscription subscription) {
-        var record = SubscriptionRecord.of(subscription);
-        lockAndRun(() -> {
-            var types = record.targetTypes();
-            for (var type : types) {
-                typeToRecord.put(type, record);
-                subscriptionToAttrs.put(subscription, record);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(Subscription subscription) {
-        lockAndRun(() -> {
-            var toRemove = asKnownSubscription(subscription);
-            if (toRemove == null) {
-                return;
-            }
-
-            var record = subscriptionToAttrs.get(toRemove);
-            var types = record.targetTypes();
-            for (var type : types) {
-                typeToRecord.remove(type, record);
-            }
-            subscriptionToAttrs.remove(toRemove);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,18 +86,20 @@ final class TenantSubscriptionRegistry implements SubscriptionRegistry {
      * with some attributes modified (such as timestamps). Therefore, it makes sense
      * to attempt another round of search using the ID of the given subscription.
      */
-    private @Nullable Subscription asKnownSubscription(Subscription subscription) {
-        if(subscriptionToAttrs.containsKey(subscription)) {
+    @Nullable
+    private Subscription asKnownSubscription(Subscription subscription) {
+        if (subscriptionToAttrs.containsKey(subscription)) {
             return subscription;
         }
         var foundById = findById(subscription.getId());
         return foundById;
     }
 
-    private @Nullable Subscription findById(SubscriptionId id) {
+    @Nullable
+    private Subscription findById(SubscriptionId id) {
         var subscriptions = subscriptionToAttrs.keySet();
         for (var s : subscriptions) {
-            if(s.getId().equals(id)) {
+            if (s.getId().equals(id)) {
                 return s;
             }
         }
@@ -138,19 +108,17 @@ final class TenantSubscriptionRegistry implements SubscriptionRegistry {
 
     @Override
     public Set<SubscriptionRecord> byType(TypeUrl type) {
-        return ImmutableSet.copyOf(lockAndGet(() -> typeToRecord.get(type)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasType(TypeUrl type) {
-        var result = typeToRecord.containsKey(type);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsId(SubscriptionId subscriptionId) {
-        var found = findById(subscriptionId);
-        return found != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void lockAndRun(Runnable operation) {

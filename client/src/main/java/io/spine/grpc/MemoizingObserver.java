@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.grpc;
 
 import io.grpc.stub.StreamObserver;
 import io.spine.annotation.Internal;
 import org.jspecify.annotations.Nullable;
-
 import java.util.List;
-
 import static com.google.common.collect.Lists.newArrayList;
 import static com.google.common.collect.Lists.newLinkedList;
 
@@ -42,9 +39,12 @@ import static com.google.common.collect.Lists.newLinkedList;
  */
 @Internal
 public class MemoizingObserver<T> implements StreamObserver<T> {
-    
+
     private final List<T> responses = newLinkedList();
-    private @Nullable Throwable throwable;
+
+    @Nullable
+    private Throwable throwable;
+
     private boolean completed = false;
 
     /**
@@ -55,17 +55,17 @@ public class MemoizingObserver<T> implements StreamObserver<T> {
 
     @Override
     public void onNext(T value) {
-        responses.add(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        throwable = t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        completed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,11 +76,7 @@ public class MemoizingObserver<T> implements StreamObserver<T> {
      * @return the first item responded
      */
     public T firstResponse() {
-        var noResponses = responses.isEmpty();
-        if (noResponses) {
-            throw new IllegalStateException("No responses have been received yet.");
-        }
-        return responses.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +85,7 @@ public class MemoizingObserver<T> implements StreamObserver<T> {
      * @return a mutable list with all responses received by this {@code StreamObserver}
      */
     public List<T> responses() {
-        return newArrayList(responses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +94,7 @@ public class MemoizingObserver<T> implements StreamObserver<T> {
      * @return {@code true} if the response has been completed, {@code false} otherwise
      */
     public boolean isCompleted() {
-        return completed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +102,8 @@ public class MemoizingObserver<T> implements StreamObserver<T> {
      *
      * @return an error, or {@code null} if no error has been received
      */
-    public @Nullable Throwable getError() {
-        return throwable;
+    @Nullable
+    public Throwable getError() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

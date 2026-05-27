@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.Internal;
 import io.spine.string.Stringifiers;
-
 import java.io.Serial;
-
 import static java.lang.String.format;
 
 /**
@@ -44,6 +41,7 @@ public class LabelNotFoundException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
     private final InboxLabel label;
+
     private final InboxId inboxId;
 
     /**
@@ -57,7 +55,6 @@ public class LabelNotFoundException extends RuntimeException {
 
     @Override
     public String getMessage() {
-        return format("Inbox %s has no available label %s",
-                      Stringifiers.toString(inboxId), label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

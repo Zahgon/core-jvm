@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.common.collect.ImmutableList;
@@ -57,14 +56,12 @@ import io.spine.system.server.SystemSettings;
 import io.spine.system.server.SystemWriteSide;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.core.BoundedContextNames.assumingTestsValue;
 import static io.spine.server.ContextSpec.multitenant;
@@ -74,7 +71,8 @@ import static java.lang.String.format;
 /**
  * A builder for producing {@code BoundedContext} instances.
  */
-@SuppressWarnings({"ClassWithTooManyMethods", "OverlyCoupledClass"}) // OK for this central piece.
+// OK for this central piece.
+@SuppressWarnings({ "ClassWithTooManyMethods", "OverlyCoupledClass" })
 public final class BoundedContextBuilder implements WithLogging {
 
     private final ContextSpec spec;
@@ -98,14 +96,22 @@ public final class BoundedContextBuilder implements WithLogging {
 
     private final SystemSettings systemSettings;
 
-    private @MonotonicNonNull Stand stand;
-    private @MonotonicNonNull Supplier<AggregateRootDirectory> rootDirectory;
-    private @Nullable TenantIndex tenantIndex;
+    @MonotonicNonNull
+    private Stand stand;
 
-    /** Repositories to be registered with the Bounded Context being built after its creation. */
+    @MonotonicNonNull
+    private Supplier<AggregateRootDirectory> rootDirectory;
+
+    @Nullable
+    private TenantIndex tenantIndex;
+
+    /**
+     * Repositories to be registered with the Bounded Context being built after its creation.
+     */
     private final Collection<Repository<?, ?>> repositories = new ArrayList<>();
 
-    private @Nullable Consumer<BoundedContext> onBeforeClose = null;
+    @Nullable
+    private Consumer<BoundedContext> onBeforeClose = null;
 
     /**
      * Creates a new builder with the given spec.
@@ -140,11 +146,7 @@ public final class BoundedContextBuilder implements WithLogging {
     @Internal
     @VisibleForTesting
     public static BoundedContextBuilder assumingTests(boolean multitenant) {
-        var name = assumingTestsValue();
-        var spec = multitenant
-                   ? multitenant(name)
-                   : singleTenant(name);
-        return new BoundedContextBuilder(spec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,28 +155,28 @@ public final class BoundedContextBuilder implements WithLogging {
     @Internal
     @VisibleForTesting
     public static BoundedContextBuilder assumingTests() {
-        return assumingTests(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the context spec.
      */
     public ContextSpec spec() {
-        return spec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the name of the resulting context.
      */
     public BoundedContextName name() {
-        return spec.name();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells whether this builder is creating a multi-tenant Bounded Context.
      */
     public boolean isMultitenant() {
-        return spec.isMultitenant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,7 +195,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * @return {@code true} if the tenant index was set, {@code false} otherwise
      */
     public boolean hasTenantIndex() {
-        return tenantIndex != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +205,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * @throws NullPointerException if the tenant index was not set
      */
     public TenantIndex getTenantIndex() {
-        return checkNotNull(tenantIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,7 +216,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * the {@code BoundedContext}.
      */
     Stand stand() {
-        return checkNotNull(stand);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,10 +227,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * the {@code BoundedContext}.
      */
     TenantIndex buildTenantIndex() {
-        var result = isMultitenant()
-                     ? checkNotNull(tenantIndex)
-                     : TenantIndex.singleTenant();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,19 +242,12 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder enrichEventsUsing(EventEnricher enricher) {
-        eventBus.injectEnricher(enricher);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
     public BoundedContextBuilder setTenantIndex(TenantIndex tenantIndex) {
-        if (isMultitenant()) {
-            checkNotNull(tenantIndex,
-                         "`%s` cannot be `null` in a multitenant `BoundedContext`.",
-                         TenantIndex.class.getSimpleName());
-        }
-        this.tenantIndex = tenantIndex;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,10 +271,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * @return this builder
      */
     @CanIgnoreReturnValue
-    private <D extends MessageDispatcher<?, ?>>
-    BoundedContextBuilder ifRepository(D dispatcher,
-                                       Consumer<Repository<?, ?>> repositoryConsumer,
-                                       Consumer<D> dispatcherConsumer) {
+    private <D extends MessageDispatcher<?, ?>> BoundedContextBuilder ifRepository(D dispatcher, Consumer<Repository<?, ?>> repositoryConsumer, Consumer<D> dispatcherConsumer) {
         if (dispatcher instanceof Repository) {
             repositoryConsumer.accept((Repository<?, ?>) dispatcher);
         } else {
@@ -299,7 +288,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addAssignee(AbstractAssignee assignee) {
-        return addCommandDispatcher(assignee);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,8 +302,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addCommandDispatcher(CommandDispatcher commandDispatcher) {
-        checkNotNull(commandDispatcher);
-        return ifRepository(commandDispatcher, this::add, commandDispatchers::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -325,9 +313,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addCommandFilter(BusFilter<CommandEnvelope> filter) {
-        checkNotNull(filter);
-        commandBus.appendFilter(filter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -335,9 +321,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addCommandListener(Listener<CommandEnvelope> listener) {
-        checkNotNull(listener);
-        commandBus.addListener(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,8 +335,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addEventDispatcher(EventDispatcher eventDispatcher) {
-        checkNotNull(eventDispatcher);
-        return ifRepository(eventDispatcher, this::add, eventDispatchers::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,9 +349,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addEventFilter(BusFilter<EventEnvelope> filter) {
-        checkNotNull(filter);
-        eventBus.appendFilter(filter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,9 +357,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder addEventListener(Listener<EventEnvelope> listener) {
-        checkNotNull(listener);
-        eventBus.addListener(listener);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,8 +366,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public <I, E extends Entity<I, ?>> BoundedContextBuilder add(Class<E> entityClass) {
-        checkNotNull(entityClass);
-        return add(DefaultRepository.of(entityClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,9 +375,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder add(Repository<?, ?> repository) {
-        checkNotNull(repository);
-        repositories.add(repository);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,8 +383,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder removeCommandDispatcher(CommandDispatcher commandDispatcher) {
-        checkNotNull(commandDispatcher);
-        return ifRepository(commandDispatcher, this::remove, commandDispatchers::remove);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -416,8 +391,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder removeEventDispatcher(EventDispatcher eventDispatcher) {
-        checkNotNull(eventDispatcher);
-        return ifRepository(eventDispatcher, this::remove, eventDispatchers::remove);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,10 +399,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public <I, E extends Entity<I, ?>> BoundedContextBuilder remove(Class<E> entityClass) {
-        checkNotNull(entityClass);
-        repositories.removeIf(repository -> repository.entityClass()
-                                                      .equals(entityClass));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,9 +407,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @CanIgnoreReturnValue
     public BoundedContextBuilder remove(Repository<?, ?> repository) {
-        checkNotNull(repository);
-        repositories.remove(repository);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -447,12 +416,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @VisibleForTesting
     boolean hasCommandDispatcher(CommandDispatcher commandDispatcher) {
-        checkNotNull(commandDispatcher);
-        if (commandDispatcher instanceof Repository) {
-            return hasRepository((Repository<?, ?>) commandDispatcher);
-        }
-        var result = commandDispatchers.contains(commandDispatcher);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -461,12 +425,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @VisibleForTesting
     boolean hasEventDispatcher(EventDispatcher eventDispatcher) {
-        checkNotNull(eventDispatcher);
-        if (eventDispatcher instanceof Repository) {
-            return hasRepository((Repository<?, ?>) eventDispatcher);
-        }
-        var result = eventDispatchers.contains(eventDispatcher);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,12 +434,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @VisibleForTesting
     <I, E extends Entity<I, ?>> boolean hasRepository(Class<E> entityClass) {
-        checkNotNull(entityClass);
-        var result =
-                repositories.stream()
-                        .anyMatch(repository -> repository.entityClass()
-                                                          .equals(entityClass));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -489,9 +443,7 @@ public final class BoundedContextBuilder implements WithLogging {
      */
     @VisibleForTesting
     boolean hasRepository(Repository<?, ?> repository) {
-        checkNotNull(repository);
-        var result = repositories.contains(repository);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,7 +453,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * returned list.
      */
     public ImmutableList<Repository<?, ?>> repositories() {
-        return ImmutableList.copyOf(repositories);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -510,10 +462,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * <p>If no custom implementation is specified, an in-mem implementation is used.
      */
     AggregateRootDirectory aggregateRootDirectory() {
-        if (rootDirectory == null) {
-            rootDirectory = InMemoryRootDirectory::new;
-        }
-        return rootDirectory.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -525,10 +474,8 @@ public final class BoundedContextBuilder implements WithLogging {
      *         the supplier of aggregate root directories
      */
     @CanIgnoreReturnValue
-    public BoundedContextBuilder
-    setAggregateRootDirectory(Supplier<AggregateRootDirectory> directory) {
-        this.rootDirectory = checkNotNull(directory);
-        return this;
+    public BoundedContextBuilder setAggregateRootDirectory(Supplier<AggregateRootDirectory> directory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -539,7 +486,7 @@ public final class BoundedContextBuilder implements WithLogging {
      * @see SystemSettings
      */
     public SystemSettings systemSettings() {
-        return systemSettings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -563,24 +510,11 @@ public final class BoundedContextBuilder implements WithLogging {
      * @return new {@code BoundedContext}
      */
     public BoundedContext build() {
-        var system = buildSystem();
-        var result = buildDomain(system);
-        logger().atDebug()
-                .log(() -> format("%s created.", result.nameForLogging()));
-
-        registerRepositories(result);
-        registerDispatchers(result);
-        ServerEnvironment.instance()
-                         .delivery()
-                         .registerDispatchersIn(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     EventBus buildEventBus(BoundedContext context) {
-        checkNotNull(context);
-        eventBus.injectContext(context);
-        eventBus.addListener(stand.eventListener());
-        return eventBus.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -593,23 +527,22 @@ public final class BoundedContextBuilder implements WithLogging {
      *         the action to perform
      */
     public BoundedContextBuilder setOnBeforeClose(Consumer<BoundedContext> consumer) {
-        this.onBeforeClose = checkNotNull(consumer);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Nullable Consumer<BoundedContext> getOnBeforeClose() {
-        return onBeforeClose;
+    @Nullable
+    Consumer<BoundedContext> getOnBeforeClose() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     CommandBus buildCommandBus() {
-        return commandBus.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registerRepositories(BoundedContext result) {
         for (var repository : repositories) {
             result.register(repository);
-            logger().atDebug()
-                    .log(() -> format("`%s` registered.", repository));
+            logger().atDebug().log(() -> format("`%s` registered.", repository));
         }
     }
 
@@ -620,8 +553,7 @@ public final class BoundedContextBuilder implements WithLogging {
 
     private BoundedContext buildDomain(SystemContext system) {
         var systemClient = system.createClient();
-        Function<BoundedContextBuilder, DomainContext> instanceFactory =
-                builder -> DomainContext.newInstance(builder, systemClient);
+        Function<BoundedContextBuilder, DomainContext> instanceFactory = builder -> DomainContext.newInstance(builder, systemClient);
         BoundedContext result = buildPartial(instanceFactory, systemClient, system.stand());
         return result;
     }
@@ -642,15 +574,11 @@ public final class BoundedContextBuilder implements WithLogging {
         return systemSpec;
     }
 
-    private <B extends BoundedContext>
-    B buildPartial(Function<BoundedContextBuilder, B> instanceFactory, SystemClient client) {
+    private <B extends BoundedContext> B buildPartial(Function<BoundedContextBuilder, B> instanceFactory, SystemClient client) {
         return buildPartial(instanceFactory, client, null);
     }
 
-    private <B extends BoundedContext>
-    B buildPartial(Function<BoundedContextBuilder, B> instanceFactory,
-                   SystemClient client,
-                   @Nullable Stand systemStand) {
+    private <B extends BoundedContext> B buildPartial(Function<BoundedContextBuilder, B> instanceFactory, SystemClient client, @Nullable Stand systemStand) {
         initTenantIndex();
         initCommandBus(client.writeSide());
         this.stand = createStand(systemStand);
@@ -660,21 +588,17 @@ public final class BoundedContextBuilder implements WithLogging {
 
     private void initTenantIndex() {
         if (tenantIndex == null) {
-            tenantIndex = isMultitenant()
-                          ? TenantIndex.defaultMultitenant()
-                          : TenantIndex.singleTenant();
+            tenantIndex = isMultitenant() ? TenantIndex.defaultMultitenant() : TenantIndex.singleTenant();
         }
     }
 
     private void initCommandBus(SystemWriteSide systemWriteSide) {
         commandBus.setMultitenant(isMultitenant());
-        commandBus.injectSystem(systemWriteSide)
-                  .injectTenantIndex(checkNotNull(tenantIndex, "Tenant index is not set."));
+        commandBus.injectSystem(systemWriteSide).injectTenantIndex(checkNotNull(tenantIndex, "Tenant index is not set."));
     }
 
     private Stand createStand(@Nullable Stand systemStand) {
-        var result = Stand.newBuilder()
-                .setMultitenant(isMultitenant());
+        var result = Stand.newBuilder().setMultitenant(isMultitenant());
         if (systemStand != null) {
             result.withSubscriptionRegistryFrom(systemStand);
         }

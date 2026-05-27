@@ -34,7 +34,6 @@ import io.spine.server.entity.EventPlayingTransaction;
 import io.spine.server.entity.VersionIncrement;
 import io.spine.server.type.EventEnvelope;
 import io.spine.validation.ValidatingBuilder;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -48,10 +47,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  *         the type of a {@code ValidatingBuilder} for the projection state
  */
 @Internal
-public class ProjectionTransaction<I,
-                                   S extends ProjectionState<I>,
-                                   B extends ValidatingBuilder<S>>
-        extends EventPlayingTransaction<I, Projection<I, S, B>, S, B> {
+public class ProjectionTransaction<I, S extends ProjectionState<I>, B extends ValidatingBuilder<S>> extends EventPlayingTransaction<I, Projection<I, S, B>, S, B> {
 
     @VisibleForTesting
     ProjectionTransaction(Projection<I, S, B> projection) {
@@ -69,22 +65,17 @@ public class ProjectionTransaction<I,
      * @param projection the {@code Projection} instance to start the transaction for.
      * @return the new transaction instance
      */
-    protected static <I,
-                      S extends ProjectionState<I>,
-                      B extends ValidatingBuilder<S>>
-    ProjectionTransaction<I, S, B> start(Projection<I, S, B> projection) {
-        checkNotNull(projection);
-        var tx = new ProjectionTransaction<>(projection);
-        return tx;
+    protected static <I, S extends ProjectionState<I>, B extends ValidatingBuilder<S>> ProjectionTransaction<I, S, B> start(Projection<I, S, B> projection) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DispatchOutcome dispatch(Projection<I, S, B> projection, EventEnvelope event) {
-        return projection.apply(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected VersionIncrement createVersionIncrement(EventEnvelope ignored) {
-        return VersionIncrement.sequentially(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

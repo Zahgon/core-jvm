@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate.model;
 
 import com.google.errorprone.annotations.Immutable;
 import io.spine.server.aggregate.Apply;
 import io.spine.server.model.Attribute;
-
 import java.lang.reflect.Method;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -45,9 +42,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 @Immutable
 public enum AllowImportAttribute implements Attribute<Boolean> {
 
-    ALLOW(true),
-
-    DO_NOT_ALLOW(false);
+    ALLOW(true), DO_NOT_ALLOW(false);
 
     private final boolean value;
 
@@ -57,12 +52,12 @@ public enum AllowImportAttribute implements Attribute<Boolean> {
 
     @Override
     public String parameter() {
-        return "allowImport";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean value() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,12 +72,6 @@ public enum AllowImportAttribute implements Attribute<Boolean> {
      *         if the passed method is not properly annotated
      */
     public static AllowImportAttribute of(Method method) {
-        checkNotNull(method);
-        var annotation = method.getAnnotation(Apply.class);
-        checkArgument(annotation != null,
-                      "The method `%s` is not annotated with `@Apply`.",
-                      method);
-        var result = annotation.allowImport() ? ALLOW : DO_NOT_ALLOW;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection.migration;
 
 import io.spine.annotation.Experimental;
@@ -57,14 +56,10 @@ import io.spine.validation.ValidatingBuilder;
  * @see io.spine.server.entity.RecordBasedRepository#applyMigration(Object, Migration)
  */
 @Experimental
-public final class UpdateProjectionState<I,
-                                         P extends Projection<I, S, B>,
-                                         S extends ProjectionState<I>,
-                                         B extends ValidatingBuilder<S>>
-        extends ProjectionMigration<I, P, S, B> {
+public final class UpdateProjectionState<I, P extends Projection<I, S, B>, S extends ProjectionState<I>, B extends ValidatingBuilder<S>> extends ProjectionMigration<I, P, S, B> {
 
     @Override
     public S apply(S s) {
-        return s;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

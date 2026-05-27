@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.common.collect.ImmutableSet;
@@ -34,14 +33,13 @@ import io.spine.server.type.EventEnvelope;
 /**
  * {@code EventDispatcher} delivers events to {@linkplain EventReceiver receiving} objects.
  */
-public interface EventDispatcher
-        extends MulticastDispatcher<EventClass, EventEnvelope> {
+public interface EventDispatcher extends MulticastDispatcher<EventClass, EventEnvelope> {
 
     /**
      * Obtains classes of all events processed by this dispatcher.
      */
     default ImmutableSet<EventClass> eventClasses() {
-        return messageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,13 +56,13 @@ public interface EventDispatcher
      * Verifies if this instance dispatches at least one event.
      */
     default boolean dispatchesEvents() {
-        return !eventClasses().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if this instance dispatches at least one external event.
      */
     default boolean dispatchesExternalEvents() {
-        return !externalEventClasses().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

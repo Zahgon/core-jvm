@@ -45,12 +45,10 @@ import io.spine.logging.WithLogging;
 import io.spine.server.stand.SubscriptionCallback;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Sets.union;
 import static io.spine.grpc.StreamObservers.forwardErrorsOnly;
@@ -63,16 +61,17 @@ import static java.lang.String.format;
  *
  * <p>For synchronous read-side updates please see {@link QueryService}.
  */
-public final class SubscriptionService
-        extends SubscriptionServiceGrpc.SubscriptionServiceImplBase
-        implements WithLogging {
+public final class SubscriptionService extends SubscriptionServiceGrpc.SubscriptionServiceImplBase implements WithLogging {
 
     private final TypeDictionary types;
+
     private final SubscriptionImpl subscriptions;
+
     private final ActivationImpl activation;
+
     private final CancellationImpl cancellation;
 
-    @SuppressWarnings("ThisEscapedInObjectConstruction" /* To simplify the implementation. */)
+    @SuppressWarnings("ThisEscapedInObjectConstruction")
     private SubscriptionService(TypeDictionary types) {
         super();
         this.types = types;
@@ -85,18 +84,14 @@ public final class SubscriptionService
      * Creates a new builder for the service.
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builds the service with a single Bounded Context.
      */
     public static SubscriptionService withSingle(BoundedContext context) {
-        checkNotNull(context);
-        var result = newBuilder()
-                .add(context)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,9 +107,7 @@ public final class SubscriptionService
      * @param <S>
      *         the type of objects accepted by the observers
      */
-    private <S> void runThreadSafe(Consumer<ThreadSafeObserver<S>> consumer,
-                                   StreamObserver<S> observer,
-                                   @CompileTimeConstant final String errorMessage) {
+    private <S> void runThreadSafe(Consumer<ThreadSafeObserver<S>> consumer, StreamObserver<S> observer, @CompileTimeConstant final String errorMessage) {
         var safeObserver = new ThreadSafeObserver<>(observer);
         try {
             consumer.accept(safeObserver);
@@ -126,35 +119,17 @@ public final class SubscriptionService
 
     @Override
     public void subscribe(Topic topic, StreamObserver<Subscription> observer) {
-        logger().atDebug().log(() -> format(
-                "Creating the subscription to the topic: `%s`.", topic));
-        runThreadSafe(
-                (safeObserver) -> subscriptions.serve(topic, safeObserver, null),
-                observer, "Error processing subscription request."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activate(Subscription subscription, StreamObserver<SubscriptionUpdate> observer) {
-        logger().atDebug().log(() -> format("Activating the subscription: `%s`.", subscription));
-        runThreadSafe(
-                (safeObserver) -> {
-                    var callback = forwardingTo(safeObserver);
-                    StreamObserver<Response> responseObserver = forwardErrorsOnly(safeObserver);
-                    activation.serve(subscription, responseObserver, callback);
-                },
-                observer, "Error activating the subscription."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void cancel(Subscription subscription, StreamObserver<Response> observer) {
-        logger().atDebug().log(() -> format(
-                "Incoming cancel request for the subscription topic: `%s`.", subscription));
-        runThreadSafe(
-                (safeObserver) -> cancellation.serve(subscription, safeObserver, null),
-                observer, "Error processing cancel subscription request."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,11 +140,10 @@ public final class SubscriptionService
      * @return the context which exposes the target type,
      *         or {@code Optional.empty} if no known context does so
      */
-    @VisibleForTesting  /* Test-only method. */
+    @VisibleForTesting
+    /* Test-only method. */
     Optional<BoundedContext> findContextOf(Target target) {
-        var type = target.type();
-        var result = types.find(type);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class SubscriptionImpl extends ServiceDelegate<Topic, Subscription> {
@@ -180,45 +154,24 @@ public final class SubscriptionService
 
         @Override
         protected TypeUrl enclosedMessageType(Topic topic) {
-            return topic.getTarget()
-                        .type();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected void serve(BoundedContext context,
-                             Topic topic,
-                             StreamObserver<Subscription> observer,
-                             @Nullable Object params) {
-            var stand = context.stand();
-            stand.subscribe(topic, observer);
+        protected void serve(BoundedContext context, Topic topic, StreamObserver<Subscription> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Creates a subscription in each Bounded Context known to {@code SubscriptionService}.
          */
         @Override
-        protected void serveNoContext(Topic topic,
-                                      StreamObserver<Subscription> observer,
-                                      @Nullable Object params) {
-            List<BoundedContext> contexts = new ArrayList<>(contexts());
-            contexts.sort(Ordering.natural());
-            logger().atWarning().log(() -> format(
-                    "Unable to find a Bounded Context for type `%s`." +
-                            " Creating a subscription in contexts: %s.",
-                    topic.getTarget().type(),
-                    contextsAsString(contexts)));
-            var subscription = Subscriptions.from(topic);
-            for (var context : contexts) {
-                var stand = context.stand();
-                stand.subscribe(subscription);
-            }
-            observer.onNext(subscription);
-            observer.onCompleted();
+        protected void serveNoContext(Topic topic, StreamObserver<Subscription> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    private abstract static class SubscriptionDelegate
-            extends ServiceDelegate<Subscription, Response> {
+    private abstract static class SubscriptionDelegate extends ServiceDelegate<Subscription, Response> {
 
         SubscriptionDelegate(BindableService service, TypeDictionary types) {
             super(service, types);
@@ -226,7 +179,7 @@ public final class SubscriptionService
 
         @Override
         protected TypeUrl enclosedMessageType(Subscription subscription) {
-            return subscription.targetType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -237,20 +190,13 @@ public final class SubscriptionService
         }
 
         @Override
-        protected void serve(BoundedContext context,
-                             Subscription subscription,
-                             StreamObserver<Response> observer,
-                             @Nullable Object params) {
-            var callback = (SubscriptionCallback) checkNotNull(params);
-            var stand = context.stand();
-            stand.activate(subscription, callback, observer);
+        protected void serve(BoundedContext context, Subscription subscription, StreamObserver<Response> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected void serveNoContext(Subscription subscription,
-                                      StreamObserver<Response> observer,
-                                      @Nullable Object params) {
-            contexts().forEach(context -> serve(context, subscription, observer, params));
+        protected void serveNoContext(Subscription subscription, StreamObserver<Response> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -261,12 +207,8 @@ public final class SubscriptionService
         }
 
         @Override
-        protected void serve(BoundedContext context,
-                             Subscription subscription,
-                             StreamObserver<Response> observer,
-                             @Nullable Object params) {
-            var stand = context.stand();
-            stand.cancel(subscription, observer);
+        protected void serve(BoundedContext context, Subscription subscription, StreamObserver<Response> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -288,36 +230,18 @@ public final class SubscriptionService
          *         the original {@code observer} through a default cancellation procedure.
          */
         @Override
-        protected void serveNoContext(Subscription subscription,
-                                      StreamObserver<Response> observer,
-                                      @Nullable Object params) {
-            var contexts = contexts();
-            logger().atWarning().log(() -> format(
-                    "Trying to cancel a subscription `%s` which could not be found. " +
-                            "Cancelling it in all known contexts, where it may reside: %s.",
-                    subscription.toShortString(),
-                    contextsAsString(contexts))
-            );
-            var gatheringObserver = StreamObservers.<Response>memoizingObserver();
-            for (var context : contexts) {
-                if(context.stand().hasSubscription(subscription.getId())) {
-                    serve(context, subscription, gatheringObserver, params);
-                }
-            }
-            summarizeResponses(gatheringObserver, observer);
-            observer.onCompleted();
+        protected void serveNoContext(Subscription subscription, StreamObserver<Response> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private static void
-        summarizeResponses(MemoizingObserver<Response> summarizer,
-                           StreamObserver<Response> destination) {
+        private static void summarizeResponses(MemoizingObserver<Response> summarizer, StreamObserver<Response> destination) {
             var observedError = summarizer.getError();
-            if(observedError != null) {
+            if (observedError != null) {
                 destination.onError(observedError);
                 return;
             }
             var responses = summarizer.responses();
-            if(!responses.isEmpty()) {
+            if (!responses.isEmpty()) {
                 var response = responses.get(0);
                 destination.onNext(response);
             }
@@ -325,8 +249,7 @@ public final class SubscriptionService
     }
 
     private static String contextsAsString(Iterable<BoundedContext> contexts) {
-        return Joiner.on(", ")
-                     .join(contexts);
+        return Joiner.on(", ").join(contexts);
     }
 
     /**
@@ -342,20 +265,12 @@ public final class SubscriptionService
          */
         @Override
         public SubscriptionService build() throws IllegalStateException {
-            var dictionary = TypeDictionary.newBuilder();
-            contexts().forEach(
-                    context -> dictionary.putAll(context, (c) ->
-                            union(c.stand().exposedTypes(), c.stand().exposedEventTypes())
-                    )
-            );
-            var result = new SubscriptionService(dictionary.build());
-            warnIfEmpty(result);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.FieldMask;
@@ -32,7 +31,6 @@ import io.spine.annotation.Internal;
 import io.spine.base.Identifier;
 import io.spine.core.ActorContext;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 
@@ -66,9 +64,7 @@ public final class TopicFactory {
      * @return new {@link TopicBuilder} instance
      */
     public TopicBuilder select(Class<? extends Message> targetType) {
-        checkNotNull(targetType);
-        var builder = new TopicBuilder(targetType, this);
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,11 +75,7 @@ public final class TopicFactory {
      * @return an instance of {@code Topic} assembled according to the parameters
      */
     public Topic allOf(Class<? extends Message> targetType) {
-        checkNotNull(targetType);
-
-        var builder = new TopicBuilder(targetType, this);
-        var result = builder.build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,13 +90,7 @@ public final class TopicFactory {
      */
     @SuppressWarnings("CheckReturnValue")
     Topic composeTopic(Target target, @Nullable FieldMask fieldMask) {
-        checkNotNull(target, "Target must be specified to compose a Topic.");
-        var builder = builderForTarget(target);
-        if (fieldMask != null) {
-            builder.setFieldMask(fieldMask);
-        }
-        var query = builder.build();
-        return query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,21 +107,15 @@ public final class TopicFactory {
      */
     @Internal
     public Topic forTarget(Target target) {
-        checkNotNull(target);
-        return builderForTarget(target).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Topic.Builder builderForTarget(Target target) {
-        return Topic.newBuilder()
-                .setId(generateId())
-                .setContext(actorContext)
-                .setTarget(target);
+        return Topic.newBuilder().setId(generateId()).setContext(actorContext).setTarget(target);
     }
 
     private static TopicId generateId() {
         var formattedId = format("t-%s", Identifier.newUuid());
-        return TopicId.newBuilder()
-                .setValue(formattedId)
-                .build();
+        return TopicId.newBuilder().setValue(formattedId).build();
     }
 }

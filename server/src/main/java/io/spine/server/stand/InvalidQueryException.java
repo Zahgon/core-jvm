@@ -49,6 +49,6 @@ final class InvalidQueryException extends InvalidRequestException {
 
     @Override
     public Query getRequest() {
-        return (Query) super.getRequest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection;
 
 import com.google.common.base.Joiner;
@@ -61,9 +60,7 @@ import io.spine.server.type.EventEnvelope;
 import io.spine.time.TimestampTemporal;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
@@ -112,16 +109,16 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  * @param <S>
  *         the type of projection state messages
  */
-public abstract class ProjectionRepository<I,
-                                           P extends Projection<I, S, ?>,
-                                           S extends ProjectionState<I>>
-        extends EventDispatchingRepository<I, P, S> {
+public abstract class ProjectionRepository<I, P extends Projection<I, S, ?>, S extends ProjectionState<I>> extends EventDispatchingRepository<I, P, S> {
 
-    private @MonotonicNonNull Inbox<I> inbox;
+    @MonotonicNonNull
+    private Inbox<I> inbox;
 
-    private @MonotonicNonNull CatchUpProcess<I> catchUpProcess;
+    @MonotonicNonNull
+    private CatchUpProcess<I> catchUpProcess;
 
-    private @MonotonicNonNull RepositoryCache<I, P> cache;
+    @MonotonicNonNull
+    private RepositoryCache<I, P> cache;
 
     /**
      * Initializes the repository.
@@ -150,13 +147,7 @@ public abstract class ProjectionRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     public void registerWith(BoundedContext context) throws IllegalStateException {
-        super.registerWith(context);
-        ensureDispatchesEvents();
-        initCache(context.isMultitenant());
-        var delivery = ServerEnvironment.instance()
-                                        .delivery();
-        initInbox(delivery);
-        initCatchUp(context, delivery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,10 +156,8 @@ public abstract class ProjectionRepository<I,
      */
     private void initCatchUp(BoundedContext context, Delivery delivery) {
         var builder = delivery.newCatchUpProcess(this);
-        catchUpProcess = builder.setDispatchOp(this::sendToCatchingUp)
-                                .build();
-        context.internalAccess()
-               .registerEventDispatcher(catchUpProcess);
+        catchUpProcess = builder.setDispatchOp(this::sendToCatchingUp).build();
+        context.internalAccess().registerEventDispatcher(catchUpProcess);
     }
 
     private void initCache(boolean multitenant) {
@@ -182,24 +171,18 @@ public abstract class ProjectionRepository<I,
      *         the delivery of the current server environment
      */
     private void initInbox(Delivery delivery) {
-        inbox = delivery
-                .<I>newInbox(entityStateType())
-                .withBatchListener(new BatchDeliveryListener<>() {
-                    @Override
-                    public void onStart(I id) {
-                        cache.startCaching(id);
-                    }
+        inbox = delivery.<I>newInbox(entityStateType()).withBatchListener(new BatchDeliveryListener<>() {
 
-                    @Override
-                    public void onEnd(I id) {
-                        cache.stopCaching(id);
-                    }
-                })
-                .addEventEndpoint(InboxLabel.UPDATE_SUBSCRIBER,
-                                  e -> ProjectionEndpoint.of(this, e))
-                .addEventEndpoint(InboxLabel.CATCH_UP,
-                                  e -> CatchUpEndpoint.of(this, e))
-                .build();
+            @Override
+            public void onStart(I id) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+
+            @Override
+            public void onEnd(I id) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }).addEventEndpoint(InboxLabel.UPDATE_SUBSCRIBER, e -> ProjectionEndpoint.of(this, e)).addEventEndpoint(InboxLabel.CATCH_UP, e -> CatchUpEndpoint.of(this, e)).build();
     }
 
     private Inbox<I> inbox() {
@@ -209,19 +192,13 @@ public abstract class ProjectionRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     protected void setupEventRouting(EventRouting<I> routing) {
-        super.setupEventRouting(routing);
-        if (projectionClass().subscribesToStates()) {
-            var stateRouting = createStateRouting();
-            routing.routeStateUpdates(stateRouting);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void ensureDispatchesEvents() {
         var noEventSubscriptions = !dispatchesEvents();
         if (noEventSubscriptions) {
-            throw newIllegalStateException(
-                    "Projections of the repository `%s` have neither domestic nor external" +
-                            " event subscriptions.", this);
+            throw newIllegalStateException("Projections of the repository `%s` have neither domestic nor external" + " event subscriptions.", this);
         }
     }
 
@@ -245,22 +222,15 @@ public abstract class ProjectionRepository<I,
     private void validate(StateUpdateRouting<I> routing) throws IllegalStateException {
         var cls = projectionClass();
         Set<StateClass<?>> stateClasses = union(cls.domesticStates(), cls.externalStates());
-        var unsupported =
-                stateClasses.stream()
-                            .filter(c -> !routing.supports(c.typedValue()))
-                            .collect(toImmutableList());
+        var unsupported = stateClasses.stream().filter(c -> !routing.supports(c.typedValue())).collect(toImmutableList());
         if (!unsupported.isEmpty()) {
             reportUnsupported(cls, unsupported);
         }
     }
 
-    private void reportUnsupported(ProjectionClass<P> cls,
-                                   ImmutableList<StateClass<?>> unsupported) {
+    private void reportUnsupported(ProjectionClass<P> cls, ImmutableList<StateClass<?>> unsupported) {
         var moreThanOne = unsupported.size() > 1;
-        var fmt =
-                "The repository `%s` does not provide routing for updates of the state " +
-                        (moreThanOne ? "classes" : "class") +
-                        " — `%s` — to which the class `%s` is subscribed.";
+        var fmt = "The repository `%s` does not provide routing for updates of the state " + (moreThanOne ? "classes" : "class") + " — `%s` — to which the class `%s` is subscribed.";
         var typesAsString = Joiner.on(", ").join(unsupported);
         throw newIllegalStateException(fmt, this, typesAsString, cls);
     }
@@ -273,26 +243,27 @@ public abstract class ProjectionRepository<I,
      * @param routing
      *         the routing to customize
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // see Javadoc
+    // see Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void setupStateRouting(StateUpdateRouting<I> routing) {
-        // Do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     static Timestamp nullToDefault(@Nullable Timestamp timestamp) {
-        return timestamp == null
-               ? Timestamp.getDefaultInstance()
-               : timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains {@link EventStore} from which to get events during catch-up. */
+    /**
+     * Obtains {@link EventStore} from which to get events during catch-up.
+     */
     final EventStore eventStore() {
-        return context()
-                .eventBus()
-                .eventStore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains class information of projection managed by this repository. */
+    /**
+     * Obtains class information of projection managed by this repository.
+     */
     private ProjectionClass<P> projectionClass() {
         return (ProjectionClass<P>) entityModelClass();
     }
@@ -300,15 +271,13 @@ public abstract class ProjectionRepository<I,
     @Internal
     @Override
     protected final ProjectionClass<P> toModelClass(Class<P> cls) {
-        return asProjectionClass(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @OverridingMethodsMustInvokeSuper
     @Override
     public P create(I id) {
-        var projection = super.create(id);
-        lifecycleOf(id).onEntityCreated(PROJECTION);
-        return projection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,7 +287,7 @@ public abstract class ProjectionRepository<I,
      */
     @Override
     protected final EntityRecordStorage<I, S> recordStorage() {
-        return super.recordStorage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +297,7 @@ public abstract class ProjectionRepository<I,
      */
     @Override
     protected final P findOrCreate(I id) {
-        return cache.load(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private P doFindOrCreate(I id) {
@@ -337,7 +306,7 @@ public abstract class ProjectionRepository<I,
 
     @Override
     public final void store(P entity) {
-        cache.store(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void doStore(P entity) {
@@ -346,24 +315,23 @@ public abstract class ProjectionRepository<I,
 
     @Override
     public final ImmutableSet<EventClass> messageClasses() {
-        return projectionClass().events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> domesticEventClasses() {
-        return projectionClass().domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> externalEventClasses() {
-        return projectionClass().externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @OverridingMethodsMustInvokeSuper
     @Override
     public final boolean canDispatch(EventEnvelope event) {
-        var subscriber = projectionClass().subscriberOf(event);
-        return subscriber.isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,9 +341,7 @@ public abstract class ProjectionRepository<I,
      */
     @Override
     protected final DispatchOutcome dispatchTo(Set<I> ids, EventEnvelope event) {
-        ids.forEach(id -> inbox().send(event)
-                                 .toSubscriber(id));
-        return sentToInbox(event, ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,32 +373,20 @@ public abstract class ProjectionRepository<I,
      * @see #catchUpAll(Timestamp) on a shortcut method which starts the catch-up for all
      *         entities in this repository
      */
-    public CatchUpId catchUp(Timestamp since, @Nullable Set<I> ids)
-            throws CatchUpAlreadyStartedException {
-        checkCatchUpTargets(ids);
-        checkCatchUpStartTime(since);
-
-        var catchUpId = withCurrentTenant(context().isMultitenant())
-                .evaluate(() -> catchUpProcess.startCatchUp(since, ids));
-        return catchUpId;
+    public CatchUpId catchUp(Timestamp since, @Nullable Set<I> ids) throws CatchUpAlreadyStartedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void checkCatchUpStartTime(Timestamp since) {
         var whenStarts = TimestampTemporal.from(since);
         if (!whenStarts.isInPast()) {
-            throw newIllegalArgumentException(
-                    "The catch-up must be started from the moment in the past, " +
-                            "but asked to start at `%s`, while now is `%s`.",
-                    since, Time.currentTime());
+            throw newIllegalArgumentException("The catch-up must be started from the moment in the past, " + "but asked to start at `%s`, while now is `%s`.", since, Time.currentTime());
         }
     }
 
     private void checkCatchUpTargets(@Nullable Set<I> ids) {
         if (ids != null) {
-            checkArgument(!ids.isEmpty(),
-                          "At least one ID is required to catch up the projection of type `%s`. " +
-                                  "You may also pass `null` to catch up all of the instances.",
-                          entityStateType());
+            checkArgument(!ids.isEmpty(), "At least one ID is required to catch up the projection of type `%s`. " + "You may also pass `null` to catch up all of the instances.", entityStateType());
         }
     }
 
@@ -449,7 +403,7 @@ public abstract class ProjectionRepository<I,
      * @see #catchUp(Timestamp, Set)
      */
     public CatchUpId catchUpAll(Timestamp since) throws CatchUpAlreadyStartedException {
-        return catchUp(since, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -483,19 +437,14 @@ public abstract class ProjectionRepository<I,
         var envelope = EventEnvelope.of(event);
         Set<I> catchUpTargets;
         if (envelope.message() instanceof CatchUpSignal) {
-            catchUpTargets = restrictToIds == null
-                             ? ImmutableSet.copyOf(index())
-                             : restrictToIds;
+            catchUpTargets = restrictToIds == null ? ImmutableSet.copyOf(index()) : restrictToIds;
         } else {
             var routedTargets = route(envelope);
-            catchUpTargets = restrictToIds == null
-                             ? routedTargets
-                             : intersection(routedTargets, restrictToIds).immutableCopy();
+            catchUpTargets = restrictToIds == null ? routedTargets : intersection(routedTargets, restrictToIds).immutableCopy();
         }
         var inbox = inbox();
         for (var target : catchUpTargets) {
-            inbox.send(envelope)
-                 .toCatchUp(target);
+            inbox.send(envelope).toCatchUp(target);
         }
         return catchUpTargets;
     }
@@ -503,9 +452,6 @@ public abstract class ProjectionRepository<I,
     @OverridingMethodsMustInvokeSuper
     @Override
     public void close() {
-        super.close();
-        if (inbox != null) {
-            inbox.unregister();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import static com.google.common.base.Preconditions.checkNotNull;
@@ -46,9 +45,7 @@ public final class AlreadyPickedUp extends FailedPickUp {
      * @param retry
      *         a way to retry delivery
      */
-    AlreadyPickedUp(ShardIndex shard,
-                    ShardAlreadyPickedUp pickedUp,
-                    RetryDelivery retry) {
+    AlreadyPickedUp(ShardIndex shard, ShardAlreadyPickedUp pickedUp, RetryDelivery retry) {
         super(shard, retry);
         checkNotNull(pickedUp);
         alreadyPickedUp = pickedUp;
@@ -58,6 +55,6 @@ public final class AlreadyPickedUp extends FailedPickUp {
      * Returns the outcome telling the shard was already picked up.
      */
     public ShardAlreadyPickedUp outcome() {
-        return alreadyPickedUp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

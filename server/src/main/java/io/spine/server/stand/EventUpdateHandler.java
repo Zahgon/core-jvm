@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.protobuf.Any;
@@ -34,9 +33,7 @@ import io.spine.client.Subscription;
 import io.spine.client.SubscriptionUpdate;
 import io.spine.core.Event;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
-
 import static io.spine.core.Responses.ok;
 
 /**
@@ -50,27 +47,17 @@ final class EventUpdateHandler extends UpdateHandler {
 
     @Override
     Optional<SubscriptionUpdate> detectUpdate(EventEnvelope event) {
-        var matches = typeMatches(event) && (includeAll() || matchByFilters(event));
-        if (!matches) {
-            return Optional.empty();
-        }
-        var update = createSubscriptionUpdate(event);
-        return Optional.of(update);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Any extractId(EventEnvelope event) {
-        var eventId = event.id();
-        var result = Identifier.pack(eventId);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     boolean typeMatches(EventEnvelope event) {
-        var expectedTypeUrl = target().getType();
-        var actualTypeUrl = event.typeUrl()
-                                 .value();
-        return expectedTypeUrl.equals(actualTypeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,19 +74,13 @@ final class EventUpdateHandler extends UpdateHandler {
      */
     private SubscriptionUpdate createSubscriptionUpdate(EventEnvelope event) {
         var updates = extractEventUpdates(event);
-        var result = SubscriptionUpdate.newBuilder()
-                .setSubscription(subscription())
-                .setResponse(ok())
-                .setEventUpdates(updates)
-                .build();
+        var result = SubscriptionUpdate.newBuilder().setSubscription(subscription()).setResponse(ok()).setEventUpdates(updates).build();
         return result;
     }
 
     private static EventUpdates extractEventUpdates(EventEnvelope event) {
         var eventObject = event.outerObject();
-        var result = EventUpdates.newBuilder()
-                .addEvent(eventObject)
-                .build();
+        var result = EventUpdates.newBuilder().addEvent(eventObject).build();
         return result;
     }
 
@@ -109,10 +90,7 @@ final class EventUpdateHandler extends UpdateHandler {
     private boolean eventMatches(EventEnvelope event) {
         var filters = target().getFilters();
         var evt = event.outerObject();
-        var result = filters.getFilterList()
-                .stream()
-                .map(Filters::toEventFilter)
-                .allMatch(f -> f.test(evt));
+        var result = filters.getFilterList().stream().map(Filters::toEventFilter).allMatch(f -> f.test(evt));
         return result;
     }
 }

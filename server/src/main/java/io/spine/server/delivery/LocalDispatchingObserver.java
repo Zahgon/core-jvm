@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.VisibleForTesting;
@@ -64,20 +63,12 @@ public final class LocalDispatchingObserver implements ShardObserver {
 
     @Override
     public void onMessage(InboxMessage update) {
-        var delivery = ServerEnvironment.instance()
-                                        .delivery();
-        var index = update.shardIndex();
-        if (async) {
-            new Thread(() -> runDelivery(update, delivery, index)).start();
-        } else {
-            runDelivery(update, delivery, index);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void runDelivery(InboxMessage message, Delivery delivery, ShardIndex index) {
         var tenant = message.tenant();
-        TenantAwareRunner.with(tenant)
-                         .run(() -> delivery.deliverMessagesFrom(index));
+        TenantAwareRunner.with(tenant).run(() -> delivery.deliverMessagesFrom(index));
     }
 
     /**
@@ -85,6 +76,6 @@ public final class LocalDispatchingObserver implements ShardObserver {
      */
     @VisibleForTesting
     boolean isAsync() {
-        return async;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

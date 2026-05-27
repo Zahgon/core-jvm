@@ -23,21 +23,18 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.Duration;
 import com.google.protobuf.util.Durations;
 import io.spine.server.delivery.event.CatchUpStarted;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static io.spine.server.delivery.InboxMessageStatus.TO_CATCH_UP;
 import static io.spine.server.delivery.InboxMessageStatus.TO_DELIVER;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -48,9 +45,11 @@ import static io.spine.util.Exceptions.newIllegalStateException;
 final class CatchUpStation extends Station {
 
     private static final Duration HOW_LONG_TO_KEEP = Durations.fromMillis(1000);
+
     private static final Comparator<InboxMessage> COMPARATOR = new CatchUpMessageComparator();
 
     private final DeliveryAction action;
+
     private final Iterable<CatchUp> jobs;
 
     /**
@@ -83,9 +82,7 @@ final class CatchUpStation extends Station {
      */
     @Override
     public final Result process(Conveyor conveyor) {
-        var jobFilter = new JobFilter(jobs, conveyor);
-        var toDispatch = jobFilter.messagesToDispatch();
-        return dispatch(toDispatch, conveyor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,10 +104,8 @@ final class CatchUpStation extends Station {
         if (messages.isEmpty()) {
             return emptyResult();
         }
-
         List<InboxMessage> ordered = new ArrayList<>(messages);
         ordered.sort(COMPARATOR);
-
         var errors = action.executeFor(ordered);
         conveyor.markDelivered(ordered);
         var result = new Result(ordered.size(), errors);
@@ -132,7 +127,9 @@ final class CatchUpStation extends Station {
     private static class JobFilter {
 
         private final Map<DispatchingId, InboxMessage> dispatchToCatchUp = new HashMap<>();
+
         private final Iterable<CatchUp> jobs;
+
         private final Conveyor conveyor;
 
         /**
@@ -174,7 +171,7 @@ final class CatchUpStation extends Station {
          */
         private void started(InboxMessage message) {
             var dispatched = dispatchAsCatchUpSignal(message, CatchUpStarted.class);
-            if(dispatched) {
+            if (dispatched) {
                 return;
             }
             if (message.getStatus() == TO_DELIVER) {
@@ -182,9 +179,8 @@ final class CatchUpStation extends Station {
             }
         }
 
-        private boolean dispatchAsCatchUpSignal(InboxMessage message,
-                                                Class<? extends CatchUpSignal> signalType) {
-            if(message.hasEvent()) {
+        private boolean dispatchAsCatchUpSignal(InboxMessage message, Class<? extends CatchUpSignal> signalType) {
+            if (message.hasEvent()) {
                 var event = message.getEvent();
                 var eventType = event.enclosedMessage().getClass();
                 if (eventType.equals(signalType)) {
@@ -274,8 +270,7 @@ final class CatchUpStation extends Station {
                 } else {
                     conveyor.remove(message);
                 }
-            } else if (message.getStatus() == TO_DELIVER
-                    && dispatchToCatchUp.containsKey(dispatchingId)) {
+            } else if (message.getStatus() == TO_DELIVER && dispatchToCatchUp.containsKey(dispatchingId)) {
                 conveyor.remove(message);
             }
         }
@@ -292,8 +287,7 @@ final class CatchUpStation extends Station {
                     continue;
                 }
                 var jobStatus = job.getStatus();
-
-                switch (jobStatus) {
+                switch(jobStatus) {
                     case STARTED:
                         started(message);
                         break;
@@ -308,11 +302,8 @@ final class CatchUpStation extends Station {
                         break;
                     case CUS_UNDEFINED:
                     case UNRECOGNIZED:
-                        throw newIllegalStateException(
-                                "The catch-up job must have a definite status: `%s`.", job
-                        );
+                        throw newIllegalStateException("The catch-up job must have a definite status: `%s`.", job);
                     default:
-                        // Skip the message.
                 }
             }
         }

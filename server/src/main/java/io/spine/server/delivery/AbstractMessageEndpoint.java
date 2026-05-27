@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.Internal;
@@ -33,7 +32,6 @@ import io.spine.base.Identifier;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.type.SignalEnvelope;
 import io.spine.string.Stringifiers;
-
 import static java.lang.String.format;
 
 /**
@@ -48,10 +46,11 @@ import static java.lang.String.format;
  *         the type of message envelope being delivered
  */
 @Internal
-public abstract class AbstractMessageEndpoint<I, M extends SignalEnvelope<?, ?, ?>>
-        implements MessageEndpoint<I, M> {
+public abstract class AbstractMessageEndpoint<I, M extends SignalEnvelope<?, ?, ?>> implements MessageEndpoint<I, M> {
 
-    /** The message which needs to dispatched. */
+    /**
+     * The message which needs to dispatched.
+     */
     private final M envelope;
 
     protected AbstractMessageEndpoint(M envelope) {
@@ -66,14 +65,10 @@ public abstract class AbstractMessageEndpoint<I, M extends SignalEnvelope<?, ?, 
      * and transformed into an erroneous {@code DispatchOutcome}.
      */
     @Override
-    @SuppressWarnings("OverlyBroadCatchBlock")  /* Handling all exceptions, by design. */
-    public final DispatchOutcome dispatchTo(I targetId) {
-        try {
-            var outcome = performDispatch(targetId);
-            return outcome;
-        } catch (Exception e) {
-            return onFailedDispatch(e, targetId);
-        }
+    @SuppressWarnings("OverlyBroadCatchBlock")
+    public final /* Handling all exceptions, by design. */
+    DispatchOutcome dispatchTo(I targetId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,26 +82,15 @@ public abstract class AbstractMessageEndpoint<I, M extends SignalEnvelope<?, ?, 
 
     private DispatchOutcome onFailedDispatch(Exception failure, I targetId) {
         var error = failureToError(failure, targetId);
-        var outcome = DispatchOutcome.newBuilder()
-                .setPropagatedSignal(envelope.messageId())
-                .setError(error)
-                .build();
+        var outcome = DispatchOutcome.newBuilder().setPropagatedSignal(envelope.messageId()).setError(error).build();
         return outcome;
     }
 
     private Error failureToError(Exception failure, I targetId) {
         var error = Errors.fromThrowable(failure);
         var repoName = repository().getClass().getSimpleName();
-        var message =
-                format("Runtime error when dispatching signal `%s` " +
-                               "to the entity with ID `%s` of repository `%s`. %s",
-                       Stringifiers.toString(envelope.message()),
-                       Identifier.toString(targetId),
-                       repoName,
-                       error.getMessage());
-        var result = error.toBuilder()
-                .setMessage(message)
-                .build();
+        var message = format("Runtime error when dispatching signal `%s` " + "to the entity with ID `%s` of repository `%s`. %s", Stringifiers.toString(envelope.message()), Identifier.toString(targetId), repoName, error.getMessage());
+        var result = error.toBuilder().setMessage(message).build();
         return result;
     }
 
@@ -114,6 +98,6 @@ public abstract class AbstractMessageEndpoint<I, M extends SignalEnvelope<?, ?, 
      * Obtains the envelope of the message processed by this endpoint.
      */
     protected final M envelope() {
-        return envelope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

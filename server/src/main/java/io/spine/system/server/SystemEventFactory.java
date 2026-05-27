@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import com.google.protobuf.Any;
@@ -35,7 +34,6 @@ import io.spine.core.Origin;
 import io.spine.server.event.EventFactory;
 import io.spine.server.event.EventOrigin;
 import io.spine.server.route.EventRoute;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static io.spine.protobuf.Messages.isNotDefault;
 
@@ -58,27 +56,13 @@ final class SystemEventFactory extends EventFactory {
      * @return new instance of {@code SystemEventFactory}
      */
     static SystemEventFactory forMessage(EventMessage message, Origin origin, boolean multitenant) {
-        var aggregateId = aggregateIdFrom(message);
-        var producerId = Identifier.pack(aggregateId);
-        EventOrigin eventOrigin;
-        if (isNotDefault(origin)) {
-            eventOrigin = EventOrigin.from(origin);
-        } else {
-            var factory = SystemRequestFactory.instance(multitenant);
-            var importContext = factory.newActorContext();
-            eventOrigin = EventOrigin.forImport(importContext);
-        }
-        return new SystemEventFactory(eventOrigin, producerId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Message aggregateIdFrom(EventMessage systemEvent) {
-        var routingOut =
-                EventRoute.byFirstMessageField(Object.class)
-                          .invoke(systemEvent, EventContext.getDefaultInstance());
-        checkArgument(routingOut.size() == 1,
-                      "System event message must have entity ID in the first field.");
-        var id = routingOut.iterator()
-                           .next();
+        var routingOut = EventRoute.byFirstMessageField(Object.class).invoke(systemEvent, EventContext.getDefaultInstance());
+        checkArgument(routingOut.size() == 1, "System event message must have entity ID in the first field.");
+        var id = routingOut.iterator().next();
         checkArgument(id instanceof Message, "System entity ID must be a `Message`.");
         return (Message) id;
     }

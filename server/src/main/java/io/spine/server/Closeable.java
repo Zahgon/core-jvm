@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import static com.google.common.base.Preconditions.checkState;
@@ -67,7 +66,7 @@ public interface Closeable extends java.io.Closeable {
      * @throws IllegalStateException otherwise
      */
     default void checkOpen() throws IllegalStateException {
-        checkState(isOpen(), "`%s` is already closed.", this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,8 +77,6 @@ public interface Closeable extends java.io.Closeable {
      *          if an exception occurs on {@link #close()}
      */
     default void closeIfOpen() {
-        if (isOpen()) {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

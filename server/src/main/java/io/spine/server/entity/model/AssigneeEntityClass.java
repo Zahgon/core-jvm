@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -35,7 +34,6 @@ import io.spine.server.model.ReceptorMap;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
-
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 
 /**
@@ -45,9 +43,7 @@ import static com.google.common.collect.ImmutableSet.toImmutableSet;
  * @param <E>
  *         the type of entity
  */
-public abstract class AssigneeEntityClass<E extends Entity<?, ?>>
-        extends EntityClass<E>
-        implements CommandHandlingClass<EventClass, AssigneeReceptor> {
+public abstract class AssigneeEntityClass<E extends Entity<?, ?>> extends EntityClass<E> implements CommandHandlingClass<EventClass, AssigneeReceptor> {
 
     private final ReceptorMap<CommandClass, EventClass, AssigneeReceptor> commands;
 
@@ -58,29 +54,25 @@ public abstract class AssigneeEntityClass<E extends Entity<?, ?>>
 
     @Override
     public ImmutableSet<CommandClass> commands() {
-        return commands.messageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> rejections() {
-        var result = commands.methods()
-                .stream()
-                .flatMap(m -> m.rejections().stream())
-                .collect(toImmutableSet());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> commandOutput() {
-        return commands.producedTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean handlesCommand(CommandClass commandClass) {
-        return commands.containsClass(commandClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AssigneeReceptor receptorOf(CommandEnvelope cmd) {
-        return commands.receptorFor(cmd);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

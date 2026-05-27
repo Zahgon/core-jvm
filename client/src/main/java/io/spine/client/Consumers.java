@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableSet;
@@ -34,9 +33,7 @@ import io.grpc.stub.StreamObserver;
 import io.spine.base.MessageContext;
 import io.spine.logging.WithLogging;
 import org.jspecify.annotations.Nullable;
-
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
@@ -70,45 +67,32 @@ import static com.google.common.base.Preconditions.checkState;
  *         the type of message that wraps the consumed message and its context,
  *         or the same type as {@code <M>} if the messages do not have a context
  */
-abstract class Consumers<M extends Message, C extends MessageContext, W extends Message>
-        implements WithLogging {
+abstract class Consumers<M extends Message, C extends MessageContext, W extends Message> implements WithLogging {
 
     private final ImmutableSet<MessageConsumer<M, C>> consumers;
+
     private final ErrorHandler streamingErrorHandler;
+
     private final ConsumerErrorHandler<M> consumingErrorHandler;
 
     Consumers(Builder<M, C, ?, ?> builder) {
         this.consumers = builder.consumers.build();
         checkState(!consumers.isEmpty(), "At least one message consumer must be supplied.");
-        this.streamingErrorHandler = ifNullUse(
-                builder.streamingErrorHandler,
-                () -> ErrorHandler.logError(
-                        this.logger(), "Error receiving a message of the type `%s`.",
-                        messageType())
-        );
-        this.consumingErrorHandler = ifNullUse(
-                builder.consumingErrorHandler,
-                () -> ConsumerErrorHandler.logError(
-                        this.logger(),
-                        "The consumer `%s` could not handle the message of the type `%s`.",
-                        messageType())
-        );
+        this.streamingErrorHandler = ifNullUse(builder.streamingErrorHandler, () -> ErrorHandler.logError(this.logger(), "Error receiving a message of the type `%s`.", messageType()));
+        this.consumingErrorHandler = ifNullUse(builder.consumingErrorHandler, () -> ConsumerErrorHandler.logError(this.logger(), "The consumer `%s` could not handle the message of the type `%s`.", messageType()));
     }
 
-    private static <H>
-    H ifNullUse(@Nullable H errorHandler, Supplier<? extends H> defaultHandler) {
-        return errorHandler == null
-               ? defaultHandler.get()
-               : errorHandler;
+    private static <H> H ifNullUse(@Nullable H errorHandler, Supplier<? extends H> defaultHandler) {
+        return errorHandler == null ? defaultHandler.get() : errorHandler;
     }
 
-    @SuppressWarnings({
-            "SerializableNonStaticInnerClassWithoutSerialVersionUID",
-            "SerializableInnerClassWithNonSerializableOuterClass" /* for `TypeToken` work */,
-            "unchecked" /* The returned type is a class of messages, which is protected
-                           by generic params of this class. */})
+    @SuppressWarnings({ "SerializableNonStaticInnerClassWithoutSerialVersionUID", "SerializableInnerClassWithNonSerializableOuterClass", /* for `TypeToken` work */
+    "unchecked" /* The returned type is a class of messages, which is protected
+                           by generic params of this class. */
+    })
     private Class<? extends Message> messageType() {
-        var result = new TypeToken<M>(getClass()){}.getRawType();
+        var result = new TypeToken<M>(getClass()) {
+        }.getRawType();
         return (Class<? extends Message>) result;
     }
 
@@ -140,9 +124,7 @@ abstract class Consumers<M extends Message, C extends MessageContext, W extends 
          */
         @Override
         public void onNext(W value) {
-            var msg = toMessage(value);
-            var ctx = toContext(value);
-            deliver(msg, ctx);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -163,13 +145,13 @@ abstract class Consumers<M extends Message, C extends MessageContext, W extends 
 
         @Override
         public void onError(Throwable t) {
-            streamingErrorHandler.accept(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @SuppressWarnings("NoopMethodInAbstractClass")
         public void onCompleted() {
-            // Do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -188,15 +170,15 @@ abstract class Consumers<M extends Message, C extends MessageContext, W extends 
      *         the type of this builder for return type covariance
      */
     @SuppressWarnings("rawtypes")
-    abstract static class Builder<M extends Message,
-                                  C extends MessageContext,
-                                  W extends Message,
-                                  B extends Builder> {
+    abstract static class Builder<M extends Message, C extends MessageContext, W extends Message, B extends Builder> {
 
-        private final ImmutableSet.Builder<MessageConsumer<M, C>> consumers =
-                ImmutableSet.builder();
-        private @Nullable ErrorHandler streamingErrorHandler;
-        private @Nullable ConsumerErrorHandler<M> consumingErrorHandler;
+        private final ImmutableSet.Builder<MessageConsumer<M, C>> consumers = ImmutableSet.builder();
+
+        @Nullable
+        private ErrorHandler streamingErrorHandler;
+
+        @Nullable
+        private ConsumerErrorHandler<M> consumingErrorHandler;
 
         abstract B self();
 
@@ -204,8 +186,7 @@ abstract class Consumers<M extends Message, C extends MessageContext, W extends 
 
         @CanIgnoreReturnValue
         B add(MessageConsumer<M, C> consumer) {
-            consumers.add(checkNotNull(consumer));
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -220,8 +201,7 @@ abstract class Consumers<M extends Message, C extends MessageContext, W extends 
          */
         @CanIgnoreReturnValue
         B onStreamingError(ErrorHandler handler) {
-            streamingErrorHandler = checkNotNull(handler);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -233,8 +213,7 @@ abstract class Consumers<M extends Message, C extends MessageContext, W extends 
          */
         @CanIgnoreReturnValue
         B onConsumingError(ConsumerErrorHandler<M> handler) {
-            consumingErrorHandler = checkNotNull(handler);
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

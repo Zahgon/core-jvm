@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Message;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 
@@ -56,9 +53,7 @@ public abstract class AbstractColumnMapping<R> implements ColumnMapping<R> {
     /**
      * The mapping rules of built-in Proto types.
      */
-    private final
-    ImmutableMap<Class<?>, Supplier<ColumnTypeMapping<?, ? extends R>>> standardTypesMapping
-            = standardTypesMapping();
+    private final ImmutableMap<Class<?>, Supplier<ColumnTypeMapping<?, ? extends R>>> standardTypesMapping = standardTypesMapping();
 
     /**
      * The mappings which were previously found per column types.
@@ -69,24 +64,21 @@ public abstract class AbstractColumnMapping<R> implements ColumnMapping<R> {
      * <p>This is an optimization for the well-known hot spot discovered in profiling sessions
      * in real-world Spine-based applications.
      */
-    private final KnownMappings<R> knownMappings =
-            new KnownMappings<>(this::standardMappingFor, this::customMappingFor);
+    private final KnownMappings<R> knownMappings = new KnownMappings<>(this::standardMappingFor, this::customMappingFor);
 
     /**
      * The mapping rules for custom user-defined types.
      *
      * @see #setupCustomMapping(ImmutableMap.Builder)
      */
-    private @MonotonicNonNull
-    ImmutableMap<Class<?>, ColumnTypeMapping<?, ? extends R>> customMapping;
+    @MonotonicNonNull
+    private ImmutableMap<Class<?>, ColumnTypeMapping<?, ? extends R>> customMapping;
 
-    @SuppressWarnings("unchecked") // Ensured by mapping declaration.
+    // Ensured by mapping declaration.
+    @SuppressWarnings("unchecked")
     @Override
     public <T> ColumnTypeMapping<T, ? extends R> of(Class<T> type) {
-        checkNotNull(type);
-        var rule = knownMappings.get(type);
-        var result = rule.orElseThrow(() -> unsupportedType(type));
-        return (ColumnTypeMapping<T, ? extends R>) result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,10 +94,10 @@ public abstract class AbstractColumnMapping<R> implements ColumnMapping<R> {
      * <p>The custom mapping can also be specified for marker interfaces of messages like
      * {@link io.spine.base.EventMessage}.
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // Do not enforce implementation in descendants.
-    protected void
-    setupCustomMapping(ImmutableMap.Builder<Class<?>, ColumnTypeMapping<?, ? extends R>> builder) {
-        // NO-OP by default.
+    // Do not enforce implementation in descendants.
+    @SuppressWarnings("NoopMethodInAbstractClass")
+    protected void setupCustomMapping(ImmutableMap.Builder<Class<?>, ColumnTypeMapping<?, ? extends R>> builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,50 +149,32 @@ public abstract class AbstractColumnMapping<R> implements ColumnMapping<R> {
      * Throws an exception about an unsupported column type.
      */
     protected IllegalArgumentException unsupportedType(Class<?> aClass) {
-        throw newIllegalArgumentException(
-                "The columns of type `%s` are not supported by the column mapping.",
-                aClass.getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private ImmutableMap<Class<?>, Supplier<ColumnTypeMapping<?, ? extends R>>>
-    standardTypesMapping() {
-        ImmutableMap.Builder<Class<?>, Supplier<ColumnTypeMapping<?, ? extends R>>> builder =
-                ImmutableMap.builder();
-
+    private ImmutableMap<Class<?>, Supplier<ColumnTypeMapping<?, ? extends R>>> standardTypesMapping() {
+        ImmutableMap.Builder<Class<?>, Supplier<ColumnTypeMapping<?, ? extends R>>> builder = ImmutableMap.builder();
         builder.put(String.class, this::ofString);
-
         builder.put(int.class, this::ofInteger);
         builder.put(Integer.class, this::ofInteger);
-
         builder.put(long.class, this::ofLong);
         builder.put(Long.class, this::ofLong);
-
         builder.put(float.class, this::ofFloat);
         builder.put(Float.class, this::ofFloat);
-
         builder.put(double.class, this::ofDouble);
         builder.put(Double.class, this::ofDouble);
-
         builder.put(boolean.class, this::ofBoolean);
         builder.put(Boolean.class, this::ofBoolean);
-
         builder.put(ByteString.class, this::ofByteString);
-
         builder.put(Enum.class, this::ofEnum);
-
         builder.put(Message.class, this::ofMessage);
-
         return builder.build();
     }
 
-    private ImmutableMap<Class<?>, ColumnTypeMapping<?, ? extends R>>
-    customMapping() {
+    private ImmutableMap<Class<?>, ColumnTypeMapping<?, ? extends R>> customMapping() {
         if (customMapping == null) {
-            ImmutableMap.Builder<Class<?>, ColumnTypeMapping<?, ? extends R>> builder =
-                    ImmutableMap.builder();
-
+            ImmutableMap.Builder<Class<?>, ColumnTypeMapping<?, ? extends R>> builder = ImmutableMap.builder();
             setupCustomMapping(builder);
-
             customMapping = builder.build();
         }
         return customMapping;
@@ -215,14 +189,8 @@ public abstract class AbstractColumnMapping<R> implements ColumnMapping<R> {
      * <p>If such mapping for the passed type exists, it will be retrieved by this method.
      */
     private Optional<ColumnTypeMapping<?, ? extends R>> customMappingFor(Class<?> columnType) {
-        @SuppressWarnings("DataFlowIssue" /* `customMapping()` is not nullable.*/)
-        Optional<ColumnTypeMapping<?, ? extends R>> result =
-                customMapping().keySet()
-                               .stream()
-                               .filter(cls -> cls.isAssignableFrom(columnType))
-                               .map(customMapping()::get)
-                               .findFirst()
-                               .map(rule -> (ColumnTypeMapping<?, ? extends R>) rule);
+        @SuppressWarnings("DataFlowIssue")
+        Optional<ColumnTypeMapping<?, ? extends R>> result = customMapping().keySet().stream().filter(cls -> cls.isAssignableFrom(columnType)).map(customMapping()::get).findFirst().map(rule -> (ColumnTypeMapping<?, ? extends R>) rule);
         return result;
     }
 
@@ -233,14 +201,8 @@ public abstract class AbstractColumnMapping<R> implements ColumnMapping<R> {
      * the {@linkplain #ofEnum() enum type mapping} will be used.
      */
     private Optional<ColumnTypeMapping<?, ? extends R>> standardMappingFor(Class<?> columnType) {
-        @SuppressWarnings("DataFlowIssue" /* `standardTypesMapping.get()` has value. */)
-        Optional<ColumnTypeMapping<?, ? extends R>> result =
-                standardTypesMapping.keySet()
-                                    .stream()
-                                    .filter(cls -> cls.isAssignableFrom(columnType))
-                                    .map(standardTypesMapping::get)
-                                    .findFirst()
-                                    .map(Supplier::get);
+        @SuppressWarnings("DataFlowIssue")
+        Optional<ColumnTypeMapping<?, ? extends R>> result = standardTypesMapping.keySet().stream().filter(cls -> cls.isAssignableFrom(columnType)).map(standardTypesMapping::get).findFirst().map(Supplier::get);
         return result;
     }
 }

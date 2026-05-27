@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.annotation.Internal;
@@ -56,8 +55,7 @@ public final class SystemContext extends BoundedContext {
 
     private SystemContext(BoundedContextBuilder builder) {
         super(builder);
-        this.config = builder.systemSettings()
-                             .freeze();
+        this.config = builder.systemSettings().freeze();
     }
 
     /**
@@ -68,14 +66,7 @@ public final class SystemContext extends BoundedContext {
      * @return new {@code SystemBoundedContext}
      */
     public static SystemContext newInstance(BoundedContextBuilder builder) {
-        var commandLog = new CommandLogRepository();
-        var enricher = SystemEnricher.create(commandLog);
-        builder.enrichEventsUsing(enricher);
-        var result = new SystemContext(builder);
-        result.registerRepositories(commandLog);
-        result.registerTracing();
-        result.init();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registerRepositories(CommandLogRepository commandLog) {
@@ -102,7 +93,7 @@ public final class SystemContext extends BoundedContext {
      * @return new instance of {@link SystemClient}
      */
     public SystemClient createClient() {
-        return new DefaultSystemClient(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,13 +104,13 @@ public final class SystemContext extends BoundedContext {
      */
     @Override
     public NoOpSystemClient systemClient() {
-        return NoOpSystemClient.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the configuration of this system context.
      */
     SystemConfig config() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

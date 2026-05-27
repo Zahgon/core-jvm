@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import io.spine.server.bus.DispatcherRegistry;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Set;
 import java.util.function.BiPredicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -41,25 +38,16 @@ import static com.google.common.base.Preconditions.checkNotNull;
  *
  * <p>There can be multiple dispatchers per event class.
  */
-final class EventDispatcherRegistry
-        extends DispatcherRegistry<EventClass, EventEnvelope, EventDispatcher> {
+final class EventDispatcherRegistry extends DispatcherRegistry<EventClass, EventEnvelope, EventDispatcher> {
 
     @Override
     public void register(EventDispatcher dispatcher) {
-        checkNotNull(dispatcher);
-        Set<EventClass> eventClasses = dispatcher.messageClasses();
-        checkNotEmpty(dispatcher, eventClasses);
-
-        super.register(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregister(EventDispatcher dispatcher) {
-        checkNotNull(dispatcher);
-        Set<EventClass> eventClasses = dispatcher.messageClasses();
-        checkNotEmpty(dispatcher, eventClasses);
-
-        super.unregister(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +58,7 @@ final class EventDispatcherRegistry
      */
     @Override
     protected Set<EventDispatcher> dispatchersOf(EventClass messageClass) {
-        return super.dispatchersOf(messageClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +68,7 @@ final class EventDispatcherRegistry
      */
     @Override
     protected Set<EventClass> registeredMessageClasses() {
-        return super.registeredMessageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,14 +86,7 @@ final class EventDispatcherRegistry
      */
     @Override
     protected final BiPredicate<EventEnvelope, EventDispatcher> attributeFilter() {
-        return (envelope, dispatcher) -> {
-            boolean external = envelope.context()
-                                       .getExternal();
-            EventClass eventClass = envelope.messageClass();
-            return external
-                   ? dispatcher.externalEventClasses().contains(eventClass)
-                   : dispatcher.domesticEventClasses().contains(eventClass);
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,8 +96,6 @@ final class EventDispatcherRegistry
      * @throws NullPointerException     if the dispatcher returns null set
      */
     private void checkNotEmpty(EventDispatcher dispatcher, Set<EventClass> messageClasses) {
-        checkArgument(!messageClasses.isEmpty(),
-                      "%s: No message types are forwarded by this dispatcher: %s",
-                      getClass().getName(),  dispatcher);
+        checkArgument(!messageClasses.isEmpty(), "%s: No message types are forwarded by this dispatcher: %s", getClass().getName(), dispatcher);
     }
 }

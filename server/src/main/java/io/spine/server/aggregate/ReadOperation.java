@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.base.AggregateState;
 import io.spine.core.Event;
 import io.spine.core.Version;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Deque;
 import java.util.Iterator;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Lists.newLinkedList;
 import static io.spine.type.ProtoTexts.shortDebugString;
@@ -52,11 +49,15 @@ import static io.spine.util.Preconditions2.checkPositive;
 final class ReadOperation<I, S extends AggregateState<I>> {
 
     private final AggregateStorage<I, S> storage;
+
     private final Deque<Event> history;
+
     private final I id;
+
     private final int batchSize;
 
-    private @MonotonicNonNull Snapshot snapshot = null;
+    @MonotonicNonNull
+    private Snapshot snapshot = null;
 
     /**
      * Creates a new history read operation for the {@code Aggregate} history
@@ -94,25 +95,7 @@ final class ReadOperation<I, S extends AggregateState<I>> {
      *         or {@code Optional.empty()} if this {@code Aggregate} has no history
      */
     Optional<AggregateHistory> perform() {
-        var historyBackward = storage.historyBackward(id, batchSize);
-        if (!historyBackward.hasNext()) {
-            return Optional.empty();
-        }
-
-        var historyBottomReached = false;
-        while(snapshot == null && !historyBottomReached) {
-            var lastVersion = process(historyBackward);
-            if(snapshot == null) {
-                if(lastVersion.isEmpty()) {
-                    historyBottomReached = true;
-                } else {
-                    historyBackward = storage.historyBackward(id, batchSize, lastVersion.get());
-                }
-            }
-        }
-
-        var result = buildRecord();
-        return Optional.of(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,7 +107,7 @@ final class ReadOperation<I, S extends AggregateState<I>> {
      */
     private Optional<Version> process(Iterator<AggregateEventRecord> historyBackward) {
         Version lastHandledVersion = null;
-        while(historyBackward.hasNext() && snapshot == null) {
+        while (historyBackward.hasNext() && snapshot == null) {
             var record = historyBackward.next();
             lastHandledVersion = handleRecord(record);
         }
@@ -132,7 +115,7 @@ final class ReadOperation<I, S extends AggregateState<I>> {
     }
 
     private Version handleRecord(AggregateEventRecord record) {
-        switch (record.getKindCase()) {
+        switch(record.getKindCase()) {
             case EVENT:
                 history.addFirst(record.getEvent());
                 return record.getEvent().getContext().getVersion();
@@ -141,20 +124,18 @@ final class ReadOperation<I, S extends AggregateState<I>> {
                 return snapshot.getVersion();
             case KIND_NOT_SET:
             default:
-                throw newIllegalStateException("Event or snapshot missing in record: \"%s\"",
-                                               shortDebugString(record));
+                throw newIllegalStateException("Event or snapshot missing in record: \"%s\"", shortDebugString(record));
         }
     }
 
-
-    @SuppressWarnings("ResultOfMethodCallIgnored") // calling builder
+    // calling builder
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     private AggregateHistory buildRecord() {
         var builder = AggregateHistory.newBuilder();
         if (snapshot != null) {
             builder.setSnapshot(snapshot);
         }
         builder.addAllEvent(history);
-
         var result = builder.build();
         checkRecord(result);
         return result;
@@ -176,8 +157,7 @@ final class ReadOperation<I, S extends AggregateState<I>> {
         var snapshotIsNotSet = !record.hasSnapshot();
         var noEvents = record.getEventList().isEmpty();
         if (noEvents && snapshotIsNotSet) {
-            throw new IllegalStateException("AggregateStateRecord instance should have either "
-                                                    + "snapshot or non-empty event list.");
+            throw new IllegalStateException("AggregateStateRecord instance should have either " + "snapshot or non-empty event list.");
         }
     }
 }

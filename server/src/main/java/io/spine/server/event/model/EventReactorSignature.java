@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.reflect.TypeToken;
@@ -33,7 +32,6 @@ import io.spine.server.event.React;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.model.ReturnTypes;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 import java.util.Optional;
 
@@ -42,15 +40,11 @@ import java.util.Optional;
  */
 final class EventReactorSignature extends EventAcceptingSignature<EventReactorMethod> {
 
-    private static final ReturnTypes TYPES = new ReturnTypes(
-            TypeToken.of(EventMessage.class),
-            new TypeToken<Iterable<EventMessage>>() {},
-            new TypeToken<Optional<EventMessage>>() {}
-    ).butNot(
-            TypeToken.of(RejectionMessage.class),
-            new TypeToken<Iterable<RejectionMessage>>() {},
-            new TypeToken<Optional<RejectionMessage>>() {}
-    );
+    private static final ReturnTypes TYPES = new ReturnTypes(TypeToken.of(EventMessage.class), new TypeToken<Iterable<EventMessage>>() {
+    }, new TypeToken<Optional<EventMessage>>() {
+    }).butNot(TypeToken.of(RejectionMessage.class), new TypeToken<Iterable<RejectionMessage>>() {
+    }, new TypeToken<Optional<RejectionMessage>>() {
+    });
 
     EventReactorSignature() {
         super(React.class);
@@ -58,12 +52,12 @@ final class EventReactorSignature extends EventAcceptingSignature<EventReactorMe
 
     @Override
     protected ReturnTypes returnTypes() {
-        return TYPES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public EventReactorMethod create(Method method, ParameterSpec<EventEnvelope> params) {
-        return new EventReactorMethod(method, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,6 +66,6 @@ final class EventReactorSignature extends EventAcceptingSignature<EventReactorMe
      */
     @Override
     public boolean mayReturnIgnored() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

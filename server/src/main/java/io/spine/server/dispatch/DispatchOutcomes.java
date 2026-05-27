@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.dispatch;
 
 import io.spine.base.Identifier;
@@ -31,10 +30,8 @@ import io.spine.core.MessageId;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventEnvelope;
 import io.spine.server.type.SignalEnvelope;
-
 import java.util.Optional;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Preconditions2.checkNotEmptyOrBlank;
 
@@ -57,16 +54,11 @@ public final class DispatchOutcomes {
      *         identifier of the message
      */
     public static DispatchOutcome successfulOutcome(MessageId messageId) {
-        checkNotNull(messageId);
-        return withMessageId(messageId)
-                .setSuccess(Success.getDefaultInstance())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static DispatchOutcome.Builder withMessageId(MessageId messageId) {
-        return DispatchOutcome
-                .newBuilder()
-                .setPropagatedSignal(messageId);
+        return DispatchOutcome.newBuilder().setPropagatedSignal(messageId);
     }
 
     /**
@@ -77,8 +69,7 @@ public final class DispatchOutcomes {
      *         envelope of the event which was successfully dispatched
      */
     public static DispatchOutcome successfulOutcome(EventEnvelope event) {
-        checkNotNull(event);
-        return successfulOutcome(event.messageId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,8 +80,7 @@ public final class DispatchOutcomes {
      *         envelope of the command which was successfully dispatched
      */
     public static DispatchOutcome successfulOutcome(CommandEnvelope command) {
-        checkNotNull(command);
-        return successfulOutcome(command.messageId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,14 +94,7 @@ public final class DispatchOutcomes {
      *         has been sent
      */
     public static <I> DispatchOutcome sentToInbox(SignalEnvelope<?, ?, ?> signal, I entityId) {
-        checkNotNull(signal);
-        checkNotNull(entityId);
-
-        var addresses = inboxAddressOf(entityId);
-        var outcome = withMessageId(signal.messageId())
-                .setSentToInbox(addresses)
-                .build();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,14 +111,9 @@ public final class DispatchOutcomes {
      *         an optional identifier of the entity, to which inbox the signal
      *         should have been sent
      */
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType" /* Handling `Optional` uniformly. */)
-    public static <I>
-    DispatchOutcome maybeSentToInbox(SignalEnvelope<?, ?, ?> signal, Optional<I> entityId) {
-        checkNotNull(signal);
-        checkNotNull(entityId);
-
-        return entityId.map(id -> sentToInbox(signal, id))
-                       .orElseGet(() -> noTargetsToRoute(signal));
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    public static <I> DispatchOutcome maybeSentToInbox(SignalEnvelope<?, ?, ?> signal, Optional<I> entityId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,25 +131,11 @@ public final class DispatchOutcomes {
      *         has been sent
      */
     public static <I> DispatchOutcome sentToInbox(EventEnvelope event, Set<I> entityIds) {
-        checkNotNull(event);
-        checkNotNull(entityIds);
-
-        if (entityIds.isEmpty()) {
-            return noTargetsToRoute(event);
-        }
-
-        var addresses = inboxAddressesOf(entityIds);
-        var outcome = withMessageId(event.messageId())
-                .setSentToInbox(addresses)
-                .build();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <I> InboxAddresses inboxAddressOf(I entityId) {
-        var address = InboxAddresses
-                .newBuilder()
-                .addId(Identifier.pack(entityId))
-                .build();
+        var address = InboxAddresses.newBuilder().addId(Identifier.pack(entityId)).build();
         return address;
     }
 
@@ -192,11 +156,7 @@ public final class DispatchOutcomes {
      *         the event which has been published
      */
     public static DispatchOutcome publishedToRemote(EventEnvelope event) {
-        checkNotNull(event);
-        var outcome = withMessageId(event.messageId())
-                .setPublishedToRemote(true)
-                .build();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,9 +168,7 @@ public final class DispatchOutcomes {
      */
     private static DispatchOutcome noTargetsToRoute(SignalEnvelope<?, ?, ?> signal) {
         checkNotNull(signal);
-        var outcome = withMessageId(signal.messageId())
-                .setNoTargetsToRoute(true)
-                .build();
+        var outcome = withMessageId(signal.messageId()).setNoTargetsToRoute(true).build();
         return outcome;
     }
 
@@ -224,14 +182,6 @@ public final class DispatchOutcomes {
      *         why the event was ignored
      */
     public static DispatchOutcome ignored(EventEnvelope event, String reason) {
-        checkNotNull(event);
-        checkNotEmptyOrBlank(reason);
-        var ignore = Ignore.newBuilder()
-                .setReason(reason)
-                .build();
-        var outcome = withMessageId(event.messageId())
-                .setIgnored(ignore)
-                .build();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

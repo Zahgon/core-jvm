@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.Multimap;
@@ -31,11 +30,9 @@ import com.google.common.collect.MultimapBuilder;
 import io.spine.core.SignalId;
 import io.spine.server.bus.MulticastDispatchListener;
 import io.spine.server.tenant.TenantAwareRunner;
-
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
-
 import static com.google.common.collect.Multimaps.synchronizedListMultimap;
 import static java.util.Collections.synchronizedSet;
 
@@ -46,10 +43,7 @@ import static java.util.Collections.synchronizedSet;
  */
 final class DeliveryDispatchListener implements MulticastDispatchListener {
 
-    private final Multimap<SignalId, InboxMessage> pending =
-            synchronizedListMultimap(MultimapBuilder.hashKeys()
-                                                    .arrayListValues()
-                                                    .build());
+    private final Multimap<SignalId, InboxMessage> pending = synchronizedListMultimap(MultimapBuilder.hashKeys().arrayListValues().build());
 
     private final Set<SignalId> currentlyDispatching = synchronizedSet(new HashSet<>());
 
@@ -61,18 +55,12 @@ final class DeliveryDispatchListener implements MulticastDispatchListener {
 
     @Override
     public void onStarted(SignalId signal) {
-        currentlyDispatching.add(signal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted(SignalId signal) {
-        var removed = currentlyDispatching.remove(signal);
-        if (removed) {
-            var messages = pending.removeAll(signal);
-            for (var message : messages) {
-                propagateMessage(message);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,24 +70,11 @@ final class DeliveryDispatchListener implements MulticastDispatchListener {
      *         the message to notify of
      */
     void notifyOf(InboxMessage message) {
-        SignalId id = message.hasEvent()
-                      ? message.getEvent()
-                               .getId()
-                      : message.getCommand()
-                               .getId();
-        if (currentlyDispatching.contains(id)) {
-            pending.put(id, message);
-        } else {
-            propagateMessage(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void propagateMessage(InboxMessage message) {
-        var tenant = message.hasEvent()
-                     ? message.getEvent().tenant()
-                     : message.getCommand().tenant();
-        TenantAwareRunner
-                .with(tenant)
-                .run(() -> onNewMessage.accept(message));
+        var tenant = message.hasEvent() ? message.getEvent().tenant() : message.getCommand().tenant();
+        TenantAwareRunner.with(tenant).run(() -> onNewMessage.accept(message));
     }
 }

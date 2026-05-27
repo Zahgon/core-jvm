@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import io.spine.annotation.Internal;
 import io.spine.annotation.VisibleForTesting;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Preconditions2.checkNotEmptyOrBlank;
 
@@ -39,7 +37,9 @@ import static io.spine.util.Preconditions2.checkNotEmptyOrBlank;
  */
 public final class BoundedContextNames {
 
-    /** The name of a Bounded Context to be used if the name was explicitly set. */
+    /**
+     * The name of a Bounded Context to be used if the name was explicitly set.
+     */
     private static final BoundedContextName ASSUMING_TESTS = newName("AssumingTests");
 
     /**
@@ -59,12 +59,7 @@ public final class BoundedContextNames {
      * @return a newly created name
      */
     public static BoundedContextName newName(String name) {
-        checkNotEmptyOrBlank(name, "Empty context name is not allowed.");
-        var result = BoundedContextName.newBuilder()
-                .setValue(name)
-                .build();
-        checkValid(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,9 +71,7 @@ public final class BoundedContextNames {
      */
     @Internal
     public static void checkValid(BoundedContextName name) throws IllegalArgumentException {
-        checkNotNull(name);
-        var value = name.getValue();
-        checkValid(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,10 +81,7 @@ public final class BoundedContextNames {
      */
     @Internal
     public static void checkValid(String boundedContextName) throws IllegalArgumentException {
-        checkNotEmptyOrBlank(
-                boundedContextName,
-                "A Bounded Context name cannot be empty or blank."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,7 +90,7 @@ public final class BoundedContextNames {
     @Internal
     @VisibleForTesting
     public static String assumingTestsValue() {
-        return ASSUMING_TESTS.getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,6 +99,6 @@ public final class BoundedContextNames {
     @Internal
     @VisibleForTesting
     public static BoundedContextName assumingTests() {
-        return ASSUMING_TESTS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.annotation.VisibleForTesting;
 import io.spine.core.Command;
 import io.spine.logging.WithLogging;
-
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-
 import static java.lang.String.format;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
@@ -47,7 +44,9 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 public class ExecutorCommandScheduler extends CommandScheduler implements WithLogging {
 
     private static final int MIN_THREAD_POOL_SIZE = 5;
+
     private static final int NANOS_IN_MILLISECOND = 1_000_000;
+
     private static final int MILLIS_IN_SECOND = 1_000;
 
     private final ScheduledExecutorService executorService;
@@ -62,12 +61,11 @@ public class ExecutorCommandScheduler extends CommandScheduler implements WithLo
         this(Executors.newScheduledThreadPool(MIN_THREAD_POOL_SIZE));
     }
 
-    @SuppressWarnings("FutureReturnValueIgnored") // Error handling is done manually.
+    // Error handling is done manually.
+    @SuppressWarnings("FutureReturnValueIgnored")
     @Override
     protected void doSchedule(Command command) {
-        final var delayMillis = delayMillisecondsOf(command);
-        executorService.schedule(() -> safePost(command),
-                                 delayMillis, MILLISECONDS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,12 +80,7 @@ public class ExecutorCommandScheduler extends CommandScheduler implements WithLo
         try {
             post(command);
         } catch (Throwable t) {
-            logger().atError().withCause(t).log(() -> format(
-                    "Error posting command `%s` with ID `%s`: `%s`.",
-                    command.enclosedTypeUrl(),
-                    command.getId()
-                           .getUuid(),
-                    t.getLocalizedMessage()));
+            logger().atError().withCause(t).log(() -> format("Error posting command `%s` with ID `%s`: `%s`.", command.enclosedTypeUrl(), command.getId().getUuid(), t.getLocalizedMessage()));
         }
     }
 
@@ -96,7 +89,6 @@ public class ExecutorCommandScheduler extends CommandScheduler implements WithLo
         var delay = schedule.getDelay();
         var delaySec = delay.getSeconds();
         long delayMillisFraction = delay.getNanos() / NANOS_IN_MILLISECOND;
-
         /*
          * Maximum value of {@link Duration#getSeconds()} is
          * <a href="https://github.com/google/protobuf/blob/master/src/google/protobuf/duration.proto"+315,576,000,000.</a>.
@@ -110,7 +102,6 @@ public class ExecutorCommandScheduler extends CommandScheduler implements WithLo
 
     @Override
     public void shutdown() {
-        super.shutdown();
-        executorService.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

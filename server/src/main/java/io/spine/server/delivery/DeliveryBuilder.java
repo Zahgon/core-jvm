@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -34,16 +33,15 @@ import io.spine.server.delivery.memory.InMemoryShardedWorkRegistry;
 import io.spine.server.storage.StorageFactory;
 import io.spine.server.storage.memory.InMemoryStorageFactory;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
  * A builder for {@code Delivery} instances.
  */
-@SuppressWarnings("ClassWithTooManyMethods")    // That's expected for the centerpiece configurator.
+// That's expected for the centerpiece configurator.
+@SuppressWarnings("ClassWithTooManyMethods")
 public final class DeliveryBuilder {
 
     /**
@@ -56,14 +54,29 @@ public final class DeliveryBuilder {
      */
     private static final int DEFAULT_CATCH_UP_PAGE_SIZE = 500;
 
-    private @MonotonicNonNull InboxStorage inboxStorage;
-    private @MonotonicNonNull CatchUpStorage catchUpStorage;
-    private @MonotonicNonNull DeliveryStrategy strategy;
-    private @MonotonicNonNull ShardedWorkRegistry workRegistry;
-    private @MonotonicNonNull Duration deduplicationWindow;
-    private @MonotonicNonNull DeliveryMonitor deliveryMonitor;
-    private @MonotonicNonNull Integer pageSize;
-    private @MonotonicNonNull Integer catchUpPageSize;
+    @MonotonicNonNull
+    private InboxStorage inboxStorage;
+
+    @MonotonicNonNull
+    private CatchUpStorage catchUpStorage;
+
+    @MonotonicNonNull
+    private DeliveryStrategy strategy;
+
+    @MonotonicNonNull
+    private ShardedWorkRegistry workRegistry;
+
+    @MonotonicNonNull
+    private Duration deduplicationWindow;
+
+    @MonotonicNonNull
+    private DeliveryMonitor deliveryMonitor;
+
+    @MonotonicNonNull
+    private Integer pageSize;
+
+    @MonotonicNonNull
+    private Integer catchUpPageSize;
 
     /**
      * Prevents a direct instantiation of this class.
@@ -88,7 +101,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the inbox storage was set, {@code false} otherwise
      */
     public boolean hasInboxStorage() {
-        return inboxStorage != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +111,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the inbox storage was not set
      */
     public InboxStorage getInboxStorage() {
-        return checkNotNull(inboxStorage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +131,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the catch-up storage was set, {@code false} otherwise
      */
     public boolean hasCatchUpStorage() {
-        return catchUpStorage != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +141,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the catch-up storage was not set
      */
     public CatchUpStorage getCatchUpStorage() {
-        return checkNotNull(catchUpStorage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +161,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the strategy was set, {@code false} otherwise
      */
     public boolean hasStrategy() {
-        return strategy != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,7 +171,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the strategy was not set
      */
     public DeliveryStrategy getStrategy() {
-        return checkNotNull(strategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +191,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the work registry was set, {@code false} otherwise
      */
     public boolean hasWorkRegistry() {
-        return workRegistry != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +201,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the work registry was not set
      */
     public ShardedWorkRegistry getWorkRegistry() {
-        return checkNotNull(workRegistry);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,7 +221,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the deduplication window was set, {@code false} otherwise
      */
     public boolean hasDeduplicationWindow() {
-        return deduplicationWindow != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +231,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the deduplication window was not set
      */
     public Duration getDeduplicationWindow() {
-        return checkNotNull(deduplicationWindow);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,7 +251,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the delivery monitor was set, {@code false} otherwise
      */
     public boolean hasDeliveryMonitor() {
-        return deliveryMonitor != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,7 +261,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the delivery monitor was not set
      */
     public DeliveryMonitor getDeliveryMonitor() {
-        return checkNotNull(deliveryMonitor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,7 +294,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the page size was set, {@code false} otherwise
      */
     public boolean hasPageSize() {
-        return pageSize != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -291,7 +304,7 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the page size was not set
      */
     public Integer getPageSize() {
-        return checkNotNull(pageSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -311,7 +324,7 @@ public final class DeliveryBuilder {
      * @return {@code true} if the catch-up page size was set, {@code false} otherwise
      */
     public boolean hasCatchUpPageSize() {
-        return catchUpPageSize != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,13 +334,12 @@ public final class DeliveryBuilder {
      * @throws NullPointerException if the catch-up page size was not set
      */
     public Integer getCatchUpPageSize() {
-        return checkNotNull(catchUpPageSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
     public DeliveryBuilder setWorkRegistry(ShardedWorkRegistry workRegistry) {
-        this.workRegistry = checkNotNull(workRegistry);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,8 +350,7 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setStrategy(DeliveryStrategy strategy) {
-        this.strategy = checkNotNull(strategy);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -350,8 +361,7 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setDeduplicationWindow(Duration deduplicationWindow) {
-        this.deduplicationWindow = checkNotNull(deduplicationWindow);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -365,8 +375,7 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setInboxStorage(InboxStorage inboxStorage) {
-        this.inboxStorage = checkNotNull(inboxStorage);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,8 +389,7 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setCatchUpStorage(CatchUpStorage catchUpStorage) {
-        this.catchUpStorage = checkNotNull(catchUpStorage);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -391,8 +399,7 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setMonitor(DeliveryMonitor monitor) {
-        this.deliveryMonitor = checkNotNull(monitor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,9 +409,7 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setPageSize(int pageSize) {
-        checkArgument(pageSize > 0);
-        this.pageSize = pageSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -415,48 +420,13 @@ public final class DeliveryBuilder {
      */
     @CanIgnoreReturnValue
     public DeliveryBuilder setCatchUpPageSize(int catchUpPageSize) {
-        checkArgument(catchUpPageSize > 0);
-        this.catchUpPageSize = catchUpPageSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("PMD.NPathComplexity")    // The readability of this method is fine.
+    // The readability of this method is fine.
+    @SuppressWarnings("PMD.NPathComplexity")
     public Delivery build() {
-        if (strategy == null) {
-            strategy = UniformAcrossAllShards.singleShard();
-        }
-
-        if (deduplicationWindow == null) {
-            deduplicationWindow = Duration.getDefaultInstance();
-        }
-
-        var factory = storageFactory();
-        if (this.inboxStorage == null) {
-            this.inboxStorage = factory.createInboxStorage(false);
-        }
-
-        if (this.catchUpStorage == null) {
-            this.catchUpStorage = factory.createCatchUpStorage(false);
-        }
-
-        if (workRegistry == null) {
-            workRegistry = new InMemoryShardedWorkRegistry();
-        }
-
-        if (deliveryMonitor == null) {
-            deliveryMonitor = DeliveryMonitor.alwaysContinue();
-        }
-
-        if (pageSize == null) {
-            pageSize = DEFAULT_PAGE_SIZE;
-        }
-
-        if (catchUpPageSize == null) {
-            catchUpPageSize = DEFAULT_CATCH_UP_PAGE_SIZE;
-        }
-
-        var delivery = new Delivery(this);
-        return delivery;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static StorageFactory storageFactory() {

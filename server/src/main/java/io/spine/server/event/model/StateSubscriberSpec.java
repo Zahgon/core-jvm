@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ImmutableList;
@@ -38,7 +37,6 @@ import io.spine.server.model.TypeMatcher;
 import io.spine.server.type.EventEnvelope;
 import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.TypeName;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static io.spine.protobuf.AnyPacker.unpack;
 import static io.spine.server.model.TypeMatcher.classImplementing;
@@ -51,18 +49,20 @@ import static io.spine.server.model.TypeMatcher.exactly;
 enum StateSubscriberSpec implements ParameterSpec<EventEnvelope> {
 
     MESSAGE(classImplementing(EntityState.class)) {
-        @Override
-        protected ExtractedArguments arrangeArguments(EntityState<?> state, EventEnvelope event) {
-            return ExtractedArguments.ofOne(state);
-        }
-    },
 
-    MESSAGE_AND_EVENT_CONTEXT(classImplementing(EntityState.class), exactly(EventContext.class)) {
         @Override
         protected ExtractedArguments arrangeArguments(EntityState<?> state, EventEnvelope event) {
-            return ExtractedArguments.ofTwo(state, event.context());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    , MESSAGE_AND_EVENT_CONTEXT(classImplementing(EntityState.class), exactly(EventContext.class)) {
+
+        @Override
+        protected ExtractedArguments arrangeArguments(EntityState<?> state, EventEnvelope event) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    ;
 
     private final ImmutableList<TypeMatcher> criteria;
 
@@ -72,32 +72,12 @@ enum StateSubscriberSpec implements ParameterSpec<EventEnvelope> {
 
     @Override
     public boolean matches(MethodParams params) {
-        if (!params.match(criteria)) {
-            return false;
-        }
-        @SuppressWarnings("unchecked") // Checked above.
-        var firstParameter =
-                (Class<? extends EntityState<?>>) params.type(0);
-        var visibilityOption = EntityVisibility.of(firstParameter);
-        if (visibilityOption.isEmpty()) {
-            return false;
-        }
-        var visibility = visibilityOption.get();
-        if (visibility.canSubscribe()) {
-            return true;
-        } else {
-            throw new InsufficientVisibilityError(TypeName.of(firstParameter), visibility);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExtractedArguments extractArguments(EventEnvelope event) {
-        var eventMessage = event.message();
-        checkArgument(eventMessage instanceof EntityStateChanged,
-                      "Must be an `%s` event.", EntityStateChanged.class.getSimpleName());
-        var systemEvent = (EntityStateChanged) eventMessage;
-        var state = (EntityState<?>) unpack(systemEvent.getNewState());
-        return arrangeArguments(state, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract ExtractedArguments arrangeArguments(EntityState<?> state, EventEnvelope event);

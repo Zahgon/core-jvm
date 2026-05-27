@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import io.spine.annotation.Internal;
 import io.spine.logging.WithLogging;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 
@@ -57,8 +54,7 @@ public final class MethodAccessChecker implements WithLogging {
      * @return a new instance of {@code MethodAccessChecker}
      */
     public static MethodAccessChecker forMethod(Method method) {
-        checkNotNull(method);
-        return new MethodAccessChecker(method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,10 +69,7 @@ public final class MethodAccessChecker implements WithLogging {
      * @see String#format(String, Object...)
      */
     public void checkPublic(String warningMessageFormat) {
-        checkNotNull(warningMessageFormat);
-        if (!Modifier.isPublic(method.getModifiers())) {
-            warnOnWrongModifier(warningMessageFormat);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,10 +84,7 @@ public final class MethodAccessChecker implements WithLogging {
      * @see String#format(String, Object...)
      */
     public void checkPackagePrivate(String warningMessageFormat) {
-        checkNotNull(warningMessageFormat);
-        if (!isPackagePrivate(method)) {
-            warnOnWrongModifier(warningMessageFormat);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,10 +99,7 @@ public final class MethodAccessChecker implements WithLogging {
      * @see String#format(String, Object...)
      */
     public void checkPrivate(String warningMessageFormat) {
-        checkNotNull(warningMessageFormat);
-        if (!Modifier.isPrivate(method.getModifiers())) {
-            warnOnWrongModifier(warningMessageFormat);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,9 +128,7 @@ public final class MethodAccessChecker implements WithLogging {
      */
     private static boolean isPackagePrivate(Method method) {
         var modifiers = method.getModifiers();
-        var result = !(Modifier.isPublic(modifiers)
-                         || Modifier.isProtected(modifiers)
-                         || Modifier.isPrivate(modifiers));
+        var result = !(Modifier.isPublic(modifiers) || Modifier.isProtected(modifiers) || Modifier.isPrivate(modifiers));
         return result;
     }
 }

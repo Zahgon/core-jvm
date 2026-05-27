@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.annotation.Internal;
@@ -43,19 +42,23 @@ public final class TenantAwareTestSupport {
 
     private static final String CALLER_CLASS = "io.spine.testing.server.tenant.TenantAwareTest";
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private TenantAwareTestSupport() {
     }
 
-    /** Sets the current tenant. */
-    public static void inject(TenantId tenantId) throws SecurityException  {
-        InvocationGuard.allowOnly(CALLER_CLASS);
-        CurrentTenant.set(tenantId);
+    /**
+     * Sets the current tenant.
+     */
+    public static void inject(TenantId tenantId) throws SecurityException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Clears the current tenant. */
+    /**
+     * Clears the current tenant.
+     */
     public static void clear() throws SecurityException {
-        InvocationGuard.allowOnly(CALLER_CLASS);
-        CurrentTenant.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

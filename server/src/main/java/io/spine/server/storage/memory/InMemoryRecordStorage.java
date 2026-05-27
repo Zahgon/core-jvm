@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.memory;
 
 import com.google.protobuf.Message;
@@ -32,7 +31,6 @@ import io.spine.server.ContextSpec;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.RecordStorage;
 import io.spine.server.storage.RecordWithColumns;
-
 import java.util.Iterator;
 
 /**
@@ -49,13 +47,13 @@ public class InMemoryRecordStorage<I, R extends Message> extends RecordStorage<I
 
     InMemoryRecordStorage(ContextSpec context, RecordSpec<I, R> recordSpec) {
         super(context, recordSpec);
-        this.multitenantStorage =
-                new MultitenantStorage<>(context.isMultitenant()) {
-                    @Override
-                    TenantRecords<I, R> createSlice() {
-                        return new TenantRecords<>();
-                    }
-                };
+        this.multitenantStorage = new MultitenantStorage<>(context.isMultitenant()) {
+
+            @Override
+            TenantRecords<I, R> createSlice() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
     }
 
     private TenantRecords<I, R> records() {
@@ -64,38 +62,36 @@ public class InMemoryRecordStorage<I, R extends Message> extends RecordStorage<I
 
     @Override
     public Iterator<I> index() {
-        return records().index();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<I> index(RecordQuery<I, R> query) {
-        return records().index(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(I id, R record) {
-        writeRecord(RecordWithColumns.of(id, record));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void writeRecord(RecordWithColumns<I, R> record) {
-        records().put(record.id(), record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void writeAllRecords(Iterable<? extends RecordWithColumns<I, R>> records) {
-        for (RecordWithColumns<I, R> record : records) {
-            records().put(record.id(), record);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<R> readAllRecords(RecordQuery<I, R> query) {
-        return records().readAll(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean deleteRecord(I id) {
-        return records().delete(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

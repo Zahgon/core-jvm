@@ -41,31 +41,24 @@ import io.spine.type.TypeUrl;
 abstract class AbstractTargetValidator<M extends Message> extends RequestValidator<M> {
 
     private final Visibility requiredVisibility;
+
     private final TypeRegistry typeRegistry;
 
-    AbstractTargetValidator(Visibility requiredVisibility,
-                            TypeRegistry typeRegistry) {
+    AbstractTargetValidator(Visibility requiredVisibility, TypeRegistry typeRegistry) {
         super();
         this.requiredVisibility = requiredVisibility;
         this.typeRegistry = typeRegistry;
     }
 
     boolean typeRegistryContains(Target target) {
-        var typeUrl = getTypeOf(target);
-        var result = typeRegistry.allTypes()
-                                 .contains(typeUrl);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean visibilitySufficient(Target target) {
-        var typeUrl = getTypeOf(target);
-        var visibility = EntityVisibility.of(typeUrl.getMessageClass());
-        return visibility.isPresent() && visibility.get()
-                                                   .isAsLeast(requiredVisibility);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static TypeUrl getTypeOf(Target target) {
-        var typeAsString = target.getType();
-        return TypeUrl.parse(typeAsString);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

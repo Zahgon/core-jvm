@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.base.Converter;
@@ -33,11 +32,9 @@ import io.spine.base.EntityState;
 import io.spine.base.Identifier;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.protobuf.AnyPacker.pack;
@@ -53,18 +50,18 @@ import static io.spine.protobuf.AnyPacker.unpack;
  * @param <S>
  *         the type of the entity state
  */
-public abstract class StorageConverter<I, E extends Entity<I, S>, S extends EntityState<I>>
-        extends Converter<E, EntityRecord> implements Serializable {
+public abstract class StorageConverter<I, E extends Entity<I, S>, S extends EntityState<I>> extends Converter<E, EntityRecord> implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 0L;
+
     private final TypeUrl entityStateType;
+
     private final EntityFactory<E> entityFactory;
+
     private final FieldMask fieldMask;
 
-    protected StorageConverter(TypeUrl entityStateType,
-                               EntityFactory<E> factory,
-                               FieldMask fieldMask) {
+    protected StorageConverter(TypeUrl entityStateType, EntityFactory<E> factory, FieldMask fieldMask) {
         super();
         this.fieldMask = checkNotNull(fieldMask);
         this.entityFactory = factory;
@@ -75,14 +72,14 @@ public abstract class StorageConverter<I, E extends Entity<I, S>, S extends Enti
      * Obtains the type URL of the state of entities which this converter builds.
      */
     protected TypeUrl entityStateType() {
-        return entityStateType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the entity factory used by the converter.
      */
     protected EntityFactory<E> entityFactory() {
-        return entityFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +87,7 @@ public abstract class StorageConverter<I, E extends Entity<I, S>, S extends Enti
      * is {@linkplain #injectState(Entity, EntityState, EntityRecord) injected} into entities.
      */
     protected FieldMask fieldMask() {
-        return this.fieldMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,9 +97,7 @@ public abstract class StorageConverter<I, E extends Entity<I, S>, S extends Enti
 
     @Override
     protected EntityRecord doForward(E entity) {
-        var builder = toEntityRecord(entity);
-        updateBuilder(builder, entity);
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,31 +117,14 @@ public abstract class StorageConverter<I, E extends Entity<I, S>, S extends Enti
      * @return a new entity record builder reflecting the current state of the passed entity
      */
     @Internal
-    public static <I, E extends Entity<I, S>, S extends EntityState<I>>
-    EntityRecord.Builder toEntityRecord(E entity) {
-        checkNotNull(entity);
-
-        var entityId = Identifier.pack(entity.id());
-        var stateAny = pack(entity.state());
-        var builder = EntityRecord.newBuilder()
-                .setEntityId(entityId)
-                .setState(stateAny)
-                .setVersion(entity.version())
-                .setLifecycleFlags(entity.lifecycleFlags());
-        return builder;
+    public static <I, E extends Entity<I, S>, S extends EntityState<I>> EntityRecord.Builder toEntityRecord(E entity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("unchecked" /* The cast is safe since the <I> and <S> types are bound with
-            the type <E>, and forward conversion is performed on the entity of type <E>. */)
+    @SuppressWarnings("unchecked")
     @Override
     protected E doBackward(EntityRecord entityRecord) {
-        var unpacked = (S) unpack(entityRecord.getState());
-        var state = FieldMasks.applyMask(fieldMask(), unpacked);
-        var id = (I) Identifier.unpack(entityRecord.getEntityId());
-        var entity = entityFactory.create(id);
-        checkState(entity != null, "`EntityFactory` produced `null` entity.");
-        injectState(entity, state, entityRecord);
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +138,7 @@ public abstract class StorageConverter<I, E extends Entity<I, S>, S extends Enti
      * @param entity
      *         the entity which data is passed to the {@link EntityRecord} we are building
      */
-    @SuppressWarnings({"WeakerAccess", "unused"})
+    @SuppressWarnings({ "WeakerAccess", "unused" })
     protected abstract void updateBuilder(EntityRecord.Builder builder, E entity);
 
     /**
@@ -177,20 +155,11 @@ public abstract class StorageConverter<I, E extends Entity<I, S>, S extends Enti
 
     @Override
     public int hashCode() {
-        return Objects.hash(entityFactory, entityStateType, fieldMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof StorageConverter)) {
-            return false;
-        }
-        var other = (StorageConverter<?, ?, ?>) obj;
-        return Objects.equals(this.entityStateType, other.entityStateType)
-                && Objects.equals(this.entityFactory, other.entityFactory)
-                && Objects.equals(this.fieldMask, other.fieldMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.protobuf.Any;
@@ -31,9 +30,7 @@ import com.google.protobuf.FieldMask;
 import com.google.protobuf.Message;
 import io.spine.server.entity.EntityRecord;
 import org.jspecify.annotations.Nullable;
-
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.protobuf.AnyPacker.pack;
 import static io.spine.protobuf.AnyPacker.unpack;
@@ -66,23 +63,15 @@ public final class FieldMaskApplier<R extends Message> implements Function<R, R>
 
     @SuppressWarnings("unchecked")
     @Override
-    public @Nullable R apply(@Nullable R input) {
-        if (null == input || fieldMask.getPathsList()
-                                      .isEmpty()) {
-            return input;
-        }
-        if (input instanceof EntityRecord) {
-            return (R) maskEntityRecord((EntityRecord) input);
-        }
-        return applyMask(fieldMask, input);
+    @Nullable
+    public R apply(@Nullable R input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EntityRecord maskEntityRecord(EntityRecord input) {
         checkNotNull(input);
         var maskedState = maskAny(input.getState());
-        var result = EntityRecord.newBuilder(input)
-                .setState(maskedState)
-                .build();
+        var result = EntityRecord.newBuilder(input).setState(maskedState).build();
         return result;
     }
 

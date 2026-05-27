@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.annotation.Internal;
@@ -36,7 +35,6 @@ import io.spine.system.server.event.EventDispatchedToReactor;
 import io.spine.system.server.event.EventDispatchedToSubscriber;
 import io.spine.system.server.event.EventImported;
 import io.spine.system.server.event.SignalDispatchedMixin;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 
@@ -47,6 +45,7 @@ import static java.lang.String.format;
 public final class TraceEventObserver extends AbstractEventSubscriber {
 
     private final ContextSpec context;
+
     private final TracerFactory tracing;
 
     public TraceEventObserver(ContextSpec context, TracerFactory tracing) {
@@ -57,22 +56,22 @@ public final class TraceEventObserver extends AbstractEventSubscriber {
 
     @Subscribe
     void on(EventDispatchedToSubscriber event) {
-        trace(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(EventDispatchedToReactor event) {
-        trace(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(EventImported event) {
-        trace(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Subscribe
     void on(CommandDispatchedToHandler event) {
-        trace(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void trace(SignalDispatchedMixin<?> event) {
@@ -80,9 +79,7 @@ public final class TraceEventObserver extends AbstractEventSubscriber {
         try (var tracer = tracing.trace(context, payload)) {
             tracer.processedBy(event.getReceiver(), event.getEntityType());
         } catch (Exception e) {
-            logger().atError().withCause(e).log(() -> format(
-                    "Error during trace construction on the event with type `%s`.",
-                    payload.enclosedTypeUrl()));
+            logger().atError().withCause(e).log(() -> format("Error during trace construction on the event with type `%s`.", payload.enclosedTypeUrl()));
         }
     }
 }

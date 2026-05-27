@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,9 +32,7 @@ import io.spine.server.model.Receptor;
 import io.spine.server.model.ReceptorMap;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -44,12 +41,14 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <S>
  *         the type of event reactors
  */
-public final class EventReactorClass<S extends EventReactor> extends ModelClass<S>
-        implements ReactingClass {
+public final class EventReactorClass<S extends EventReactor> extends ModelClass<S> implements ReactingClass {
 
     private final ReceptorMap<EventClass, EventClass, EventReactorMethod> reactors;
+
     private final ImmutableSet<EventClass> events;
+
     private final ImmutableSet<EventClass> domesticEvents;
+
     private final ImmutableSet<EventClass> externalEvents;
 
     private EventReactorClass(Class<? extends S> cls) {
@@ -60,38 +59,35 @@ public final class EventReactorClass<S extends EventReactor> extends ModelClass<
         this.externalEvents = reactors.messageClasses(Receptor::isExternal);
     }
 
-    /** Creates a new instance for the given raw class. */
-    public static <S extends EventReactor> EventReactorClass<S>
-    asReactorClass(Class<S> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (EventReactorClass<S>)
-                get(cls, EventReactorClass.class, () -> new EventReactorClass<>(cls));
-        return result;
+    /**
+     * Creates a new instance for the given raw class.
+     */
+    public static <S extends EventReactor> EventReactorClass<S> asReactorClass(Class<S> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<EventReactorMethod> reactorOf(EventEnvelope event) {
-        return reactors.findReceptorFor(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> reactionOutput() {
-        return reactors.producedTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> events() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEvents() {
-        return externalEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEvents() {
-        return domesticEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

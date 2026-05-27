@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
@@ -45,6 +44,6 @@ public interface HasVersionColumn<I, S extends EntityState<I>> extends Entity<I,
      * Obtains the version of the entity.
      */
     default Version getVersion() {
-        return version();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

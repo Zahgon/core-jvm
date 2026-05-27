@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.protobuf.Any;
@@ -33,7 +32,6 @@ import io.spine.client.Subscription;
 import io.spine.client.SubscriptionUpdate;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
-
 import java.util.Optional;
 
 /**
@@ -52,18 +50,7 @@ abstract class ResurrectionHandler extends AbstractEntityUpdateHandler {
 
     @Override
     final Optional<SubscriptionUpdate> detectUpdate(EventEnvelope event) {
-        SubscriptionUpdate result = null;
-
-        if (typeMatches(event)) {
-            if (includeAll()) {
-                result = stateUpdate(event);
-            } else {
-                if (idMatches(event) && stateMatches(stateFrom(event))) {
-                    result = stateUpdate(event);
-                }
-            }
-        }
-        return Optional.ofNullable(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,10 +67,7 @@ abstract class ResurrectionHandler extends AbstractEntityUpdateHandler {
         var theEvent = asEntityLifecycleEvent(event);
         var packedId = packId(theEvent);
         var packedState = packedStateFrom(event);
-        var stateUpdate = EntityStateUpdate.newBuilder()
-                .setId(packedId)
-                .setState(packedState)
-                .build();
+        var stateUpdate = EntityStateUpdate.newBuilder().setId(packedId).setState(packedState).build();
         return toSubscriptionUpdate(stateUpdate);
     }
 }

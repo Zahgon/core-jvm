@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.protobuf.Any;
@@ -50,29 +49,19 @@ abstract class AbstractEntityUpdateHandler extends UpdateHandler {
 
     @Override
     protected final boolean typeMatches(EventEnvelope event) {
-        var expectedTypeUrl = target().getType();
-        var actualTypeUrl = asEntityLifecycleEvent(event).getEntity()
-                                                         .getTypeUrl();
-        return expectedTypeUrl.equals(actualTypeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final Any extractId(EventEnvelope event) {
-        var entityId = asEntityLifecycleEvent(event).getEntity()
-                                                    .getId();
-        return entityId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if the entity state matches the subscription filters.
      */
     boolean stateMatches(EntityState<?> state) {
-        var filters = target().getFilters();
-        var result = filters
-                .getFilterList()
-                .stream()
-                .allMatch(f -> f.test(state));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,15 +73,11 @@ abstract class AbstractEntityUpdateHandler extends UpdateHandler {
      * @return packed identifier of the {@code Entity}
      */
     static Any packId(EntityLifecycleEvent event) {
-        var entityId = EntityId.newBuilder()
-                .setId(event.getEntity()
-                            .getId())
-                .build();
-        return Identifier.pack(entityId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static EntityLifecycleEvent asEntityLifecycleEvent(EventEnvelope event) {
-        return (EntityLifecycleEvent) event.message();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,13 +89,7 @@ abstract class AbstractEntityUpdateHandler extends UpdateHandler {
      * @return new instance of {@code SubscriptionUpdate}
      */
     protected SubscriptionUpdate noLongerMatching(EventEnvelope event) {
-        var theEvent = asEntityLifecycleEvent(event);
-        var packedId = packId(theEvent);
-        var stateUpdate = EntityStateUpdate.newBuilder()
-                .setId(packedId)
-                .setNoLongerMatching(true)
-                .build();
-        return toSubscriptionUpdate(stateUpdate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,14 +100,6 @@ abstract class AbstractEntityUpdateHandler extends UpdateHandler {
      * @return new instance of {@code SubscriptionUpdate}
      */
     protected SubscriptionUpdate toSubscriptionUpdate(EntityStateUpdate stateUpdate) {
-        var updates = EntityUpdates.newBuilder()
-                .addUpdate(stateUpdate)
-                .build();
-        var result = SubscriptionUpdate.newBuilder()
-                .setSubscription(subscription())
-                .setResponse(Responses.ok())
-                .setEntityUpdates(updates)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

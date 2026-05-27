@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.annotation.Internal;
 import io.spine.environment.Environment;
 import io.spine.environment.Tests;
-
 import org.jspecify.annotations.Nullable;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ForkJoinPool;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static java.util.Objects.hash;
@@ -56,12 +53,14 @@ public final class SystemSettings implements SystemFeatures {
     /**
      * A custom executor for parallel posting of system events.
      */
-    private @Nullable Executor customExecutor;
+    @Nullable
+    private Executor customExecutor;
 
     private boolean commandLog;
-    private boolean storeEvents;
-    private boolean parallelPosting;
 
+    private boolean storeEvents;
+
+    private boolean parallelPosting;
 
     /**
      * Prevents direct instantiation.
@@ -80,15 +79,7 @@ public final class SystemSettings implements SystemFeatures {
      * </ol>
      */
     public static SystemSettings defaults() {
-        var settings = new SystemSettings()
-                .disableCommandLog()
-                .forgetEvents();
-        if (Environment.instance().is(Tests.class)) {
-            settings.disableParallelPosting();
-        } else {
-            settings.enableParallelPosting();
-        }
-        return settings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,8 +91,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings enableCommandLog() {
-        this.commandLog = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,8 +104,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings disableCommandLog() {
-        this.commandLog = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,8 +115,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings persistEvents() {
-        this.storeEvents = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,8 +128,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings forgetEvents() {
-        this.storeEvents = false;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,9 +145,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings enableParallelPosting() {
-        this.parallelPosting = true;
-        this.customExecutor = defaultExecutor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,9 +160,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings disableParallelPosting() {
-        this.parallelPosting = false;
-        this.customExecutor = null;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,10 +176,7 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings useCustomPostingExecutor(Executor executor) {
-        checkNotNull(executor);
-        checkState(parallelPosting);
-        this.customExecutor = executor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,55 +193,43 @@ public final class SystemSettings implements SystemFeatures {
      */
     @CanIgnoreReturnValue
     public SystemSettings useDefaultPostingExecutor() {
-        checkState(parallelPosting);
-        this.customExecutor = defaultExecutor;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public boolean includeCommandLog() {
-        return commandLog;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public boolean includePersistentEvents() {
-        return storeEvents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public boolean postEventsInParallel() {
-        return parallelPosting;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Copies these settings into an immutable feature set.
      */
     SystemConfig freeze() {
-        return new SystemConfig(commandLog, storeEvents, customExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("NonFinalFieldReferenceInEquals")
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof SystemSettings)) {
-            return false;
-        }
-        var settings = (SystemSettings) o;
-        return commandLog == settings.commandLog &&
-                storeEvents == settings.storeEvents &&
-                parallelPosting == settings.parallelPosting &&
-                Objects.equals(customExecutor, settings.customExecutor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("NonFinalFieldReferencedInHashCode")
     @Override
     public int hashCode() {
-        return hash(commandLog, storeEvents, parallelPosting);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

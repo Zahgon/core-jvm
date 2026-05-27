@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import io.spine.annotation.VisibleForTesting;
 import io.spine.server.type.SignalEnvelope;
-
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Collections.synchronizedSet;
 
@@ -51,28 +48,20 @@ final class Listeners<E extends SignalEnvelope<?, ?, ?>> implements Consumer<E> 
     }
 
     void add(Listener<E> listener) {
-        checkNotNull(listener);
-        listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void remove(Listener<E> listener) {
-        checkNotNull(listener);
-        listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(E envelope) {
-        listeners.forEach(listener -> {
-            try {
-                listener.accept(envelope);
-            } catch (RuntimeException ignored) {
-                // Do nothing.
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     boolean contains(Listener<E> listener) {
-        return listeners.contains(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

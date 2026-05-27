@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.query.RecordQuery;
@@ -31,7 +30,6 @@ import io.spine.server.ContextSpec;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.MessageStorage;
 import io.spine.server.storage.StorageFactory;
-
 import java.util.Iterator;
 
 /**
@@ -39,20 +37,14 @@ import java.util.Iterator;
  *
  * @see AggregateStorage
  */
-public class AggregateEventStorage
-        extends MessageStorage<AggregateEventRecordId, AggregateEventRecord> {
+public class AggregateEventStorage extends MessageStorage<AggregateEventRecordId, AggregateEventRecord> {
 
     /**
      * A specification on how to store the event records of an aggregate.
      */
-    @SuppressWarnings("ConstantConditions")     // Protobuf getters return non-{@code null} values.
-    private static final RecordSpec<AggregateEventRecordId, AggregateEventRecord> spec =
-            new RecordSpec<>(
-                    AggregateEventRecordId.class,
-                    AggregateEventRecord.class,
-                    AggregateEventRecord::getId,
-                    AggregateEventRecordColumn.definitions()
-            );
+    // Protobuf getters return non-{@code null} values.
+    @SuppressWarnings("ConstantConditions")
+    private static final RecordSpec<AggregateEventRecordId, AggregateEventRecord> spec = new RecordSpec<>(AggregateEventRecordId.class, AggregateEventRecord.class, AggregateEventRecord::getId, AggregateEventRecordColumn.definitions());
 
     /**
      * Creates a new storage.
@@ -75,9 +67,8 @@ public class AggregateEventStorage
      * <p>Overrides to expose this method as a part of storage's package-level API.
      */
     @Override
-    protected Iterator<AggregateEventRecord>
-    readAll(RecordQuery<AggregateEventRecordId, AggregateEventRecord> query) {
-        return super.readAll(query);
+    protected Iterator<AggregateEventRecord> readAll(RecordQuery<AggregateEventRecordId, AggregateEventRecord> query) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +78,7 @@ public class AggregateEventStorage
      */
     @Override
     protected boolean delete(AggregateEventRecordId id) {
-        return super.delete(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +88,7 @@ public class AggregateEventStorage
      */
     @Override
     protected void deleteAll(Iterable<AggregateEventRecordId> ids) {
-        super.deleteAll(ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,6 +98,6 @@ public class AggregateEventStorage
      */
     @Override
     public void write(AggregateEventRecord record) {
-        super.write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -32,7 +31,6 @@ import io.spine.base.EventMessage;
 import io.spine.core.Event;
 import io.spine.core.Origin;
 import io.spine.server.tenant.TenantAwareOperation;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -74,15 +72,14 @@ public interface SystemWriteSide {
      */
     @CanIgnoreReturnValue
     default Event postEvent(EventMessage systemEvent) {
-        return postEvent(systemEvent, Origin.getDefaultInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates new instance of the {@code SystemWriteSide} which serves the passed system context.
      */
     static SystemWriteSide newInstance(SystemContext system) {
-        checkNotNull(system);
-        return new DefaultSystemWriteSide(system);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

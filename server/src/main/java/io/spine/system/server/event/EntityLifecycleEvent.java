@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server.event;
 
 import com.google.errorprone.annotations.Immutable;
@@ -44,8 +43,6 @@ public interface EntityLifecycleEvent extends EventMessage {
     MessageId getEntity();
 
     default TypeUrl entityType() {
-        var typeUrl = getEntity().getTypeUrl();
-        var result = TypeUrl.parse(typeUrl);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

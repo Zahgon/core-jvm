@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import io.spine.server.bus.DeadMessageHandler;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.function.Supplier;
 
 /**
@@ -48,11 +46,7 @@ final class DeadEventTap implements DeadMessageHandler<EventEnvelope> {
 
     @Override
     public UnsupportedEventException handle(EventEnvelope event) {
-        eventStore().append(event.outerObject());
-
-        var message = event.message();
-        var exception = new UnsupportedEventException(message);
-        return exception;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EventStore eventStore() {

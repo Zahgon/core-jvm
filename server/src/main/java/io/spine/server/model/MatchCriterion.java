@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import io.spine.annotation.Internal;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Optional;
-
 import static io.spine.server.model.MethodExceptionCheck.check;
 import static io.spine.server.model.SignatureMismatch.Severity.ERROR;
 import static io.spine.server.model.SignatureMismatch.Severity.WARN;
@@ -59,62 +56,46 @@ public enum MatchCriterion {
      * The criterion, which checks that the method return type is among the
      * {@linkplain ReceptorSignature#returnTypes() expected}.
      */
-    RETURN_TYPE(ERROR,
-                "The return type does not match the constraints set for `@%s`-annotated method.") {
+    RETURN_TYPE(ERROR, "The return type does not match the constraints set for `@%s`-annotated method.") {
+
         @Override
         Optional<SignatureMismatch> test(Method method, ReceptorSignature<?, ?> signature) {
-            if (signature.returnTypeMatches(method)) {
-                return Optional.empty();
-            }
-            return createMismatch(signature.annotation());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
+    }
+    ,
     /**
      * The criterion for the method parameters to conform the
      * {@linkplain ReceptorSignature#params() requirements}.
      *
      * @see AllowedParams#findMatching(Method)
      */
-    PARAMETERS(ERROR, "Invalid parameter types."
-             + " Please refer to the documentation of `@%s` for allowed types of parameters.") {
+    PARAMETERS(ERROR, "Invalid parameter types." + " Please refer to the documentation of `@%s` for allowed types of parameters.") {
+
         @Override
         Optional<SignatureMismatch> test(Method method, ReceptorSignature<?, ?> signature) {
-            var matching = signature.params().findMatching(method);
-            if (matching.isPresent()) {
-                return Optional.empty();
-            }
-            return createMismatch(signature.annotation());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-
+    }
+    ,
     /**
      * The criterion, which ensures that the method access modifier is among the
      * {@linkplain ReceptorSignature#modifier() expected}.
      */
-    ACCESS_MODIFIER(WARN, "The access modifier is `%s`."
-               + " We recommend it to be one of: %s."
-               + " Please refer to the documentation of `@%s` for details.") {
+    ACCESS_MODIFIER(WARN, "The access modifier is `%s`." + " We recommend it to be one of: %s." + " Please refer to the documentation of `@%s` for details.") {
+
         @Override
         Optional<SignatureMismatch> test(Method method, ReceptorSignature<?, ?> signature) {
-            var recommended = signature.modifier();
-            var hasMatch = recommended.stream().anyMatch(m -> m.test(method));
-            if (hasMatch) {
-                return Optional.empty();
-            }
-            return createMismatch(method, signature, recommended);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private Optional<SignatureMismatch>
-        createMismatch(Method method,
-                       ReceptorSignature<?, ?> signature,
-                       ImmutableSet<AccessModifier> recommended) {
+        private Optional<SignatureMismatch> createMismatch(Method method, ReceptorSignature<?, ?> signature, ImmutableSet<AccessModifier> recommended) {
             var annotationName = signature.annotation().getSimpleName();
             var currentModifier = AccessModifier.fromMethod(method);
-            return SignatureMismatch.create(
-                    this, currentModifier, recommended, annotationName);
+            return SignatureMismatch.create(this, currentModifier, recommended, annotationName);
         }
-    },
-
+    }
+    ,
     /**
      * The criterion checking that the tested method throws only
      * {@linkplain ReceptorSignature#allowedThrowable() allowed exceptions}.
@@ -123,19 +104,13 @@ public enum MatchCriterion {
 
         @Override
         Optional<SignatureMismatch> test(Method method, ReceptorSignature<?, ?> signature) {
-            @Nullable Class<? extends Throwable> allowed =
-                    signature.allowedThrowable().orElse(null);
-            var checker = check(method, allowed);
-            var prohibited = checker.findProhibited();
-            if (prohibited.isEmpty()) {
-                return Optional.empty();
-            }
-            var errorMessage = new ProhibitedExceptionMessage(prohibited, allowed);
-            return SignatureMismatch.create(this, errorMessage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     private final SignatureMismatch.Severity severity;
+
     private final String format;
 
     /**
@@ -160,20 +135,18 @@ public enum MatchCriterion {
     abstract Optional<SignatureMismatch> test(Method method, ReceptorSignature<?, ?> signature);
 
     final SignatureMismatch.Severity severity() {
-        return severity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final String formatMsg(Object... args) {
-        var message = format(Locale.ROOT, format, args);
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a mismatch with the passed method and the name as parameters.
      */
     final Optional<SignatureMismatch> createMismatch(Class<? extends Annotation> annotation) {
-        var annotationName = annotation.getSimpleName();
-        return SignatureMismatch.create(this, annotationName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,36 +157,25 @@ public enum MatchCriterion {
         private static final String METHOD_THROWS = "The method throws `%s`. ";
 
         private final ImmutableList<Class<? extends Throwable>> declared;
-        private final @Nullable Class<? extends Throwable> allowed;
 
-        ProhibitedExceptionMessage(ImmutableList<Class<? extends Throwable>> declared,
-                                   @Nullable Class<? extends Throwable> allowed) {
+        @Nullable
+        private final Class<? extends Throwable> allowed;
+
+        ProhibitedExceptionMessage(ImmutableList<Class<? extends Throwable>> declared, @Nullable Class<? extends Throwable> allowed) {
             this.declared = declared;
             this.allowed = allowed;
         }
 
         @Override
         public String toString() {
-            if (allowed == null) {
-                return format(
-                        METHOD_THROWS + "Throwing is not allowed for this kind of methods.",
-                        enumerateThrown()
-                );
-            }
-            return format(
-                    METHOD_THROWS + "Only `%s` is allowed for this kind of methods.",
-                    enumerateThrown(),
-                    allowed.getName()
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Prints {@code Iterable} to {@code String}, separating elements with comma.
          */
         private String enumerateThrown() {
-            return declared.stream()
-                    .collect(toEnumerationBackticked());
+            return declared.stream().collect(toEnumerationBackticked());
         }
     }
 }
-

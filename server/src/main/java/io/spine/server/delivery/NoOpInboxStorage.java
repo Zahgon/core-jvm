@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
@@ -31,7 +30,6 @@ import com.google.protobuf.Timestamp;
 import io.spine.server.storage.memory.InMemoryStorageFactory;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 
 /**
@@ -42,7 +40,8 @@ import java.util.Optional;
  */
 final class NoOpInboxStorage extends InboxStorage {
 
-    private static @MonotonicNonNull NoOpInboxStorage instance = null;
+    @MonotonicNonNull
+    private static NoOpInboxStorage instance = null;
 
     private NoOpInboxStorage() {
         super(InMemoryStorageFactory.newInstance(), false);
@@ -52,10 +51,7 @@ final class NoOpInboxStorage extends InboxStorage {
      * Returns the singleton instance of {@code NoOpInboxStorage}.
      */
     static synchronized NoOpInboxStorage instance() {
-        if (instance == null) {
-            instance = new NoOpInboxStorage();
-        }
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,7 +59,7 @@ final class NoOpInboxStorage extends InboxStorage {
      */
     @Override
     public Optional<InboxMessage> read(InboxMessageId id) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,16 +67,15 @@ final class NoOpInboxStorage extends InboxStorage {
      */
     @Override
     public Page<InboxMessage> readAll(ShardIndex index, int pageSize) {
-        return EmptyPage.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Always returns an empty list of messages.
      */
     @Override
-    public ImmutableList<InboxMessage>
-    readAll(ShardIndex index, @Nullable Timestamp sinceWhen, int pageSize) {
-        return ImmutableList.of();
+    public ImmutableList<InboxMessage> readAll(ShardIndex index, @Nullable Timestamp sinceWhen, int pageSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +83,7 @@ final class NoOpInboxStorage extends InboxStorage {
      */
     @Override
     public Optional<InboxMessage> newestMessageToDeliver(ShardIndex index) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +91,7 @@ final class NoOpInboxStorage extends InboxStorage {
      */
     @Override
     public synchronized void write(InboxMessageId id, InboxMessage message) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +99,8 @@ final class NoOpInboxStorage extends InboxStorage {
      */
     private static class EmptyPage implements Page<InboxMessage> {
 
-        private static @MonotonicNonNull EmptyPage instance = null;
+        @MonotonicNonNull
+        private static EmptyPage instance = null;
 
         private static synchronized EmptyPage instance() {
             if (instance == null) {
@@ -115,17 +111,17 @@ final class NoOpInboxStorage extends InboxStorage {
 
         @Override
         public ImmutableList<InboxMessage> contents() {
-            return ImmutableList.of();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Optional<Page<InboxMessage>> next() {
-            return Optional.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

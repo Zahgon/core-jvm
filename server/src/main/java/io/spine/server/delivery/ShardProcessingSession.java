@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.SPI;
@@ -48,7 +47,7 @@ public abstract class ShardProcessingSession {
      * Returns the index of the shard, to which this session relates to.
      */
     public ShardIndex shardIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

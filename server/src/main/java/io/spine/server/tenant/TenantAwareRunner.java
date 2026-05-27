@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.annotation.Internal;
 import io.spine.core.TenantId;
-
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -54,8 +51,7 @@ public final class TenantAwareRunner {
      * @return new instance of {@code TenantAwareRunner}
      */
     public static TenantAwareRunner with(TenantId tenant) {
-        checkNotNull(tenant);
-        return new TenantAwareRunner(tenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +63,7 @@ public final class TenantAwareRunner {
      * @return new instance of {@code TenantAwareRunner}
      */
     public static TenantAwareRunner withCurrentTenant(boolean multitenant) {
-        return with(TenantAware.currentTenant(multitenant));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,14 +76,7 @@ public final class TenantAwareRunner {
      * @return the result of the operation
      */
     public <T> T evaluate(Supplier<T> operation) {
-        checkNotNull(operation);
-        var result = new TenantAwareFunction0<T>(tenant) {
-            @Override
-            public T apply() {
-                return operation.get();
-            }
-        }.execute();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,12 +86,6 @@ public final class TenantAwareRunner {
      *         the operation to run
      */
     public void run(Runnable operation) {
-        checkNotNull(operation);
-        new TenantAwareOperation(tenant) {
-            @Override
-            public void run() {
-                operation.run();
-            }
-        }.execute();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

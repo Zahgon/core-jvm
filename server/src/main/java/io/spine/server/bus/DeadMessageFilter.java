@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.protobuf.Message;
 import io.spine.core.Ack;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.type.MessageClass;
-
 import java.util.Collection;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -49,17 +46,13 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <D>
  *         the type of dispatchers that were expected for the message
  */
-final class DeadMessageFilter<T extends Message,
-                              E extends MessageEnvelope<?, T, ?>,
-                              C extends MessageClass<? extends Message>,
-                              D extends MessageDispatcher<C, E>>
-        implements BusFilter<E> {
+final class DeadMessageFilter<T extends Message, E extends MessageEnvelope<?, T, ?>, C extends MessageClass<? extends Message>, D extends MessageDispatcher<C, E>> implements BusFilter<E> {
 
     private final DeadMessageHandler<E> deadMessageHandler;
+
     private final DispatcherRegistry<C, E, D> registry;
 
-    DeadMessageFilter(DeadMessageHandler<E> deadMessageHandler,
-                      DispatcherRegistry<C, E, D> registry) {
+    DeadMessageFilter(DeadMessageHandler<E> deadMessageHandler, DispatcherRegistry<C, E, D> registry) {
         super();
         this.deadMessageHandler = checkNotNull(deadMessageHandler);
         this.registry = checkNotNull(registry);
@@ -67,13 +60,6 @@ final class DeadMessageFilter<T extends Message,
 
     @Override
     public Optional<Ack> filter(E envelope) {
-        Collection<D> dispatchers = registry.dispatchersOf(envelope);
-        if (dispatchers.isEmpty()) {
-            var report = deadMessageHandler.handle(envelope);
-            var error = report.asError();
-            return reject(envelope, error);
-        } else {
-            return letPass();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

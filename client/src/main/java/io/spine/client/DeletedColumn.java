@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 /**
@@ -50,8 +49,9 @@ public final class DeletedColumn extends EntityLifecycleColumn<Boolean> {
     /**
      * Creates an instance of this column.
      */
-    @SuppressWarnings("DuplicateStringLiteralInspection")   /* Used in a different context. */
-    private DeletedColumn() {
+    @SuppressWarnings("DuplicateStringLiteralInspection")
+    private /* Used in a different context. */
+    DeletedColumn() {
         super("deleted");
     }
 
@@ -59,7 +59,7 @@ public final class DeletedColumn extends EntityLifecycleColumn<Boolean> {
      * Returns a singleton instance of this type.
      */
     public static DeletedColumn instance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,6 +68,6 @@ public final class DeletedColumn extends EntityLifecycleColumn<Boolean> {
      * <p>Serves as a more DSL-friendly alternative to {@link #instance() instance()}.
      */
     public static DeletedColumn is() {
-        return instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

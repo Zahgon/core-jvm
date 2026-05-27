@@ -34,9 +34,7 @@ import io.spine.client.SubscriptionUpdate;
 import io.spine.server.type.EventEnvelope;
 import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.TypeUrl;
-
 import java.util.Optional;
-
 import static com.google.common.collect.ImmutableMap.toImmutableMap;
 import static java.lang.String.format;
 import static java.util.Objects.requireNonNull;
@@ -47,12 +45,12 @@ import static java.util.Objects.requireNonNull;
 final class SubscriptionRecord {
 
     private final Subscription subscription;
+
     private final ImmutableMap<TypeUrl, UpdateHandler> handlers;
 
     private SubscriptionRecord(Subscription s, ImmutableSet<UpdateHandler> handlers) {
         this.subscription = s;
-        this.handlers = handlers.stream()
-                .collect(toImmutableMap(UpdateHandler::eventType, h -> h));
+        this.handlers = handlers.stream().collect(toImmutableMap(UpdateHandler::eventType, h -> h));
     }
 
     private SubscriptionRecord(Subscription s, UpdateHandler handler) {
@@ -68,10 +66,7 @@ final class SubscriptionRecord {
      * subscriptions.
      */
     static SubscriptionRecord of(Subscription subscription) {
-        if (subscription.ofEvent()) {
-            return createEventRecord(subscription);
-        }
-        return createEntityRecord(subscription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,12 +85,7 @@ final class SubscriptionRecord {
      * and matcher (to validate the entity state packed inside the event).
      */
     private static SubscriptionRecord createEntityRecord(Subscription subscription) {
-        ImmutableSet<UpdateHandler> handlers =
-                ImmutableSet.of(new EntityChangeHandler(subscription),
-                                new EntityDeletionHandler(subscription),
-                                new EntityRestorationHandler(subscription),
-                                new EntityArchivalHandler(subscription),
-                                new EntityUnarchivalHandler(subscription));
+        ImmutableSet<UpdateHandler> handlers = ImmutableSet.of(new EntityChangeHandler(subscription), new EntityDeletionHandler(subscription), new EntityRestorationHandler(subscription), new EntityArchivalHandler(subscription), new EntityUnarchivalHandler(subscription));
         return new SubscriptionRecord(subscription, handlers);
     }
 
@@ -108,9 +98,7 @@ final class SubscriptionRecord {
      *         the action to attach to the record
      */
     void activate(SubscriptionCallback callback) {
-        for (var handler : handlers()) {
-            handler.setCallback(callback);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,16 +112,13 @@ final class SubscriptionRecord {
      * @see #activate(SubscriptionCallback)
      */
     void update(EventEnvelope event) {
-        var handler = handlerForEvent(event);
-        handler.handle(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private UpdateHandler handlerForEvent(EventEnvelope event) {
         var eventType = event.typeUrl();
         var handler = handlers.get(eventType);
-        requireNonNull(handler,
-                       () -> format("Cannot find `UpdateHandler` for the event of type `%s`.",
-                                    eventType));
+        requireNonNull(handler, () -> format("Cannot find `UpdateHandler` for the event of type `%s`.", eventType));
         return handler;
     }
 
@@ -146,9 +131,7 @@ final class SubscriptionRecord {
      * Checks whether this record has an active callback attached.
      */
     boolean isActive() {
-        return handlers.values()
-                .stream()
-                .anyMatch(UpdateHandler::isActive);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -157,28 +140,20 @@ final class SubscriptionRecord {
      */
     @VisibleForTesting
     Optional<SubscriptionUpdate> detectUpdate(EventEnvelope event) {
-        var handler = handlerForEvent(event);
-        return handler.detectUpdate(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ImmutableSet<TypeUrl> targetTypes() {
-        return handlers.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof SubscriptionRecord)) {
-            return false;
-        }
-        var that = (SubscriptionRecord) o;
-        return Objects.equal(subscription, that.subscription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(subscription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

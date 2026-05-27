@@ -39,11 +39,11 @@ public class SingleThreadInMemTransportFactory extends InMemoryTransportFactory 
     }
 
     public static SingleThreadInMemTransportFactory newInstance() {
-        return new SingleThreadInMemTransportFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Subscriber newSubscriber(ChannelId channelId) {
-        return new SingleThreadInMemSubscriber(channelId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

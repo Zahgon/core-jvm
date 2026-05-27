@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableSet;
@@ -36,10 +35,8 @@ import io.spine.core.Command;
 import io.spine.core.Status;
 import io.spine.logging.WithLogging;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.client.EventsAfterCommand.subscribe;
 import static io.spine.type.ProtoTexts.shortDebugString;
@@ -68,6 +65,7 @@ import static io.spine.util.Exceptions.newIllegalStateException;
 public final class CommandRequest extends ClientRequestBase implements WithLogging {
 
     private final CommandMessage message;
+
     private final MultiEventConsumers.Builder eventConsumers;
 
     CommandRequest(ClientRequest parent, CommandMessage c) {
@@ -87,11 +85,8 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
      *         the type of the event
      */
     @CanIgnoreReturnValue
-    public <E extends EventMessage> CommandRequest
-    observe(Class<E> type, Consumer<E> consumer) {
-        checkNotNull(consumer);
-        eventConsumers.observe(type, consumer);
-        return this;
+    public <E extends EventMessage> CommandRequest observe(Class<E> type, Consumer<E> consumer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,11 +100,8 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
      *         the type of the event
      */
     @CanIgnoreReturnValue
-    public <E extends EventMessage> CommandRequest
-    observe(Class<E> type, EventConsumer<E> consumer) {
-        checkNotNull(consumer);
-        eventConsumers.observe(type, consumer);
-        return this;
+    public <E extends EventMessage> CommandRequest observe(Class<E> type, EventConsumer<E> consumer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,9 +113,7 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
     @Override
     @CanIgnoreReturnValue
     public CommandRequest onStreamingError(ErrorHandler handler) {
-        super.onStreamingError(handler);
-        eventConsumers.onStreamingError(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,9 +124,7 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
      */
     @CanIgnoreReturnValue
     public CommandRequest onConsumingError(ConsumerErrorHandler<EventMessage> handler) {
-        checkNotNull(handler);
-        eventConsumers.onConsumingError(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,8 +135,7 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
     @CanIgnoreReturnValue
     @Override
     public CommandRequest onServerError(ServerErrorHandler handler) {
-        super.onServerError(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,8 +166,7 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
      * @see #postAndForget()
      */
     public ImmutableSet<Subscription> post() {
-        var op = new PostOperation();
-        return op.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,13 +179,12 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
      * @see #post()
      */
     public void postAndForget() throws IllegalStateException {
-        var op = new PostOperation();
-        op.performWithoutSubscriptions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     CommandMessage message() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,26 +193,20 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
     private final class PostOperation {
 
         private final Command command;
+
         private final MultiEventConsumers consumers;
-        private @Nullable ImmutableSet<Subscription> subscriptions;
+
+        @Nullable
+        private ImmutableSet<Subscription> subscriptions;
 
         private PostOperation() {
-            this.command =
-                    client().requestOf(user())
-                            .command()
-                            .create(message);
+            this.command = client().requestOf(user()).command().create(message);
             this.consumers = eventConsumers.build();
         }
 
         private ImmutableSet<Subscription> perform() {
             if (consumers.isEmpty()) {
-                throw newIllegalStateException(
-                        "No event subscriptions were requested prior to calling `post()`." +
-                        " If you intend to receive events please call `observe()`" +
-                                " before `post()`." +
-                        " Or, if you subscribe to events or projections elsewhere," +
-                                " please use `postAndForget()`."
-                );
+                throw newIllegalStateException("No event subscriptions were requested prior to calling `post()`." + " If you intend to receive events please call `observe()`" + " before `post()`." + " Or, if you subscribe to events or projections elsewhere," + " please use `postAndForget()`.");
             }
             subscribeToEvents();
             var ack = client().post(command);
@@ -237,9 +216,7 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
 
         private void performWithoutSubscriptions() {
             if (!consumers.isEmpty()) {
-                throw newIllegalStateException(
-                        "Subscriptions to events were requested. Please call `post()` instead."
-                );
+                throw newIllegalStateException("Subscriptions to events were requested. Please call `post()` instead.");
             }
             var ack = client().post(command);
             var status = ack.getStatus();
@@ -249,35 +226,30 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
         private void subscribeToEvents() {
             var client = client();
             this.subscriptions = subscribe(client, command, consumers, streamingErrorHandler());
-            client.subscriptions()
-                  .addAll(subscriptions);
+            client.subscriptions().addAll(subscriptions);
         }
 
         @CanIgnoreReturnValue
         private ImmutableSet<Subscription> handleStatus(Status status) {
-            switch (status.getStatusCase()) {
+            switch(status.getStatusCase()) {
                 case OK:
-                    return Optional.ofNullable(subscriptions)
-                                   .orElse(ImmutableSet.of());
+                    return Optional.ofNullable(subscriptions).orElse(ImmutableSet.of());
                 case ERROR:
                     cancelVoidSubscriptions();
                     reportErrorWhenPosting(status);
                     return ImmutableSet.of();
                 case REJECTION:
-                    /* This should not happen as a rejection can be raised when the command is
+                /* This should not happen as a rejection can be raised when the command is
                        already dispatched. We include this case for the sake of completeness. */
                 case STATUS_NOT_SET:
-                    /* The server sent an ack with invalid status. */
+                /* The server sent an ack with invalid status. */
                 default:
-                    throw newIllegalStateException(
-                            "Cannot handle ack status `%s` when posting the command `%s`.",
-                            shortDebugString(command));
+                    throw newIllegalStateException("Cannot handle ack status `%s` when posting the command `%s`.", shortDebugString(command));
             }
         }
 
         /**
          * Cancels the passed subscriptions to events because the command could not be posted.
-         *
          */
         private void cancelVoidSubscriptions() {
             if (subscriptions != null) {
@@ -291,11 +263,7 @@ public final class CommandRequest extends ClientRequestBase implements WithLoggi
         }
 
         private ServerErrorHandler errorHandler() {
-            return Optional.ofNullable(serverErrorHandler())
-                           .orElse(new LoggingServerErrorHandler(
-                                   CommandRequest.this.logger(),
-                                   "Unable to post the command `%s`. Returned error: `%s`.")
-                           );
+            return Optional.ofNullable(serverErrorHandler()).orElse(new LoggingServerErrorHandler(CommandRequest.this.logger(), "Unable to post the command `%s`. Returned error: `%s`."));
         }
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableList;
@@ -47,10 +46,8 @@ import io.spine.server.storage.QueryConverter;
 import io.spine.server.storage.RecordWithColumns;
 import io.spine.server.storage.StorageFactory;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Iterator;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.aggregate.AggregateRecords.newEventRecord;
@@ -121,14 +118,11 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  *         the type of IDs of aggregates served by this storage
  * @param <S>
  *         the type of states of aggregates served by this storage
- *
  */
 @SPI
-public class AggregateStorage<I, S extends AggregateState<I>>
-        extends AbstractStorage<I, AggregateHistory> {
+public class AggregateStorage<I, S extends AggregateState<I>> extends AbstractStorage<I, AggregateHistory> {
 
-    private static final String TRUNCATE_ON_WRONG_SNAPSHOT_MESSAGE =
-            "The specified snapshot index `%d` must be non-negative.";
+    private static final String TRUNCATE_ON_WRONG_SNAPSHOT_MESSAGE = "The specified snapshot index `%d` must be non-negative.";
 
     /**
      * Stores the events and snapshots for the served Aggregates.
@@ -167,9 +161,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      *         a storage factory to create the underlying storages for event/snapshot records
      *         and aggregate states
      */
-    public AggregateStorage(ContextSpec context,
-                            Class<? extends Aggregate<I, S, ?>> aggregateClass,
-                            StorageFactory factory) {
+    public AggregateStorage(ContextSpec context, Class<? extends Aggregate<I, S, ?>> aggregateClass, StorageFactory factory) {
         super(context.isMultitenant());
         eventStorage = factory.createAggregateEventStorage(context);
         stateStorage = factory.createEntityRecordStorage(context, aggregateClass);
@@ -190,7 +182,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * Enables this storage to persist the latest Aggregate states and allows their querying.
      */
     void enableStateQuerying() {
-        queryingEnabled = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,7 +196,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      */
     @Override
     public Iterator<I> index() {
-        return stateStorage.index();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,15 +212,15 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * @throws IllegalStateException
      *         if the storage was closed before
      */
-    @SuppressWarnings("CheckReturnValue") // calling builder method
+    // calling builder method
+    @SuppressWarnings("CheckReturnValue")
     public Optional<AggregateHistory> read(I id, int batchSize) {
-        var op = new ReadOperation<>(this, id, batchSize);
-        return op.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<AggregateHistory> read(I id) {
-        return read(id, DEFAULT_SNAPSHOT_TRIGGER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,18 +236,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      */
     @Override
     public void write(I id, AggregateHistory events) {
-        checkNotClosedAndArguments(id, events);
-
-        var eventList = events.getEventList();
-        checkArgument(!eventList.isEmpty(), "Event list must not be empty.");
-
-        for (var event : eventList) {
-            var record = newEventRecord(id, event);
-            writeEventRecord(id, record);
-        }
-        if (events.hasSnapshot()) {
-            writeSnapshot(id, events.getSnapshot());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -270,11 +251,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      *         the event to write
      */
     void writeEvent(I id, Event event) {
-        checkNotClosedAndArguments(id, event);
-
-        var eventWithoutEnrichments = event.clearEnrichments();
-        var record = newEventRecord(id, eventWithoutEnrichments);
-        writeEventRecord(id, record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,10 +263,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      *         the snapshot of the aggregate
      */
     void writeSnapshot(I aggregateId, Snapshot snapshot) {
-        checkNotClosedAndArguments(aggregateId, snapshot);
-
-        var record = newEventRecord(aggregateId, snapshot);
-        writeEventRecord(aggregateId, record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,7 +275,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      *         the record to write
      */
     protected void writeEventRecord(I id, AggregateEventRecord record) {
-        eventStorage.write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,10 +295,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * @return an iterator over the matching {@code EntityRecord}s
      */
     protected Iterator<EntityRecord> readStates(TargetFilters filters, ResponseFormat format) {
-        ensureStatesQueryable();
-        var query = convert(filters, format, stateStorage.recordSpec());
-        var result = stateStorage.readAll(query);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,10 +309,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * @return an iterator over the records
      */
     protected Iterator<EntityRecord> readStates(ResponseFormat format) {
-        ensureStatesQueryable();
-        var query = QueryConverter.newQuery(stateStorage.recordSpec(), format);
-        var result = stateStorage.readAll(query);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,19 +320,12 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * @return an iterator over the records
      */
     protected Iterator<EntityRecord> readStates(EntityQuery<I, S, ?> query) {
-        ensureStatesQueryable();
-        var recordQuery = ToEntityRecordQuery.transform(query);
-        var result = stateStorage.readAll(recordQuery);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void ensureStatesQueryable() {
         if (!queryingEnabled) {
-            throw newIllegalStateException(
-                    "The storage of Aggregate of type `%s` is not configured to store " +
-                            "the latest Aggregate states. " +
-                            "Check the entity visibility level of the Aggregate.",
-                    stateClass());
+            throw newIllegalStateException("The storage of Aggregate of type `%s` is not configured to store " + "the latest Aggregate states. " + "Check the entity visibility level of the Aggregate.", stateClass());
         }
     }
 
@@ -373,17 +334,11 @@ public class AggregateStorage<I, S extends AggregateState<I>>
     }
 
     protected void writeState(Aggregate<I, ?, ?> aggregate) {
-        var record = AggregateRecords.newStateRecord(aggregate, queryingEnabled);
-        var result = RecordWithColumns.create(record, stateStorage.recordSpec());
-        stateStorage.write(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void writeAll(Aggregate<I, ?, ?> aggregate,
-                            ImmutableList<AggregateHistory> historySegments) {
-        for (var history : historySegments) {
-            write(aggregate.id(), history);
-        }
-        writeState(aggregate);
+    protected void writeAll(Aggregate<I, ?, ?> aggregate, ImmutableList<AggregateHistory> historySegments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -399,7 +354,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * @return new iterator instance
      */
     Iterator<AggregateEventRecord> historyBackward(I id, int batchSize) {
-        return historyBackward(id, batchSize, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -414,11 +369,8 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      *         an Aggregate version from which the historical events are read
      * @return a new instance of iterator over the results
      */
-    protected Iterator<AggregateEventRecord>
-    historyBackward(I id, int batchSize, @Nullable Version startingFrom) {
-        var original = historyBackward.read(id, batchSize, startingFrom);
-        var copied = ImmutableList.copyOf(original);
-        return copied.iterator();
+    protected Iterator<AggregateEventRecord> historyBackward(I id, int batchSize, @Nullable Version startingFrom) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,8 +388,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      */
     @Internal
     public void truncateOlderThan(int snapshotIndex) {
-        checkArgument(snapshotIndex >= 0, TRUNCATE_ON_WRONG_SNAPSHOT_MESSAGE);
-        doTruncate(snapshotIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -456,16 +407,14 @@ public class AggregateStorage<I, S extends AggregateState<I>>
     @Internal
     @SuppressWarnings("LenientFormatStringValidation")
     public void truncateOlderThan(int snapshotIndex, Timestamp date) {
-        checkNotNull(date);
-        checkArgument(snapshotIndex >= 0, TRUNCATE_ON_WRONG_SNAPSHOT_MESSAGE, snapshotIndex);
-        doTruncate(snapshotIndex, date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Drops all records which occur before the N-th snapshot for each entity.
      */
     protected void doTruncate(int snapshotIndex) {
-        truncation.performWith(snapshotIndex, (r) -> true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -473,8 +422,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * entity.
      */
     protected void doTruncate(int snapshotIndex, Timestamp date) {
-        truncation.performWith(snapshotIndex,
-                               (r) -> Timestamps.compare(r.getTimestamp(), date) < 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -482,7 +430,7 @@ public class AggregateStorage<I, S extends AggregateState<I>>
      * this package.
      */
     void ensureNotClosed() {
-        checkNotClosed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkNotClosedAndArguments(I id, Object argument) {

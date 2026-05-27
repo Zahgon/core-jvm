@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -34,7 +33,6 @@ import io.spine.client.ResponseFormat;
 import io.spine.query.RecordQuery;
 import io.spine.query.RecordQueryBuilder;
 import io.spine.server.ContextSpec;
-
 import java.util.Iterator;
 import java.util.Optional;
 
@@ -51,7 +49,8 @@ import java.util.Optional;
  * @param <R>
  *         the type of the stored message records
  */
-@SuppressWarnings("ClassWithTooManyMethods")    // This is a centerpiece.
+// This is a centerpiece.
+@SuppressWarnings("ClassWithTooManyMethods")
 public abstract class RecordStorage<I, R extends Message> extends AbstractStorage<I, R> {
 
     private final RecordSpec<I, R> recordSpec;
@@ -87,8 +86,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected void write(RecordWithColumns<I, R> record) {
-        checkNotClosed();
-        writeRecord(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,15 +98,12 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected void writeAll(Iterable<? extends RecordWithColumns<I, R>> records) {
-        checkNotClosed();
-        writeAllRecords(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<R> read(I id) {
-        checkNotClosed();
-        var query = toQuery(id);
-        return readSingleRecord(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,9 +119,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected Optional<R> read(I id, FieldMask mask) {
-        checkNotClosed();
-        var query = toQuery(id, mask);
-        return readSingleRecord(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,9 +132,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected Iterator<R> readAll() {
-        checkNotClosed();
-        var query = queryForAll();
-        return readAll(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,9 +147,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected Iterator<R> readAll(Iterable<I> ids) {
-        checkNotClosed();
-        var query = toQuery(ids);
-        return readAll(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,9 +165,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected Iterator<R> readAll(Iterable<I> ids, FieldMask mask) {
-        checkNotClosed();
-        var query = toQuery(ids, mask);
-        return readAll(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,8 +180,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected Iterator<R> readAll(RecordQuery<I, R> query) {
-        checkNotClosed();
-        return readAllRecords(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,8 +198,7 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      */
     @CanIgnoreReturnValue
     protected boolean delete(I id) {
-        checkNotClosed();
-        return deleteRecord(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,16 +213,14 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      *         if the storage was closed before
      */
     protected void deleteAll(Iterable<I> ids) {
-        for (var id : ids) {
-            delete(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new query which targets the single record with the specified ID.
      */
     protected RecordQuery<I, R> toQuery(I id) {
-        return queryBuilder().id().is(id).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,14 +228,14 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      * returned according to the specified field mask.
      */
     protected RecordQuery<I, R> toQuery(I id, FieldMask mask) {
-        return queryBuilder().id().is(id).withMask(mask).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new query for the targets which have one of the passed identifiers.
      */
     protected RecordQuery<I, R> toQuery(Iterable<I> ids) {
-        return queryBuilder().id().in(ids).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,21 +244,21 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      * <p>The results will contain only the fields specified by the given field mask.
      */
     protected RecordQuery<I, R> toQuery(Iterable<I> ids, FieldMask mask) {
-        return queryBuilder().id().in(ids).withMask(mask).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new query targeting all records in the storage.
      */
     protected RecordQuery<I, R> queryForAll() {
-        return queryBuilder().build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new query builder for the records stored in this storage.
      */
     public RecordQueryBuilder<I, R> queryBuilder() {
-        return RecordQuery.newBuilder(recordSpec.idType(), recordSpec().recordType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,14 +307,11 @@ public abstract class RecordStorage<I, R extends Message> extends AbstractStorag
      */
     @Internal
     protected RecordSpec<I, R> recordSpec() {
-        return recordSpec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<R> readSingleRecord(RecordQuery<I, R> query) {
         var iterator = readAll(query);
-        return iterator.hasNext()
-               ? Optional.of(iterator.next())
-               : Optional.empty();
+        return iterator.hasNext() ? Optional.of(iterator.next()) : Optional.empty();
     }
 }
-

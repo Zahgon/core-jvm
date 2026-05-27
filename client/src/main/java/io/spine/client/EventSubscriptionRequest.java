@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.base.EventMessage;
 import io.spine.core.Event;
 import io.spine.core.EventContext;
-
 import java.util.function.Consumer;
 import java.util.function.Function;
-
 import static io.spine.client.Filters.extractFilters;
 
 /**
@@ -61,8 +58,7 @@ import static io.spine.client.Filters.extractFilters;
  * @param <E>
  *         the type of the event messages
  */
-public final class EventSubscriptionRequest<E extends EventMessage>
-        extends SubscribingRequest<E, EventContext, Event, EventSubscriptionRequest<E>> {
+public final class EventSubscriptionRequest<E extends EventMessage> extends SubscribingRequest<E, EventContext, Event, EventSubscriptionRequest<E>> {
 
     private final EventConsumers.Builder<E> consumers;
 
@@ -79,8 +75,7 @@ public final class EventSubscriptionRequest<E extends EventMessage>
      */
     @CanIgnoreReturnValue
     public EventSubscriptionRequest<E> where(EventFilter... filter) {
-        builder().where(extractFilters(filter));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,33 +86,31 @@ public final class EventSubscriptionRequest<E extends EventMessage>
      */
     @CanIgnoreReturnValue
     public EventSubscriptionRequest<E> where(CompositeEventFilter... filter) {
-        builder().where(extractFilters(filter));
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     EventConsumers.Builder<E> consumers() {
-        return consumers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     MessageConsumer<E, EventContext> toMessageConsumer(Consumer<E> consumer) {
-        return EventConsumer.from(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
     public EventSubscriptionRequest<E> observe(EventConsumer<E> consumer) {
-        consumers().add(consumer);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Function<ActorRequestFactory, TopicBuilder> builderFn() {
-        return (factory) -> factory.topic().select(messageType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     EventSubscriptionRequest<E> self() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

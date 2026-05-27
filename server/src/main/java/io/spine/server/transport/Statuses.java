@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.transport;
 
 import io.grpc.Status;
@@ -32,7 +31,6 @@ import io.spine.annotation.Internal;
 import io.spine.base.Error;
 import io.spine.grpc.MetadataConverter;
 import io.spine.server.MessageError;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.grpc.Status.INVALID_ARGUMENT;
 
@@ -42,7 +40,9 @@ import static io.grpc.Status.INVALID_ARGUMENT;
 @Internal
 public final class Statuses {
 
-    /** Prevent instantiation of this utility class. */
+    /**
+     * Prevent instantiation of this utility class.
+     */
     private Statuses() {
     }
 
@@ -58,8 +58,7 @@ public final class Statuses {
      * @return the constructed {@code StatusRuntimeException}
      */
     public static StatusRuntimeException invalidArgumentWithCause(MessageError cause) {
-        checkNotNull(cause);
-        return createException(cause.asThrowable(), cause.asError());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,8 +68,7 @@ public final class Statuses {
      */
     private static StatusRuntimeException createException(Throwable cause, Error error) {
         var metadata = MetadataConverter.toMetadata(error);
-        var result = INVALID_ARGUMENT.withCause(cause)
-                                     .asRuntimeException(metadata);
+        var result = INVALID_ARGUMENT.withCause(cause).asRuntimeException(metadata);
         return result;
     }
 }

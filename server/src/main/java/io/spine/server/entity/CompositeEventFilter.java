@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.base.EventMessage;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -52,14 +49,7 @@ public final class CompositeEventFilter implements EventFilter {
 
     @Override
     public Optional<? extends EventMessage> filter(EventMessage event) {
-        Optional<? extends EventMessage> result = Optional.of(event);
-        for (var filter : filters) {
-            result = filter.filter(result.get());
-            if (result.isEmpty()) {
-                return Optional.empty();
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +58,7 @@ public final class CompositeEventFilter implements EventFilter {
      * @return new instance of {@code Builder}
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,9 +82,7 @@ public final class CompositeEventFilter implements EventFilter {
          */
         @CanIgnoreReturnValue
         public Builder add(EventFilter filter) {
-            checkNotNull(filter);
-            filters.add(filter);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -103,7 +91,7 @@ public final class CompositeEventFilter implements EventFilter {
          * @return new instance of {@code CompositeEventFilter}
          */
         public CompositeEventFilter build() {
-            return new CompositeEventFilter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

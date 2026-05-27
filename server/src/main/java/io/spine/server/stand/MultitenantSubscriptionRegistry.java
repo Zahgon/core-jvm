@@ -31,11 +31,9 @@ import io.spine.client.Topic;
 import io.spine.core.TenantId;
 import io.spine.server.tenant.TenantFunction;
 import io.spine.type.TypeUrl;
-
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Objects.requireNonNull;
 
@@ -44,7 +42,9 @@ import static java.util.Objects.requireNonNull;
  */
 final class MultitenantSubscriptionRegistry implements SubscriptionRegistry {
 
-    /** The map from {@code TenantId} to its slice of data. */
+    /**
+     * The map from {@code TenantId} to its slice of data.
+     */
     private final Map<TenantId, SubscriptionRegistry> tenantSlices = new ConcurrentHashMap<>();
 
     private final boolean multitenant;
@@ -54,42 +54,42 @@ final class MultitenantSubscriptionRegistry implements SubscriptionRegistry {
     }
 
     static MultitenantSubscriptionRegistry newInstance(boolean multitenant) {
-        return new MultitenantSubscriptionRegistry(multitenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void activate(Subscription subscription, SubscriptionCallback callback) {
-        registrySlice().activate(subscription, callback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Subscription add(Topic topic) {
-        return registrySlice().add(topic);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(Subscription subscription) {
-        registrySlice().add(subscription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(Subscription subscription) {
-        registrySlice().remove(subscription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<SubscriptionRecord> byType(TypeUrl type) {
-        return registrySlice().byType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsId(SubscriptionId subscriptionId) {
-        return registrySlice().containsId(subscriptionId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasType(TypeUrl type) {
-        return registrySlice().hasType(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isMultitenant() {
@@ -98,14 +98,10 @@ final class MultitenantSubscriptionRegistry implements SubscriptionRegistry {
 
     private SubscriptionRegistry registrySlice() {
         var func = new TenantFunction<SubscriptionRegistry>(isMultitenant()) {
+
             @Override
             public SubscriptionRegistry apply(TenantId tenantId) {
-                checkNotNull(tenantId);
-                var slice = tenantSlices.computeIfAbsent(
-                        tenantId,
-                        id -> new TenantSubscriptionRegistry()
-                );
-                return slice;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
         var result = func.execute();

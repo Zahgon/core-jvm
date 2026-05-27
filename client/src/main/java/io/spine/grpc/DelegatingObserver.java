@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.grpc;
 
 import io.grpc.stub.StreamObserver;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -50,16 +48,16 @@ public abstract class DelegatingObserver<T> implements StreamObserver<T> {
 
     @Override
     public void onNext(T value) {
-        delegate.onNext(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        delegate.onError(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        delegate.onCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

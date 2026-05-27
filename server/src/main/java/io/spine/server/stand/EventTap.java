@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import io.spine.server.bus.Listener;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -48,12 +46,6 @@ final class EventTap implements Listener<EventEnvelope> {
 
     @Override
     public void accept(EventEnvelope event) {
-        var typeUrl = event.typeUrl();
-        if (!event.isExternal() && subscriptionRegistry.hasType(typeUrl)) {
-            subscriptionRegistry.byType(typeUrl)
-                                .stream()
-                                .filter(SubscriptionRecord::isActive)
-                                .forEach(record -> record.update(event));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

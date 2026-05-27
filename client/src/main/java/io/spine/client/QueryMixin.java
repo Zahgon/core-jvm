@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.Immutable;
 import io.spine.annotation.GeneratedMixin;
 import io.spine.type.KnownTypes;
 import io.spine.type.TypeUrl;
-
 import static com.google.common.base.Preconditions.checkState;
 
 /**
@@ -47,31 +45,27 @@ public interface QueryMixin extends QueryOrBuilder {
      *         if the {@code Target} type is unknown to the application.
      */
     default TypeUrl targetType() {
-        var typeUrl = getTarget().type();
-        checkState(KnownTypes.instance()
-                             .contains(typeUrl),
-                   "Unknown type URL: `%s`.", typeUrl.value());
-        return typeUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains target filters specified in the query.
      */
     default TargetFilters filters() {
-        return getTarget().getFilters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the format for the response to the query.
      */
     default ResponseFormat responseFormat() {
-        return getFormat();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if this query requests all instances of the {@linkplain #targetType() target type}.
      */
     default boolean all() {
-        return getTarget().getIncludeAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

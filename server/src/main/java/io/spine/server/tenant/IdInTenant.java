@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import com.google.common.base.MoreObjects;
 import io.spine.annotation.Internal;
 import io.spine.core.TenantId;
-
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -44,6 +41,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 public final class IdInTenant<I> {
 
     private final I id;
+
     private final TenantId tenantId;
 
     private IdInTenant(I id, TenantId tenantId) {
@@ -58,9 +56,7 @@ public final class IdInTenant<I> {
      * <p>Uses the current {@code Tenant}.
      */
     public static <I> IdInTenant<I> of(I id, boolean multitenant) {
-        checkNotNull(id);
-        var tenant = TenantAware.currentTenant(multitenant);
-        return new IdInTenant<>(id, tenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,48 +64,35 @@ public final class IdInTenant<I> {
      * {@code TenantId}.
      */
     public static <I> IdInTenant<I> of(I id, TenantId tenant) {
-        checkNotNull(id);
-        checkNotNull(tenant);
-        return new IdInTenant<>(id, tenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the value of the identifier.
      */
     public I value() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the corresponding {@code TenantId}.
      */
     public TenantId tenant() {
-        return tenantId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var another = (IdInTenant<?>) o;
-        return Objects.equals(id, another.id) &&
-                Objects.equals(tenantId, another.tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("id", id)
-                          .add("tenantId", tenantId)
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

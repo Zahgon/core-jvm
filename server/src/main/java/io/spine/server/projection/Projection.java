@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection;
 
 import io.spine.annotation.Internal;
@@ -41,7 +40,6 @@ import io.spine.server.event.EventSubscriber;
 import io.spine.server.projection.model.ProjectionClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.validation.ValidatingBuilder;
-
 import static io.spine.core.EventValidationError.UNSUPPORTED_EVENT_VALUE;
 import static io.spine.server.projection.model.ProjectionClass.asProjectionClass;
 import static java.lang.String.format;
@@ -63,14 +61,7 @@ import static java.lang.String.format;
  * @param <B>
  *         the type of the builders for the projection state
  */
-public abstract class Projection<I,
-                                 M extends ProjectionState<I>,
-                                 B extends ValidatingBuilder<M>>
-        extends TransactionalEntity<I, M, B>
-        implements EventPlayer,
-                   EventSubscriber,
-                   HasVersionColumn<I, M>,
-                   HasLifecycleColumns<I, M> {
+public abstract class Projection<I, M extends ProjectionState<I>, B extends ValidatingBuilder<M>> extends TransactionalEntity<I, M, B> implements EventPlayer, EventSubscriber, HasVersionColumn<I, M>, HasLifecycleColumns<I, M> {
 
     /**
      * Creates a new instance.
@@ -91,13 +82,13 @@ public abstract class Projection<I,
 
     @Override
     protected ProjectionClass<?> thisClass() {
-        return (ProjectionClass<?>) super.thisClass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     public final ProjectionClass<?> modelClass() {
-        return asProjectionClass(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,13 +98,12 @@ public abstract class Projection<I,
      */
     @Override
     protected final B builder() {
-        return super.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String missingTxMessage() {
-        return "Projection modification is not available this way. " +
-                "Please modify the state from an event subscribing method.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,39 +114,23 @@ public abstract class Projection<I,
      *
      * @return {@code true} if the projection state was changed as the result of playing the events
      */
-    @SuppressWarnings("HandleMethodResult") /* Projection dispatching has no outcome. */
-    static boolean playOn(Projection<?, ?, ?> projection, Iterable<Event> events) {
-        ProjectionTransaction<?, ?, ?> tx = ProjectionTransaction.start(projection);
-        projection.play(events);
-        tx.commitIfActive();
-        return projection.changed();
+    @SuppressWarnings("HandleMethodResult")
+    static /* Projection dispatching has no outcome. */
+    boolean playOn(Projection<?, ?, ?> projection, Iterable<Event> events) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     DispatchOutcome apply(EventEnvelope event) {
-        return thisClass()
-                .subscriberOf(event)
-                .map(method -> method.invoke(this, event))
-                .orElseGet(() -> unhandledEvent(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private DispatchOutcome unhandledEvent(EventEnvelope event) {
-        var error = Error.newBuilder()
-                .setType(EventValidationError.getDescriptor().getFullName())
-                .setCode(UNSUPPORTED_EVENT_VALUE)
-                .setMessage(format(
-                        "Projection `%s` cannot handle event `%s`.",
-                        thisClass(), event.messageTypeName()
-                ))
-                .buildPartial();
-        return DispatchOutcome.newBuilder()
-                .setPropagatedSignal(event.outerObject().messageId())
-                .setError(error)
-                .build();
+        var error = Error.newBuilder().setType(EventValidationError.getDescriptor().getFullName()).setCode(UNSUPPORTED_EVENT_VALUE).setMessage(format("Projection `%s` cannot handle event `%s`.", thisClass(), event.messageTypeName())).buildPartial();
+        return DispatchOutcome.newBuilder().setPropagatedSignal(event.outerObject().messageId()).setError(error).build();
     }
 
     @Override
     public BatchDispatchOutcome play(Iterable<Event> events) {
-        var eventPlayer = EventPlayer.forTransactionOf(this);
-        return eventPlayer.play(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

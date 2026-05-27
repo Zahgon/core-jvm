@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.core.Event;
@@ -32,7 +31,6 @@ import io.spine.server.dispatch.BatchDispatchOutcome;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.dispatch.Interruption;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,7 +41,9 @@ final class BatchDispatch {
     private final EventPlayingTransaction<?, ?, ?, ?> transaction;
 
     private final BatchDispatchOutcome.Builder propagation = BatchDispatchOutcome.newBuilder();
+
     private boolean successful = true;
+
     private MessageId lastMessage = MessageId.getDefaultInstance();
 
     BatchDispatch(EventPlayingTransaction<?, ?, ?, ?> transaction) {
@@ -55,30 +55,13 @@ final class BatchDispatch {
      * Propagates the given event and memorizes the propagation result.
      */
     void play(Event event) {
-        if (successful) {
-            var eventEnvelope = EventEnvelope.of(event);
-            var outcome = transaction.play(eventEnvelope);
-            propagation.addOutcome(outcome);
-            successful = !outcome.hasError();
-            lastMessage = event.messageId();
-        } else {
-            var interruption = Interruption.newBuilder()
-                    .setStoppedAt(lastMessage)
-                    .buildPartial();
-            var outcome = DispatchOutcome.newBuilder()
-                    .setPropagatedSignal(event.messageId())
-                    .setInterrupted(interruption)
-                    .build();
-            propagation.addOutcome(outcome);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the summary of all the propagates events.
      */
     BatchDispatchOutcome summary() {
-        return propagation
-                .setSuccessful(successful)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

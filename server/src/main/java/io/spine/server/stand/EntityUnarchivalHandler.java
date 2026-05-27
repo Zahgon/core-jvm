@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import com.google.protobuf.Any;
@@ -50,15 +49,11 @@ final class EntityUnarchivalHandler extends ResurrectionHandler {
 
     @Override
     EntityState<?> stateFrom(EventEnvelope event) {
-        var packed = packedStateFrom(event);
-        EntityState<?> result = (EntityState<?>) AnyPacker.unpack(packed);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     Any packedStateFrom(EventEnvelope event) {
-        var message = (EntityUnarchived) event.message();
-        var result = message.getState();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

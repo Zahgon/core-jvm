@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.hash.HashFunction;
@@ -31,11 +30,9 @@ import com.google.common.hash.Hashing;
 import com.google.errorprone.annotations.Immutable;
 import com.google.protobuf.Message;
 import io.spine.type.TypeUrl;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.nio.charset.Charset;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.lang.Math.abs;
 
@@ -80,20 +77,12 @@ public final class UniformAcrossAllShards extends DeliveryStrategy implements Se
      * @return a uniform distribution strategy instance for a given shard number
      */
     public static DeliveryStrategy forNumber(int totalShards) {
-        var result = new UniformAcrossAllShards(totalShards);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ShardIndex indexFor(Object entityId, TypeUrl entityStateType) {
-        if (1 == numberOfShards) {
-            return newIndex(0);
-        }
-        var hashValue = hash(entityId);
-        var totalShards = shardCount();
-        var indexValue = abs(hashValue % totalShards);
-        var result = newIndex(indexValue);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int hash(Object entityId) {
@@ -101,17 +90,15 @@ public final class UniformAcrossAllShards extends DeliveryStrategy implements Se
         if (entityId instanceof Message) {
             bytes = ((Message) entityId).toByteArray();
         } else {
-            bytes = entityId.toString()
-                            .getBytes(Charset.defaultCharset());
+            bytes = entityId.toString().getBytes(Charset.defaultCharset());
         }
-        var value = HASHER.hashBytes(bytes)
-                          .asInt();
+        var value = HASHER.hashBytes(bytes).asInt();
         return value;
     }
 
     @Override
     public int shardCount() {
-        return numberOfShards;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ShardIndex newIndex(int indexValue) {
@@ -119,7 +106,9 @@ public final class UniformAcrossAllShards extends DeliveryStrategy implements Se
     }
 
     private enum SingleShard {
+
         INSTANCE;
+
         private final UniformAcrossAllShards strategy = new UniformAcrossAllShards(1);
     }
 
@@ -130,6 +119,6 @@ public final class UniformAcrossAllShards extends DeliveryStrategy implements Se
      * @return a strategy that puts all entities in a single shard
      */
     public static DeliveryStrategy singleShard() {
-        return SingleShard.INSTANCE.strategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

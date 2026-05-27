@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.common.collect.ImmutableList;
@@ -40,14 +39,12 @@ import io.spine.system.server.SystemWriteSide;
 import io.spine.type.MessageClass;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 import static java.util.Optional.ofNullable;
@@ -67,18 +64,20 @@ import static java.util.Optional.ofNullable;
  *         the type of the dispatchers expected for the bus
  */
 @Internal
-public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
-                                 T extends Signal<?, ?, ?>,
-                                 E extends SignalEnvelope<?, T, ?>,
-                                 C extends MessageClass<? extends Message>,
-                                 D extends MessageDispatcher<C, E>> {
+public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>, T extends Signal<?, ?, ?>, E extends SignalEnvelope<?, T, ?>, C extends MessageClass<? extends Message>, D extends MessageDispatcher<C, E>> {
 
     private final List<BusFilter<E>> filters = new ArrayList<>();
+
     private final Set<Listener<E>> listeners = new HashSet<>();
 
-    private @Nullable SystemWriteSide systemWriteSide;
-    private @Nullable TenantIndex tenantIndex;
-    private @MonotonicNonNull BoundedContext context;
+    @Nullable
+    private SystemWriteSide systemWriteSide;
+
+    @Nullable
+    private TenantIndex tenantIndex;
+
+    @MonotonicNonNull
+    private BoundedContext context;
 
     /**
      * Creates a new instance of the bus builder.
@@ -96,9 +95,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @CanIgnoreReturnValue
     public final B appendFilter(BusFilter<E> filter) {
-        checkNotNull(filter);
-        filters.add(filter);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +104,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      * @see #appendFilter(BusFilter)
      */
     public final Iterable<BusFilter<E>> filters() {
-        return ImmutableList.copyOf(filters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,9 +117,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @CanIgnoreReturnValue
     public final B addListener(Listener<E> listener) {
-        checkNotNull(listener);
-        listeners.add(listener);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,32 +125,24 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @CanIgnoreReturnValue
     public final B removeListener(Listener<E> listener) {
-        checkNotNull(listener);
-        listeners.remove(listener);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains immutable set of listeners added to the builder by the time of the call.
      */
     public final Set<Listener<E>> listeners() {
-        return ImmutableSet.copyOf(listeners);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @CanIgnoreReturnValue
     public B injectContext(BoundedContext context) {
-        this.context = context;
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final BoundedContext context() {
-        return checkNotNull(
-                context,
-                "%s does not have BoundedContext assigned." +
-                        " Please call `injectContext(BoundedContext)`.",
-                getClass().getName()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,8 +155,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
     @Internal
     @CanIgnoreReturnValue
     public B injectSystem(SystemWriteSide writeSide) {
-        this.systemWriteSide = checkNotNull(writeSide);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,8 +168,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
     @Internal
     @CanIgnoreReturnValue
     public B injectTenantIndex(TenantIndex index) {
-        this.tenantIndex = checkNotNull(index);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,10 +176,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      * of the {@code NullPointerException}, if the tenant index is not set.
      */
     public TenantIndex ensureTenantIndex() {
-        if (!hasTenantIndex()) {
-            throw Exceptions.tenantIndexNotSet();
-        }
-        return getTenantIndex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -204,7 +186,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @Internal
     public boolean hasSystem() {
-        return systemWriteSide != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +197,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @Internal
     public SystemWriteSide getSystem() {
-        return checkNotNull(systemWriteSide);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,10 +206,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @Internal
     public SystemWriteSide ensureSystem() throws IllegalStateException {
-        if (!hasSystem()) {
-            throw Exceptions.systemNotSet();
-        }
-        return getSystem();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -248,7 +227,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @Internal
     public boolean hasTenantIndex() {
-        return tenantIndex != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,7 +238,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
      */
     @Internal
     public TenantIndex getTenantIndex() {
-        return checkNotNull(tenantIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,9 +274,12 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
     private static final class Exceptions {
 
         private static final String SYSTEM_METHOD = "injectSystem";
+
         private static final String TENANT_INDEX_METHOD = "injectTenantIndex";
 
-        /** Prevents instantiation of this utility class. */
+        /**
+         * Prevents instantiation of this utility class.
+         */
         private Exceptions() {
         }
 
@@ -310,9 +292,7 @@ public abstract class BusBuilder<B extends BusBuilder<B, T, E, C, D>,
         }
 
         private static IllegalStateException newException(Class<?> fieldClass, String setterName) {
-            var errorMessage = format(
-                    "`%s` must be set. Please call `%s()`.", fieldClass.getSimpleName(), setterName
-            );
+            var errorMessage = format("`%s` must be set. Please call `%s()`.", fieldClass.getSimpleName(), setterName);
             return new IllegalStateException(errorMessage);
         }
     }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import com.google.protobuf.Duration;
@@ -36,10 +35,8 @@ import io.spine.server.Closeable;
 import io.spine.server.bus.BusFilter;
 import io.spine.server.type.CommandEnvelope;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static com.google.common.collect.Sets.newHashSet;
@@ -55,10 +52,14 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
 
     private boolean active = true;
 
-    private @Nullable CommandBus commandBus;
+    @Nullable
+    private CommandBus commandBus;
 
-    /** Consumes commands when they are scheduled by this instance. */
-    private @Nullable CommandFlowWatcher watcher;
+    /**
+     * Consumes commands when they are scheduled by this instance.
+     */
+    @Nullable
+    private CommandFlowWatcher watcher;
 
     protected CommandScheduler() {
     }
@@ -68,34 +69,29 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      * {@linkplain CommandBus.Builder#build() construction}.
      */
     void setCommandBus(CommandBus commandBus) {
-        this.commandBus = commandBus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Assigns watcher for traching scheduled commands.
      */
     void setWatcher(CommandFlowWatcher watcher) {
-        this.watcher = watcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Ack> filter(CommandEnvelope envelope) {
-        var command = envelope.command();
-        if (!command.isScheduled()) {
-            return letPass();
-        }
-        schedule(envelope.command());
-        return reject(envelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return active;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,16 +105,7 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      *         if the scheduler is shut down
      */
     public void schedule(Command command) {
-        checkOpen();
-        if (isScheduledAlready(command)) {
-            return;
-        }
-        var commandUpdated = setSchedulingTime(command, currentTime());
-        doSchedule(commandUpdated);
-        rememberAsScheduled(commandUpdated);
-
-        var updatedCommandEnvelope = CommandEnvelope.of(commandUpdated);
-        watcher().onScheduled(updatedCommandEnvelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,16 +116,11 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      *         to calling this method
      */
     protected CommandBus commandBus() {
-        checkState(commandBus != null, "`CommandBus` is not set.");
-        return commandBus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CommandFlowWatcher watcher() {
-        checkState(
-                watcher != null,
-                "`%s` is not assigned. Please call `setWatcher()`.",
-                CommandFlowWatcher.class.getName()
-        );
+        checkState(watcher != null, "`%s` is not assigned. Please call `setWatcher()`.", CommandFlowWatcher.class.getName());
         return watcher;
     }
 
@@ -159,7 +141,7 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      *         a command to deliver
      */
     protected void post(Command command) {
-        commandBus().postPreviouslyScheduled(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isScheduledAlready(Command command) {
@@ -180,7 +162,7 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      * <p>Invocation has no effect if the scheduler is already shut down.
      */
     public void shutdown() {
-        active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,14 +176,7 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      * @return an updated command
      */
     static Command setSchedulingTime(Command command, Timestamp schedulingTime) {
-        checkNotNull(command);
-        checkNotNull(schedulingTime);
-
-        var delay = command.getContext()
-                           .getSchedule()
-                           .getDelay();
-        var result = setSchedule(command, delay, schedulingTime);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -216,28 +191,6 @@ public abstract class CommandScheduler implements BusFilter<CommandEnvelope>, Cl
      * @return an updated command
      */
     static Command setSchedule(Command command, Duration delay, Timestamp schedulingTime) {
-        checkNotNull(command);
-        checkNotNull(delay);
-        checkNotNull(schedulingTime);
-        checkValid(schedulingTime);
-
-        var context = command.getContext();
-        var scheduleUpdated = context.getSchedule()
-                .toBuilder()
-                .setDelay(delay)
-                .build();
-        var contextUpdated = context.toBuilder()
-                .setSchedule(scheduleUpdated)
-                .build();
-
-        var sysProps = command.getSystemProperties()
-                .toBuilder()
-                .setSchedulingTime(schedulingTime)
-                .build();
-        var result = command.toBuilder()
-                .setContext(contextUpdated)
-                .setSystemProperties(sysProps)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

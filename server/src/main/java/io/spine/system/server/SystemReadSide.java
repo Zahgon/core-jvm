@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.server.event.EventDispatcher;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -64,7 +62,6 @@ public interface SystemReadSide {
      * @return a new instance of {@code SystemReadSide}
      */
     static SystemReadSide newInstance(SystemContext context) {
-        checkNotNull(context);
-        return new DefaultSystemReadSide(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

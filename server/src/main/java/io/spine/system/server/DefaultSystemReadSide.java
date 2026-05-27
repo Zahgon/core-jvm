@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.annotation.Internal;
 import io.spine.server.event.EventBus;
 import io.spine.server.event.EventDispatcher;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -48,13 +46,11 @@ final class DefaultSystemReadSide implements SystemReadSide {
 
     @Override
     public void register(EventDispatcher dispatcher) {
-        checkNotNull(dispatcher);
-        eventBus.register(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregister(EventDispatcher dispatcher) {
-        checkNotNull(dispatcher);
-        eventBus.unregister(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

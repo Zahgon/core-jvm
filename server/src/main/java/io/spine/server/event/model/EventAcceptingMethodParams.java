@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ImmutableList;
@@ -39,7 +38,6 @@ import io.spine.server.model.MethodParams;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.model.TypeMatcher;
 import io.spine.server.type.EventEnvelope;
-
 import static io.spine.server.model.ExtractedArguments.ofOne;
 import static io.spine.server.model.ExtractedArguments.ofTree;
 import static io.spine.server.model.ExtractedArguments.ofTwo;
@@ -52,68 +50,52 @@ import static io.spine.server.model.TypeMatcher.exactly;
 @Immutable
 enum EventAcceptingMethodParams implements ParameterSpec<EventEnvelope> {
 
-    MESSAGE(
-            classImplementing(EventMessage.class)
-    ) {
+    MESSAGE(classImplementing(EventMessage.class)) {
+
         @Override
         public ExtractedArguments extractArguments(EventEnvelope event) {
-            return ofOne(event.message());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
+    }
+    , MESSAGE_EVENT_CTX(classImplementing(EventMessage.class), exactly(EventContext.class)) {
 
-    MESSAGE_EVENT_CTX(
-            classImplementing(EventMessage.class),
-            exactly(EventContext.class)
-    ) {
         @Override
         public ExtractedArguments extractArguments(EventEnvelope event) {
-            return ofTwo(event.message(), event.context());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
+    }
+    , MESSAGE_COMMAND_CTX(classImplementing(RejectionMessage.class), exactly(CommandContext.class)) {
 
-    MESSAGE_COMMAND_CTX(
-            classImplementing(RejectionMessage.class),
-            exactly(CommandContext.class)
-    ) {
         @Override
         public ExtractedArguments extractArguments(EventEnvelope event) {
-            var re = new RejectionEnvelope(event);
-            return ofTwo(re.rejectionMessage(), re.commandContext());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
+    }
+    , MESSAGE_COMMAND_MSG(classImplementing(RejectionMessage.class), classImplementing(CommandMessage.class)) {
 
-    MESSAGE_COMMAND_MSG(
-            classImplementing(RejectionMessage.class),
-            classImplementing(CommandMessage.class)
-    ) {
         @Override
         public boolean acceptsCommand() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ExtractedArguments extractArguments(EventEnvelope event) {
-            var re = new RejectionEnvelope(event);
-            return ofTwo(re.rejectionMessage(), re.commandMessage());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
+    }
+    , MESSAGE_COMMAND_MSG_COMMAND_CTX(classImplementing(RejectionMessage.class), classImplementing(CommandMessage.class), exactly(CommandContext.class)) {
 
-    MESSAGE_COMMAND_MSG_COMMAND_CTX(
-            classImplementing(RejectionMessage.class),
-            classImplementing(CommandMessage.class),
-            exactly(CommandContext.class)
-    ) {
         @Override
         public boolean acceptsCommand() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public ExtractedArguments extractArguments(EventEnvelope event) {
-            var re = new RejectionEnvelope(event);
-            return ofTree(re.rejectionMessage(), re.commandMessage(), re.commandContext());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    };
+    }
+    ;
 
     private static final AllowedParams<EventEnvelope> PARAMS = new AllowedParams<>(values());
 
@@ -127,18 +109,18 @@ enum EventAcceptingMethodParams implements ParameterSpec<EventEnvelope> {
      * Obtains specification of parameters allowed for event-handling methods.
      */
     static AllowedParams<EventEnvelope> allowed() {
-        return PARAMS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean matches(MethodParams params) {
-        return params.match(criteria);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if command message is one of the expected parameters.
      */
     public boolean acceptsCommand() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.annotation.SPI;
 import io.spine.core.TenantId;
-
 import java.util.function.Function;
 
 /**
@@ -63,18 +61,6 @@ public abstract class TenantAwareFunction<F, T> extends TenantAware implements F
      * </ol>
      */
     public T execute(F input) {
-        T result;
-        var remembered = CurrentTenant.get();
-        try {
-            CurrentTenant.set(tenantId());
-            result = apply(input);
-            return result;
-        } finally {
-            if (remembered.isPresent()) {
-                CurrentTenant.set(remembered.get());
-            } else {
-                CurrentTenant.clear();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

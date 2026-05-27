@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -32,9 +31,7 @@ import io.spine.server.model.ModelClass;
 import io.spine.server.type.EmptyClass;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,8 +40,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <S>
  *         the type of event subscribers
  */
-public final class EventSubscriberClass<S extends EventSubscriber> extends ModelClass<S>
-    implements EventReceiverClass, SubscribingClass {
+public final class EventSubscriberClass<S extends EventSubscriber> extends ModelClass<S> implements EventReceiverClass, SubscribingClass {
 
     private final EventReceivingClassDelegate<S, EmptyClass, SubscriberMethod> delegate;
 
@@ -56,32 +52,27 @@ public final class EventSubscriberClass<S extends EventSubscriber> extends Model
     /**
      * Creates a new instance for the passed raw class.
      */
-    public static <S extends EventSubscriber>
-    EventSubscriberClass<S> asEventSubscriberClass(Class<S> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (EventSubscriberClass<S>)
-                get(cls, EventSubscriberClass.class, () -> new EventSubscriberClass<>(cls));
-        return result;
+    public static <S extends EventSubscriber> EventSubscriberClass<S> asEventSubscriberClass(Class<S> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> events() {
-        return delegate.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEvents() {
-        return delegate.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEvents() {
-        return delegate.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<SubscriberMethod> subscriberOf(EventEnvelope event) {
-        return delegate.findReceptorOf(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

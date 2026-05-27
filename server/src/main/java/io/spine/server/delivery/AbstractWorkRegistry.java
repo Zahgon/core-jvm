@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableSet;
@@ -31,10 +30,8 @@ import com.google.protobuf.Duration;
 import com.google.protobuf.util.Durations;
 import io.spine.annotation.SPI;
 import io.spine.server.NodeId;
-
 import java.util.Iterator;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.protobuf.util.Timestamps.between;
 import static io.spine.base.Time.currentTime;
@@ -51,13 +48,7 @@ public abstract class AbstractWorkRegistry implements ShardedWorkRegistry {
 
     @Override
     public PickUpOutcome pickUp(ShardIndex index, NodeId node) {
-        checkNotNull(index);
-        checkNotNull(node);
-
-        var worker = currentWorkerFor(node);
-        var session = pickUp(index, worker);
-
-        return session;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PickUpOutcome pickUp(ShardIndex index, WorkerId worker) {
@@ -66,13 +57,10 @@ public abstract class AbstractWorkRegistry implements ShardedWorkRegistry {
             var newRecord = createRecord(index, worker);
             return PickUpOutcomeMixin.pickedUp(newRecord);
         }
-
         var record = optionalRecord.get();
         if (hasWorker(record)) {
-            return PickUpOutcomeMixin
-                    .alreadyPicked(record.getWorker(), record.getWhenLastPicked());
+            return PickUpOutcomeMixin.alreadyPicked(record.getWorker(), record.getWhenLastPicked());
         }
-
         var updatedRecord = updateNode(record, worker);
         return PickUpOutcomeMixin.pickedUp(updatedRecord);
     }
@@ -92,51 +80,27 @@ public abstract class AbstractWorkRegistry implements ShardedWorkRegistry {
     }
 
     private ShardSessionRecord createRecord(ShardIndex index, WorkerId worker) {
-        var newRecord = ShardSessionRecord.newBuilder()
-                .setIndex(index)
-                .setWorker(worker)
-                .setWhenLastPicked(currentTime())
-                .build();
+        var newRecord = ShardSessionRecord.newBuilder().setIndex(index).setWorker(worker).setWhenLastPicked(currentTime()).build();
         write(newRecord);
         return newRecord;
     }
 
     private ShardSessionRecord updateNode(ShardSessionRecord record, WorkerId worker) {
-        var updatedRecord = record.toBuilder()
-                .setWorker(worker)
-                .setWhenLastPicked(currentTime())
-                .build();
+        var updatedRecord = record.toBuilder().setWorker(worker).setWhenLastPicked(currentTime()).build();
         write(updatedRecord);
         return updatedRecord;
     }
 
     @Override
     public Iterable<ShardIndex> releaseExpiredSessions(Duration inactivityPeriod) {
-        checkNotNull(inactivityPeriod);
-        ImmutableSet.Builder<ShardIndex> resultBuilder = ImmutableSet.builder();
-        allRecords().forEachRemaining(record -> {
-            if (record.hasWorker()) {
-                var whenPicked = record.getWhenLastPicked();
-                var elapsed = between(whenPicked, currentTime());
-
-                var comparison = Durations.compare(elapsed, inactivityPeriod);
-                if (comparison >= 0) {
-                    clearNode(record);
-                    resultBuilder.add(record.getIndex());
-                }
-            }
-        });
-        return resultBuilder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears the value of {@code ShardSessionRecord.worker} and stores the session.
      */
     protected void clearNode(ShardSessionRecord session) {
-        var record = session.toBuilder()
-                .clearWorker()
-                .build();
-        write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

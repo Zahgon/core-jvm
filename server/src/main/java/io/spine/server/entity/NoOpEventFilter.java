@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableCollection;
 import com.google.common.collect.ImmutableList;
 import io.spine.base.EventMessage;
 import io.spine.core.Event;
-
 import java.util.Collection;
 import java.util.Optional;
 
@@ -43,7 +41,7 @@ enum NoOpEventFilter implements EventFilter {
 
     @Override
     public Optional<? extends EventMessage> filter(EventMessage event) {
-        return Optional.of(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,6 +51,6 @@ enum NoOpEventFilter implements EventFilter {
      */
     @Override
     public ImmutableCollection<Event> filter(Collection<Event> events) {
-        return ImmutableList.copyOf(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

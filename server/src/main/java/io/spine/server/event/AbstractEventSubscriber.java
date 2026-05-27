@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.common.collect.ImmutableSet;
@@ -45,9 +44,7 @@ import io.spine.system.server.HandlerFailedUnexpectedly;
 import io.spine.system.server.NoOpSystemWriteSide;
 import io.spine.system.server.SystemWriteSide;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Suppliers.memoize;
 import static io.spine.server.Ignored.ignored;
@@ -64,29 +61,30 @@ import static java.lang.String.format;
  * @see EventBus#register(MessageDispatcher)
  * @see io.spine.core.Subscribe
  */
-public abstract class AbstractEventSubscriber
-        implements EventDispatcher, EventSubscriber, ContextAware, WithLogging {
+public abstract class AbstractEventSubscriber implements EventDispatcher, EventSubscriber, ContextAware, WithLogging {
 
-    /** Model class for this subscriber. */
+    /**
+     * Model class for this subscriber.
+     */
     private final EventSubscriberClass<?> thisClass = asEventSubscriberClass(getClass());
+
     private final Supplier<MessageId> eventAnchor = memoize(() -> Identity.ofSingleton(getClass()));
+
     @LazyInit
     private SystemWriteSide system = NoOpSystemWriteSide.INSTANCE;
+
     @LazyInit
-    private @MonotonicNonNull BoundedContextName contextName;
+    @MonotonicNonNull
+    private BoundedContextName contextName;
 
     @Override
     public void registerWith(BoundedContext context) {
-        checkNotNull(context);
-        checkNotRegistered();
-        contextName = context.name();
-        system = context.systemClient()
-                        .writeSide();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRegistered() {
-        return contextName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +95,7 @@ public abstract class AbstractEventSubscriber
      */
     @Override
     public final DispatchOutcome dispatch(EventEnvelope event) {
-        return with(event.tenantId()).evaluate(() -> handle(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,31 +105,17 @@ public abstract class AbstractEventSubscriber
      * {@linkplain io.spine.core.Subscribe subscriber} method of the entity.
      */
     protected DispatchOutcome handle(EventEnvelope event) {
-        var outcome =
-                thisClass.subscriberOf(event)
-                         .map(method -> method.invoke(this, event))
-                         .orElseGet(() -> ignored(thisClass, event));
-        DispatchOutcomeHandler.from(outcome)
-                .onError(e -> postFailure(e, event))
-                .onIgnored(i -> logOnIgnored(event))
-                .handle();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void postFailure(Error error, EventEnvelope event) {
-        var systemEvent = HandlerFailedUnexpectedly.newBuilder()
-                .setEntity(eventAnchor())
-                .setHandledSignal(event.messageId())
-                .setError(error)
-                .build();
+        var systemEvent = HandlerFailedUnexpectedly.newBuilder().setEntity(eventAnchor()).setHandledSignal(event.messageId()).setError(error).build();
         system.postEvent(systemEvent, event.asMessageOrigin());
     }
 
     private void logOnIgnored(EventEnvelope event) {
         if (!event.isEntityStateUpdate()) {
-            logger().atDebug().log(() -> format(
-                    "Subscriber `%s` filtered out and ignored event %s[ID: %s].",
-                    thisClass, event.messageClass(), event.id().value()));
+            logger().atDebug().log(() -> format("Subscriber `%s` filtered out and ignored event %s[ID: %s].", thisClass, event.messageClass(), event.id().value()));
         }
     }
 
@@ -141,22 +125,21 @@ public abstract class AbstractEventSubscriber
 
     @Override
     public boolean canDispatch(EventEnvelope event) {
-        var subscriber = thisClass.subscriberOf(event);
-        return subscriber.isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> messageClasses() {
-        return thisClass.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEventClasses() {
-        return thisClass.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEventClasses() {
-        return thisClass.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

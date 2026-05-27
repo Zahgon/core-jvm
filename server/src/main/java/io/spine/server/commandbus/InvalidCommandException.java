@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import com.google.protobuf.Message;
@@ -39,10 +38,8 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.type.TypeName;
 import io.spine.validation.ConstraintViolation;
 import io.spine.validation.ExceptionFactory;
-
 import java.io.Serial;
 import java.util.Map;
-
 import static io.spine.type.ProtoTexts.shortDebugString;
 import static java.lang.String.format;
 
@@ -58,8 +55,7 @@ public class InvalidCommandException extends CommandException implements Message
     @Serial
     private static final long serialVersionUID = 0L;
 
-    private static final String MSG_VALIDATION_ERROR = "Command message does not match " +
-                                                       "validation constrains.";
+    private static final String MSG_VALIDATION_ERROR = "Command message does not match " + "validation constrains.";
 
     private InvalidCommandException(String messageText, Command command, Error error) {
         super(messageText, command, error);
@@ -72,11 +68,8 @@ public class InvalidCommandException extends CommandException implements Message
      * @param command    an invalid command
      * @param violations constraint violations for the command message
      */
-    public static InvalidCommandException onConstraintViolations(
-            Command command, Iterable<ConstraintViolation> violations) {
-
-        var helper = new Factory(command, violations);
-        return helper.newException();
+    public static InvalidCommandException onConstraintViolations(Command command, Iterable<ConstraintViolation> violations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,18 +77,7 @@ public class InvalidCommandException extends CommandException implements Message
      * the {@code CommandContext} which is required in a multitenant application.
      */
     public static InvalidCommandException missingTenantId(Command command) {
-        var envelope = CommandEnvelope.of(command);
-        Message commandMessage = envelope.message();
-        var errMsg = format(
-                "The command (class: `%s`, type: `%s`, id: `%s`) is posted to " +
-                "multi-tenant Bounded Context, but has no `tenant_id` attribute in the context.",
-                CommandClass.of(commandMessage)
-                            .value()
-                            .getName(),
-                TypeName.of(commandMessage),
-                Identifier.toString(envelope.id()));
-        var error = unknownTenantError(commandMessage, errMsg);
-        return new InvalidCommandException(errMsg, command, error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,39 +85,18 @@ public class InvalidCommandException extends CommandException implements Message
      * attribute in the {@code CommandContext} which is required in a multitenant application.
      */
     public static Error unknownTenantError(Message commandMessage, String errorText) {
-        var error = Error.newBuilder()
-                .setType(InvalidCommandException.class.getCanonicalName())
-                .setCode(CommandValidationError.TENANT_UNKNOWN.getNumber())
-                .setMessage(errorText)
-                .putAllAttributes(commandTypeAttribute(commandMessage))
-                .build();
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an exception for the command which specifies a tenant in a single-tenant context.
      */
     public static InvalidCommandException inapplicableTenantId(Command command) {
-        var cmd = CommandEnvelope.of(command);
-        var typeName = TypeName.of(cmd.message());
-        var errMsg = format(
-                "The command (class: `%s`, type: `%s`, id: `%s`) was posted to a single-tenant " +
-                "Bounded Context, but has `tenant_id` (`%s`) attribute set in the command context.",
-                cmd.messageClass(),
-                typeName,
-                shortDebugString(cmd.id()),
-                shortDebugString(cmd.tenantId()));
-        var error = inapplicableTenantError(cmd.message(), errMsg);
-        return new InvalidCommandException(errMsg, command, error);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Error inapplicableTenantError(CommandMessage commandMessage, String errMsg) {
-        var error = Error.newBuilder()
-                .setType(InvalidCommandException.class.getCanonicalName())
-                .setCode(CommandValidationError.TENANT_INAPPLICABLE.getNumber())
-                .setMessage(errMsg)
-                .putAllAttributes(commandTypeAttribute(commandMessage))
-                .build();
+        var error = Error.newBuilder().setType(InvalidCommandException.class.getCanonicalName()).setCode(CommandValidationError.TENANT_INAPPLICABLE.getNumber()).setMessage(errMsg).putAllAttributes(commandTypeAttribute(commandMessage)).build();
         return error;
     }
 
@@ -143,11 +104,7 @@ public class InvalidCommandException extends CommandException implements Message
      * A helper utility aimed to create an {@code InvalidCommandException} to report the
      * command which field values violate validation constraint(s).
      */
-    private static final class Factory
-            extends ExceptionFactory<InvalidCommandException,
-                                     Command,
-                                     CommandClass,
-                                     CommandValidationError> {
+    private static final class Factory extends ExceptionFactory<InvalidCommandException, Command, CommandClass, CommandValidationError> {
 
         private final CommandClass commandClass;
 
@@ -158,31 +115,27 @@ public class InvalidCommandException extends CommandException implements Message
 
         @Override
         protected CommandClass getMessageClass() {
-            return commandClass;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected CommandValidationError getErrorCode() {
-            return CommandValidationError.INVALID_COMMAND;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getErrorText() {
-            return MSG_VALIDATION_ERROR;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Map<String, Value> getMessageTypeAttribute(Command command) {
-            var envelope = CommandEnvelope.of(command);
-            var commandMessage = envelope.message();
-            return commandTypeAttribute(commandMessage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected InvalidCommandException createException(String exceptionMsg,
-                                                          Command command,
-                                                          Error error) {
-            return new InvalidCommandException(exceptionMsg, command, error);
+        protected InvalidCommandException createException(String exceptionMsg, Command command, Error error) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

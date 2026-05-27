@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.store;
 
 import io.spine.core.Event;
@@ -33,7 +32,6 @@ import io.spine.query.RecordQuery;
 import io.spine.query.RecordQueryBuilder;
 import io.spine.server.event.EventFilter;
 import io.spine.server.event.EventStreamQuery;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.server.event.store.EventColumn.created;
@@ -50,20 +48,12 @@ final class Queries {
      * Converts the {@code EventStreamQuery} to the record query.
      */
     static RecordQuery<EventId, Event> convert(EventStreamQuery query) {
-        checkNotNull(query);
-
-        var builder = RecordQuery.newBuilder(EventId.class, Event.class);
-        if (!query.includeAll()) {
-            addTimeBounds(query, builder);
-            addTypeParams(query, builder);
-        }
-        var result = addOrderAndLimit(query, builder);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* Configuring `builder` step-by-step. */
-    private static void addTimeBounds(EventStreamQuery query,
-                                      RecordQueryBuilder<EventId, Event> builder) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* Configuring `builder` step-by-step. */
+    void addTimeBounds(EventStreamQuery query, RecordQueryBuilder<EventId, Event> builder) {
         if (query.hasAfter()) {
             var timestamp = query.getAfter();
             builder.where(created).isGreaterThan(timestamp);
@@ -74,17 +64,14 @@ final class Queries {
         }
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* Configuring `builder` step-by-step. */
-    private static void addTypeParams(EventStreamQuery query,
-                                      RecordQueryBuilder<EventId, Event> builder) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* Configuring `builder` step-by-step. */
+    void addTypeParams(EventStreamQuery query, RecordQueryBuilder<EventId, Event> builder) {
         if (query.getFilterCount() == 0) {
             return;
         }
         var filters = query.getFilterList();
-        var eitherStatements = filters.stream()
-                .filter(Queries::hasEventType)
-                .map(Queries::toEither)
-                .collect(toImmutableList());
+        var eitherStatements = filters.stream().filter(Queries::hasEventType).map(Queries::toEither).collect(toImmutableList());
         builder.either(eitherStatements);
     }
 
@@ -92,8 +79,9 @@ final class Queries {
         return !f.getEventType().trim().isEmpty();
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* Configuring `builder` step-by-step. */
-    private static Either<RecordQueryBuilder<EventId, Event>> toEither(EventFilter filter) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* Configuring `builder` step-by-step. */
+    Either<RecordQueryBuilder<EventId, Event>> toEither(EventFilter filter) {
         return builder -> {
             var type = filter.getEventType().trim();
             builder.where(EventColumn.type).is(type);
@@ -101,13 +89,11 @@ final class Queries {
         };
     }
 
-    private static RecordQuery<EventId, Event>
-    addOrderAndLimit(EventStreamQuery query, RecordQueryBuilder<EventId, Event> builder) {
+    private static RecordQuery<EventId, Event> addOrderAndLimit(EventStreamQuery query, RecordQueryBuilder<EventId, Event> builder) {
         builder.sortAscendingBy(created);
         if (query.hasLimit()) {
             builder.limit(query.getLimit().getValue());
         }
-
         return builder.build();
     }
 }

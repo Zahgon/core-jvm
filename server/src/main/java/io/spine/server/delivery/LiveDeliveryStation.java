@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.Duration;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -60,7 +58,8 @@ final class LiveDeliveryStation extends Station {
      *
      * <p>Is {@code null}, if not set.
      */
-    private final @Nullable Duration deduplicationWindow;
+    @Nullable
+    private final Duration deduplicationWindow;
 
     /**
      * Creates a new instance of {@code LiveDeliveryStation} with the action to use for the delivery
@@ -69,9 +68,7 @@ final class LiveDeliveryStation extends Station {
     LiveDeliveryStation(DeliveryAction action, Duration deduplicationWindow) {
         super();
         this.action = action;
-        this.deduplicationWindow = !deduplicationWindow.equals(Duration.getDefaultInstance())
-                                   ? deduplicationWindow
-                                   : null;
+        this.deduplicationWindow = !deduplicationWindow.equals(Duration.getDefaultInstance()) ? deduplicationWindow : null;
     }
 
     /**
@@ -96,16 +93,7 @@ final class LiveDeliveryStation extends Station {
      */
     @Override
     public Result process(Conveyor conveyor) {
-        var filter = new FilterToDeliver(conveyor);
-        var filtered = filter.messagesToDispatch();
-        if (filtered.isEmpty()) {
-            return emptyResult();
-        }
-        var toDispatch = deduplicateAndSort(filtered, conveyor);
-        var errors = action.executeFor(toDispatch);
-        conveyor.markDelivered(toDispatch);
-        var result = new Result(toDispatch.size(), errors);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,6 +103,7 @@ final class LiveDeliveryStation extends Station {
     private class FilterToDeliver {
 
         private final Map<DispatchingId, InboxMessage> seen = new HashMap<>();
+
         private final Conveyor conveyor;
 
         private FilterToDeliver(Conveyor conveyor) {
@@ -181,8 +170,7 @@ final class LiveDeliveryStation extends Station {
      *         current conveyor
      * @return deduplicated and sorted messages
      */
-    private static List<InboxMessage> deduplicateAndSort(Collection<InboxMessage> messages,
-                                                         Conveyor conveyor) {
+    private static List<InboxMessage> deduplicateAndSort(Collection<InboxMessage> messages, Conveyor conveyor) {
         var previouslyDelivered = conveyor.allDelivered();
         List<InboxMessage> result = new ArrayList<>();
         for (var message : messages) {

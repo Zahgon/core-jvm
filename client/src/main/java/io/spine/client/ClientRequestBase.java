@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.OverridingMethodsMustInvokeSuper;
 import io.spine.core.UserId;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Preconditions2.checkNotDefaultArg;
 
@@ -40,10 +38,12 @@ import static io.spine.util.Preconditions2.checkNotDefaultArg;
 public abstract class ClientRequestBase {
 
     private final UserId user;
+
     private final Client client;
 
     @Nullable
     private ErrorHandler streamingErrorHandler = null;
+
     @Nullable
     private ServerErrorHandler serverErrorHandler = null;
 
@@ -68,14 +68,14 @@ public abstract class ClientRequestBase {
      * Obtains the ID of the user of the request.
      */
     protected final UserId user() {
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the client instance that will perform the request.
      */
     protected final Client client() {
-        return client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,8 +86,7 @@ public abstract class ClientRequestBase {
     @CanIgnoreReturnValue
     @OverridingMethodsMustInvokeSuper
     public ClientRequestBase onStreamingError(ErrorHandler handler) {
-        this.streamingErrorHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,15 +96,16 @@ public abstract class ClientRequestBase {
     @CanIgnoreReturnValue
     @OverridingMethodsMustInvokeSuper
     public ClientRequestBase onServerError(ServerErrorHandler handler) {
-        this.serverErrorHandler = checkNotNull(handler);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    final @Nullable ErrorHandler streamingErrorHandler() {
-        return streamingErrorHandler;
+    @Nullable
+    final ErrorHandler streamingErrorHandler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    final @Nullable ServerErrorHandler serverErrorHandler() {
-        return serverErrorHandler;
+    @Nullable
+    final ServerErrorHandler serverErrorHandler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

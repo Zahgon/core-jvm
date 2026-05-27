@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.base.Identifier;
 import io.spine.client.EntityId;
 import io.spine.string.Stringifiers;
 import io.spine.type.TypeUrl;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.base.Identifier.pack;
 
@@ -39,7 +37,9 @@ import static io.spine.base.Identifier.pack;
  */
 final class InboxIds {
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private InboxIds() {
     }
 
@@ -55,17 +55,7 @@ final class InboxIds {
      * @return the {@link InboxId}
      */
     static <T> InboxId wrap(T id, TypeUrl entityType) {
-        checkNotNull(id);
-        checkNotNull(entityType);
-
-        var entityId = EntityId.newBuilder()
-                .setId(pack(id))
-                .build();
-        var inboxId = InboxId.newBuilder()
-                .setEntityId(entityId)
-                .setTypeUrl(entityType.value())
-                .build();
-        return inboxId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,10 +66,7 @@ final class InboxIds {
      * @return the extracted entity ID
      */
     static Object unwrap(InboxId inboxId) {
-        checkNotNull(inboxId);
-        var idValue = inboxId.getEntityId().getId();
-        var unpackedId = Identifier.unpack(idValue);
-        return unpackedId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,13 +79,6 @@ final class InboxIds {
      * @return the new instance of {@code InboxSignalId}
      */
     static InboxSignalId newSignalId(Object targetId, String uuid) {
-        checkNotNull(targetId);
-        checkNotNull(uuid);
-
-        var rawValue = uuid + '@' + Stringifiers.toString(targetId);
-        var result = InboxSignalId.newBuilder()
-                .setValue(rawValue)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

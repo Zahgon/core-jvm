@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.server.delivery.CommandEndpoint;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.type.CommandEnvelope;
-
 import static io.spine.server.command.DispatchCommand.operationFor;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -39,9 +37,7 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  * @param <I> the type of the aggregate IDs
  * @param <A> the type of the aggregates managed by the parent repository
  */
-final class AggregateCommandEndpoint<I, A extends Aggregate<I, ?, ?>>
-        extends AggregateEndpoint<I, A, CommandEnvelope>
-        implements CommandEndpoint<I> {
+final class AggregateCommandEndpoint<I, A extends Aggregate<I, ?, ?>> extends AggregateEndpoint<I, A, CommandEnvelope> implements CommandEndpoint<I> {
 
     AggregateCommandEndpoint(AggregateRepository<I, A, ?> repo, CommandEnvelope command) {
         super(repo, command);
@@ -49,15 +45,12 @@ final class AggregateCommandEndpoint<I, A extends Aggregate<I, ?, ?>>
 
     @Override
     protected DispatchOutcome invokeDispatcher(A aggregate) {
-        var lifecycle = repository().lifecycleOf(aggregate.id());
-        var dispatch = operationFor(lifecycle, aggregate, envelope());
-        return dispatch.perform();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void afterDispatched(I entityId) {
-        repository().lifecycleOf(entityId)
-                    .onDispatchCommand(envelope().command());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,15 +61,6 @@ final class AggregateCommandEndpoint<I, A extends Aggregate<I, ?, ?>>
      */
     @Override
     protected void onEmptyResult(A aggregate) throws IllegalStateException {
-        var cmd = envelope();
-        var entityId = aggregate.idAsString();
-        var entityClass = aggregate.getClass().getName();
-        var commandId = cmd.id().value();
-        var commandClass = cmd.messageClass();
-        throw newIllegalStateException(
-                "The aggregate (class: %s, ID: %s) produced empty response for " +
-                        "the command (class: %s, ID: %s).",
-                entityClass, entityId, commandClass, commandId
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

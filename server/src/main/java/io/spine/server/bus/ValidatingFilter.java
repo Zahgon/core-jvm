@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.protobuf.Message;
 import io.spine.core.Ack;
 import io.spine.server.type.MessageEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,8 +40,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <T>
  *         the type of the messages packed into the validated envelopes
  */
-final class ValidatingFilter<E extends MessageEnvelope<?, T, ?>, T extends Message>
-        implements BusFilter<E> {
+final class ValidatingFilter<E extends MessageEnvelope<?, T, ?>, T extends Message> implements BusFilter<E> {
 
     private final EnvelopeValidator<E> validator;
 
@@ -55,13 +51,6 @@ final class ValidatingFilter<E extends MessageEnvelope<?, T, ?>, T extends Messa
 
     @Override
     public Optional<Ack> filter(E envelope) {
-        checkNotNull(envelope);
-        var violation = validator.validate(envelope);
-        if (violation.isPresent()) {
-            var error = violation.get().asError();
-            return reject(envelope, error);
-        } else {
-            return letPass();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

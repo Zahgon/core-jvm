@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EntityState;
 import io.spine.client.CompositeFilter.CompositeOperator;
-
 import java.io.Serial;
 import java.util.Collection;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Lists.asList;
 import static io.spine.client.CompositeFilter.CompositeOperator.ALL;
@@ -45,8 +42,7 @@ public final class CompositeEntityStateFilter extends TypedCompositeFilter<Entit
     @Serial
     private static final long serialVersionUID = 0L;
 
-    private CompositeEntityStateFilter(Collection<EntityStateFilter> filters,
-                                       CompositeOperator operator) {
+    private CompositeEntityStateFilter(Collection<EntityStateFilter> filters, CompositeOperator operator) {
         super(filters, operator);
     }
 
@@ -56,11 +52,8 @@ public final class CompositeEntityStateFilter extends TypedCompositeFilter<Entit
      * <p>A record is considered matching this filter if and only if it matches all of the
      * passed filters.
      */
-    public static CompositeEntityStateFilter
-    all(EntityStateFilter first, EntityStateFilter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return new CompositeEntityStateFilter(asList(first, rest), ALL);
+    public static CompositeEntityStateFilter all(EntityStateFilter first, EntityStateFilter... rest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,11 +62,7 @@ public final class CompositeEntityStateFilter extends TypedCompositeFilter<Entit
      * <p>A record is considered matching this filter if it matches at least one of the passed
      * filters.
      */
-    public static CompositeEntityStateFilter
-    either(EntityStateFilter first, EntityStateFilter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return new CompositeEntityStateFilter(asList(first, rest), EITHER);
+    public static CompositeEntityStateFilter either(EntityStateFilter first, EntityStateFilter... rest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.grpc;
 
 import com.google.common.collect.ImmutableList;
 import io.grpc.stub.StreamObserver;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -51,16 +49,16 @@ public final class CompositeObserver<T> implements StreamObserver<T> {
 
     @Override
     public void onNext(T value) {
-        observers.forEach(o -> o.onNext(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        observers.forEach(o -> o.onError(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        observers.forEach(StreamObserver::onCompleted);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

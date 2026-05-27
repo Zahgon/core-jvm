@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.grpc.stub.StreamObserver;
@@ -39,7 +38,7 @@ import io.spine.core.EmptyContext;
 final class StateConsumers<S extends EntityState<?>> extends Consumers<S, EmptyContext, S> {
 
     static <S extends EntityState<?>> Builder<S> newBuilder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StateConsumers(Builder<S> builder) {
@@ -48,33 +47,32 @@ final class StateConsumers<S extends EntityState<?>> extends Consumers<S, EmptyC
 
     @Override
     StreamObserver<S> toObserver() {
-        return new DeliveringStateObserver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final class DeliveringStateObserver extends DeliveringObserver {
 
         @Override
         S toMessage(S outer) {
-            return outer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         EmptyContext toContext(S outer) {
-            return EmptyContext.getDefaultInstance();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    static final class Builder<S extends EntityState<?>>
-            extends Consumers.Builder<S, EmptyContext, S, Builder<S>> {
+    static final class Builder<S extends EntityState<?>> extends Consumers.Builder<S, EmptyContext, S, Builder<S>> {
 
         @Override
         Builder<S> self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public StateConsumers<S> build() {
-            return new StateConsumers<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

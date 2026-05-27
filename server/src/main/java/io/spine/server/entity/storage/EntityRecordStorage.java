@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.storage;
 
 import com.google.common.collect.ImmutableList;
@@ -43,9 +42,7 @@ import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.RecordStorageDelegate;
 import io.spine.server.storage.RecordWithColumns;
 import io.spine.server.storage.StorageFactory;
-
 import java.util.Iterator;
-
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.server.entity.model.EntityClass.stateClassOf;
 import static io.spine.server.entity.storage.EntityRecordColumn.archived;
@@ -67,8 +64,7 @@ import static io.spine.server.entity.storage.ToEntityRecordQuery.transform;
  * @param <S>
  *         the type of {@code Entity} state
  */
-public class EntityRecordStorage<I, S extends EntityState<I>>
-        extends RecordStorageDelegate<I, EntityRecord> {
+public class EntityRecordStorage<I, S extends EntityState<I>> extends RecordStorageDelegate<I, EntityRecord> {
 
     /**
      * The query which aims to find only the records, which entity origins are neither archived
@@ -92,9 +88,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      * @param entityClass
      *         class of an Entity which data is stored in the created storage
      */
-    public EntityRecordStorage(ContextSpec context,
-                               StorageFactory factory,
-                               Class<? extends Entity<I, S>> entityClass) {
+    public EntityRecordStorage(ContextSpec context, StorageFactory factory, Class<? extends Entity<I, S>> entityClass) {
         super(context, factory.createRecordStorage(context, SpecScanner.scan(entityClass)));
         this.findActiveRecordsQuery = findActiveRecords();
         this.stateClass = stateClassOf(entityClass);
@@ -104,7 +98,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      * Returns the type of the state for the entities, which records are stored.
      */
     public final Class<S> stateClass() {
-        return stateClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +109,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public Iterator<I> index() {
-        return index(findActiveRecordsQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,8 +122,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      *         if the storage is already closed
      */
     public Iterator<I> index(EntityQuery<I, S, ?> query) {
-        var recordQuery = transform(query);
-        return index(recordQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +132,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public Iterator<EntityRecord> readAll(Iterable<I> ids, FieldMask mask) {
-        return super.readAll(ids, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,8 +143,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public Iterator<EntityRecord> readAll(RecordQuery<I, EntityRecord> query) {
-        var toExecute = onlyActive(query);
-        return super.readAll(toExecute);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +154,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public Iterator<EntityRecord> readAll() {
-        return super.readAll(findActiveRecordsQuery);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,8 +163,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      * <p>Only the records of active entities are returned.
      */
     public final Iterator<EntityRecord> findAll(EntityQuery<I, S, ?> query) {
-        var result = transform(query);
-        return readAll(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,7 +179,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public Iterator<EntityRecord> readAll(Iterable<I> ids) {
-        return super.readAll(ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,12 +197,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public synchronized void write(I id, EntityRecord record) {
-        var wrapped = RecordWithColumns.create(record, recordSpec());
-        checkState(id.equals(wrapped.id()),
-                   "Identifier `%s` passed into `write(id, record)` " +
-                           "does not match the one in the record (`%s`).",
-                   id, wrapped.id());
-        write(wrapped);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -221,7 +207,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public void write(RecordWithColumns<I, EntityRecord> record) {
-        super.write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -231,7 +217,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
      */
     @Override
     public void writeAll(Iterable<? extends RecordWithColumns<I, EntityRecord>> records) {
-        super.writeAll(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,7 +228,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
     @Override
     @CanIgnoreReturnValue
     public boolean delete(I id) {
-        return super.delete(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -253,7 +239,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
     @Internal
     @Override
     public final RecordSpec<I, EntityRecord> recordSpec() {
-        return super.recordSpec();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Class<I> idType() {
@@ -261,17 +247,13 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
     }
 
     private static boolean hasNoIds(Query<?, ?> query) {
-        return query.subject()
-                    .id()
-                    .values()
-                    .isEmpty();
+        return query.subject().id().values().isEmpty();
     }
 
     private RecordQuery<I, EntityRecord> onlyActive(RecordQuery<I, EntityRecord> query) {
         var result = query;
         if (hasNoIds(query) && hasNoLifecycleCols(query)) {
-            result = query.and((r) -> r.where(archived).is(false)
-                                       .where(deleted).is(false));
+            result = query.and((r) -> r.where(archived).is(false).where(deleted).is(false));
         }
         return result;
     }
@@ -285,8 +267,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
 
     private static boolean hasLifecycleColumn(QueryPredicate<?> predicate) {
         var params = predicate.allParams();
-        var result = params.stream()
-                .anyMatch((param) -> isLifecycleColumn(param.column()));
+        var result = params.stream().anyMatch((param) -> isLifecycleColumn(param.column()));
         if (!result) {
             ImmutableList<? extends QueryPredicate<?>> children = predicate.children();
             for (QueryPredicate<?> child : children) {
@@ -300,10 +281,7 @@ public class EntityRecordStorage<I, S extends EntityState<I>>
     }
 
     private RecordQuery<I, EntityRecord> findActiveRecords() {
-        var result = RecordQuery.newBuilder(idType(), EntityRecord.class)
-                .where(archived).is(false)
-                .where(deleted).is(false)
-                .build();
+        var result = RecordQuery.newBuilder(idType(), EntityRecord.class).where(archived).is(false).where(deleted).is(false).build();
         return result;
     }
 }

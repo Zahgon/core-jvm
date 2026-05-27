@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import com.google.common.collect.ImmutableMap;
@@ -41,7 +40,6 @@ import io.spine.system.server.SystemWriteSide;
 import io.spine.system.server.event.CommandAcknowledged;
 import io.spine.system.server.event.CommandErrored;
 import io.spine.system.server.event.CommandRejected;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static com.google.common.collect.ImmutableMap.toImmutableMap;
@@ -58,14 +56,12 @@ import static io.spine.util.Exceptions.newIllegalArgumentException;
 final class CommandAckMonitor implements StreamObserver<Ack> {
 
     private final SystemWriteSide writeSide;
+
     private final ImmutableMap<CommandId, Command> commands;
 
     private CommandAckMonitor(Builder builder) {
         this.writeSide = delegatingTo(builder.systemWriteSide).get(builder.tenantId);
-        this.commands = builder
-                .commands
-                .stream()
-                .collect(toImmutableMap(Command::id, c -> c));
+        this.commands = builder.commands.stream().collect(toImmutableMap(Command::id, c -> c));
     }
 
     /**
@@ -76,17 +72,17 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
      */
     @Override
     public void onNext(Ack value) {
-        postSystemEvent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        throw new IllegalStateException(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        // NO-OP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void postSystemEvent(Ack ack) {
@@ -99,29 +95,18 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
         writeSide.postEvent(systemEvent, systemEventOrigin);
     }
 
-    @SuppressWarnings("EnumSwitchStatementWhichMissesCases") // Default values.
+    // Default values.
+    @SuppressWarnings("EnumSwitchStatementWhichMissesCases")
     private static EventMessage systemEventFor(Status status, CommandId commandId) {
-        switch (status.getStatusCase()) {
+        switch(status.getStatusCase()) {
             case OK:
-                return CommandAcknowledged.newBuilder()
-                                          .setId(commandId)
-                                          .build();
+                return CommandAcknowledged.newBuilder().setId(commandId).build();
             case ERROR:
-                return CommandErrored.newBuilder()
-                                     .setId(commandId)
-                                     .setError(status.getError())
-                                     .build();
+                return CommandErrored.newBuilder().setId(commandId).setError(status.getError()).build();
             case REJECTION:
-                return CommandRejected.newBuilder()
-                                      .setId(commandId)
-                                      .setRejectionEvent(status.getRejection())
-                                      .build();
+                return CommandRejected.newBuilder().setId(commandId).setRejectionEvent(status.getRejection()).build();
             default:
-                throw newIllegalArgumentException(
-                        "Command `%s` has invalid status `%s`.",
-                        commandId.getUuid(),
-                        status.getStatusCase()
-                );
+                throw newIllegalArgumentException("Command `%s` has invalid status `%s`.", commandId.getUuid(), status.getStatusCase());
         }
     }
 
@@ -131,7 +116,7 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
      * @return new instance of {@code Builder}
      */
     static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,7 +125,9 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
     static final class Builder {
 
         private TenantId tenantId;
+
         private SystemWriteSide systemWriteSide;
+
         private ImmutableSet<Command> commands;
 
         /**
@@ -154,8 +141,7 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
          */
         @CanIgnoreReturnValue
         Builder setTenantId(TenantId tenantId) {
-            this.tenantId = checkNotNull(tenantId);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -163,8 +149,7 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
          */
         @CanIgnoreReturnValue
         Builder setSystemWriteSide(SystemWriteSide systemWriteSide) {
-            this.systemWriteSide = checkNotNull(systemWriteSide);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -174,8 +159,7 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
          */
         @CanIgnoreReturnValue
         Builder setPostedCommands(ImmutableSet<Command> commands) {
-            this.commands = checkNotNull(commands);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -184,11 +168,7 @@ final class CommandAckMonitor implements StreamObserver<Ack> {
          * @return new instance of {@code CommandAckMonitor}
          */
         CommandAckMonitor build() {
-            checkNotNull(tenantId);
-            checkNotNull(systemWriteSide);
-            checkNotNull(commands);
-
-            return new CommandAckMonitor(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

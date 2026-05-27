@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.base.Objects;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.Immutable;
 import io.spine.server.type.MessageEnvelope;
-
 import java.lang.reflect.Method;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -69,27 +66,16 @@ public final class AllowedParams<E extends MessageEnvelope<?, ?, ?>> {
      *         or {@link Optional#empty() Optional.empty()} if no matching specification is found
      */
     Optional<? extends ParameterSpec<E>> findMatching(Method method) {
-        var params = MethodParams.of(method);
-        var result = specs.stream()
-                     .filter(spec -> spec.matches(params))
-                     .findFirst();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var params = (AllowedParams<?>) o;
-        return Objects.equal(specs, params.specs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(specs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

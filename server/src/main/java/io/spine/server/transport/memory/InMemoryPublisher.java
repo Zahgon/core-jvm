@@ -32,9 +32,7 @@ import io.spine.server.transport.AbstractChannel;
 import io.spine.server.transport.ChannelId;
 import io.spine.server.transport.Publisher;
 import io.spine.server.transport.Subscriber;
-
 import java.util.function.Function;
-
 import static io.spine.server.bus.MessageIdExtensions.acknowledge;
 
 /**
@@ -56,11 +54,7 @@ public final class InMemoryPublisher extends AbstractChannel implements Publishe
 
     @Override
     public Ack publish(Any messageId, ExternalMessage message) {
-        var localSubscribers = subscribers();
-        for (var localSubscriber : localSubscribers) {
-            localSubscriber.onMessage(message);
-        }
-        return acknowledge(messageId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Iterable<Subscriber> subscribers() {
@@ -74,7 +68,7 @@ public final class InMemoryPublisher extends AbstractChannel implements Publishe
      */
     @Override
     public boolean isStale() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,6 +76,6 @@ public final class InMemoryPublisher extends AbstractChannel implements Publishe
      */
     @Override
     public void close() {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

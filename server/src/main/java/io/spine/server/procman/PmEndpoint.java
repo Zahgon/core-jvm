@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import io.spine.base.Error;
@@ -43,10 +42,7 @@ import io.spine.server.type.SignalEnvelope;
  * @param <M>
  *         the type of message envelopes processed by the endpoint
  */
-abstract class PmEndpoint<I,
-                          P extends ProcessManager<I, ?, ?>,
-                          M extends SignalEnvelope<?, ?, ?>>
-        extends EntityMessageEndpoint<I, P, M> {
+abstract class PmEndpoint<I, P extends ProcessManager<I, ?, ?>, M extends SignalEnvelope<?, ?, ?>> extends EntityMessageEndpoint<I, P, M> {
 
     PmEndpoint(ProcessManagerRepository<I, P, ?> repository, M envelope) {
         super(repository, envelope);
@@ -54,43 +50,31 @@ abstract class PmEndpoint<I,
 
     @Override
     protected boolean isModified(P processManager) {
-        var result = processManager.changed();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onModified(P processManager) {
-        repository().store(processManager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProcessManagerRepository<I, P, ?> repository() {
-        return (ProcessManagerRepository<I, P, ?>) super.repository();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@inheritDoc}
      */
-    @SuppressWarnings("UnnecessaryInheritDoc") // IDEA bug.
+    // IDEA bug.
+    @SuppressWarnings("UnnecessaryInheritDoc")
     @Override
     protected final DispatchOutcome performDispatch(I id) {
-        var manager = repository().findOrCreate(id);
-        var outcome = runTransactionFor(manager);
-        DispatchOutcomeHandler
-                .from(outcome)
-                .onSuccess(success -> store(manager))
-                .onCommands(repository()::postCommands)
-                .onEvents(repository()::postEvents)
-                .onRejection(this::postRejection)
-                .afterSuccess(success -> afterDispatched(id))
-                .onError(error -> dispatchingFailed(id, error))
-                .handle();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void dispatchingFailed(I id, Error error) {
-        repository().lifecycleOf(id)
-                    .onDispatchingFailed(envelope(), error);
+        repository().lifecycleOf(id).onDispatchingFailed(envelope(), error);
     }
 
     private void postRejection(Event rejection) {
@@ -98,9 +82,6 @@ abstract class PmEndpoint<I,
     }
 
     protected DispatchOutcome runTransactionFor(P processManager) {
-        PmTransaction<?, ?, ?> tx = repository().beginTransactionFor(processManager);
-        var outcome = invokeDispatcher(processManager);
-        tx.commitIfActive();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

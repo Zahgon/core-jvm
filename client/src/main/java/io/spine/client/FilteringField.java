@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Descriptors.Descriptor;
@@ -33,7 +32,6 @@ import io.spine.base.FieldPath;
 import io.spine.code.proto.FieldDeclaration;
 import io.spine.core.Event;
 import io.spine.core.EventContext;
-
 import static io.spine.code.proto.ColumnOption.isColumn;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -62,13 +60,7 @@ final class FilteringField {
      *         if the field does not apply to the passed target
      */
     void checkAppliesTo(Target target) {
-        var descriptor = target.messageDescriptor();
-        var targetIsEntityState = EntityState.class.isAssignableFrom(target.messageClass());
-        if (targetIsEntityState) {
-            checkFieldOfEntityState(descriptor);
-        } else {
-            checkFieldOfEvent(descriptor);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkFieldOfEvent(Descriptor descriptor) {
@@ -80,9 +72,7 @@ final class FilteringField {
     }
 
     private boolean refersToContext() {
-        var contextFieldName = Event.Field.context()
-                                          .getField()
-                                          .toString();
+        var contextFieldName = Event.Field.context().getField().toString();
         var firstInPath = field.path().getFieldName(0);
         var result = contextFieldName.equals(firstInPath);
         return result;
@@ -92,23 +82,14 @@ final class FilteringField {
         var contextField = fieldInContext();
         var eventContext = EventContext.getDescriptor();
         if (!contextField.presentIn(eventContext)) {
-            throw newIllegalStateException(
-                    "The filter for event messages references a field of `%s` as `%s`." +
-                    " There is no field named `%s` in the `%s` type.",
-                    field.toString(),
-                    eventContext.getFullName(),
-                    contextField.toString(),
-                    eventContext.getName()
-            );
+            throw newIllegalStateException("The filter for event messages references a field of `%s` as `%s`." + " There is no field named `%s` in the `%s` type.", field.toString(), eventContext.getFullName(), contextField.toString(), eventContext.getName());
         }
     }
 
     private Field fieldInContext() {
         var pathInEvent = field.path();
         var fieldNames = pathInEvent.getFieldNameList();
-        var pathInEventContext = FieldPath.newBuilder()
-                .addAllFieldName(fieldNames.subList(1, fieldNames.size()))
-                .build();
+        var pathInEventContext = FieldPath.newBuilder().addAllFieldName(fieldNames.subList(1, fieldNames.size())).build();
         return Field.withPath(pathInEventContext);
     }
 
@@ -118,19 +99,14 @@ final class FilteringField {
 
     private void checkPresentInEventMessage(Descriptor message) {
         if (!field.presentIn(message)) {
-            throw newIllegalStateException(
-                    "The field with path `%s` is not present in the message type `%s`.",
-                    field, message.getFullName());
+            throw newIllegalStateException("The field with path `%s` is not present in the message type `%s`.", field, message.getFullName());
         }
     }
 
     private void checkFieldOfEntityState(Descriptor message) {
         checkFieldAtTopLevel();
         if (!isColumnIn(message)) {
-            throw newIllegalStateException(
-                    "The column `%s` is not found in entity state type `%s`. " +
-                    "Please check the field exists and is marked with the `(column)` option.",
-                    field, message.getFullName());
+            throw newIllegalStateException("The column `%s` is not found in entity state type `%s`. " + "Please check the field exists and is marked with the `(column)` option.", field, message.getFullName());
         }
     }
 
@@ -146,11 +122,7 @@ final class FilteringField {
 
     private void checkFieldAtTopLevel() {
         if (!isTopLevel()) {
-            throw newIllegalStateException(
-                    "The entity filter contains a nested entity column `%s`. " +
-                            "Nested entity columns are currently not supported.",
-                    field
-            );
+            throw newIllegalStateException("The entity filter contains a nested entity column `%s`. " + "Nested entity columns are currently not supported.", field);
         }
     }
 }

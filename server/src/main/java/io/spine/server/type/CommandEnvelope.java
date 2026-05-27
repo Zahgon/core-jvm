@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.type;
 
 import io.spine.base.CommandMessage;
@@ -32,17 +31,16 @@ import io.spine.core.CommandContext;
 import io.spine.core.CommandId;
 import io.spine.core.TenantId;
 import io.spine.type.TypeName;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
  * The holder of a {@code Command} which provides convenient access to its properties.
  */
-public final class CommandEnvelope
-        extends AbstractMessageEnvelope<CommandId, Command, CommandContext>
-        implements SignalEnvelope<CommandId, Command, CommandContext> {
+public final class CommandEnvelope extends AbstractMessageEnvelope<CommandId, Command, CommandContext> implements SignalEnvelope<CommandId, Command, CommandContext> {
 
-    /** The command class. */
+    /**
+     * The command class.
+     */
     private final CommandClass commandClass;
 
     private CommandEnvelope(Command command) {
@@ -54,15 +52,14 @@ public final class CommandEnvelope
      * Creates an instance with the passed command.
      */
     public static CommandEnvelope of(Command command) {
-        checkNotNull(command);
-        return new CommandEnvelope(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the enclosed command object.
      */
     public Command command() {
-        return outerObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +67,7 @@ public final class CommandEnvelope
      */
     @Override
     public TenantId tenantId() {
-        return command().tenant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +75,7 @@ public final class CommandEnvelope
      */
     @Override
     public CommandId id() {
-        return command().getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +83,7 @@ public final class CommandEnvelope
      */
     @Override
     public CommandMessage message() {
-        return command().enclosedMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +91,7 @@ public final class CommandEnvelope
      */
     @Override
     public CommandClass messageClass() {
-        return commandClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,13 +99,13 @@ public final class CommandEnvelope
      */
     @Override
     public CommandContext context() {
-        return outerObject().context();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains {@link TypeName} of the command message.
      */
     public TypeName messageTypeName() {
-        return TypeName.of(message());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

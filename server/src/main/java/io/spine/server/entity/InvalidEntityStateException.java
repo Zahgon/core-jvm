@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableMap;
@@ -39,11 +38,9 @@ import io.spine.validation.ExceptionFactory;
 import io.spine.validation.ValidationError;
 import io.spine.validation.ValidationException;
 import org.jspecify.annotations.NonNull;
-
 import java.io.Serial;
 import java.util.List;
 import java.util.Map;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static io.spine.server.entity.EntityStateValidationError.INVALID_ENTITY_STATE;
 
@@ -55,8 +52,7 @@ public final class InvalidEntityStateException extends ValidationException {
     @Serial
     private static final long serialVersionUID = 0L;
 
-    private static final String MSG_VALIDATION_ERROR =
-            "Entity state does match the validation constraints";
+    private static final String MSG_VALIDATION_ERROR = "Entity state does match the validation constraints";
 
     /**
      * The entity state which is invalid.
@@ -83,35 +79,29 @@ public final class InvalidEntityStateException extends ValidationException {
      * @param violations
      *         the constraint violations for the entity state
      */
-    public static InvalidEntityStateException
-    onConstraintViolations(EntityState<?> state, Iterable<ConstraintViolation> violations) {
-        var factory = new Factory(state, violations);
-        return factory.newException();
+    public static InvalidEntityStateException onConstraintViolations(EntityState<?> state, Iterable<ConstraintViolation> violations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a related event message.
      */
     EntityState<?> entityState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an error occurred.
      */
     public Error error() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A helper utility aimed to create an {@code InvalidEntityStateException} to report the
      * entity state which field values violate validation constraint(s).
      */
-    private static final class Factory
-            extends ExceptionFactory<InvalidEntityStateException,
-                                     EntityState<?>,
-                                     StateClass<?>,
-                                     EntityStateValidationError> {
+    private static final class Factory extends ExceptionFactory<InvalidEntityStateException, EntityState<?>, StateClass<?>, EntityStateValidationError> {
 
         /**
          * The name of the attribute of the entity state type reported in an error.
@@ -123,25 +113,24 @@ public final class InvalidEntityStateException extends ValidationException {
 
         private final StateClass<?> stateClass;
 
-        private Factory(EntityState<?> state,
-                        Iterable<ConstraintViolation> violations) {
+        private Factory(EntityState<?> state, Iterable<ConstraintViolation> violations) {
             super(state, violations);
             this.stateClass = StateClass.of(state);
         }
 
         @Override
         protected StateClass<?> getMessageClass() {
-            return stateClass;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected EntityStateValidationError getErrorCode() {
-            return INVALID_ENTITY_STATE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected String getErrorText() {
-            return MSG_VALIDATION_ERROR;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -152,20 +141,12 @@ public final class InvalidEntityStateException extends ValidationException {
          */
         @Override
         protected Map<String, Value> getMessageTypeAttribute(EntityState<?> entityState) {
-            var entityStateType = TypeName.of(entityState)
-                                          .value();
-            var value = Value.newBuilder()
-                    .setStringValue(entityStateType)
-                    .build();
-            return ImmutableMap.of(ATTR_ENTITY_STATE_TYPE_NAME, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected InvalidEntityStateException
-        createException(String exceptionMsg, EntityState state, Error error) {
-            var violations = unpackViolations(error);
-            checkArgument(!violations.isEmpty(), "No constraint violations provided.");
-            return new InvalidEntityStateException(state, error);
+        protected InvalidEntityStateException createException(String exceptionMsg, EntityState state, Error error) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 

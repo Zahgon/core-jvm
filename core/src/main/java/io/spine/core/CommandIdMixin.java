@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Descriptors.FieldDescriptor;
@@ -39,15 +38,12 @@ interface CommandIdMixin extends SignalId, FieldAwareMessage, CommandIdOrBuilder
 
     @Override
     default String value() {
-        return getUuid();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     default Object readValue(FieldDescriptor field) {
-        if (0 == field.getIndex()) {
-            return getUuid();
-        }
-        return getField(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

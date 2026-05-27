@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.server.dispatch.DispatchOutcome;
@@ -39,8 +38,7 @@ import io.spine.server.type.EventEnvelope;
  *         the type of the aggregates
  * @see React
  */
-final class AggregateEventReactionEndpoint<I, A extends Aggregate<I, ?, ?>>
-        extends AggregateEventEndpoint<I, A> {
+final class AggregateEventReactionEndpoint<I, A extends Aggregate<I, ?, ?>> extends AggregateEventEndpoint<I, A> {
 
     AggregateEventReactionEndpoint(AggregateRepository<I, A, ?> repo, EventEnvelope event) {
         super(repo, event);
@@ -48,13 +46,12 @@ final class AggregateEventReactionEndpoint<I, A extends Aggregate<I, ?, ?>>
 
     @Override
     protected DispatchOutcome invokeDispatcher(A aggregate) {
-        return aggregate.reactOn(envelope());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void afterDispatched(I entityId) {
-        repository().lifecycleOf(entityId)
-                    .onDispatchEventToReactor(envelope().outerObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,6 +60,6 @@ final class AggregateEventReactionEndpoint<I, A extends Aggregate<I, ?, ?>>
      */
     @Override
     protected void onEmptyResult(A aggregate) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

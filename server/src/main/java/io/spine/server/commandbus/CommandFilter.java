@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.base.RejectionThrowable;
@@ -32,9 +31,7 @@ import io.spine.server.bus.BusFilter;
 import io.spine.server.bus.MessageIdExtensions;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.MessageEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -59,10 +56,6 @@ public interface CommandFilter extends BusFilter<CommandEnvelope> {
      * @return the {@code Optional.of(Ack)} signaling that the message does not pass the filter
      */
     default Optional<Ack> reject(CommandEnvelope command, RejectionThrowable cause) {
-        checkNotNull(command);
-        checkNotNull(cause);
-        var cmd = command.command();
-        var ack = MessageIdExtensions.reject(cmd, cause);
-        return Optional.of(ack);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

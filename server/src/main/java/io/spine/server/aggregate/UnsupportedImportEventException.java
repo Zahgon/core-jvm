@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.protobuf.Message;
 import io.spine.base.Error;
 import io.spine.server.bus.MessageUnhandled;
 import io.spine.server.type.EventEnvelope;
-
 import java.io.Serial;
-
 import static io.spine.core.EventValidationError.UNSUPPORTED_EVENT_VALUE;
 import static io.spine.server.event.EventException.eventTypeAttribute;
 import static java.lang.String.format;
@@ -41,12 +38,11 @@ import static java.lang.String.format;
  * Thrown when there are no aggregates that accept an event message for
  * {@linkplain io.spine.server.aggregate.Apply#allowImport() import}.
  */
-public final class UnsupportedImportEventException
-        extends RuntimeException
-        implements MessageUnhandled {
+public final class UnsupportedImportEventException extends RuntimeException implements MessageUnhandled {
 
     @Serial
     private static final long serialVersionUID = 0L;
+
     private final Error error;
 
     UnsupportedImportEventException(EventEnvelope event) {
@@ -57,31 +53,22 @@ public final class UnsupportedImportEventException
     private static String messageFormat(EventEnvelope event) {
         var eventClass = event.messageClass();
         var typeName = eventClass.typeName();
-        var result = format(
-            "None of the aggregates declare importing appliers for " +
-                    "the event of the class: `%s` (proto type: `%s`).",
-            eventClass, typeName
-        );
+        var result = format("None of the aggregates declare importing appliers for " + "the event of the class: `%s` (proto type: `%s`).", eventClass, typeName);
         return result;
     }
 
     @Override
     public Error asError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable asThrowable() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Error unsupportedImportEvent(Message eventMessage, String errorMessage) {
-        var result = Error.newBuilder()
-                .setType(UnsupportedImportEventException.class.getName())
-                .setCode(UNSUPPORTED_EVENT_VALUE)
-                .setMessage(errorMessage)
-                .putAllAttributes(eventTypeAttribute(eventMessage))
-                .build();
+        var result = Error.newBuilder().setType(UnsupportedImportEventException.class.getName()).setCode(UNSUPPORTED_EVENT_VALUE).setMessage(errorMessage).putAllAttributes(eventTypeAttribute(eventMessage)).build();
         return result;
     }
 }

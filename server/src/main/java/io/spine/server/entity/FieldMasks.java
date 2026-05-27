@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableList;
@@ -31,10 +30,8 @@ import com.google.protobuf.FieldMask;
 import com.google.protobuf.Message;
 import com.google.protobuf.util.FieldMaskUtil;
 import io.spine.validation.NonValidated;
-
 import javax.annotation.Nonnull;
 import java.util.Collection;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,7 +40,9 @@ import static com.google.common.base.Preconditions.checkNotNull;
  */
 public final class FieldMasks {
 
-    /** Prevent instantiation of this utility class. */
+    /**
+     * Prevent instantiation of this utility class.
+     */
     private FieldMasks() {
     }
 
@@ -63,11 +62,8 @@ public final class FieldMasks {
      * @return messages with the {@code FieldMask} applied
      */
     @Nonnull
-    public static <M extends Message>
-    Collection<@NonValidated M> applyMask(FieldMask mask, Collection<M> messages) {
-        checkNotNull(mask);
-        checkNotNull(messages);
-        return doApplyMany(mask, messages);
+    public static <M extends Message> Collection<@NonValidated M> applyMask(FieldMask mask, Collection<M> messages) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,37 +82,30 @@ public final class FieldMasks {
      * @return the message of the same type as the given one with only selected fields if
      * the {@code mask} is valid, original message otherwise.
      */
-    public static <M extends Message> @NonValidated M applyMask(FieldMask mask, M message) {
-        checkNotNull(mask);
-        checkNotNull(message);
-        if (mask.getPathsList()
-                .isEmpty()) {
-            return message;
-        }
-        var result = distill(message, mask);
-        return result;
+    @NonValidated
+    public static <M extends Message> M applyMask(FieldMask mask, M message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <M extends Message> @NonValidated M distill(M wholeMessage, FieldMask mask) {
+    @NonValidated
+    private static <M extends Message> M distill(M wholeMessage, FieldMask mask) {
         var builder = wholeMessage.newBuilderForType();
         FieldMaskUtil.merge(mask, wholeMessage, builder);
-        @SuppressWarnings("unchecked") // safe as we got builder of `M`.
+        // safe as we got builder of `M`.
+        @SuppressWarnings("unchecked")
         var result = (M) builder.buildPartial();
         return result;
     }
 
-    private static <M extends Message>
-    ImmutableList<M> doApplyMany(FieldMask mask, Collection<M> messages) {
+    private static <M extends Message> ImmutableList<M> doApplyMany(FieldMask mask, Collection<M> messages) {
         var input = ImmutableList.copyOf(messages);
         if (input.isEmpty()) {
             return input;
         }
-
         var filter = mask.getPathsList();
         if (filter.isEmpty()) {
             return input;
         }
-
         ImmutableList.Builder<M> filtered = ImmutableList.builder();
         for (var wholeMessage : messages) {
             var distilled = distill(wholeMessage, mask);

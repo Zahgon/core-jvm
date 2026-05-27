@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.errorprone.annotations.concurrent.LazyInit;
@@ -37,10 +36,8 @@ import io.spine.system.server.event.MigrationApplied;
 import io.spine.validation.ValidatingBuilder;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.core.Versions.increment;
 import static io.spine.protobuf.Messages.isDefault;
@@ -77,23 +74,19 @@ import static java.lang.String.format;
  *         the type of the validating builder for the entity state
  */
 @Experimental
-public abstract class Migration<I,
-                                E extends TransactionalEntity<I, S, B>,
-                                S extends EntityState<I>,
-                                B extends ValidatingBuilder<S>>
-        implements Function<S, S>, WithLogging {
+public abstract class Migration<I, E extends TransactionalEntity<I, S, B>, S extends EntityState<I>, B extends ValidatingBuilder<S>> implements Function<S, S>, WithLogging {
 
     /**
      * The currently performed migration operation.
      */
-    private @Nullable Operation<I, S, E> currentOperation;
+    @Nullable
+    private Operation<I, S, E> currentOperation;
 
     /**
      * Applies the migration {@linkplain Operation operation} to a given {@code entity}.
      */
     final void applyTo(E entity, RecordBasedRepository<I, E, S> repository) {
-        startOperation(entity, repository);
-        applyTo(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void startOperation(E entity, RecordBasedRepository<I, E, S> repository) {
@@ -118,7 +111,7 @@ public abstract class Migration<I,
      * repository.applyMigration(I, Migration)}. It shouldn't be invoked by the user code directly.
      */
     final void finishCurrentOperation() {
-        currentOperation = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isOperationInProgress() {
@@ -126,9 +119,7 @@ public abstract class Migration<I,
     }
 
     private Operation<I, S, E> currentOperation() {
-        checkState(isOperationInProgress(),
-                   "Getter and mutator methods of migration should only be invoked " +
-                           "from within `apply(S)` method.");
+        checkState(isOperationInProgress(), "Getter and mutator methods of migration should only be invoked " + "from within `apply(S)` method.");
         return currentOperation;
     }
 
@@ -136,14 +127,14 @@ public abstract class Migration<I,
      * Marks the entity under migration as {@linkplain Entity#isArchived() archived}.
      */
     protected final void markArchived() {
-        currentOperation().markArchived();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Marks the entity under migration as {@linkplain Entity#isDeleted() deleted}.
      */
     protected final void markDeleted() {
-        currentOperation().markDeleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,21 +147,21 @@ public abstract class Migration<I,
      * be used in the caller code with care.
      */
     protected final void removeFromStorage() {
-        currentOperation().removeFromStorage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the ID of an entity under migration.
      */
     protected final I id() {
-        return currentOperation().id();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the version of entity under migration.
      */
     protected final Version version() {
-        return currentOperation().version();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +169,7 @@ public abstract class Migration<I,
      * {@linkplain Entity#isArchived() archived}.
      */
     protected final boolean isArchived() {
-        return currentOperation().isArchived();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,7 +177,7 @@ public abstract class Migration<I,
      * {@linkplain Entity#isDeleted() deleted}.
      */
     protected final boolean isDeleted() {
-        return currentOperation().isDeleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +185,7 @@ public abstract class Migration<I,
      * record from the storage.
      */
     final boolean physicallyRemoveRecord() {
-        return currentOperation().physicallyRemoveRecord();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,7 +194,7 @@ public abstract class Migration<I,
      * <p>If system events posting is disabled, returns an empty {@code Optional}.
      */
     final Optional<Event> systemEvent() {
-        return Optional.ofNullable(currentOperation().systemEvent());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,8 +225,7 @@ public abstract class Migration<I,
      */
     private EntityLifecycleMonitor<I> configureLifecycleMonitor(I id) {
         var repository = currentOperation().repository;
-        var event = repository.lifecycleOf(id)
-                              .onMigrationApplied();
+        var event = repository.lifecycleOf(id).onMigrationApplied();
         if (event.isEmpty() || isDefault(event.get())) {
             warnOnNoSystemEventsPosted();
             return EntityLifecycleMonitor.newInstance(repository, id);
@@ -246,9 +236,7 @@ public abstract class Migration<I,
     }
 
     private void warnOnNoSystemEventsPosted() {
-        logger().atWarning().log(() -> format(
-                "Couldn't post an instance of `%s` event. No system events will occur " +
-                            "during the migration.", MigrationApplied.class.getCanonicalName()));
+        logger().atWarning().log(() -> format("Couldn't post an instance of `%s` event. No system events will occur " + "during the migration.", MigrationApplied.class.getCanonicalName()));
     }
 
     /**
@@ -270,22 +258,25 @@ public abstract class Migration<I,
      * @param <E>
      *         the type of entity
      */
-    private static class Operation<I,
-                                   S extends EntityState<I>,
-                                   E extends TransactionalEntity<I, S, ?>> {
+    private static class Operation<I, S extends EntityState<I>, E extends TransactionalEntity<I, S, ?>> {
 
         private boolean archive;
+
         private boolean delete;
+
         private boolean physicallyRemoveRecord;
 
         private final E entity;
+
         private final RecordBasedRepository<I, E, S> repository;
 
         @LazyInit
-        private @MonotonicNonNull Transaction<I, E, S, ?> tx;
+        @MonotonicNonNull
+        private Transaction<I, E, S, ?> tx;
 
         @LazyInit
-        private @MonotonicNonNull Event systemEvent;
+        @MonotonicNonNull
+        private Event systemEvent;
 
         private Operation(E entity, RecordBasedRepository<I, E, S> repository) {
             this.entity = entity;
@@ -294,8 +285,7 @@ public abstract class Migration<I,
 
         private void updateState(S newState) {
             if (!entity.state().equals(newState)) {
-                tx.builder().clear()
-                            .mergeFrom(newState);
+                tx.builder().clear().mergeFrom(newState);
                 var version = increment(entity.version());
                 tx.setVersion(version);
             }

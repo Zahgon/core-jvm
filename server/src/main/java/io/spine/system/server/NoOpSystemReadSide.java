@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.server.event.EventDispatcher;
@@ -42,11 +41,11 @@ public enum NoOpSystemReadSide implements SystemReadSide {
 
     @Override
     public void register(EventDispatcher dispatcher) {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unregister(EventDispatcher dispatcher) {
-        // NOP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

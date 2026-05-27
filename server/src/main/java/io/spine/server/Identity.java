@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.protobuf.Any;
@@ -32,7 +31,6 @@ import io.spine.annotation.Internal;
 import io.spine.base.Identifier;
 import io.spine.core.MessageId;
 import io.spine.type.TypeUrl;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Preconditions2.checkNotEmptyOrBlank;
 
@@ -44,7 +42,9 @@ public final class Identity {
 
     private static final TypeUrl EMPTY_URL = TypeUrl.of(Empty.class);
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private Identity() {
     }
 
@@ -54,9 +54,7 @@ public final class Identity {
      * <p>The returned ID does not contain the type information.
      */
     public static MessageId byString(String value) {
-        checkNotEmptyOrBlank(value);
-        var producer = Identifier.pack(value);
-        return ofProducer(producer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,8 +63,7 @@ public final class Identity {
      * <p>The returned ID does not contain the type information.
      */
     public static MessageId ofSingleton(Class<?> singletonClass) {
-        checkNotNull(singletonClass);
-        return byString(singletonClass.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,24 +72,13 @@ public final class Identity {
      * <p>The returned ID does not contain the type information.
      */
     public static MessageId ofProducer(Any producerId) {
-        checkNotNull(producerId);
-        return MessageId
-                .newBuilder()
-                .setId(producerId)
-                .setTypeUrl(EMPTY_URL.value())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates the identity of the entity state by its ID and type URL.
      */
     public static MessageId ofEntity(Object entityId, TypeUrl entityType) {
-        checkNotNull(entityId);
-        checkNotNull(entityType);
-        return MessageId
-                .newBuilder()
-                .setId(Identifier.pack(entityId))
-                .setTypeUrl(entityType.value())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

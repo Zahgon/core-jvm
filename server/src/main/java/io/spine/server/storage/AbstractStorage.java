@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.protobuf.Message;
@@ -39,6 +38,7 @@ import com.google.protobuf.Message;
 public abstract class AbstractStorage<I, M extends Message> implements Storage<I, M> {
 
     private final boolean multitenant;
+
     private boolean open = true;
 
     protected AbstractStorage(boolean multitenant) {
@@ -47,7 +47,7 @@ public abstract class AbstractStorage<I, M extends Message> implements Storage<I
 
     @Override
     public boolean isMultitenant() {
-        return multitenant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,9 +59,7 @@ public abstract class AbstractStorage<I, M extends Message> implements Storage<I
      * @throws IllegalStateException if the storage is closed
      */
     protected final void checkNotClosed(String message) throws IllegalStateException {
-        if (isClosed()) {
-            throw new IllegalStateException(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +70,7 @@ public abstract class AbstractStorage<I, M extends Message> implements Storage<I
      * @throws IllegalStateException if the storage is closed
      */
     protected final void checkNotClosed() throws IllegalStateException {
-        checkNotClosed("The storage is closed.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +82,7 @@ public abstract class AbstractStorage<I, M extends Message> implements Storage<I
      */
     @Override
     public boolean isOpen() {
-        return this.open;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +92,7 @@ public abstract class AbstractStorage<I, M extends Message> implements Storage<I
      * @see #close()
      */
     public final boolean isClosed() {
-        return !isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +102,6 @@ public abstract class AbstractStorage<I, M extends Message> implements Storage<I
      */
     @Override
     public void close() {
-        checkNotClosed();
-        this.open = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

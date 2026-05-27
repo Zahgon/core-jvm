@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableCollection;
@@ -33,12 +32,10 @@ import com.google.protobuf.FieldMask;
 import io.spine.base.EventMessage;
 import io.spine.core.Event;
 import io.spine.server.type.EventClass;
-
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.protobuf.AnyPacker.pack;
@@ -65,23 +62,18 @@ public final class EventFieldFilter implements EventFilter {
 
     @Override
     public Optional<? extends EventMessage> filter(EventMessage event) {
-        var masked = mask(event);
-        return Optional.of(masked);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableCollection<Event> filter(Collection<Event> events) {
-        return events.stream()
-                .map(this::maskEvent)
-                .collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Event maskEvent(Event event) {
         var message = event.enclosedMessage();
         var masked = mask(message);
-        return event.toBuilder()
-                .setMessage(pack(masked))
-                .build();
+        return event.toBuilder().setMessage(pack(masked)).build();
     }
 
     private EventMessage mask(EventMessage event) {
@@ -101,7 +93,7 @@ public final class EventFieldFilter implements EventFilter {
      * @return new instance of {@code Builder}
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,11 +120,7 @@ public final class EventFieldFilter implements EventFilter {
          */
         @CanIgnoreReturnValue
         public Builder putMask(Class<? extends EventMessage> eventClass, FieldMask mask) {
-            checkNotNull(eventClass);
-            checkNotNull(mask);
-            var eventType = EventClass.from(eventClass);
-            masks.put(eventType, mask);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -141,7 +129,7 @@ public final class EventFieldFilter implements EventFilter {
          * @return new instance of {@code EventFieldFilter}
          */
         public EventFieldFilter build() {
-            return new EventFieldFilter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

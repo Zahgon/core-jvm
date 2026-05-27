@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.util.Timestamps;
 import io.spine.annotation.Internal;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Comparator;
@@ -48,6 +46,7 @@ public final class InboxMessageComparator implements Comparator<InboxMessage>, S
 
     @Serial
     private static final long serialVersionUID = 0L;
+
     public static final InboxMessageComparator chronologically = new InboxMessageComparator();
 
     private InboxMessageComparator() {
@@ -55,12 +54,6 @@ public final class InboxMessageComparator implements Comparator<InboxMessage>, S
 
     @Override
     public int compare(InboxMessage m1, InboxMessage m2) {
-        var result = Comparator
-                .comparing(InboxMessage::getWhenReceived, Timestamps.comparator())
-                .thenComparing(InboxMessage::getVersion)
-                .thenComparing((m) -> m.getId()
-                                       .getUuid())
-                .compare(m1, m2);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

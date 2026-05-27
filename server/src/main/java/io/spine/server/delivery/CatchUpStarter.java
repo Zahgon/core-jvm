@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableSet;
@@ -36,9 +35,7 @@ import io.spine.server.projection.ProjectionRepository;
 import io.spine.server.type.EventClass;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Streams.stream;
 import static java.util.stream.Collectors.toList;
@@ -56,8 +53,11 @@ import static java.util.stream.Collectors.toSet;
 final class CatchUpStarter<I> {
 
     private final BoundedContext context;
+
     private final TypeUrl projectionStateType;
+
     private final CatchUpStorage storage;
+
     private final ImmutableSet<EventClass> eventClasses;
 
     private CatchUpStarter(Builder<I> builder) {
@@ -79,7 +79,7 @@ final class CatchUpStarter<I> {
      * @return the new instance of the builder
      */
     static <I> Builder<I> newBuilder(ProjectionRepository<I, ?, ?> repo, CatchUpStorage storage) {
-        return new Builder<>(repo, storage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,22 +95,7 @@ final class CatchUpStarter<I> {
      * @return identifier of the catch-up operation
      */
     CatchUpId start(@Nullable Set<I> ids, Timestamp since) throws CatchUpAlreadyStartedException {
-        checkNotActive(ids);
-
-        var request = buildRequest(ids, since);
-        var id = CatchUpId.newBuilder()
-                .setUuid(Identifier.newUuid())
-                .setProjectionType(projectionStateType.value())
-                .build();
-        var eventMessage = CatchUpRequested.newBuilder()
-                .setId(id)
-                .setRequest(request)
-                .build();
-        var eventFactory = new CatchUpEventFactory(projectionStateType, context.isMultitenant());
-        var event = eventFactory.createEvent(eventMessage);
-        context.eventBus()
-               .post(event);
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("MethodWithMultipleLoops")
@@ -122,7 +107,6 @@ final class CatchUpStarter<I> {
                 requestBuilder.addTarget(packed);
             }
         }
-
         requestBuilder.setSinceWhen(since);
         for (var eventClass : eventClasses) {
             var name = eventClass.typeName();
@@ -133,9 +117,7 @@ final class CatchUpStarter<I> {
 
     private void checkNotActive(@Nullable Set<I> ids) throws CatchUpAlreadyStartedException {
         var ongoing = storage.readByType(projectionStateType);
-        var active = stream(ongoing)
-                .filter(catchUp -> CatchUpStatus.COMPLETED != catchUp.getStatus())
-                .collect(toList());
+        var active = stream(ongoing).filter(catchUp -> CatchUpStatus.COMPLETED != catchUp.getStatus()).collect(toList());
         var alreadyCatchingUp = hasIntersections(active, ids);
         if (alreadyCatchingUp) {
             throw new CatchUpAlreadyStartedException(projectionStateType, ids);
@@ -145,18 +127,14 @@ final class CatchUpStarter<I> {
     @SuppressWarnings("MethodWithMultipleLoops")
     private static boolean hasIntersections(Iterable<CatchUp> ongoing, @Nullable Set<?> ids) {
         if (ids == null) {
-            return ongoing.iterator()
-                          .hasNext();
+            return ongoing.iterator().hasNext();
         }
         if (ids.isEmpty()) {
             return false;
         }
-        var packedIds = ids.stream()
-                .map(Identifier::pack)
-                .collect(toSet());
+        var packedIds = ids.stream().map(Identifier::pack).collect(toSet());
         for (var ongoingProcess : ongoing) {
-            var targets = ongoingProcess.getRequest()
-                                        .getTargetList();
+            var targets = ongoingProcess.getRequest().getTargetList();
             if (targets.isEmpty()) {
                 return true;
             }
@@ -178,12 +156,12 @@ final class CatchUpStarter<I> {
     static final class Builder<I> {
 
         private final ProjectionRepository<I, ?, ?> repository;
+
         private final CatchUpStorage storage;
 
         private BoundedContext context;
 
-        private Builder(ProjectionRepository<I, ?, ?> repository,
-                        CatchUpStorage storage) {
+        private Builder(ProjectionRepository<I, ?, ?> repository, CatchUpStorage storage) {
             this.repository = repository;
             this.storage = storage;
         }
@@ -194,14 +172,11 @@ final class CatchUpStarter<I> {
          */
         @CanIgnoreReturnValue
         Builder<I> withContext(BoundedContext context) {
-            this.context = checkNotNull(context);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         CatchUpStarter<I> build() {
-            checkNotNull(context, "The Bounded Context must be set" +
-                    "in order to create an instance of `CatchUpStarter`.");
-            return new CatchUpStarter<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

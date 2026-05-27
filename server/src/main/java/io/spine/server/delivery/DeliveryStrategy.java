@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.Internal;
 import io.spine.type.TypeUrl;
-
 import static com.google.common.base.Preconditions.checkArgument;
 
 /**
@@ -59,12 +57,10 @@ public abstract class DeliveryStrategy {
      */
     protected abstract int shardCount();
 
-    @SuppressWarnings("WeakerAccess")   // A part of the public API.
+    // A part of the public API.
+    @SuppressWarnings("WeakerAccess")
     public final ShardIndex determineIndex(Object entityId, TypeUrl entityStateType) {
-        if (entityStateType.equals(ShardMaintenanceProcess.TYPE)) {
-            return (ShardIndex) entityId;
-        }
-        return indexFor(entityId, entityStateType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,14 +78,6 @@ public abstract class DeliveryStrategy {
      */
     @Internal
     public static ShardIndex newIndex(int indexValue, int ofTotal) {
-        checkArgument(indexValue < ofTotal,
-                      "The index of the shard `%s` must be less" +
-                              " than the total number of shards `%s`.",
-                      indexValue, ofTotal);
-        var result = ShardIndex.newBuilder()
-                .setIndex(indexValue)
-                .setOfTotal(ofTotal)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

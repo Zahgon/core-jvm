@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.server.aggregate.model.Applier;
 import io.spine.server.dispatch.DispatchOutcome;
-
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 
@@ -43,7 +41,7 @@ final class ApplierWatcher {
      * Tells whether any applier method on a watched aggregate is being called right now.
      */
     boolean inProgress() {
-        return inProgress.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,11 +52,6 @@ final class ApplierWatcher {
      * @return the outcome of calling the {@code Applier}
      */
     synchronized DispatchOutcome perform(Supplier<DispatchOutcome> call) {
-        try {
-            inProgress.set(true);
-            return call.get();
-        } finally {
-            inProgress.set(false);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

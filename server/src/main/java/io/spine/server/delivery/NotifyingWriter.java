@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 /**
@@ -50,7 +49,6 @@ abstract class NotifyingWriter implements InboxWriter {
 
     @Override
     public void write(InboxMessage message) {
-        storage.write(message);
-        onShardUpdated(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

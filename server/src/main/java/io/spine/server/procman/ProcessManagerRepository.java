@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import com.google.common.collect.ImmutableSet;
@@ -59,12 +58,10 @@ import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import io.spine.server.type.SignalEnvelope;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Suppliers.memoize;
 import static io.spine.grpc.StreamObservers.noOpObserver;
@@ -86,22 +83,22 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  *         the type of process manager state messages
  * @see ProcessManager
  */
-public abstract class ProcessManagerRepository<I,
-                                               P extends ProcessManager<I, S, ?>,
-                                               S extends ProcessManagerState<I>>
-        extends EventDispatchingRepository<I, P, S>
-        implements CommandDispatcherDelegate, EventProducingRepository {
+public abstract class ProcessManagerRepository<I, P extends ProcessManager<I, S, ?>, S extends ProcessManagerState<I>> extends EventDispatchingRepository<I, P, S> implements CommandDispatcherDelegate, EventProducingRepository {
 
-    /** The command routing schema used by this repository. */
+    /**
+     * The command routing schema used by this repository.
+     */
     private final Supplier<CommandRouting<I>> commandRouting;
 
     /**
      * The {@link Inbox} for the messages, which are sent to the instances managed by this
      * repository.
      */
-    private @MonotonicNonNull Inbox<I> inbox;
+    @MonotonicNonNull
+    private Inbox<I> inbox;
 
-    private @MonotonicNonNull RepositoryCache<I, P> cache;
+    @MonotonicNonNull
+    private RepositoryCache<I, P> cache;
 
     protected ProcessManagerRepository() {
         super();
@@ -118,7 +115,7 @@ public abstract class ProcessManagerRepository<I,
     @Internal
     @Override
     protected final ProcessManagerClass<P> toModelClass(Class<P> cls) {
-        return asProcessManagerClass(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,13 +150,7 @@ public abstract class ProcessManagerRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-
-        doSetupCommandRouting();
-
-        checkNotDeaf();
-        initCache(context.isMultitenant());
-        initInbox();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void doSetupCommandRouting() {
@@ -171,7 +162,7 @@ public abstract class ProcessManagerRepository<I,
 
     @Override
     public final EventBus eventBus() {
-        return context().eventBus();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void initCache(boolean multitenant) {
@@ -182,26 +173,19 @@ public abstract class ProcessManagerRepository<I,
      * Initializes the {@code Inbox}.
      */
     private void initInbox() {
-        var delivery = ServerEnvironment.instance()
-                                        .delivery();
-        inbox = delivery
-                .<I>newInbox(entityStateType())
-                .withBatchListener(new BatchDeliveryListener<>() {
-                    @Override
-                    public void onStart(I id) {
-                        cache.startCaching(id);
-                    }
+        var delivery = ServerEnvironment.instance().delivery();
+        inbox = delivery.<I>newInbox(entityStateType()).withBatchListener(new BatchDeliveryListener<>() {
 
-                    @Override
-                    public void onEnd(I id) {
-                        cache.stopCaching(id);
-                    }
-                })
-                .addEventEndpoint(InboxLabel.REACT_UPON_EVENT,
-                                  e -> PmEventEndpoint.of(this, e))
-                .addCommandEndpoint(InboxLabel.HANDLE_COMMAND,
-                                    c -> PmCommandEndpoint.of(this, c))
-                .build();
+            @Override
+            public void onStart(I id) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+
+            @Override
+            public void onEnd(I id) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }).addEventEndpoint(InboxLabel.REACT_UPON_EVENT, e -> PmEventEndpoint.of(this, e)).addCommandEndpoint(InboxLabel.HANDLE_COMMAND, c -> PmCommandEndpoint.of(this, c)).build();
     }
 
     private Inbox<I> inbox() {
@@ -218,8 +202,7 @@ public abstract class ProcessManagerRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     protected void setupEventRouting(EventRouting<I> routing) {
-        super.setupEventRouting(routing);
-        routing.replaceDefault(EventRoute.byFirstMessageField(idClass()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,9 +213,10 @@ public abstract class ProcessManagerRepository<I,
      * @param routing
      *         the routing schema to customize
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // See Javadoc
+    // See Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void setupCommandRouting(CommandRouting<I> routing) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,9 +224,7 @@ public abstract class ProcessManagerRepository<I,
      */
     private void checkNotDeaf() {
         if (!dispatchesCommands() && !dispatchesEvents()) {
-            throw newIllegalStateException(
-                    "Process managers of the repository `%s` have no command handlers, " +
-                            "and do not react to any events.", this);
+            throw newIllegalStateException("Process managers of the repository `%s` have no command handlers, " + "and do not react to any events.", this);
         }
     }
 
@@ -254,7 +236,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     public final ImmutableSet<EventClass> messageClasses() {
-        return processManagerClass().events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,7 +248,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     public final ImmutableSet<EventClass> domesticEventClasses() {
-        return processManagerClass().domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,7 +260,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     public final ImmutableSet<EventClass> externalEventClasses() {
-        return processManagerClass().externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,7 +270,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     public final ImmutableSet<CommandClass> commandClasses() {
-        return processManagerClass().commands();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,7 +282,7 @@ public abstract class ProcessManagerRepository<I,
 
     @Override
     public ImmutableSet<EventClass> outgoingEvents() {
-        return processManagerClass().outgoingEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,11 +296,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     public final DispatchOutcome dispatchCommand(CommandEnvelope command) {
-        checkNotNull(command);
-        var target = route(command);
-        target.ifPresent(id -> inbox().send(command)
-                                      .toHandler(id));
-        return maybeSentToInbox(command, target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<I> route(CommandEnvelope cmd) {
@@ -330,21 +308,18 @@ public abstract class ProcessManagerRepository<I,
     private void onCommandTargetSet(I id, CommandEnvelope cmd) {
         var lifecycle = lifecycleOf(id);
         var commandId = cmd.id();
-        with(cmd.tenantId())
-                .run(() -> lifecycle.onTargetAssignedToCommand(commandId));
+        with(cmd.tenantId()).run(() -> lifecycle.onTargetAssignedToCommand(commandId));
     }
 
     @Internal
     @Override
     protected final void onRoutingFailed(SignalEnvelope<?, ?, ?> envelope, Throwable cause) {
-        super.onRoutingFailed(envelope, cause);
-        postIfCommandRejected(envelope, cause);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canDispatch(EventEnvelope envelope) {
-        return processManagerClass().reactorOf(envelope).isPresent()
-                || processManagerClass().commanderOf(envelope).isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -354,28 +329,21 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     protected final DispatchOutcome dispatchTo(Set<I> ids, EventEnvelope event) {
-        ids.forEach(id -> inbox().send(event)
-                                 .toReactor(id));
-        return sentToInbox(event, ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})   // to avoid massive generic-related issues.
+    // to avoid massive generic-related issues.
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     @VisibleForTesting
     protected PmTransaction<?, ?, ?> beginTransactionFor(P manager) {
-        @SuppressWarnings("RedundantExplicitVariableType")  /* Because of the wildcard generic. */
-        PmTransaction<I, S, ?> tx = new PmTransaction<>((ProcessManager<I, S, ?>) manager);
-        TransactionListener listener =
-                EntityLifecycleMonitor.newInstance(this, manager.id());
-        tx.setListener(listener);
-        return tx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Posts passed commands to {@link CommandBus}.
      */
     final void postCommands(Collection<Command> commands) {
-        var bus = context().commandBus();
-        bus.post(commands, noOpObserver());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -384,18 +352,13 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     protected final P toEntity(EntityRecord record) {
-        var result = super.toEntity(record);
-        configure(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @OverridingMethodsMustInvokeSuper
     @Override
     public P create(I id) {
-        var procman = super.create(id);
-        lifecycleOf(id).onEntityCreated(PROCESS_MANAGER);
-        configure(procman);
-        return procman;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -412,7 +375,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @OverridingMethodsMustInvokeSuper
     protected void configure(@SuppressWarnings("unused") P processManager) {
-        processManager.injectContext(context());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,8 +385,7 @@ public abstract class ProcessManagerRepository<I,
      */
     @Override
     protected final P findOrCreate(I id) {
-        var result = cache.load(id);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private P doFindOrCreate(I id) {
@@ -432,7 +394,7 @@ public abstract class ProcessManagerRepository<I,
 
     @Override
     public final void store(P entity) {
-        cache.store(entity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void doStore(P entity) {
@@ -442,9 +404,6 @@ public abstract class ProcessManagerRepository<I,
     @OverridingMethodsMustInvokeSuper
     @Override
     public void close() {
-        super.close();
-        if (inbox != null) {
-            inbox.unregister();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

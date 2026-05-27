@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import com.google.protobuf.Timestamp;
 import io.spine.base.Time;
-
 import java.util.Set;
 
 /**
@@ -43,24 +41,19 @@ import java.util.Set;
  */
 final class DeliveredMessagesCache {
 
-    private final Cache<DispatchingId, Timestamp> cache =
-            CacheBuilder.newBuilder()
-                        .maximumSize(1_000)
-                        .build();
+    private final Cache<DispatchingId, Timestamp> cache = CacheBuilder.newBuilder().maximumSize(1_000).build();
 
     /**
      * Returns the set of the identifiers of the delivered messages.
      */
     Set<DispatchingId> allDelivered() {
-        return cache.asMap()
-                    .keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Records the delivery of the message.
      */
     void recordDelivered(InboxMessage message) {
-        var id = new DispatchingId(message);
-        cache.put(id, Time.currentTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

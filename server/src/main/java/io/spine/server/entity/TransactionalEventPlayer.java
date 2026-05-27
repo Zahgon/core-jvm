@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.core.Event;
 import io.spine.server.dispatch.BatchDispatchOutcome;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -52,11 +50,6 @@ final class TransactionalEventPlayer implements EventPlayer {
      */
     @Override
     public BatchDispatchOutcome play(Iterable<Event> events) {
-        checkNotNull(events);
-        var process = new BatchDispatch(transaction);
-        for (var event : events) {
-            process.play(event);
-        }
-        return process.summary();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

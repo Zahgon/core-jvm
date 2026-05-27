@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EventMessage;
 import io.spine.core.EventContext;
-
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -42,9 +39,10 @@ import static com.google.common.base.Preconditions.checkNotNull;
 @FunctionalInterface
 public interface EventConsumer<E extends EventMessage> extends MessageConsumer<E, EventContext> {
 
-    /** Converts the passed consumer of the event message to {@code EventConsumer}. */
+    /**
+     * Converts the passed consumer of the event message to {@code EventConsumer}.
+     */
     static <E extends EventMessage> EventConsumer<E> from(Consumer<E> consumer) {
-        checkNotNull(consumer);
-        return DelegatingConsumer.ofEvent(consumer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

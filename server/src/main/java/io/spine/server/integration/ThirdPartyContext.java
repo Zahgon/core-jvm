@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import com.google.protobuf.Any;
@@ -34,7 +33,6 @@ import io.spine.server.BoundedContext;
 import io.spine.server.Closeable;
 import io.spine.server.event.EventFactory;
 import io.spine.server.type.EventEnvelope;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.base.Time.currentTime;
@@ -60,6 +58,7 @@ import static io.spine.util.Preconditions2.checkNotEmptyOrBlank;
 public final class ThirdPartyContext implements Closeable {
 
     private final BoundedContext context;
+
     private final Any producerId;
 
     /**
@@ -69,7 +68,7 @@ public final class ThirdPartyContext implements Closeable {
      *         name of the Bounded Context representing a part of a third-party system
      */
     public static ThirdPartyContext singleTenant(String name) {
-        return newContext(name, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,18 +78,13 @@ public final class ThirdPartyContext implements Closeable {
      *         name of the Bounded Context representing a part of a third-party system
      */
     public static ThirdPartyContext multitenant(String name) {
-        return newContext(name, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ThirdPartyContext newContext(String name, boolean multitenant) {
         checkNotEmptyOrBlank(name);
-
-        var contextBuilder = multitenant
-                             ? BoundedContext.multitenant(name)
-                             : BoundedContext.singleTenant(name);
-        contextBuilder.systemSettings()
-               .disableCommandLog()
-               .forgetEvents();
+        var contextBuilder = multitenant ? BoundedContext.multitenant(name) : BoundedContext.singleTenant(name);
+        contextBuilder.systemSettings().disableCommandLog().forgetEvents();
         var context = contextBuilder.build();
         return new ThirdPartyContext(context);
     }
@@ -116,16 +110,7 @@ public final class ThirdPartyContext implements Closeable {
      *         the info about the actor, a user or a software component, who emits the event
      */
     public void emittedEvent(EventMessage eventMessage, ActorContext actorContext) {
-        checkNotNull(actorContext);
-        checkNotNull(eventMessage);
-        checkTenant(actorContext, eventMessage);
-
-        var eventFactory = EventFactory.forImport(actorContext, producerId);
-        @SuppressWarnings("ConstantConditions")     /* No explicit version to be set. */
-                var event = eventFactory.createEvent(eventMessage, null);
-        context.internalAccess()
-               .broker()
-               .publish(EventEnvelope.of(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,13 +129,7 @@ public final class ThirdPartyContext implements Closeable {
      *         the ID of the actor, a user or a software component, who emits the event
      */
     public void emittedEvent(EventMessage eventMessage, UserId userId) {
-        checkNotNull(userId);
-        checkNotNull(eventMessage);
-        var context = ActorContext.newBuilder()
-                .setActor(userId)
-                .setTimestamp(currentTime())
-                .build();
-        emittedEvent(eventMessage, context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkTenant(ActorContext actorContext, EventMessage event) {
@@ -158,15 +137,9 @@ public final class ThirdPartyContext implements Closeable {
         var contextName = context.name().getValue();
         var eventType = event.getClass().getName();
         if (context.isMultitenant()) {
-            checkArgument(tenantSupplied,
-                          "Cannot post `%s` into a third-party multitenant context `%s`." +
-                                  " No tenant ID supplied.",
-                          eventType, contextName);
+            checkArgument(tenantSupplied, "Cannot post `%s` into a third-party multitenant context `%s`." + " No tenant ID supplied.", eventType, contextName);
         } else {
-            checkArgument(!tenantSupplied,
-                          "Cannot post `%s` into a third-party single-tenant context `%s`." +
-                                  " Tenant ID must NOT be supplied.",
-                          eventType, contextName);
+            checkArgument(!tenantSupplied, "Cannot post `%s` into a third-party single-tenant context `%s`." + " Tenant ID must NOT be supplied.", eventType, contextName);
         }
     }
 
@@ -177,11 +150,11 @@ public final class ThirdPartyContext implements Closeable {
      */
     @Override
     public void close() {
-        context.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return context.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

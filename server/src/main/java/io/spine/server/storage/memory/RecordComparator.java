@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.memory;
 
 import com.google.protobuf.Message;
@@ -33,11 +32,9 @@ import io.spine.query.Direction;
 import io.spine.query.RecordColumn;
 import io.spine.query.SortBy;
 import io.spine.server.storage.RecordWithColumns;
-
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -57,8 +54,7 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  *         that. Trying to {@linkplain SortBy sort by} column of non-comparable type will lead to
  *         an exception being thrown.
  */
-public class RecordComparator<I, R extends Message>
-        implements Comparator<RecordWithColumns<I, R>>, Serializable {
+public class RecordComparator<I, R extends Message> implements Comparator<RecordWithColumns<I, R>>, Serializable {
 
     private static final long serialVersionUID = 0L;
 
@@ -79,63 +75,22 @@ public class RecordComparator<I, R extends Message>
      * @throws IllegalArgumentException
      *         if the provided {@code SortBy} list is empty
      */
-    static <I, R extends Message>
-    Comparator<RecordWithColumns<I, R>> accordingTo(List<SortBy<?, R>> sortByList) {
-        checkArgument(!sortByList.isEmpty(),
-                      "`RecordComparator` requires at least one `SortBy` instance.");
-        Comparator<RecordWithColumns<I, R>> result = null;
-        for (var sortBy : sortByList) {
-            Comparator<RecordWithColumns<I, R>> thisComparator;
-            var direction = sortBy.direction();
-            var column = sortBy.column();
-            thisComparator = direction == Direction.ASC
-                             ? ascending(column)
-                             : descending(column);
-            result = result == null
-                     ? thisComparator
-                     : result.thenComparing(thisComparator);
-
-        }
-        return result;
+    static <I, R extends Message> Comparator<RecordWithColumns<I, R>> accordingTo(List<SortBy<?, R>> sortByList) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <I, R extends Message>
-    Comparator<RecordWithColumns<I, R>> ascending(RecordColumn<R, ?> column) {
+    private static <I, R extends Message> Comparator<RecordWithColumns<I, R>> ascending(RecordColumn<R, ?> column) {
         return new RecordComparator<>(column);
     }
 
-    private static <I, R extends Message>
-    Comparator<RecordWithColumns<I, R>> descending(RecordColumn<R, ?> column) {
+    private static <I, R extends Message> Comparator<RecordWithColumns<I, R>> descending(RecordColumn<R, ?> column) {
         return RecordComparator.<I, R>ascending(column).reversed();
     }
 
-    @SuppressWarnings("ChainOfInstanceofChecks")    // Different special cases are covered.
+    // Different special cases are covered.
+    @SuppressWarnings("ChainOfInstanceofChecks")
     @Override
     public int compare(RecordWithColumns<I, R> a, RecordWithColumns<I, R> b) {
-        checkNotNull(a);
-        checkNotNull(b);
-
-        var columnName = column.name();
-        var aValue = a.columnValue(columnName);
-        var bValue = b.columnValue(columnName);
-        if (aValue == null) {
-            return bValue == null ? 0 : -1;
-        }
-        if (bValue == null) {
-            return +1;
-        }
-        if (aValue instanceof Comparable) {
-            @SuppressWarnings({"unchecked", "rawtypes"}) // For convenience.
-            var result = ((Comparable) aValue).compareTo(bValue);
-            return result;
-        }
-
-        if (aValue instanceof Timestamp) {
-            var result = Timestamps.compare((Timestamp) aValue, (Timestamp) bValue);
-            return result;
-        }
-        throw newIllegalStateException(
-                "The message record value is neither a `Comparable` nor a `Timestamp`."
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

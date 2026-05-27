@@ -38,13 +38,11 @@ import io.grpc.inprocess.InProcessServerBuilder;
 import io.spine.annotation.Experimental;
 import io.spine.annotation.VisibleForTesting;
 import org.jspecify.annotations.Nullable;
-
 import java.io.IOException;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.server.GrpcContainer.ConfigureServer.doNothing;
@@ -58,25 +56,31 @@ import static java.util.Objects.requireNonNull;
  *
  * <p>Uses {@link ServerServiceDefinition}s of each service.
  */
-@SuppressWarnings("ClassWithTooManyMethods")    /* Extensive configuration. */
-public final class GrpcContainer {
+@SuppressWarnings("ClassWithTooManyMethods")
+public final class /* Extensive configuration. */
+GrpcContainer {
 
-    private static final String SERVER_NOT_STARTED_MSG =
-            "gRPC server was not started or is shut down already.";
+    private static final String SERVER_NOT_STARTED_MSG = "gRPC server was not started or is shut down already.";
 
     /**
      * The port at which the container is exposed.
      *
      * <p>Is {@code null} if the container is exposed in the in-process mode with a server name.
      */
-    private final @Nullable Integer port;
-    private final @Nullable String serverName;
+    @Nullable
+    private final Integer port;
+
+    @Nullable
+    private final String serverName;
+
     private final ImmutableSet<ServerServiceDefinition> services;
 
-    private @Nullable Server grpcServer;
+    @Nullable
+    private Server grpcServer;
 
     @VisibleForTesting
-    private @Nullable Server injectedServer;
+    @Nullable
+    private Server injectedServer;
 
     private final ConfigureServer configureServer;
 
@@ -84,7 +88,7 @@ public final class GrpcContainer {
      * Initiates creating a container exposed at the given port.
      */
     public static Builder atPort(int port) {
-        return new Builder(port, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,16 +97,14 @@ public final class GrpcContainer {
      * <p>The container in fully-featured, high performance, and is useful in testing.
      */
     public static Builder inProcess(String serverName) {
-        return new Builder(null, serverName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private GrpcContainer(Builder builder) {
         this.port = builder.hasPort() ? builder.getPort() : null;
         this.serverName = builder.hasServerName() ? builder.getServerName() : null;
         this.services = builder.services();
-        this.configureServer = builder.configureServer == null
-                               ? doNothing()
-                               : builder.configureServer;
+        this.configureServer = builder.configureServer == null ? doNothing() : builder.configureServer;
     }
 
     /**
@@ -111,7 +113,7 @@ public final class GrpcContainer {
      * @return {@code true} if the port was set, {@code false} otherwise
      */
     public boolean hasPort() {
-        return port != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,8 +123,7 @@ public final class GrpcContainer {
      * @throws NullPointerException if the port was not set (in-process container)
      */
     public int getPort() {
-        checkNotNull(port);
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -143,7 +144,7 @@ public final class GrpcContainer {
      * @return {@code true} if the server name was set, {@code false} otherwise
      */
     public boolean hasServerName() {
-        return serverName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -153,7 +154,7 @@ public final class GrpcContainer {
      * @throws NullPointerException if the server name was not set (port-based container)
      */
     public String getServerName() {
-        return serverName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,9 +187,7 @@ public final class GrpcContainer {
      *         if unable to bind
      */
     public void start() throws IOException {
-        checkNotStarted();
-        grpcServer = createGrpcServer(/* ...with a gRPC-default executor. */ null);
-        grpcServer.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,10 +199,7 @@ public final class GrpcContainer {
      *         if unable to bind
      */
     public void start(Executor executor) throws IOException {
-        checkNotStarted();
-        checkNotNull(executor, "Executor must not be `null`.");
-        grpcServer = createGrpcServer(executor);
-        grpcServer.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkNotStarted() {
@@ -217,17 +213,14 @@ public final class GrpcContainer {
      * @see GrpcContainer#shutdown()
      */
     public boolean isShutdown() {
-        var isShutdown = grpcServer == null;
-        return isShutdown;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Initiates an orderly shutdown in which existing calls continue but new calls are rejected.
      */
     public void shutdown() {
-        checkState(grpcServer != null, SERVER_NOT_STARTED_MSG);
-        grpcServer.shutdown();
-        this.grpcServer = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,20 +232,14 @@ public final class GrpcContainer {
      */
     @VisibleForTesting
     public void shutdownNowAndWait() {
-        checkState(grpcServer != null, SERVER_NOT_STARTED_MSG);
-        grpcServer.shutdownNow();
-        awaitTermination();
-        this.grpcServer = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Waits for the service to become terminated. */
+    /**
+     * Waits for the service to become terminated.
+     */
     public void awaitTermination() {
-        checkState(grpcServer != null, SERVER_NOT_STARTED_MSG);
-        try {
-            grpcServer.awaitTermination();
-        } catch (InterruptedException e) {
-            throw new IllegalStateException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -269,16 +256,7 @@ public final class GrpcContainer {
      * @return {@code true}, if the given gRPC service for deployment and {@code false} otherwise
      */
     public boolean isScheduledForDeployment(BindableService service) {
-        var nameOfInterest = service.bindService()
-                                    .getServiceDescriptor()
-                                    .getName();
-        var serviceIsPresent = false;
-        for (var serverServiceDefinition : services) {
-            var scheduledServiceName = serverServiceDefinition.getServiceDescriptor()
-                                                              .getName();
-            serviceIsPresent = serviceIsPresent || scheduledServiceName.equals(nameOfInterest);
-        }
-        return serviceIsPresent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,10 +273,7 @@ public final class GrpcContainer {
      *         {@code false} otherwise
      */
     public boolean isLive(BindableService service) {
-        var inShutdownState = isShutdown();
-        var scheduledForDeployment = isScheduledForDeployment(service);
-        var result = !inShutdownState && scheduledForDeployment;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -307,8 +282,7 @@ public final class GrpcContainer {
      * <p>Call this method when running the service in a separate JVM.
      */
     public void addShutdownHook() {
-        Runtime.getRuntime()
-               .addShutdownHook(new Thread(shutdownCallback()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -343,26 +317,21 @@ public final class GrpcContainer {
      */
     private ServerBuilder<?> createServerBuilder(@Nullable Executor executor) {
         var serverNameGiven = serverName != null;
-        @Nullable Integer port = serverNameGiven ? null : requireNonNull(this.port);
-        var result = serverNameGiven
-                     ? inProcessBuilder(serverName, executor)
-                     : builderAtPort(requireNonNull(port), executor);
+        @Nullable
+        Integer port = serverNameGiven ? null : requireNonNull(this.port);
+        var result = serverNameGiven ? inProcessBuilder(serverName, executor) : builderAtPort(requireNonNull(port), executor);
         return result;
     }
 
     private static ServerBuilder<?> inProcessBuilder(String name, @Nullable Executor executor) {
         var builder = InProcessServerBuilder.forName(name);
-        builder = executor == null
-                  ? builder.directExecutor()
-                  : builder.executor(executor);
+        builder = executor == null ? builder.directExecutor() : builder.executor(executor);
         return builder;
     }
 
     private static ServerBuilder<?> builderAtPort(Integer port, @Nullable Executor executor) {
         var builder = ServerBuilder.forPort(port);
-        builder = executor == null
-                  ? builder
-                  : builder.executor(executor);
+        builder = executor == null ? builder : builder.executor(executor);
         return builder;
     }
 
@@ -378,17 +347,18 @@ public final class GrpcContainer {
      */
     @VisibleForTesting
     public void injectServer(Server server) {
-        this.injectedServer = server;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     Runnable shutdownCallback() {
-        return new ShutdownCallback();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
-    @Nullable Server grpcServer() {
-        return grpcServer;
+    @Nullable
+    Server grpcServer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -396,22 +366,15 @@ public final class GrpcContainer {
      *
      * <p>Stderr is used since the logger may have been reset already by its JVM shutdown hook.
      */
-    @SuppressWarnings({"UseOfSystemOutOrSystemErr", "CatchAndPrintStackTrace"}) // see Javadoc
+    // see Javadoc
+    @SuppressWarnings({ "UseOfSystemOutOrSystemErr", "CatchAndPrintStackTrace" })
     final class ShutdownCallback implements Runnable {
 
         private final String containerClass = GrpcContainer.class.getName();
 
         @Override
         public void run() {
-            try {
-                if (!isShutdown()) {
-                    println("Shutting down `%s` since JVM is shutting down...", containerClass);
-                    shutdown();
-                    println("`%s` shut down.", containerClass);
-                }
-            } catch (RuntimeException e) {
-                e.printStackTrace(System.err);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @FormatMethod
@@ -428,7 +391,9 @@ public final class GrpcContainer {
     public static final class Builder extends ConnectionBuilder {
 
         private final Set<ServerServiceDefinition> services = Sets.newHashSet();
-        private @Nullable ConfigureServer configureServer;
+
+        @Nullable
+        private ConfigureServer configureServer;
 
         private Builder(@Nullable Integer port, @Nullable String serverName) {
             super(port, serverName);
@@ -441,8 +406,7 @@ public final class GrpcContainer {
          */
         @CanIgnoreReturnValue
         public Builder addService(BindableService service) {
-            services.add(service.bindService());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -456,15 +420,14 @@ public final class GrpcContainer {
          */
         @CanIgnoreReturnValue
         public Builder removeService(ServerServiceDefinition service) {
-            services.remove(service);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Obtains the services already added to the builder.
          */
         public ImmutableSet<ServerServiceDefinition> services() {
-            return ImmutableSet.copyOf(services);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -482,12 +445,11 @@ public final class GrpcContainer {
         @Experimental
         @CanIgnoreReturnValue
         public Builder withServer(ConfigureServer action) {
-            this.configureServer = checkNotNull(action);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GrpcContainer build() {
-            return new GrpcContainer(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -523,7 +485,7 @@ public final class GrpcContainer {
          * Returns an instance which does nothing and returns the same {@code ServerBuilder}.
          */
         static ConfigureServer doNothing() {
-            return builder -> builder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

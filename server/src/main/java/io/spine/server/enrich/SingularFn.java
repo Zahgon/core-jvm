@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.enrich;
 
 import com.google.protobuf.Message;
 import io.spine.core.EnrichableMessageContext;
 import io.spine.core.Enrichment;
 import io.spine.core.Enrichment.Container;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -42,8 +40,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <C>
  *         the type of the message context
  */
-final class SingularFn<M extends Message, C extends EnrichableMessageContext>
-        extends SchemaFn<M, C> {
+final class SingularFn<M extends Message, C extends EnrichableMessageContext> extends SchemaFn<M, C> {
 
     private final EnrichmentFn<M, C, ?> function;
 
@@ -57,8 +54,6 @@ final class SingularFn<M extends Message, C extends EnrichableMessageContext>
 
     @Override
     void applyAndPut(Container.Builder container, M m, C c) {
-        var output = function.apply(m, c);
-        checkResult(output, m, c, function);
-        put(container, output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

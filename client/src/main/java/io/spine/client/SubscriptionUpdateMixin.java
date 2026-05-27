@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -32,9 +31,7 @@ import io.spine.base.EntityState;
 import io.spine.base.EventMessage;
 import io.spine.core.Event;
 import io.spine.protobuf.AnyPacker;
-
 import java.util.List;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
 /**
@@ -43,10 +40,12 @@ import static com.google.common.collect.ImmutableList.toImmutableList;
 @GeneratedMixin
 interface SubscriptionUpdateMixin {
 
-    @SuppressWarnings("override") // for generated code
+    // for generated code
+    @SuppressWarnings("override")
     EntityUpdates getEntityUpdates();
 
-    @SuppressWarnings("override") // for generated code
+    // for generated code
+    @SuppressWarnings("override")
     EventUpdates getEventUpdates();
 
     /**
@@ -56,22 +55,14 @@ interface SubscriptionUpdateMixin {
      *         if the index is out of the range of entities returned by this update
      */
     default EntityState<?> state(int index) {
-        var stateUpdate = getEntityUpdates().getUpdateList().get(index);
-        var result = (EntityState<?>) AnyPacker.unpack(stateUpdate.getState());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains an immutable list of stored entity states.
      */
     default List<EntityState<?>> states() {
-        var stateUpdates = getEntityUpdates().getUpdateList();
-        ImmutableList<EntityState<?>> result = stateUpdates.stream()
-                .map(EntityStateUpdate::getState)
-                .map(AnyPacker::unpack)
-                .map((s) -> (EntityState<?>) s)
-                .collect(toImmutableList());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,28 +72,20 @@ interface SubscriptionUpdateMixin {
      *         if the index is out of the range of events returned by this update
      */
     default Event event(int index) {
-        var result = getEventUpdates().getEvent(index);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains an immutable list of stored events.
      */
     default List<Event> events() {
-        var events = getEventUpdates().getEventList();
-        var result = ImmutableList.copyOf(events);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains an immutable list of stored event messages.
      */
     default List<EventMessage> eventMessages() {
-        var result = events().stream()
-                .map(Event::getMessage)
-                .map(AnyPacker::unpack)
-                .map(EventMessage.class::cast)
-                .collect(toImmutableList());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

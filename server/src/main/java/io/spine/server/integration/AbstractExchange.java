@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.core.BoundedContextName;
 import io.spine.server.transport.ChannelId;
 import io.spine.server.transport.Publisher;
 import io.spine.server.transport.Subscriber;
-
 import java.util.Set;
 
 /**
@@ -51,29 +49,27 @@ abstract class AbstractExchange {
      * Returns the name of the Bounded Context which uses this exchange.
      */
     protected final BoundedContextName context() {
-        return link.context();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the IDs of all channels used for subscribing through the underlying link.
      */
     final Set<ChannelId> subscriptionChannels() {
-        return link.subscriptionChannels();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the subscriber for the passed ID of the channel.
      */
     final Subscriber subscriber(ChannelId channel) {
-        var result = link.subscriber(channel);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the publisher for the passed ID of the channel.
      */
     final Publisher publisher(ChannelId channel) {
-        var result = link.publisher(channel);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

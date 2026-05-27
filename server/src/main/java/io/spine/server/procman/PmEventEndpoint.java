@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import io.spine.annotation.Internal;
@@ -37,31 +36,27 @@ import io.spine.server.type.EventEnvelope;
  * @param <I> the type of process manager IDs
  * @param <P> the type of process managers
  */
-@SuppressWarnings("unchecked") // Operations on repository are logically checked.
+// Operations on repository are logically checked.
+@SuppressWarnings("unchecked")
 @Internal
-public class PmEventEndpoint<I, P extends ProcessManager<I, ?, ?>>
-        extends PmEndpoint<I, P, EventEnvelope>
-        implements EventEndpoint<I> {
+public class PmEventEndpoint<I, P extends ProcessManager<I, ?, ?>> extends PmEndpoint<I, P, EventEnvelope> implements EventEndpoint<I> {
 
     protected PmEventEndpoint(ProcessManagerRepository<I, P, ?> repository, EventEnvelope event) {
         super(repository, event);
     }
 
-    static <I, P extends ProcessManager<I, ?, ?>>
-    PmEventEndpoint<I, P> of(ProcessManagerRepository<I, P, ?> repository, EventEnvelope event) {
-        return new PmEventEndpoint<>(repository, event);
+    static <I, P extends ProcessManager<I, ?, ?>> PmEventEndpoint<I, P> of(ProcessManagerRepository<I, P, ?> repository, EventEnvelope event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void afterDispatched(I entityId) {
-        repository().lifecycleOf(entityId)
-                    .onDispatchEventToReactor(envelope().outerObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DispatchOutcome invokeDispatcher(P processManager) {
-        PmTransaction<I, ?, ?> tx = (PmTransaction<I, ?, ?>) processManager.tx();
-        return tx.dispatchEvent(envelope());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,6 +65,6 @@ public class PmEventEndpoint<I, P extends ProcessManager<I, ?, ?>>
      */
     @Override
     protected void onEmptyResult(P pm) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

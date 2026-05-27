@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.base.MoreObjects;
-
 import java.util.Objects;
 
 /**
@@ -36,6 +34,7 @@ import java.util.Objects;
 final class DispatchingId {
 
     private final InboxSignalId signal;
+
     private final InboxId inbox;
 
     /**
@@ -48,27 +47,16 @@ final class DispatchingId {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var id = (DispatchingId) o;
-        return Objects.equals(signal, id.signal) &&
-                Objects.equals(inbox, id.inbox);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(signal, inbox);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("signal", signal)
-                          .add("inbox", inbox)
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

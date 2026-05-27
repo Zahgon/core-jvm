@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -56,14 +55,13 @@ public final class EventEnricher extends Enricher<EventMessage, EventContext> {
      * Creates a new builder.
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The builder for {@link EventEnricher}.
      */
-    public static final class Builder
-            extends EnricherBuilder<EventMessage, EventContext, Builder> {
+    public static final class Builder extends EnricherBuilder<EventMessage, EventContext, Builder> {
 
         /**
          * Adds event enrichment function to the builder.
@@ -86,15 +84,13 @@ public final class EventEnricher extends Enricher<EventMessage, EventContext> {
          * @see #remove(Class, Class)
          */
         @CanIgnoreReturnValue
-        public <M extends EventMessage, R extends Message>
-        Builder add(Class<M> eventClassOrInterface, Class<R> enrichmentClass,
-                    EventEnrichmentFn<M, R> func) {
-            return doAdd(eventClassOrInterface, enrichmentClass, func);
+        public <M extends EventMessage, R extends Message> Builder add(Class<M> eventClassOrInterface, Class<R> enrichmentClass, EventEnrichmentFn<M, R> func) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public EventEnricher build() {
-            return new EventEnricher(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

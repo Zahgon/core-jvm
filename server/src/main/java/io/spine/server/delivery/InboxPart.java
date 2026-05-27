@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -53,7 +52,9 @@ import io.spine.type.TypeUrl;
 abstract class InboxPart<I, M extends SignalEnvelope<?, ?, ?>> {
 
     private final Endpoints<I, M> endpoints;
+
     private final InboxWriter writer;
+
     private final TypeUrl entityStateType;
 
     InboxPart(Inbox.Builder<I> builder, Endpoints<I, M> endpoints) {
@@ -81,31 +82,12 @@ abstract class InboxPart<I, M extends SignalEnvelope<?, ?, ?>> {
     /**
      * Determines the status of the message.
      */
-    protected InboxMessageStatus determineStatus(M message,
-                                                 InboxLabel label) {
-        return InboxMessageStatus.TO_DELIVER;
+    protected InboxMessageStatus determineStatus(M message, InboxLabel label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void store(M envelope, I entityId, InboxLabel label) {
-        var inboxId = InboxIds.wrap(entityId, entityStateType);
-        var delivery = ServerEnvironment.instance()
-                                        .delivery();
-        var shardIndex = delivery.whichShardFor(entityId, entityStateType);
-        var id = InboxMessageMixin.generateIdWith(shardIndex);
-        var builder = InboxMessage.newBuilder()
-                .setId(id)
-                .setSignalId(signalIdFrom(envelope, entityId))
-                .setInboxId(inboxId)
-                .setLabel(label)
-                .setWhenReceived(Time.currentTime())
-                .setStatus(determineStatus(envelope, label))
-                .setVersion(VersionCounter.next());
-        setRecordPayload(envelope, builder);
-        var message = builder.build();
-
-        TenantAwareRunner
-                .with(envelope.tenantId())
-                .run(() -> writer.write(message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InboxSignalId signalIdFrom(M envelope, I targetId) {
@@ -117,28 +99,14 @@ abstract class InboxPart<I, M extends SignalEnvelope<?, ?, ?>> {
      * Delivers the message to its message endpoint.
      */
     DispatchOutcome deliver(InboxMessage message) {
-        var call = new EndpointCall<DispatchOutcome>(message) {
-            @Override
-            DispatchOutcome doInvoke(MessageEndpoint<I, M> endpoint, I targetId, M envelope) {
-                return endpoint.dispatchTo(targetId);
-            }
-        };
-        return call.invoke();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Notifies the message endpoint of the duplicate.
      */
     void notifyOfDuplicated(InboxMessage message) {
-        var call = new EndpointCall<NoReaction>(message) {
-
-            @Override
-            NoReaction doInvoke(MessageEndpoint<I, M> endpoint, I targetId, M envelope) {
-                endpoint.onDuplicate(targetId, envelope);
-                return NoReaction.getDefaultInstance();
-            }
-        };
-        call.invoke();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,25 +118,24 @@ abstract class InboxPart<I, M extends SignalEnvelope<?, ?, ?>> {
     private abstract class EndpointCall<R> {
 
         private final MessageEndpoint<I, M> endpoint;
+
         private final I targetId;
+
         private final M envelope;
 
-        @SuppressWarnings("unchecked")    // Only IDs of type `I` are stored.
+        // Only IDs of type `I` are stored.
+        @SuppressWarnings("unchecked")
         private EndpointCall(InboxMessage message) {
             this.envelope = asEnvelope(message);
             var label = message.getLabel();
             var inboxId = message.getInboxId();
-            this.endpoint =
-                    endpoints.get(label, envelope)
-                             .orElseThrow(() -> new LabelNotFoundException(inboxId, label));
+            this.endpoint = endpoints.get(label, envelope).orElseThrow(() -> new LabelNotFoundException(inboxId, label));
             this.targetId = (I) InboxIds.unwrap(message.getInboxId());
         }
 
         @CanIgnoreReturnValue
         public R invoke() {
-            return TenantAwareRunner
-                    .with(envelope.tenantId())
-                    .evaluate(() -> doInvoke(endpoint, targetId, envelope));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

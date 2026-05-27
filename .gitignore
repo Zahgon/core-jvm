@@ -130,3 +130,8 @@ pubspec.lock
 /tmp
 
 .gradle-test-kit/
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

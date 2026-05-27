@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import io.spine.server.command.AbstractAssignee;
 import io.spine.server.type.EventClass;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -39,8 +36,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <C>
  *         the type of command assignees
  */
-public final class AssigneeClass<C extends AbstractAssignee>
-        extends AbstractCommandHandlingClass<C, EventClass, AssigneeReceptor> {
+public final class AssigneeClass<C extends AbstractAssignee> extends AbstractCommandHandlingClass<C, EventClass, AssigneeReceptor> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -52,12 +48,7 @@ public final class AssigneeClass<C extends AbstractAssignee>
     /**
      * Obtains command assignee class for the passed raw class.
      */
-    public static <C extends AbstractAssignee>
-    AssigneeClass<C> asCommandAssigneeClass(Class<C> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (AssigneeClass<C>)
-                get(cls, AssigneeClass.class, () -> new AssigneeClass<>(cls));
-        return result;
+    public static <C extends AbstractAssignee> AssigneeClass<C> asCommandAssigneeClass(Class<C> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

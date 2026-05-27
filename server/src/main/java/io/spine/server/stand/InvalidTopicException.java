@@ -49,6 +49,6 @@ public class InvalidTopicException extends InvalidRequestException {
 
     @Override
     public Topic getRequest() {
-        return (Topic) super.getRequest();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

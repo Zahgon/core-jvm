@@ -23,43 +23,37 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.protobuf.Timestamp;
 import io.spine.query.Columns;
 import io.spine.query.RecordColumn;
 import io.spine.query.RecordColumns;
-
 import static io.spine.query.RecordColumn.create;
 
 /**
  * The columns stored for {@link CatchUp} states.
  */
 @RecordColumns(ofType = CatchUp.class)
-@SuppressWarnings(
-        {"DuplicateStringLiteralInspection",  // Column names may repeat across records.
-                "BadImport"})                 // `create` looks fine in this context.
+@SuppressWarnings({ // Column names may repeat across records.
+"DuplicateStringLiteralInspection", // `create` looks fine in this context.
+"BadImport" })
 public class CatchUpColumn {
 
     /**
      * Stores the status of the catch-up process.
      */
-    public static final RecordColumn<CatchUp, CatchUpStatus>
-            status = create("status", CatchUpStatus.class, CatchUp::getStatus);
+    public static final RecordColumn<CatchUp, CatchUpStatus> status = create("status", CatchUpStatus.class, CatchUp::getStatus);
 
     /**
      * Stores the time when the history has been last read by the catch-up process.
      */
-    public static final RecordColumn<CatchUp, Timestamp>
-            when_last_read = create("when_last_read", Timestamp.class, CatchUp::getWhenLastRead);
+    public static final RecordColumn<CatchUp, Timestamp> when_last_read = create("when_last_read", Timestamp.class, CatchUp::getWhenLastRead);
 
     /**
      * Stores the type URL of the projection-under-catch-up.
      */
-    public static final RecordColumn<CatchUp, String>
-            projection_type = create("projection_type", String.class, (m) -> m.getId()
-                                                                              .getProjectionType());
+    public static final RecordColumn<CatchUp, String> projection_type = create("projection_type", String.class, (m) -> m.getId().getProjectionType());
 
     /**
      * Prevents this type from instantiation.
@@ -75,6 +69,6 @@ public class CatchUpColumn {
      * Returns all the column definitions.
      */
     public static Columns<CatchUp> definitions() {
-        return Columns.of(status, when_last_read, projection_type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.annotation.GeneratedMixin;
 import io.spine.client.CompositeFilter.CompositeOperator;
-
 import java.util.List;
 
 /**
@@ -40,16 +38,11 @@ interface CompositeFilterMixin extends CompositeFilterOrBuilder, CompositeMessag
 
     @Override
     default List<MessageFilter<Message>> filters() {
-        var filterList = getFilterList();
-        @SuppressWarnings("unchecked") /* The cast below is safe (see
-         https://docs.oracle.com/javase/tutorial/java/generics/subtyping.html for details).
-         `Filter` does implement `MessageFilter<Message>` via `FilterMixin`. */
-        var list = (List<MessageFilter<Message>>) (List<?>) filterList;
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default CompositeOperator operator() {
-        return getOperator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

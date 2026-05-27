@@ -35,7 +35,6 @@ import io.spine.server.model.UnknownEntityStateTypeException;
 import io.spine.server.stand.InvalidRequestException;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.transport.Statuses.invalidArgumentWithCause;
 import static io.spine.type.ProtoTexts.shortDebugString;
@@ -46,13 +45,12 @@ import static java.lang.String.format;
  *
  * <p>For asynchronous read-side updates please see {@link SubscriptionService}.
  */
-public final class QueryService
-        extends QueryServiceGrpc.QueryServiceImplBase
-        implements WithLogging {
+public final class QueryService extends QueryServiceGrpc.QueryServiceImplBase implements WithLogging {
 
     private final QueryServiceImpl impl;
 
-    @SuppressWarnings("ThisEscapedInObjectConstruction") // Safe as we're injecting at the end.
+    // Safe as we're injecting at the end.
+    @SuppressWarnings("ThisEscapedInObjectConstruction")
     private QueryService(TypeDictionary types) {
         super();
         this.impl = new QueryServiceImpl(this, types);
@@ -62,16 +60,14 @@ public final class QueryService
      * Creates a new builder for the service.
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Builds the service with a single Bounded Context.
      */
     public static QueryService withSingle(BoundedContext context) {
-        checkNotNull(context);
-        var result = newBuilder().add(context).build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,9 +75,7 @@ public final class QueryService
      */
     @Override
     public void read(Query query, StreamObserver<QueryResponse> observer) {
-        logger().atDebug().log(() -> format(
-                "Incoming query: `%s`.", shortDebugString(query)));
-        impl.serve(query, observer, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class QueryServiceImpl extends ServiceDelegate<Query, QueryResponse> {
@@ -92,34 +86,17 @@ public final class QueryService
 
         @Override
         protected TypeUrl enclosedMessageType(Query request) {
-            return request.targetType();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected void serve(BoundedContext context,
-                             Query query,
-                             StreamObserver<QueryResponse> observer,
-                             @Nullable Object params) {
-            try {
-                var stand = context.stand();
-                stand.execute(query, observer);
-            } catch (InvalidRequestException e) {
-                logger().atError().log(() -> format("Invalid request. `%s`", e.asError()));
-                var exception = invalidArgumentWithCause(e);
-                observer.onError(exception);
-            } catch (@SuppressWarnings("OverlyBroadCatchBlock") Exception e) {
-                logger().atError().withCause(e).log(() -> "Error processing query.");
-                observer.onError(e);
-            }
+        protected void serve(BoundedContext context, Query query, StreamObserver<QueryResponse> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        protected void serveNoContext(Query query,
-                                      StreamObserver<QueryResponse> observer,
-                                      @Nullable Object params) {
-            var exception = new UnknownEntityStateTypeException(query.targetType());
-            logger().atError().withCause(exception).log();
-            observer.onError(exception);
+        protected void serveNoContext(Query query, StreamObserver<QueryResponse> observer, @Nullable Object params) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -135,19 +112,12 @@ public final class QueryService
          */
         @Override
         public QueryService build() throws IllegalStateException {
-            var dictionary = TypeDictionary.newBuilder();
-            contexts().forEach(
-                    context -> dictionary.putAll(context, (c) -> c.stand().exposedTypes())
-            );
-
-            var service = new QueryService(dictionary.build());
-            warnIfEmpty(service);
-            return service;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

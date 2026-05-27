@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 /**
@@ -36,8 +35,7 @@ abstract class Station {
     /**
      * A result telling there were no messages delivered and no errors observed.
      */
-    private static final Result EMPTY_RESULT = new Result(0, DeliveryErrors.newBuilder()
-                                                                           .build());
+    private static final Result EMPTY_RESULT = new Result(0, DeliveryErrors.newBuilder().build());
 
     /**
      * Processes the conveyor messages.
@@ -54,6 +52,7 @@ abstract class Station {
     static class Result {
 
         private final int deliveredCount;
+
         private final DeliveryErrors errors;
 
         Result(int count, DeliveryErrors errors) {
@@ -65,14 +64,14 @@ abstract class Station {
          * Tells how many messages were delivered during the processing at the station.
          */
         int deliveredCount() {
-            return deliveredCount;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Returns the errors occurred during the delivery of the messages by the station, if any.
          */
         DeliveryErrors errors() {
-            return errors;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -80,6 +79,6 @@ abstract class Station {
      * Returns an empty result with no errors.
      */
     static Result emptyResult() {
-        return EMPTY_RESULT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.server.type.SignalEnvelope;
-
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
@@ -43,14 +41,13 @@ import java.util.Optional;
  */
 final class Endpoints<I, M extends SignalEnvelope<?, ?, ?>> {
 
-    private final Map<InboxLabel, LazyEndpoint<I, M>> endpoints =
-            new EnumMap<>(InboxLabel.class);
+    private final Map<InboxLabel, LazyEndpoint<I, M>> endpoints = new EnumMap<>(InboxLabel.class);
 
     /**
      * Adds a lazy-initializable endpoint with a respective label.
      */
     void add(InboxLabel label, LazyEndpoint<I, M> lazyEndpoint) {
-        endpoints.put(label, lazyEndpoint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,17 +56,13 @@ final class Endpoints<I, M extends SignalEnvelope<?, ?, ?>> {
      * Returns {@code Optional.empty()} if there were no such label added previously.
      */
     Optional<MessageEndpoint<I, M>> get(InboxLabel label, M envelope) {
-        if (!endpoints.containsKey(label)) {
-            return Optional.empty();
-        }
-        return Optional.of(endpoints.get(label)
-                                    .apply(envelope));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if there are any endpoints configured.
      */
     boolean isEmpty() {
-        return endpoints.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

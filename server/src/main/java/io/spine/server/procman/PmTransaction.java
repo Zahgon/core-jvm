@@ -52,10 +52,7 @@ import io.spine.validation.ValidatingBuilder;
  *         the type of a {@code ValidatingBuilder} for the process manager state
  */
 @Internal
-public class PmTransaction<I,
-                           S extends ProcessManagerState<I>,
-                           B extends ValidatingBuilder<S>>
-        extends Transaction<I, ProcessManager<I, S, B>, S, B> {
+public class PmTransaction<I, S extends ProcessManagerState<I>, B extends ValidatingBuilder<S>> extends Transaction<I, ProcessManager<I, S, B>, S, B> {
 
     @VisibleForTesting
     protected PmTransaction(ProcessManager<I, S, B> processManager) {
@@ -76,9 +73,7 @@ public class PmTransaction<I,
      * @see ProcessManager#dispatchCommand(CommandEnvelope)
      */
     final DispatchOutcome perform(DispatchCommand<I> dispatch) {
-        var vi = createVersionIncrement();
-        Phase<I> phase = new CommandDispatchingPhase<>(this, dispatch, vi);
-        return propagate(phase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,16 +85,10 @@ public class PmTransaction<I,
      * @see ProcessManager#dispatchEvent(EventEnvelope)
      */
     final DispatchOutcome dispatchEvent(EventEnvelope event) {
-        Phase<I> phase = new EventDispatchingPhase<>(
-                this,
-                createDispatch(event),
-                createVersionIncrement()
-        );
-        return propagate(phase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private EventDispatch<I, ProcessManager<I, S, B>>
-    createDispatch(EventEnvelope event) {
+    private EventDispatch<I, ProcessManager<I, S, B>> createDispatch(EventEnvelope event) {
         return new EventDispatch<>(this::dispatch, entity(), event);
     }
 

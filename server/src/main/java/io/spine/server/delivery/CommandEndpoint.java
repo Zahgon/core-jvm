@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.server.type.CommandEnvelope;
@@ -38,7 +37,6 @@ public interface CommandEndpoint<I> extends MessageEndpoint<I, CommandEnvelope> 
 
     @Override
     default void onDuplicate(I target, CommandEnvelope envelope) {
-        repository().lifecycleOf(target)
-                    .onDuplicateCommand(envelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

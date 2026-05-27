@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.memory;
 
 import com.google.common.collect.ImmutableList;
@@ -36,9 +35,7 @@ import io.spine.query.Subject;
 import io.spine.query.SubjectParameter;
 import io.spine.server.storage.RecordWithColumns;
 import org.jspecify.annotations.Nullable;
-
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 
@@ -50,10 +47,10 @@ import static io.spine.util.Exceptions.newIllegalArgumentException;
  * @param <R>
  *         the type of the messages stored as records
  */
-public class RecordQueryMatcher<I, R extends Message>
-        implements Predicate<@Nullable RecordWithColumns<I, R>> {
+public class RecordQueryMatcher<I, R extends Message> implements Predicate<@Nullable RecordWithColumns<I, R>> {
 
     private final ImmutableSet<I> acceptedIds;
+
     private final QueryPredicate<R> predicate;
 
     /**
@@ -62,8 +59,7 @@ public class RecordQueryMatcher<I, R extends Message>
     RecordQueryMatcher(Subject<I, R> subject) {
         checkNotNull(subject);
         // Pack IDs from the query for faster search using packed IDs from loaded records.
-        this.acceptedIds = subject.id()
-                                  .values();
+        this.acceptedIds = subject.id().values();
         this.predicate = subject.predicate();
     }
 
@@ -74,11 +70,7 @@ public class RecordQueryMatcher<I, R extends Message>
 
     @Override
     public boolean test(@Nullable RecordWithColumns<I, R> input) {
-        if (input == null) {
-            return false;
-        }
-        var result = idMatches(input) && columnValuesMatch(input);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean idMatches(RecordWithColumns<I, R> record) {
@@ -93,14 +85,12 @@ public class RecordQueryMatcher<I, R extends Message>
         return checkPredicate(record, predicate);
     }
 
-    private static <I, R extends Message> boolean
-    checkPredicate(RecordWithColumns<I, R> record, QueryPredicate<R> predicate) {
+    private static <I, R extends Message> boolean checkPredicate(RecordWithColumns<I, R> record, QueryPredicate<R> predicate) {
         boolean match;
-
         var operator = predicate.operator();
         var parameters = predicate.parameters();
         var children = predicate.children();
-        switch (operator) {
+        switch(operator) {
             case AND:
                 match = checkAnd(record, parameters, children);
                 break;
@@ -108,70 +98,52 @@ public class RecordQueryMatcher<I, R extends Message>
                 match = checkEither(record, parameters, children);
                 break;
             default:
-                throw newIllegalArgumentException("Logical operator `%s` is invalid.",
-                                                  operator);
+                throw newIllegalArgumentException("Logical operator `%s` is invalid.", operator);
         }
         return match;
     }
 
-    private static <I, R extends Message> boolean
-    checkAnd(RecordWithColumns<I, R> record, ImmutableList<SubjectParameter<R, ?, ?>> params,
-             ImmutableList<QueryPredicate<R>> predicates) {
+    private static <I, R extends Message> boolean checkAnd(RecordWithColumns<I, R> record, ImmutableList<SubjectParameter<R, ?, ?>> params, ImmutableList<QueryPredicate<R>> predicates) {
         if (params.isEmpty() && predicates.isEmpty()) {
             return true;
         }
-        var paramsMatch =
-                params.stream()
-                      .allMatch(param -> matches(record, param));
+        var paramsMatch = params.stream().allMatch(param -> matches(record, param));
         if (paramsMatch) {
-            var predicatesMatch =
-                    predicates.stream()
-                              .allMatch(predicate -> checkPredicate(record,
-                                                                    predicate));
+            var predicatesMatch = predicates.stream().allMatch(predicate -> checkPredicate(record, predicate));
             return predicatesMatch;
         }
         return false;
     }
 
-    private static <I, R extends Message> boolean
-    checkEither(RecordWithColumns<I, R> record,
-                ImmutableList<SubjectParameter<R, ?, ?>> params,
-                ImmutableList<QueryPredicate<R>> predicates) {
+    private static <I, R extends Message> boolean checkEither(RecordWithColumns<I, R> record, ImmutableList<SubjectParameter<R, ?, ?>> params, ImmutableList<QueryPredicate<R>> predicates) {
         if (params.isEmpty() && predicates.isEmpty()) {
             return true;
         }
-        var paramsMatch =
-                params.stream()
-                      .anyMatch(param -> matches(record, param));
+        var paramsMatch = params.stream().anyMatch(param -> matches(record, param));
         if (!paramsMatch) {
-            var predicatesMatch =
-                    predicates.stream()
-                              .anyMatch(predicate -> checkPredicate(record, predicate));
+            var predicatesMatch = predicates.stream().anyMatch(predicate -> checkPredicate(record, predicate));
             return predicatesMatch;
         }
         return true;
     }
 
-    private static <I, R extends Message> boolean
-    matches(RecordWithColumns<I, R> recWithColumns, SubjectParameter<R, ?, ?> param) {
+    private static <I, R extends Message> boolean matches(RecordWithColumns<I, R> recWithColumns, SubjectParameter<R, ?, ?> param) {
         var column = param.column();
         if (!recWithColumns.hasColumn(column.name())) {
             return false;
         }
-        @Nullable Object columnValue = recWithColumns.columnValue(param.column()
-                                                                       .name());
+        @Nullable
+        Object columnValue = recWithColumns.columnValue(param.column().name());
         var result = checkSingleParameter(param, columnValue);
         return result;
     }
 
-    private static <R extends Message> boolean
-    checkSingleParameter(SubjectParameter<R, ?, ?> parameter, @Nullable Object actualValue) {
+    private static <R extends Message> boolean checkSingleParameter(SubjectParameter<R, ?, ?> parameter, @Nullable Object actualValue) {
         if (actualValue == null) {
             return false;
         }
         var paramValue = parameter.value();
-        var result = parameter.operator()
-                              .eval(actualValue, paramValue);
+        var result = parameter.operator().eval(actualValue, paramValue);
         return result;
     }
 }

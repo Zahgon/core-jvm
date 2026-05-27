@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import io.spine.annotation.SPI;
@@ -31,9 +30,7 @@ import io.spine.base.Error;
 import io.spine.core.Ack;
 import io.spine.server.Closeable;
 import io.spine.server.type.MessageEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.bus.MessageIdExtensions.acknowledge;
 import static io.spine.server.bus.MessageIdExtensions.causedError;
@@ -79,7 +76,7 @@ public interface BusFilter<E extends MessageEnvelope<?, ?, ?>> extends Closeable
      * filter shouldn't prevent the message from being posted.
      */
     default Optional<Ack> letPass() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,9 +90,7 @@ public interface BusFilter<E extends MessageEnvelope<?, ?, ?>> extends Closeable
      * @return the {@code Optional.of(Ack)} signaling that the message does not pass the filter
      */
     default Optional<Ack> reject(E envelope) {
-        checkNotNull(envelope);
-        var ack = acknowledge(envelope.id());
-        return Optional.of(ack);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,10 +107,7 @@ public interface BusFilter<E extends MessageEnvelope<?, ?, ?>> extends Closeable
      * @return the {@code Optional.of(Ack)} signaling that the message does not pass the filter
      */
     default Optional<Ack> reject(E envelope, Error cause) {
-        checkNotNull(envelope);
-        checkNotNull(cause);
-        var ack = causedError(envelope.id(), cause);
-        return Optional.of(ack);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,16 +117,16 @@ public interface BusFilter<E extends MessageEnvelope<?, ?, ?>> extends Closeable
      */
     @Override
     default boolean isOpen() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-   /**
+    /**
      * {@inheritDoc}
      *
      * <p>By default, performs no action.
      */
     @Override
     default void close() {
-        // NoOp by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

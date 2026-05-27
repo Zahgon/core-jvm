@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection;
 
 import io.spine.base.ProjectionState;
@@ -32,7 +31,6 @@ import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.entity.Repository;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeName;
-
 import static io.spine.server.dispatch.DispatchOutcomes.successfulOutcome;
 
 /**
@@ -48,19 +46,16 @@ import static io.spine.server.dispatch.DispatchOutcomes.successfulOutcome;
  * @param <S>
  *         the type of projection states
  */
-final class CatchUpEndpoint<I, P extends Projection<I, S, ?>, S extends ProjectionState<I>>
-        extends ProjectionEndpoint<I, P, S> {
+final class CatchUpEndpoint<I, P extends Projection<I, S, ?>, S extends ProjectionState<I>> extends ProjectionEndpoint<I, P, S> {
 
-    private static final TypeName CATCH_UP_STARTED =
-            TypeName.from(CatchUpStarted.getDescriptor());
+    private static final TypeName CATCH_UP_STARTED = TypeName.from(CatchUpStarted.getDescriptor());
 
     private CatchUpEndpoint(Repository<I, P> repository, EventEnvelope event) {
         super(repository, event);
     }
 
-    static <I, P extends Projection<I, S, ?>, S extends ProjectionState<I>>
-    CatchUpEndpoint<I, P, S> of(ProjectionRepository<I, P, ?> repository, EventEnvelope event) {
-        return new CatchUpEndpoint<>(repository, event);
+    static <I, P extends Projection<I, S, ?>, S extends ProjectionState<I>> CatchUpEndpoint<I, P, S> of(ProjectionRepository<I, P, ?> repository, EventEnvelope event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,26 +63,18 @@ final class CatchUpEndpoint<I, P extends Projection<I, S, ?>, S extends Projecti
      */
     @Override
     protected void afterDispatched(I entityId) {
-        // do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DispatchOutcome performDispatch(I entityId) {
-        var actualTypeName = envelope().messageTypeName();
-        if (CATCH_UP_STARTED.equals(actualTypeName)) {
-            onCatchUpStarted(entityId);
-            return successfulOutcome(envelope().messageId());
-        } else {
-            return super.performDispatch(entityId);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onCatchUpStarted(I entityId) {
         var repository = repository();
         var event = (CatchUpStarted) envelope().message();
-        repository.recordStorage()
-                  .delete(entityId);
-        repository.lifecycleOf(entityId)
-                  .onEntityPreparedForCatchUp(event.getId());
+        repository.recordStorage().delete(entityId);
+        repository.lifecycleOf(entityId).onEntityPreparedForCatchUp(event.getId());
     }
 }

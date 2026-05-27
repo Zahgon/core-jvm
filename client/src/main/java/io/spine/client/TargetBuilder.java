@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableSet;
@@ -31,9 +30,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.protobuf.FieldMask;
 import com.google.protobuf.Message;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.protobuf.util.FieldMaskUtil.fromStringList;
 import static io.spine.client.Filters.all;
@@ -89,10 +86,14 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
         The empty collections make effectively no influence, but null values allow us to create
         the query `Target` more efficiently.
      */
+    @Nullable
+    private Set<?> ids;
 
-    private @Nullable Set<?> ids;
-    private @Nullable Set<CompositeFilter> filters;
-    private @Nullable Set<String> fieldMask;
+    @Nullable
+    private Set<CompositeFilter> filters;
+
+    @Nullable
+    private Set<String> fieldMask;
 
     TargetBuilder(Class<? extends Message> targetType) {
         this.targetType = checkNotNull(targetType);
@@ -106,15 +107,12 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      *         target
      */
     Target buildTarget() {
-        return composeTarget(targetType, ids, filters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Nullable FieldMask composeMask() {
-        if (fieldMask == null || fieldMask.isEmpty()) {
-            return null;
-        }
-        var mask = fromStringList(fieldMask);
-        return mask;
+    @Nullable
+    FieldMask composeMask() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,9 +134,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B byId(Iterable<?> ids) {
-        checkNotNull(ids);
-        this.ids = ImmutableSet.copyOf(ids);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,8 +147,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B byId(Message... ids) {
-        this.ids = ImmutableSet.copyOf(ids);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -165,8 +160,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B byId(String... ids) {
-        this.ids = ImmutableSet.copyOf(ids);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,8 +173,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B byId(Integer... ids) {
-        this.ids = ImmutableSet.copyOf(ids);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,8 +186,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B byId(Long... ids) {
-        this.ids = ImmutableSet.copyOf(ids);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,9 +207,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B where(Filter... predicate) {
-        var aggregatingFilter = all(asList(predicate));
-        filters = singleton(aggregatingFilter);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -285,8 +275,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B where(CompositeFilter... predicate) {
-        filters = ImmutableSet.copyOf(predicate);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,9 +293,7 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B withMask(Iterable<String> fieldNames) {
-        checkNotNull(fieldNames);
-        this.fieldMask = ImmutableSet.copyOf(fieldNames);
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -324,46 +311,31 @@ public abstract class TargetBuilder<T extends Message, B extends TargetBuilder<T
      */
     @CanIgnoreReturnValue
     public B withMask(String... fieldNames) {
-        this.fieldMask = ImmutableSet.<String>builder()
-                .add(fieldNames)
-                .build();
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract T build();
 
     @Override
     public String toString() {
-        return queryString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("MethodWithMoreThanThreeNegations")
-    // OK for this method as it's used primarily for debugging
-    private String queryString() {
+    private // OK for this method as it's used primarily for debugging
+    String queryString() {
         var valueSeparator = "; ";
         var sb = new StringBuilder();
-
-        @SuppressWarnings("unchecked") // Ensured by declaration of this class.
+        // Ensured by declaration of this class.
+        @SuppressWarnings("unchecked")
         var builderCls = (Class<B>) self().getClass();
-        sb.append(builderCls.getSimpleName())
-          .append('(')
-          .append("SELECT ")
-          .append(fieldMask == null || fieldMask.isEmpty() ? '*' : fieldMask)
-          .append(" FROM ")
-          .append(targetType.getSimpleName())
-          .append(" WHERE (");
-
+        sb.append(builderCls.getSimpleName()).append('(').append("SELECT ").append(fieldMask == null || fieldMask.isEmpty() ? '*' : fieldMask).append(" FROM ").append(targetType.getSimpleName()).append(" WHERE (");
         if (ids != null && !ids.isEmpty()) {
-            sb.append("id IN ")
-              .append(ids)
-              .append(valueSeparator);
+            sb.append("id IN ").append(ids).append(valueSeparator);
         }
-
         if (filters != null && !filters.isEmpty()) {
-            sb.append("AND filters: ")
-              .append(filters);
+            sb.append("AND filters: ").append(filters);
         }
-
         sb.append(");");
         return sb.toString();
     }

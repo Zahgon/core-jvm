@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Any;
@@ -35,7 +34,6 @@ import io.spine.core.CommandContext;
 import io.spine.core.CommandId;
 import io.spine.protobuf.AnyPacker;
 import io.spine.validation.ValidationException;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.base.Time.currentTime;
 import static io.spine.validation.Validate.check;
@@ -72,12 +70,7 @@ public final class CommandFactory {
      *         set for it in its Protobuf definition
      */
     public Command create(CommandMessage message) throws ValidationException {
-        checkNotNull(message);
-        check(message);
-
-        var context = createContext();
-        var result = createCommand(message, context);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,12 +90,7 @@ public final class CommandFactory {
      *         set for it in its Protobuf definition
      */
     public Command create(CommandMessage message, int targetVersion) throws ValidationException {
-        checkNotNull(message);
-        check(message);
-
-        var context = createContext(targetVersion);
-        var result = createCommand(message, context);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,15 +110,8 @@ public final class CommandFactory {
      */
     @Internal
     @VisibleForTesting
-    public Command createBasedOnContext(CommandMessage message, CommandContext context)
-            throws ValidationException {
-        checkNotNull(message);
-        checkNotNull(context);
-        check(message);
-
-        var newContext = withCurrentTime(context);
-        var result = createCommand(message, newContext);
-        return result;
+    public Command createBasedOnContext(CommandMessage message, CommandContext context) throws ValidationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,10 +130,7 @@ public final class CommandFactory {
      */
     private static Command createCommand(CommandMessage message, CommandContext context) {
         var packed = AnyPacker.pack(message);
-        var result = Command.newBuilder()
-                .setId(CommandId.generate())
-                .setMessage(packed)
-                .setContext(context);
+        var result = Command.newBuilder().setId(CommandId.generate()).setMessage(packed).setContext(context);
         return result.build();
     }
 
@@ -161,10 +139,7 @@ public final class CommandFactory {
      */
     @VisibleForTesting
     CommandContext createContext() {
-        var actorContext = actorRequestFactory.newActorContext();
-        return CommandContext.newBuilder()
-                .setActorContext(actorContext)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,23 +147,15 @@ public final class CommandFactory {
      */
     private CommandContext createContext(int targetVersion) {
         var actorContext = actorRequestFactory.newActorContext();
-        return CommandContext.newBuilder()
-                .setActorContext(actorContext)
-                .setTargetVersion(targetVersion)
-                .build();
+        return CommandContext.newBuilder().setActorContext(actorContext).setTargetVersion(targetVersion).build();
     }
 
     /**
      * Creates a copy of the passed {@code CommandContext} updated with the current time.
      */
     private static CommandContext withCurrentTime(CommandContext value) {
-        var withCurrentTime = value.getActorContext()
-                .toBuilder()
-                .setTimestamp(currentTime())
-                .build();
-        var result = value.toBuilder()
-                .setActorContext(withCurrentTime)
-                .build();
+        var withCurrentTime = value.getActorContext().toBuilder().setTimestamp(currentTime()).build();
+        var result = value.toBuilder().setActorContext(withCurrentTime).build();
         return result;
     }
 }

@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import java.util.Objects;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -49,7 +47,7 @@ public abstract class ModelClass<T> {
      * Obtains the Java class for which this model class provides extended information.
      */
     public Class<?> rawClass() {
-        return rawClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,34 +56,22 @@ public abstract class ModelClass<T> {
      * <p>If the model does not have the model class yet, it would be obtained
      * from the passed supplier and remembered.
      */
-    protected static <T, M extends ModelClass<T>>
-    ModelClass<T> get(Class<T> rawClass,
-                      Class<M> requestedModelClass,
-                      Supplier<ModelClass<T>> supplier) {
-        var model = Model.inContextOf(rawClass);
-        var result = model.getClass(rawClass, requestedModelClass, supplier);
-        return result;
+    protected static <T, M extends ModelClass<T>> ModelClass<T> get(Class<T> rawClass, Class<M> requestedModelClass, Supplier<ModelClass<T>> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return rawClass.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ModelClass)) {
-            return false;
-        }
-        var other = (ModelClass<?>) obj;
-        return Objects.equals(this.rawClass, other.rawClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return rawClass.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

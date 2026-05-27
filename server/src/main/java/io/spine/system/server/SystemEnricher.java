@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.annotation.Internal;
@@ -34,7 +33,6 @@ import io.spine.server.enrich.EventEnrichmentFn;
 import io.spine.server.event.EventEnricher;
 import io.spine.server.projection.Projection;
 import io.spine.system.server.event.CommandScheduled;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -56,23 +54,16 @@ final class SystemEnricher {
      * @return new {@link Enricher}
      */
     public static EventEnricher create(CommandLogRepository repo) {
-        checkNotNull(repo);
-        var enricher = EventEnricher.newBuilder()
-                .add(CommandScheduled.class, Command.class, commandLookup(repo))
-                .build();
-        return enricher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static EventEnrichmentFn<CommandScheduled, Command>
-    commandLookup(CommandLogRepository repo) {
+    private static EventEnrichmentFn<CommandScheduled, Command> commandLookup(CommandLogRepository repo) {
         return (commandScheduled, context) -> findCommand(repo, commandScheduled.getId());
     }
 
     private static Command findCommand(CommandLogRepository repo, CommandId id) {
         var commandLifecycle = repo.find(id);
-        var command = commandLifecycle.map(Projection::state)
-                                      .map(CommandLog::getCommand)
-                                      .orElse(Command.getDefaultInstance());
+        var command = commandLifecycle.map(Projection::state).map(CommandLog::getCommand).orElse(Command.getDefaultInstance());
         return command;
     }
 }

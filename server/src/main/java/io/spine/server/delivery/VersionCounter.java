@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import javax.annotation.concurrent.ThreadSafe;
@@ -41,6 +40,7 @@ import javax.annotation.concurrent.ThreadSafe;
 final class VersionCounter {
 
     private static final int MAX_VERSION = 10_000;
+
     private static final VersionCounter instance = new VersionCounter();
 
     private int counter;
@@ -55,6 +55,6 @@ final class VersionCounter {
      * Obtains the next version value.
      */
     static int next() {
-        return instance.getNextValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

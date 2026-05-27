@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -32,7 +31,6 @@ import io.spine.base.EntityState;
 import io.spine.base.EventMessage;
 import io.spine.core.UserId;
 import io.spine.query.EntityQuery;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.type.PubPreconditions.requirePublished;
 
@@ -67,54 +65,45 @@ public class ClientRequest extends ClientRequestBase {
      * Creates a builder for customizing command request.
      */
     public CommandRequest command(CommandMessage c) {
-        checkNotNull(c);
-        requirePublished(c);
-        return new CommandRequest(this, c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a builder for customizing subscription for the passed entity state type.
      */
     public <S extends EntityState<?>> SubscriptionRequest<S> subscribeTo(Class<S> type) {
-        checkNotNull(type);
-        requirePublished(type);
-        return new SubscriptionRequest<>(this, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a builder for customizing subscription for the passed event type.
      */
     public <E extends EventMessage> EventSubscriptionRequest<E> subscribeToEvent(Class<E> type) {
-        checkNotNull(type);
-        requirePublished(type);
-        return new EventSubscriptionRequest<>(this, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Runs the {@link EntityQuery} and returns the matched entity states.
+     *  Runs the {@link EntityQuery} and returns the matched entity states.
      *
-     * <p>Usage example:
-     * <pre>
+     *  <p>Usage example:
+     *  <pre>
      *
-     * Customer.Query query = Customer.query()
-     *              .id().in(westCoastCustomerIds())
-     *              .type().is(CustomerType.PERMANENT)
-     *              .discountPercent().is(10)
-     *              .companySize().is(Company.Size.SMALL)
-     *              .withMask(nameAddressAndEmail)
-     *              .sortAscendingBy(name())
-     *              .limit(20)
-     *              .build();
-     *{@literal ImmutableList<Customer> customers = client.onBehalfOf(currentUser).run(query);}
-     * </pre>
+     *  Customer.Query query = Customer.query()
+     *               .id().in(westCoastCustomerIds())
+     *               .type().is(CustomerType.PERMANENT)
+     *               .discountPercent().is(10)
+     *               .companySize().is(Company.Size.SMALL)
+     *               .withMask(nameAddressAndEmail)
+     *               .sortAscendingBy(name())
+     *               .limit(20)
+     *               .build();
+     * {@literal ImmutableList<Customer> customers = client.onBehalfOf(currentUser).run(query);}
+     *  </pre>
      *
-     * @param <S>
-     *         the type of the entity state for which the query is run
+     *  @param <S>
+     *          the type of the entity state for which the query is run
      */
     public <S extends EntityState<?>> ImmutableList<S> run(EntityQuery<?, S, ?> query) {
-        requirePublished(query.subject().recordType());
-        var request = new QueryRequest<>(this, query);
-        var results = request.run();
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableSet;
@@ -35,10 +34,8 @@ import io.spine.server.event.EventDispatcher;
 import io.spine.server.route.EventRouting;
 import io.spine.server.route.setup.EventRoutingSetup;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Set;
 import java.util.function.Supplier;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Suppliers.memoize;
 
@@ -52,19 +49,13 @@ import static com.google.common.base.Suppliers.memoize;
  * @param <S>
  *         the type of the entity state
  */
-public abstract class EventDispatchingRepository<I,
-                                                 E extends AbstractEntity<I, S>,
-                                                 S extends EntityState<I>>
-        extends DefaultRecordBasedRepository<I, E, S>
-        implements EventDispatcher {
+public abstract class EventDispatchingRepository<I, E extends AbstractEntity<I, S>, S extends EntityState<I>> extends DefaultRecordBasedRepository<I, E, S> implements EventDispatcher {
 
     private final Supplier<EventRouting<I>> eventRouting;
 
     protected EventDispatchingRepository() {
         super();
-        this.eventRouting = memoize(
-                () -> EventRouting.withDefaultByProducerIdOrFirstField(idClass())
-        );
+        this.eventRouting = memoize(() -> EventRouting.withDefaultByProducerIdOrFirstField(idClass()));
     }
 
     /**
@@ -76,12 +67,7 @@ public abstract class EventDispatchingRepository<I,
     @Override
     @OverridingMethodsMustInvokeSuper
     public void registerWith(BoundedContext context) {
-        super.registerWith(context);
-        context.internalAccess()
-               .registerEventDispatcher(this);
-
-        EventRoutingSetup.apply(entityClass(), eventRouting.get());
-        setupEventRouting(eventRouting.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,9 +81,10 @@ public abstract class EventDispatchingRepository<I,
      * @param routing
      *         the routing schema to customize
      */
-    @SuppressWarnings("NoopMethodInAbstractClass") // see Javadoc
+    // see Javadoc
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void setupEventRouting(EventRouting<I> routing) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,9 +97,7 @@ public abstract class EventDispatchingRepository<I,
      */
     @Override
     public final DispatchOutcome dispatch(EventEnvelope event) {
-        checkNotNull(event);
-        var targets = route(event);
-        return dispatchTo(targets, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,9 +118,6 @@ public abstract class EventDispatchingRepository<I,
      * @return a set of IDs of projections to dispatch the given event to
      */
     protected Set<I> route(EventEnvelope event) {
-        var targets = route(eventRouting.get(), event);
-        @SuppressWarnings("unchecked")
-        var result = (Set<I>) targets.orElse(ImmutableSet.of());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

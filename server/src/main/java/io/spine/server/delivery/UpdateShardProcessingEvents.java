@@ -23,14 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.base.EventMessage;
 import io.spine.server.delivery.event.ShardProcessingRequested;
-
 import java.util.Optional;
-
 import static io.spine.protobuf.AnyPacker.pack;
 
 /**
@@ -50,17 +47,7 @@ final class UpdateShardProcessingEvents implements ConveyorJob {
 
     @Override
     public Optional<InboxMessage> modify(InboxMessage message) {
-        if (message.hasEvent()) {
-            var event = message.getEvent();
-            var eventMessage = event.enclosedMessage();
-            if (eventMessage instanceof ShardProcessingRequested) {
-                var cast = (ShardProcessingRequested) eventMessage;
-                var updatedSignal = updateWithRunInfo(cast);
-                var modified = inject(updatedSignal, message);
-                return Optional.of(modified);
-            }
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,19 +63,13 @@ final class UpdateShardProcessingEvents implements ConveyorJob {
      */
     private static InboxMessage inject(EventMessage what, InboxMessage destination) {
         var event = destination.getEvent();
-        var modifiedEvent = event.toBuilder()
-                .setMessage(pack(what))
-                .build();
-        var modifiedMessage = destination.toBuilder()
-                .setEvent(modifiedEvent)
-                .build();
+        var modifiedEvent = event.toBuilder().setMessage(pack(what)).build();
+        var modifiedMessage = destination.toBuilder().setEvent(modifiedEvent).build();
         return modifiedMessage;
     }
 
     private ShardProcessingRequested updateWithRunInfo(ShardProcessingRequested signal) {
-        var modifiedSignal = signal.toBuilder()
-                .setRunInfo(runInfo)
-                .build();
+        var modifiedSignal = signal.toBuilder().setRunInfo(runInfo).build();
         return modifiedSignal;
     }
 }

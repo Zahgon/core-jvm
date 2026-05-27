@@ -23,13 +23,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.grpc.stub.StreamObserver;
 import io.spine.core.Ack;
 import io.spine.server.event.EventBus;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.core.Status.StatusCase.REJECTION;
 
@@ -54,20 +52,16 @@ final class AckRejectionPublisher implements StreamObserver<Ack> {
 
     @Override
     public void onNext(Ack value) {
-        checkNotNull(value);
-        var status = value.getStatus();
-        if (status.getStatusCase() == REJECTION) {
-            eventBus.post(status.getRejection());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onError(Throwable t) {
-        throw new IllegalStateException(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onCompleted() {
-        // NO-OP.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

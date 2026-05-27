@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableList;
 import io.spine.annotation.Internal;
 import io.spine.annotation.VisibleForTesting;
 import org.jspecify.annotations.NonNull;
-
 import java.lang.reflect.Method;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.lang.String.format;
 
@@ -71,27 +68,17 @@ public final class SignatureMismatch {
     }
 
     static String formatMsg(Method method, Iterable<SignatureMismatch> mismatches) {
-        var list = ImmutableList.copyOf(mismatches);
-        var singularOrPlural = list.size() > 1 ? "issues" : "an issue";
-        var methodRef = Methods.reference(method);
-        var prolog = format(
-                "The method `%s` is declared with %s:%n",
-                methodRef,
-                singularOrPlural
-        );
-        var issues = buildList(list);
-        return prolog + issues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static @NonNull StringBuilder buildList(ImmutableList<SignatureMismatch> list) {
+    @NonNull
+    private static StringBuilder buildList(ImmutableList<SignatureMismatch> list) {
         var stringBuilder = new StringBuilder(100);
         var lastMismatch = list.get(list.size() - 1);
         var newLine = System.lineSeparator();
         list.forEach(mismatch -> {
             var kind = mismatch.isError() ? "Error: " : "Warning: ";
-            stringBuilder.append(" - ")
-                         .append(kind)
-                         .append(mismatch);
+            stringBuilder.append(" - ").append(kind).append(mismatch);
             var isLast = mismatch.equals(lastMismatch);
             if (!isLast) {
                 stringBuilder.append(newLine);
@@ -100,14 +87,18 @@ public final class SignatureMismatch {
         return stringBuilder;
     }
 
-    /** Returns whether this mismatch is of {@code ERROR} severity. */
+    /**
+     * Returns whether this mismatch is of {@code ERROR} severity.
+     */
     boolean isError() {
-        return severity == Severity.ERROR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns whether this mismatch is of {@code WARN} severity. */
+    /**
+     * Returns whether this mismatch is of {@code WARN} severity.
+     */
     boolean isWarning() {
-        return severity == Severity.WARN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +106,7 @@ public final class SignatureMismatch {
      */
     @VisibleForTesting
     public MatchCriterion getUnmetCriterion() {
-        return unmetCriterion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,21 +120,18 @@ public final class SignatureMismatch {
      *         which is guaranteed to be non-empty
      */
     static Optional<SignatureMismatch> create(MatchCriterion criterion, Object... values) {
-        checkNotNull(criterion);
-        checkNotNull(values);
-        var result = new SignatureMismatch(criterion, values);
-        return Optional.of(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The severity level of the mismatch.
      */
     enum Severity {
+
         /**
          * The mismatch of {@code ERROR} level means that the violation is a show-stopper.
          */
         ERROR,
-
         /**
          * The mismatch of {@code WARN} level means that the recommended criterion was not met,
          * however, the application execution may proceed.
@@ -153,6 +141,6 @@ public final class SignatureMismatch {
 
     @Override
     public String toString() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

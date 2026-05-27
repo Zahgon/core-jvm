@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.core.BoundedContextName;
@@ -32,7 +31,6 @@ import io.spine.server.transport.Publisher;
 import io.spine.server.transport.PublisherHub;
 import io.spine.server.transport.Subscriber;
 import io.spine.server.transport.SubscriberHub;
-
 import java.util.Set;
 
 /**
@@ -41,7 +39,9 @@ import java.util.Set;
 final class TransportLink {
 
     private final BoundedContextName context;
+
     private final SubscriberHub subscriberHub;
+
     private final PublisherHub publisherHub;
 
     /**
@@ -49,9 +49,7 @@ final class TransportLink {
      *
      * <p>Operates on top of the passed hubs of {@code Subscriber}s and {@code Publisher}s.
      */
-    TransportLink(BoundedContextName context,
-                  SubscriberHub subscriberHub,
-                  PublisherHub publisherHub) {
+    TransportLink(BoundedContextName context, SubscriberHub subscriberHub, PublisherHub publisherHub) {
         this.context = context;
         this.subscriberHub = subscriberHub;
         this.publisherHub = publisherHub;
@@ -61,29 +59,27 @@ final class TransportLink {
      * Obtains the publisher for the given channel ID.
      */
     Publisher publisher(ChannelId channel) {
-        var result = publisherHub.get(channel);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the subscriber for the given channel ID.
      */
     Subscriber subscriber(ChannelId channel) {
-        var result = subscriberHub.get(channel);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the name of the Bounded Context which established this link.
      */
     BoundedContextName context() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns all channels which currently exist in the subscriber hub used in this link.
      */
     Set<ChannelId> subscriptionChannels() {
-        return subscriberHub.ids();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

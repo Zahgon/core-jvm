@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -32,7 +31,6 @@ import com.google.protobuf.Message;
 import io.spine.annotation.Internal;
 import io.spine.query.RecordQuery;
 import io.spine.server.ContextSpec;
-
 import java.util.Iterator;
 import java.util.Optional;
 
@@ -80,135 +78,135 @@ public abstract class RecordStorageDelegate<I, R extends Message> extends Record
 
     @Override
     public Iterator<I> index(RecordQuery<I, R> query) {
-        return delegate.index(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<R> read(I id) {
-        return delegate.read(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Optional<R> read(I id, FieldMask mask) {
-        return delegate.read(id, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<R> readAll() {
-        return delegate.readAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<R> readAll(Iterable<I> ids) {
-        return delegate.readAll(ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<R> readAll(Iterable<I> ids, FieldMask mask) {
-        return delegate.readAll(ids, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<R> readAll(RecordQuery<I, R> query) {
-        return delegate.readAll(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void write(RecordWithColumns<I, R> record) {
-        delegate.write(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void writeAll(Iterable<? extends RecordWithColumns<I, R>> records) {
-        delegate.writeAll(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(I id, R record) {
-        delegate.write(id, record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void writeRecord(RecordWithColumns<I, R> record) {
-        delegate.writeRecord(record);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     protected void writeAllRecords(Iterable<? extends RecordWithColumns<I, R>> records) {
-        delegate.writeAllRecords(records);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @CanIgnoreReturnValue
     protected boolean delete(I id) {
-        return delegate.delete(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void deleteAll(Iterable<I> ids) {
-        delegate.deleteAll(ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RecordQuery<I, R> toQuery(I id) {
-        return delegate.toQuery(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RecordQuery<I, R> toQuery(I id, FieldMask mask) {
-        return delegate.toQuery(id, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RecordQuery<I, R> toQuery(Iterable<I> ids) {
-        return delegate.toQuery(ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RecordQuery<I, R> toQuery(Iterable<I> ids, FieldMask mask) {
-        return delegate.toQuery(ids, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected RecordQuery<I, R> queryForAll() {
-        return delegate.queryForAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Iterator<R> readAllRecords(RecordQuery<I, R> query) {
-        return delegate.readAllRecords(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @CanIgnoreReturnValue
     protected boolean deleteRecord(I id) {
-        return delegate.deleteRecord(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     protected RecordSpec<I, R> recordSpec() {
-        return delegate.recordSpec();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isMultitenant() {
-        return delegate.isMultitenant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isOpen() {
-        return delegate.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<I> index() {
-        return delegate.index();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

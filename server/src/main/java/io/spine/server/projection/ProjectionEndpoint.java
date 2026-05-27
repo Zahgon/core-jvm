@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -36,7 +35,6 @@ import io.spine.server.entity.EntityMessageEndpoint;
 import io.spine.server.entity.Repository;
 import io.spine.server.entity.TransactionListener;
 import io.spine.server.type.EventEnvelope;
-
 import static io.spine.server.projection.ProjectionTransaction.start;
 
 /**
@@ -50,72 +48,49 @@ import static io.spine.server.projection.ProjectionTransaction.start;
  *         the type of projection states
  */
 @Internal
-public class ProjectionEndpoint<I, P extends Projection<I, S, ?>, S extends ProjectionState<I>>
-        extends EntityMessageEndpoint<I, P, EventEnvelope>
-        implements EventEndpoint<I> {
+public class ProjectionEndpoint<I, P extends Projection<I, S, ?>, S extends ProjectionState<I>> extends EntityMessageEndpoint<I, P, EventEnvelope> implements EventEndpoint<I> {
 
     protected ProjectionEndpoint(Repository<I, P> repository, EventEnvelope event) {
         super(repository, event);
     }
 
-    static <I, P extends Projection<I, S, ?>, S extends ProjectionState<I>>
-    ProjectionEndpoint<I, P, S> of(ProjectionRepository<I, P, ?> repository, EventEnvelope event) {
-        return new ProjectionEndpoint<>(repository, event);
+    static <I, P extends Projection<I, S, ?>, S extends ProjectionState<I>> ProjectionEndpoint<I, P, S> of(ProjectionRepository<I, P, ?> repository, EventEnvelope event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ProjectionRepository<I, P, ?> repository() {
-        return (ProjectionRepository<I, P, ?>) super.repository();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DispatchOutcome performDispatch(I entityId) {
-        var repository = repository();
-        var projection = repository.findOrCreate(entityId);
-        var outcome = runTransactionFor(projection);
-        store(projection);
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void afterDispatched(I entityId) {
-        repository().lifecycleOf(entityId)
-                    .onDispatchEventToSubscriber(envelope().outerObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected DispatchOutcome runTransactionFor(P projection) {
-        var tx = start((Projection<I, S, ?>) projection);
-        TransactionListener<I> listener =
-                EntityLifecycleMonitor.newInstance(repository(), projection.id());
-        tx.setListener(listener);
-        var outcome = invokeDispatcher(projection);
-        tx.commitIfActive();
-        if (outcome.hasSuccess()) {
-            afterDispatched(projection.id());
-        } else if (outcome.hasError()) {
-            var error = outcome.getError();
-            repository().lifecycleOf(projection.id())
-                        .onDispatchingFailed(envelope(), error);
-        }
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
     @Override
     protected DispatchOutcome invokeDispatcher(P projection) {
-        return projection.play(envelope().outerObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isModified(P projection) {
-        var result = projection.changed();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onModified(P projection) {
-        var repository = repository();
-        repository.store(projection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,6 +99,6 @@ public class ProjectionEndpoint<I, P extends Projection<I, S, ?>, S extends Proj
      */
     @Override
     protected void onEmptyResult(P entity) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

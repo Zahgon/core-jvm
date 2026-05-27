@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.migration.mirror;
 
 import io.spine.base.AggregateState;
@@ -32,7 +31,6 @@ import io.spine.server.entity.EntityRecord;
 import io.spine.server.entity.storage.SpecScanner;
 import io.spine.server.storage.RecordWithColumns;
 import io.spine.system.server.Mirror;
-
 import javax.annotation.concurrent.Immutable;
 import java.util.function.Function;
 
@@ -56,8 +54,7 @@ import java.util.function.Function;
  *         the type of aggregate
  */
 @Immutable
-final class MirrorToEntityRecord<I, S extends AggregateState<I>, A extends Aggregate<I, S, ?>>
-        implements Function<Mirror, RecordWithColumns<I, EntityRecord>> {
+final class MirrorToEntityRecord<I, S extends AggregateState<I>, A extends Aggregate<I, S, ?>> implements Function<Mirror, RecordWithColumns<I, EntityRecord>> {
 
     private final Class<A> aggregateClass;
 
@@ -78,14 +75,6 @@ final class MirrorToEntityRecord<I, S extends AggregateState<I>, A extends Aggre
      */
     @Override
     public RecordWithColumns<I, EntityRecord> apply(Mirror mirror) {
-        var record = EntityRecord.newBuilder()
-                .setEntityId(mirror.getId().getValue())
-                .setState(mirror.getState())
-                .setVersion(mirror.getVersion())
-                .setLifecycleFlags(mirror.getLifecycle())
-                .build();
-        var spec = SpecScanner.scan(aggregateClass);
-        var recordWithColumns = RecordWithColumns.create(record, spec);
-        return recordWithColumns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

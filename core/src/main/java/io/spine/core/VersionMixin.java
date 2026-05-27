@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Descriptors.FieldDescriptor;
@@ -38,51 +37,56 @@ import io.spine.validation.FieldAwareMessage;
 @GeneratedMixin
 public interface VersionMixin extends VersionOrBuilder, FieldAwareMessage, WithTime {
 
-    /** Obtains the number part of the version. */
+    /**
+     * Obtains the number part of the version.
+     */
     default int number() {
-        return getNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Timestamp timestamp() {
-        return getTimestamp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Verifies if this version is zero. */
+    /**
+     * Verifies if this version is zero.
+     */
     default boolean isZero() {
-        return number() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Checks if the version is an increment relative to the {@code other} version. */
+    /**
+     * Checks if the version is an increment relative to the {@code other} version.
+     */
     default boolean isIncrement(VersionOrBuilder other) {
-        return number() > other.getNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Checks if the version is an increment or at least equal to the {@code other} version. */
+    /**
+     * Checks if the version is an increment or at least equal to the {@code other} version.
+     */
     default boolean isIncrementOrEqual(VersionOrBuilder other) {
-        return number() >= other.getNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Checks if the version is a decrement relative to the {@code other} version. */
+    /**
+     * Checks if the version is a decrement relative to the {@code other} version.
+     */
     default boolean isDecrement(VersionOrBuilder other) {
-        return number() < other.getNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Checks if the version is a decrement or at least equal to the {@code other} version. */
+    /**
+     * Checks if the version is a decrement or at least equal to the {@code other} version.
+     */
     default boolean isDecrementOrEqual(VersionOrBuilder other) {
-        return number() <= other.getNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     @Override
     default Object readValue(FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getNumber();
-            case 1:
-                return getTimestamp();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

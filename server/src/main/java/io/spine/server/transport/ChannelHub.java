@@ -27,11 +27,9 @@ package io.spine.server.transport;
 
 import io.spine.annotation.SPI;
 import io.spine.server.Closeable;
-
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-
 import static com.google.common.collect.Sets.newHashSet;
 import static io.spine.util.Exceptions.illegalStateWithCauseOf;
 import static java.util.Collections.unmodifiableSet;
@@ -49,6 +47,7 @@ import static java.util.Collections.unmodifiableSet;
 public abstract class ChannelHub<C extends MessageChannel> implements Closeable {
 
     private final TransportFactory transportFactory;
+
     private final Map<ChannelId, C> channels = new ConcurrentHashMap<>();
 
     protected ChannelHub(TransportFactory transportFactory) {
@@ -59,7 +58,7 @@ public abstract class ChannelHub<C extends MessageChannel> implements Closeable 
      * Returns the identifiers of the channels for this hub.
      */
     public Set<ChannelId> ids() {
-        return unmodifiableSet(channels.keySet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,18 +81,14 @@ public abstract class ChannelHub<C extends MessageChannel> implements Closeable 
      * @return a channel with the key
      */
     public C get(ChannelId channelId) {
-        var channel = channels.computeIfAbsent(channelId, this::newChannel);
-        return channel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Closes the stale channels and removes those from the hub.
      */
     public void closeStaleChannels() {
-        var staleChannels = detectStale();
-        for (var id : staleChannels) {
-            channels.remove(id);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Set<ChannelId> detectStale() {
@@ -115,18 +110,15 @@ public abstract class ChannelHub<C extends MessageChannel> implements Closeable 
 
     @Override
     public boolean isOpen() {
-        return !channels.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        for (var channel : channels.values()) {
-            channel.close();
-        }
-        channels.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TransportFactory transportFactory() {
-        return transportFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

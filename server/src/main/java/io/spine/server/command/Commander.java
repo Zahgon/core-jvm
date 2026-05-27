@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command;
 
 import io.spine.server.event.EventReceiver;
@@ -56,6 +55,6 @@ public interface Commander extends CommandReceiver, EventReceiver {
      * @return the default instance of {@link DoNothing}
      */
     default DoNothing doNothing() {
-        return DoNothing.getDefaultInstance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

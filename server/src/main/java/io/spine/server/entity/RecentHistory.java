@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
 import io.spine.core.Event;
-
 import java.util.Deque;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.stream.Stream;
-
 import static com.google.common.collect.Queues.newArrayDeque;
 
 /**
@@ -65,14 +62,14 @@ public final class RecentHistory {
      * Returns {@code true} if there are no events in the recent history, {@code false} otherwise.
      */
     public boolean isEmpty() {
-        return history.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Removes all events from the recent history.
      */
     void clear() {
-        history.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,8 +81,7 @@ public final class RecentHistory {
      * @return an events iterator
      */
     public Iterator<Event> iterator() {
-        var events = ImmutableList.copyOf(history);
-        return events.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,8 +93,7 @@ public final class RecentHistory {
      * @return a stream of the recent events
      */
     public Stream<Event> stream() {
-        var events = ImmutableList.copyOf(history);
-        return events.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,32 +102,21 @@ public final class RecentHistory {
      * @param events events in the chronological order
      */
     void addAll(Iterable<Event> events) {
-        for (var event : events) {
-            history.addFirst(event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(history);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        var other = (RecentHistory) obj;
-        return Objects.equals(this.history, other.history);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("size", history.size())
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

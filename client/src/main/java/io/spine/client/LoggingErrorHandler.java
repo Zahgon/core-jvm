@@ -23,17 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.logging.Logger;
 import org.jspecify.annotations.Nullable;
-
 import static java.lang.String.format;
 
 final class LoggingErrorHandler extends LoggingHandler implements ErrorHandler {
 
-    private final @Nullable Object param;
+    @Nullable
+    private final Object param;
 
     LoggingErrorHandler(Logger logger, String messageFormat, @Nullable Object param) {
         super(logger, messageFormat);
@@ -42,6 +41,6 @@ final class LoggingErrorHandler extends LoggingHandler implements ErrorHandler {
 
     @Override
     public void accept(Throwable throwable) {
-        error(throwable).log(() -> format(messageFormat(), param));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

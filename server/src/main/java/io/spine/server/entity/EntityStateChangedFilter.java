@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.base.EventMessage;
 import io.spine.server.entity.model.EntityClass;
 import io.spine.system.server.event.EntityStateChanged;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -57,17 +54,11 @@ final class EntityStateChangedFilter implements EventFilter {
      * @return new instance
      */
     static EntityStateChangedFilter forType(EntityClass<?> entityClass) {
-        checkNotNull(entityClass);
-        var allowUpdates = entityClass.visibility().isNotNone();
-        return new EntityStateChangedFilter(allowUpdates);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<? extends EventMessage> filter(EventMessage event) {
-        if (allowUpdates || !(event instanceof EntityStateChanged)) {
-            return Optional.of(event);
-        } else {
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

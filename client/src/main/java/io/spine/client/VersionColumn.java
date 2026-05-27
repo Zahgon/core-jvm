@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.core.Version;
@@ -52,8 +51,9 @@ public final class VersionColumn extends EntityLifecycleColumn<Version> {
     /**
      * Creates an instance of this column.
      */
-    @SuppressWarnings("DuplicateStringLiteralInspection")   /* Used in a different context. */
-    private VersionColumn() {
+    @SuppressWarnings("DuplicateStringLiteralInspection")
+    private /* Used in a different context. */
+    VersionColumn() {
         super("version");
     }
 
@@ -61,7 +61,7 @@ public final class VersionColumn extends EntityLifecycleColumn<Version> {
      * Returns a singleton instance of this type.
      */
     public static VersionColumn instance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,6 +70,6 @@ public final class VersionColumn extends EntityLifecycleColumn<Version> {
      * <p>Serves as a more DSL-friendly alternative to {@link #instance() instance()}.
      */
     public static VersionColumn is() {
-        return instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

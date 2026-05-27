@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import io.spine.server.command.model.CommandHandlingClass;
 import io.spine.server.type.CommandClass;
-
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
-
 import static com.google.common.collect.Sets.intersection;
 
 /**
@@ -80,35 +77,8 @@ final class ClassMap {
      * @throws DuplicateCommandReceptorError
      *         if the passed class handles commands that are already handled
      */
-    <T, M extends ModelClass<T>>
-    ModelClass<T> get(Class<? extends T> rawClass,
-                      Class<M> requestedClass,
-                      Supplier<ModelClass<T>> supplier) {
-        var key = nameOf(rawClass);
-        @SuppressWarnings("unchecked")
-            /* The cast is protected by generic parameters of this method.
-               We store the model class with the correct type, getting it from the supplier
-               passed to this method. */
-        var modelClass = (ModelClass<T>) classes.get(key);
-        if (modelClass == null) {
-            return setEntry(key, supplier);
-        }
-
-        @SuppressWarnings("unchecked")
-        var currentClass =
-                (Class<? extends ModelClass<?>>) modelClass.getClass();
-        if (currentClass.equals(requestedClass)) {
-            return modelClass;
-        }
-
-        /* The classes are not equal. If the current entry is a super-class of the passed
-           requested model class, replace the entry with this sub-class because it provides more
-           model information about the raw class. */
-        if (currentClass.isAssignableFrom(requestedClass)) {
-            return setEntry(key, supplier);
-        }
-
-        return modelClass;
+    <T, M extends ModelClass<T>> ModelClass<T> get(Class<? extends T> rawClass, Class<M> requestedClass, Supplier<ModelClass<T>> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <T> ModelClass<T> setEntry(String key, Supplier<ModelClass<T>> supplier) {
@@ -122,19 +92,15 @@ final class ClassMap {
     }
 
     void clear() {
-        classes.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void checkDuplicates(CommandHandlingClass<?, ?> candidate)
-            throws DuplicateCommandReceptorError {
+    private void checkDuplicates(CommandHandlingClass<?, ?> candidate) throws DuplicateCommandReceptorError {
         Set<CommandClass> candidateCommands = candidate.commands();
-        ImmutableMap.Builder<Set<CommandClass>, CommandHandlingClass<?, ?>> duplicates =
-                ImmutableMap.builder();
-
+        ImmutableMap.Builder<Set<CommandClass>, CommandHandlingClass<?, ?>> duplicates = ImmutableMap.builder();
         for (var modelClass : classes.values()) {
             if (modelClass instanceof CommandHandlingClass) {
-                var commandHandler =
-                        (CommandHandlingClass<?, ?>) modelClass;
+                var commandHandler = (CommandHandlingClass<?, ?>) modelClass;
                 Set<CommandClass> alreadyHandled = commandHandler.commands();
                 Set<CommandClass> intersection = intersection(alreadyHandled, candidateCommands);
                 if (intersection.size() > 0) {
@@ -142,7 +108,6 @@ final class ClassMap {
                 }
             }
         }
-
         var currentHandlers = duplicates.build();
         if (!currentHandlers.isEmpty()) {
             throw new DuplicateCommandReceptorError(candidate, currentHandlers);

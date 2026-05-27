@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.storage;
 
 import com.google.common.collect.ImmutableSet;
@@ -38,7 +37,6 @@ import io.spine.query.ColumnName;
 import io.spine.query.RecordColumn;
 import io.spine.query.RecordColumns;
 import io.spine.server.entity.EntityRecord;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 
@@ -64,34 +62,24 @@ public final class EntityRecordColumn {
     /**
      * An {@link ArchivedColumn} which uses {@link EntityRecord} as a source for its values.
      */
-    public static final RecordColumn<EntityRecord, Boolean> archived =
-            AsEntityRecordColumn.apply(ArchivedColumn.instance(),
-                                       Boolean.class,
-                                       EntityRecord::isArchived);
+    public static final RecordColumn<EntityRecord, Boolean> archived = AsEntityRecordColumn.apply(ArchivedColumn.instance(), Boolean.class, EntityRecord::isArchived);
 
     /**
      * A {@link DeletedColumn} which uses {@link EntityRecord} as a source for its values.
      */
-    public static final RecordColumn<EntityRecord, Boolean> deleted =
-            AsEntityRecordColumn.apply(DeletedColumn.instance(),
-                                       Boolean.class,
-                                       EntityRecord::isDeleted);
+    public static final RecordColumn<EntityRecord, Boolean> deleted = AsEntityRecordColumn.apply(DeletedColumn.instance(), Boolean.class, EntityRecord::isDeleted);
 
     /**
      * A {@link VersionColumn} which uses {@link EntityRecord} as a source for its values.
      */
-    public static final RecordColumn<EntityRecord, Version> version =
-            AsEntityRecordColumn.apply(VersionColumn.instance(),
-                                       Version.class,
-                                       EntityRecord::getVersion);
+    public static final RecordColumn<EntityRecord, Version> version = AsEntityRecordColumn.apply(VersionColumn.instance(), Version.class, EntityRecord::getVersion);
 
     /**
      * Set of all columns declared for {@code EntityRecord}.
      *
      * <p>Serves as a performance improvement to avoid creating extra collections.
      */
-    private static final ImmutableSet<RecordColumn<EntityRecord, ?>> all =
-            ImmutableSet.of(archived, deleted, version);
+    private static final ImmutableSet<RecordColumn<EntityRecord, ?>> all = ImmutableSet.of(archived, deleted, version);
 
     /**
      * Prevents instantiation of this column holder type.
@@ -104,9 +92,7 @@ public final class EntityRecordColumn {
      */
     @VisibleForTesting
     public static ImmutableSet<ColumnName> names() {
-        return all.stream()
-                  .map(Column::name)
-                  .collect(toImmutableSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,8 +100,6 @@ public final class EntityRecordColumn {
      * or {@linkplain DeletedColumn deleted}.
      */
     static boolean isLifecycleColumn(Column<?, ?> column) {
-        checkNotNull(column);
-        var name = column.name();
-        return name.equals(archived.name()) || name.equals(deleted.name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

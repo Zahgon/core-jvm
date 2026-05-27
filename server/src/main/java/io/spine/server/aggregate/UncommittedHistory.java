@@ -23,18 +23,15 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableList;
 import io.spine.core.Event;
 import io.spine.server.type.EventEnvelope;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.Collectors.toList;
 
@@ -64,11 +61,16 @@ import static java.util.stream.Collectors.toList;
 final class UncommittedHistory {
 
     private final Supplier<Snapshot> makeSnapshot;
+
     private final List<AggregateHistory> historySegments = new ArrayList<>();
+
     private final List<Event> currentSegment = new ArrayList<>();
 
     private int eventCountAfterLastSnapshot;
-    private @Nullable Integer snapshotTrigger = null;
+
+    @Nullable
+    private Integer snapshotTrigger = null;
+
     private boolean enabled = false;
 
     /**
@@ -91,8 +93,7 @@ final class UncommittedHistory {
      *         the snapshot trigger to consider each time a new event is tracked
      */
     void startTracking(int snapshotTrigger) {
-        enabled = true;
-        this.snapshotTrigger = snapshotTrigger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,8 +103,7 @@ final class UncommittedHistory {
      * as the events already present in the aggregate storage.
      */
     void stopTracking() {
-        enabled = false;
-        snapshotTrigger = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,26 +122,7 @@ final class UncommittedHistory {
      *         an event to track
      */
     void track(EventEnvelope envelope) {
-        if (!enabled) {
-            return;
-        }
-        requireNonNull(snapshotTrigger,
-                       "The snapshot trigger must be set" +
-                               " to track the events applied to an `Aggregate`.");
-
-        var event = envelope.outerObject();
-        if (event.isRejection()) {
-            return;
-        }
-        currentSegment.add(event);
-        var eventsInSegment = currentSegment.size();
-        if (eventCountAfterLastSnapshot + eventsInSegment >= snapshotTrigger) {
-            var snapshot = makeSnapshot.get();
-            var completedSegment = historyFrom(currentSegment, snapshot);
-            historySegments.add(completedSegment);
-            currentSegment.clear();
-            eventCountAfterLastSnapshot = 0;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,40 +132,28 @@ final class UncommittedHistory {
      * each containing a snapshot made for each segment, if the snapshot was triggered.
      */
     ImmutableList<AggregateHistory> get() {
-        ImmutableList.Builder<AggregateHistory> builder = ImmutableList.builder();
-        builder.addAll(historySegments);
-        if (currentSegment.size() > 0) {
-            var lastSegment = historyFrom(currentSegment);
-            builder.add(lastSegment);
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns all tracked uncommitted events.
      */
     UncommittedEvents events() {
-        var events = get().stream()
-                                  .flatMap(segment -> segment.getEventList()
-                                                             .stream())
-                                  .collect(toList());
-        return UncommittedEvents.ofNone()
-                                .append(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if this history contains any uncommitted events.
      */
     boolean hasEvents() {
-        return !currentSegment.isEmpty() || !historySegments.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Marks this history as stored and no longer uncommitted.
      */
     void commit() {
-        historySegments.clear();
-        currentSegment.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -193,19 +162,14 @@ final class UncommittedHistory {
      * <p>This is only required in order to know the number of events since the last snapshot.
      */
     void onAggregateRestored(AggregateHistory history) {
-        this.eventCountAfterLastSnapshot = history.getEventCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static AggregateHistory historyFrom(List<Event> events, Snapshot snapshot) {
-        return AggregateHistory.newBuilder()
-                .addAllEvent(events)
-                .setSnapshot(snapshot)
-                .build();
+        return AggregateHistory.newBuilder().addAllEvent(events).setSnapshot(snapshot).build();
     }
 
     private static AggregateHistory historyFrom(List<Event> events) {
-        return AggregateHistory.newBuilder()
-                .addAllEvent(events)
-                .build();
+        return AggregateHistory.newBuilder().addAllEvent(events).build();
     }
 }

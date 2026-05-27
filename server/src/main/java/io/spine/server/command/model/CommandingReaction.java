@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import io.spine.base.EventMessage;
@@ -34,19 +33,12 @@ import io.spine.server.model.ParameterSpec;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 
 /**
  * A method which <em>may</em> generate one or more command messages in response to an event.
  */
-public final class CommandingReaction
-        extends AbstractReceptor<EventReceiver,
-                                 EventMessage,
-                                 EventClass,
-                                 EventEnvelope,
-                                 CommandClass>
-        implements CommandingMethod<EventReceiver, EventClass, EventEnvelope> {
+public final class CommandingReaction extends AbstractReceptor<EventReceiver, EventMessage, EventClass, EventEnvelope, CommandClass> implements CommandingMethod<EventReceiver, EventClass, EventEnvelope> {
 
     CommandingReaction(Method method, ParameterSpec<EventEnvelope> signature) {
         super(method, signature);
@@ -54,7 +46,7 @@ public final class CommandingReaction
 
     @Override
     public EventClass messageClass() {
-        return EventClass.from(rawMessageClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,8 +55,7 @@ public final class CommandingReaction
      */
     @Override
     public Success fromEmpty(EventEnvelope handledSignal) {
-        return Success.newBuilder()
-                      .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,8 +66,6 @@ public final class CommandingReaction
      */
     @Override
     protected void checkAttributesMatch(EventEnvelope envelope) {
-        super.checkAttributesMatch(envelope);
-        var expected = envelope.context().getExternal();
-        ensureExternalMatch(expected);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

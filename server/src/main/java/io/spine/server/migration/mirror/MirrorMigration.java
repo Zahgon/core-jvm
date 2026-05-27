@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.migration.mirror;
 
 import io.spine.annotation.VisibleForTesting;
@@ -36,7 +35,6 @@ import io.spine.server.entity.storage.EntityRecordStorage;
 import io.spine.server.storage.RecordWithColumns;
 import io.spine.server.storage.StorageFactory;
 import io.spine.system.server.Mirror;
-
 import javax.annotation.concurrent.Immutable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -99,8 +97,11 @@ import java.util.Iterator;
 public final class MirrorMigration<I, S extends AggregateState<I>, A extends Aggregate<I, S, ?>> {
 
     private final MirrorStorage mirrorStorage;
+
     private final EntityRecordStorage<I, S> entityRecordStorage;
+
     private final MirrorToEntityRecord<I, S, A> transformation;
+
     private final String aggregateType;
 
     /**
@@ -116,31 +117,18 @@ public final class MirrorMigration<I, S extends AggregateState<I>, A extends Agg
      * @param aggClass
      *         the class of an aggregate, {@code Mirror} projections of which are to be migrated
      */
-    public MirrorMigration(ContextSpec context,
-                           StorageFactory factory,
-                           Class<A> aggClass) {
-
+    public MirrorMigration(ContextSpec context, StorageFactory factory, Class<A> aggClass) {
         this.mirrorStorage = factory.createMirrorStorage(context);
         this.entityRecordStorage = factory.createEntityRecordStorage(context, aggClass);
         this.transformation = new MirrorToEntityRecord<>(aggClass);
-        this.aggregateType = AggregateClass.asAggregateClass(aggClass)
-                                           .stateTypeUrl()
-                                           .value();
+        this.aggregateType = AggregateClass.asAggregateClass(aggClass).stateTypeUrl().value();
     }
 
     /**
      * Migrates {@link Mirror} projections to the aggregate's {@link EntityRecordStorage}.
      */
     public void run(MirrorMigrationMonitor monitor) {
-        monitor.onMigrationStarted();
-
-        var batchSize = monitor.batchSize();
-        var migrated = proceed(monitor);
-        while (migrated.getValue() == batchSize && monitor.shouldContinueAfter(migrated)) {
-            migrated = proceed(monitor);
-        }
-
-        monitor.onMigrationCompleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,34 +136,19 @@ public final class MirrorMigration<I, S extends AggregateState<I>, A extends Agg
      */
     private MirrorsMigrated proceed(MirrorMigrationMonitor monitor) {
         monitor.onBatchStarted();
-
         var batchSize = monitor.batchSize();
         var mirrors = fetchMirrors(batchSize);
         var batch = new MigrationBatch(batchSize);
-
         batch.transform(mirrors);
-
         entityRecordStorage.writeAll(batch.entityRecords());
         mirrorStorage.writeBatch(batch.migratedMirrors());
-
-        var migrated = MirrorsMigrated.newBuilder()
-                .setValue(batch.migratedMirrors()
-                               .size())
-                .build();
-
+        var migrated = MirrorsMigrated.newBuilder().setValue(batch.migratedMirrors().size()).build();
         monitor.onBatchCompleted(migrated);
         return migrated;
     }
 
     private Iterator<Mirror> fetchMirrors(int batchSize) {
-        var query = mirrorStorage.queryBuilder()
-                                 .where(Mirror.Column.aggregateType())
-                                 .is(aggregateType)
-                                 .where(Mirror.Column.wasMigrated())
-                                 .is(false)
-                                 .sortAscendingBy(Mirror.Column.wasMigrated())
-                                 .limit(batchSize)
-                                 .build();
+        var query = mirrorStorage.queryBuilder().where(Mirror.Column.aggregateType()).is(aggregateType).where(Mirror.Column.wasMigrated()).is(false).sortAscendingBy(Mirror.Column.wasMigrated()).limit(batchSize).build();
         var iterator = mirrorStorage.readAll(query);
         return iterator;
     }
@@ -185,7 +158,7 @@ public final class MirrorMigration<I, S extends AggregateState<I>, A extends Agg
      */
     @VisibleForTesting
     MirrorStorage sourceStorage() {
-        return mirrorStorage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,12 +167,13 @@ public final class MirrorMigration<I, S extends AggregateState<I>, A extends Agg
      */
     @VisibleForTesting
     EntityRecordStorage<I, S> destinationStorage() {
-        return entityRecordStorage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class MigrationBatch {
 
         private final Collection<RecordWithColumns<I, EntityRecord>> entityRecords;
+
         private final Collection<Mirror> migratedMirrors;
 
         private MigrationBatch(int expectedSize) {
@@ -214,10 +188,7 @@ public final class MirrorMigration<I, S extends AggregateState<I>, A extends Agg
         private void transform(Iterator<Mirror> mirrors) {
             mirrors.forEachRemaining(mirror -> {
                 var entityRecord = transformation.apply(mirror);
-                var migratedMirror = mirror.toBuilder()
-                        .setWasMigrated(true)
-                        .build();
-
+                var migratedMirror = mirror.toBuilder().setWasMigrated(true).build();
                 entityRecords.add(entityRecord);
                 migratedMirrors.add(migratedMirror);
             });

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -32,9 +31,7 @@ import io.spine.query.EntityQuery;
 import io.spine.query.QueryPredicate;
 import io.spine.query.Subject;
 import io.spine.query.SubjectParameter;
-
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.client.CompositeFilter.CompositeOperator.ALL;
@@ -81,11 +78,7 @@ public final class EntityQueryToProto implements Function<EntityQuery<?, ?, ?>, 
      * @return new instance of the query transformer
      */
     public static EntityQueryToProto transformWith(ClientRequest request) {
-        checkNotNull(request);
-        var client = request.client();
-        var user = request.user();
-        var factory = client.requestOf(user);
-        return transformWith(factory.query());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,16 +89,12 @@ public final class EntityQueryToProto implements Function<EntityQuery<?, ?, ?>, 
      * @return new instance of the query transformer
      */
     public static EntityQueryToProto transformWith(QueryFactory factory) {
-        checkNotNull(factory);
-        return new EntityQueryToProto(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Query apply(EntityQuery<?, ?, ?> query) {
-        var entityStateType = query.subject().recordType();
-        var builder = factory.select(entityStateType);
-        var result = toProtoQuery(builder, query);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Query toProtoQuery(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
@@ -118,28 +107,29 @@ public final class EntityQueryToProto implements Function<EntityQuery<?, ?, ?>, 
         return builder.build();
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* No call chaining here. */
-    private static void addFieldMask(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* No call chaining here. */
+    void addFieldMask(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
         var originMask = query.mask();
         if (!originMask.equals(FieldMask.getDefaultInstance())) {
             builder.withMask(originMask.getPathsList());
         }
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* No call chaining here. */
-    private static void addLimit(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* No call chaining here. */
+    void addLimit(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
         var originLimit = query.limit();
         if (originLimit != null) {
             builder.limit(originLimit);
         }
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* No call chaining here. */
-    private static void addSorting(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* No call chaining here. */
+    void addSorting(QueryBuilder builder, EntityQuery<?, ?, ?> query) {
         for (io.spine.query.SortBy<?, ?> sortBy : query.sorting()) {
-            var columnName = sortBy.column()
-                                   .name()
-                                   .value();
+            var columnName = sortBy.column().name().value();
             var direction = sortBy.direction() == ASC ? ASCENDING : DESCENDING;
             builder.orderBy(columnName, direction);
         }
@@ -150,29 +140,21 @@ public final class EntityQueryToProto implements Function<EntityQuery<?, ?, ?>, 
         builder.where(composite);
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")      /* Builder is using in step-by-step mode. */
-    private static CompositeFilter toCompositeFilter(QueryPredicate<?> predicate) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* Builder is using in step-by-step mode. */
+    CompositeFilter toCompositeFilter(QueryPredicate<?> predicate) {
         var operator = predicate.operator();
         var builder = CompositeFilter.newBuilder();
-        builder.setOperator(operator == AND ? ALL
-                                            : EITHER);
+        builder.setOperator(operator == AND ? ALL : EITHER);
         var parameters = predicate.allParams();
         var filters = toFilters(parameters);
         builder.addAllFilter(filters);
-
-        var childFilters =
-                predicate.children()
-                         .stream()
-                         .map(EntityQueryToProto::toCompositeFilter)
-                         .collect(toImmutableList());
-        var childCompositeFilter =
-                builder.addAllCompositeFilter(childFilters)
-                       .build();
+        var childFilters = predicate.children().stream().map(EntityQueryToProto::toCompositeFilter).collect(toImmutableList());
+        var childCompositeFilter = builder.addAllCompositeFilter(childFilters).build();
         return childCompositeFilter;
     }
 
-    private static ImmutableList<Filter>
-    toFilters(ImmutableList<SubjectParameter<?, ?, ?>> params) {
+    private static ImmutableList<Filter> toFilters(ImmutableList<SubjectParameter<?, ?, ?>> params) {
         ImmutableList.Builder<Filter> filters = ImmutableList.builder();
         for (var parameter : params) {
             var filter = asProtoFilter(parameter);
@@ -187,9 +169,8 @@ public final class EntityQueryToProto implements Function<EntityQuery<?, ?, ?>, 
         var comparison = parameter.operator();
         var column = parameter.column();
         var colName = column.name();
-
         Filter result;
-        switch (comparison) {
+        switch(comparison) {
             case EQUALS:
                 result = createFilter(colName, value, EQUAL);
                 break;
@@ -211,8 +192,9 @@ public final class EntityQueryToProto implements Function<EntityQuery<?, ?, ?>, 
         return result;
     }
 
-    @SuppressWarnings("ResultOfMethodCallIgnored")  /* No call chaining here. */
-    private static void addIds(QueryBuilder builder, Subject<?, ?> subject) {
+    @SuppressWarnings("ResultOfMethodCallIgnored")
+    private static /* No call chaining here. */
+    void addIds(QueryBuilder builder, Subject<?, ?> subject) {
         var ids = subject.id().values();
         if (!ids.isEmpty()) {
             builder.byId(ids);

@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
 import io.spine.server.model.ModelError;
 import org.jspecify.annotations.Nullable;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Objects.requireNonNull;
 
@@ -53,7 +50,7 @@ final class DeliveryErrors {
      * @return new instance of {@code Builder}
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,19 +63,14 @@ final class DeliveryErrors {
      * the first one as {@link Throwable#addSuppressed suppressed}.
      */
     void throwIfAny() {
-        if (hasErrors()) {
-            var first = errors.get(0);
-            var other = this.errors.subList(1, this.errors.size());
-            other.forEach(first::addSuppressed);
-            first.rethrow();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if any throwables were observed.
      */
     boolean hasErrors() {
-        return !errors.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,8 +80,11 @@ final class DeliveryErrors {
      */
     private static final class DeliveryError {
 
-        private final @Nullable RuntimeException exception;
-        private final @Nullable ModelError error;
+        @Nullable
+        private final RuntimeException exception;
+
+        @Nullable
+        private final ModelError error;
 
         private DeliveryError(RuntimeException exception) {
             this.exception = checkNotNull(exception);
@@ -132,13 +127,11 @@ final class DeliveryErrors {
         }
 
         void addException(RuntimeException exception) {
-            checkNotNull(exception);
-            this.errors.add(new DeliveryError(exception));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void addError(ModelError error) {
-            checkNotNull(error);
-            this.errors.add(new DeliveryError(error));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,7 +140,7 @@ final class DeliveryErrors {
          * @return new instance of {@code DeliveryErrors}
          */
         DeliveryErrors build() {
-            return new DeliveryErrors(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

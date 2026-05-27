@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import com.google.common.collect.ImmutableList;
@@ -36,7 +35,6 @@ import io.spine.server.delivery.event.LiveEventsPickedUp;
 import io.spine.server.delivery.event.ShardProcessingRequested;
 import io.spine.server.event.EventFilter;
 import io.spine.server.event.EventStreamQuery;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 
@@ -52,10 +50,7 @@ final class CatchUpMessages {
      * Creates a {@code CatchUpStarted} event messages with the specified ID.
      */
     static CatchUpStarted started(CatchUpId id) {
-        checkNotNull(id);
-        return CatchUpStarted.newBuilder()
-                .setId(id)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,61 +58,42 @@ final class CatchUpMessages {
      * EventStore}.
      */
     static EventStreamQuery.Limit limitOf(int value) {
-        return EventStreamQuery.Limit.newBuilder()
-                .setValue(value)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a {@code HistoryEventsRecalled} event messages with the specified ID.
      */
     static HistoryEventsRecalled recalled(CatchUpId id) {
-        checkNotNull(id);
-        return HistoryEventsRecalled.newBuilder()
-                .setId(id)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a {@code HistoryFullyRecalled} event messages with the specified ID.
      */
     static HistoryFullyRecalled fullyRecalled(CatchUpId id) {
-        checkNotNull(id);
-        return HistoryFullyRecalled.newBuilder()
-                .setId(id)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Wraps the passed list of {@code String}s into a list of {@code EventFilter}s.
      */
     static ImmutableList<EventFilter> toFilters(ProtocolStringList rawEventTypes) {
-        checkNotNull(rawEventTypes);
-        return rawEventTypes.stream()
-                .map(type -> EventFilter.newBuilder()
-                        .setEventType(type)
-                        .build())
-                .collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a {@code LiveEventsPickedUp} event messages with the specified ID.
      */
     static LiveEventsPickedUp liveEventsPickedUp(CatchUpId id) {
-        checkNotNull(id);
-        return LiveEventsPickedUp.newBuilder()
-                .setId(id)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a {@code CatchUpCompleted} event messages with the specified ID.
      */
     static CatchUpCompleted catchUpCompleted(CatchUpId id) {
-        checkNotNull(id);
-        return CatchUpCompleted.newBuilder()
-                .setId(id)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,10 +101,6 @@ final class CatchUpMessages {
      * by the {@link CatchUpProcess} with the given ID.
      */
     static ShardProcessingRequested shardProcessingRequested(CatchUpId id, ShardIndex shardIndex) {
-        checkNotNull(shardIndex);
-        return ShardProcessingRequested.newBuilder()
-                .setIndex(shardIndex)
-                .setProcess(id)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

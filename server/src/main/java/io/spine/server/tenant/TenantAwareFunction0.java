@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import com.google.protobuf.Empty;
@@ -50,11 +49,12 @@ public abstract class TenantAwareFunction0<T> extends TenantAwareFunction<Empty,
     public abstract T apply();
 
     @Override
-    public @Nullable T apply(@Nullable Empty input) {
-        return apply();
+    @Nullable
+    public T apply(@Nullable Empty input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public T execute() {
-        return execute(Empty.getDefaultInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
@@ -37,10 +36,8 @@ import java.io.Serial;
  *         the type of a filtered message
  */
 @SuppressWarnings("AbstractClassWithoutAbstractMethods")
-// Prevent instantiation of this abstract filter in favor of concrete descendants.
-abstract class TypedFilter<M extends Message>
-        extends ValueHolder<Filter>
-        implements MessageFilter<M> {
+abstract class // Prevent instantiation of this abstract filter in favor of concrete descendants.
+TypedFilter<M extends Message> extends ValueHolder<Filter> implements MessageFilter<M> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -50,11 +47,11 @@ abstract class TypedFilter<M extends Message>
     }
 
     Filter filter() {
-        return value();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean test(M m) {
-        return filter().test(m);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -32,11 +32,9 @@ import io.spine.annotation.Internal;
 import io.spine.base.Identifier;
 import io.spine.type.TypeUrl;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.base.Identifier.checkSupported;
 import static java.util.stream.Collectors.toList;
@@ -48,7 +46,9 @@ import static java.util.stream.Collectors.toList;
 @Internal
 public final class Targets {
 
-    /** Prevents instantiation of this utility class. */
+    /**
+     * Prevents instantiation of this utility class.
+     */
     private Targets() {
     }
 
@@ -66,11 +66,7 @@ public final class Targets {
      *         if any of IDs have invalid type or are {@code null}
      */
     public static Target someOf(Class<? extends Message> targetClass, Set<?> ids) {
-        checkNotNull(targetClass);
-        checkNotNull(ids);
-
-        var result = composeTarget(targetClass, ids, null);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,10 +77,7 @@ public final class Targets {
      * @return the instance of {@code Target} assembled according to the parameters.
      */
     public static Target allOf(Class<? extends Message> targetClass) {
-        checkNotNull(targetClass);
-
-        var result = composeTarget(targetClass, null, null);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,42 +94,15 @@ public final class Targets {
      * @return a {@code Target} instance formed according to the provided parameters
      */
     @SuppressWarnings("CheckReturnValue")
-    public static Target composeTarget(Class<? extends Message> targetClass,
-                                       @Nullable Iterable<?> ids,
-                                       @Nullable Iterable<CompositeFilter> filters) {
-        checkNotNull(targetClass);
-
-        var includeAll = (ids == null && filters == null);
-
-        var typeUrl = TypeUrl.of(targetClass);
-        var builder = Target.newBuilder()
-                .setType(typeUrl.value());
-        if (includeAll) {
-            builder.setIncludeAll(true);
-        } else {
-            List<?> idsList = nonNullList(ids);
-            var idFilter = acceptingOnly(idsList);
-
-            List<CompositeFilter> filterList = nonNullList(filters);
-            var targetFilters = targetFilters(filterList, idFilter);
-            builder.setFilters(targetFilters);
-        }
-
-        return builder.build();
+    public static Target composeTarget(Class<? extends Message> targetClass, @Nullable Iterable<?> ids, @Nullable Iterable<CompositeFilter> filters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an {@code IdFilter} which accepts only the passed identifiers.
      */
     public static IdFilter acceptingOnly(Collection<?> identifiers) {
-        var ids = identifiers
-                .stream()
-                .distinct()
-                .map(Targets::checkId)
-                .map(Identifier::pack)
-                .collect(toList());
-        var filter = idFilter(ids);
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,10 +117,7 @@ public final class Targets {
         if (ids.isEmpty()) {
             return IdFilter.getDefaultInstance();
         }
-        return IdFilter
-                .newBuilder()
-                .addAllId(ids)
-                .build();
+        return IdFilter.newBuilder().addAllId(ids).build();
     }
 
     /**
@@ -162,11 +125,7 @@ public final class Targets {
      */
     @SafeVarargs
     public static <I> TargetFilters acceptingOnly(I... id) {
-        var idFilter = toIdFilter(id);
-        var result = TargetFilters.newBuilder()
-                .setIdFilter(idFilter)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,10 +145,7 @@ public final class Targets {
     }
 
     private static TargetFilters targetFilters(List<CompositeFilter> filters, IdFilter idFilter) {
-        return TargetFilters.newBuilder()
-                            .setIdFilter(idFilter)
-                            .addAllFilter(filters)
-                            .build();
+        return TargetFilters.newBuilder().setIdFilter(idFilter).addAllFilter(filters).build();
     }
 
     /**

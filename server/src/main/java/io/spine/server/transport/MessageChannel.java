@@ -26,7 +26,6 @@
 package io.spine.server.transport;
 
 import io.spine.type.TypeUrl;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -50,8 +49,7 @@ public interface MessageChannel extends AutoCloseable {
      * Obtains the type of the messages transferred through this channel.
      */
     default TypeUrl targetType() {
-        var channelId = id();
-        return TypeUrl.parse(channelId.getTargetType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,11 +60,7 @@ public interface MessageChannel extends AutoCloseable {
      * @return channel ID
      */
     static ChannelId channelIdFor(TypeUrl messageType) {
-        checkNotNull(messageType);
-        var channelId = ChannelId.newBuilder()
-                .setTargetType(messageType.value())
-                .build();
-        return channelId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

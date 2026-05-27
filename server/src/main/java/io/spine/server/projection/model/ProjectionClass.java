@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.projection.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -39,9 +38,7 @@ import io.spine.server.projection.Projection;
 import io.spine.server.type.EmptyClass;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -50,9 +47,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
  * @param <P>
  *         the type of projections
  */
-public final class ProjectionClass<P extends Projection<?, ?, ?>>
-        extends EntityClass<P>
-        implements EventReceiverClass, SubscribingClass, StateSubscribingClass {
+public final class ProjectionClass<P extends Projection<?, ?, ?>> extends EntityClass<P> implements EventReceiverClass, SubscribingClass, StateSubscribingClass {
 
     private final EventReceivingClassDelegate<P, EmptyClass, SubscriberMethod> delegate;
 
@@ -64,42 +59,37 @@ public final class ProjectionClass<P extends Projection<?, ?, ?>>
     /**
      * Obtains a model class for the passed raw class.
      */
-    public static <P extends Projection<?, ?, ?>> ProjectionClass<P>
-    asProjectionClass(Class<P> cls) {
-        checkNotNull(cls);
-        @SuppressWarnings("unchecked")
-        var result = (ProjectionClass<P>)
-                get(cls, ProjectionClass.class, () -> new ProjectionClass<>(cls));
-        return result;
+    public static <P extends Projection<?, ?, ?>> ProjectionClass<P> asProjectionClass(Class<P> cls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> events() {
-        return delegate.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> domesticEvents() {
-        return delegate.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> externalEvents() {
-        return delegate.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<StateClass<?>> domesticStates() {
-        return delegate.domesticStates();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<StateClass<?>> externalStates() {
-        return delegate.externalStates();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<SubscriberMethod> subscriberOf(EventEnvelope event) {
-        return delegate.findReceptorOf(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

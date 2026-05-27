@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.integration;
 
 import io.spine.server.Closeable;
 import io.spine.server.transport.ChannelId;
 import io.spine.type.TypeUrl;
-
 import java.util.Collection;
 import java.util.HashSet;
-
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 import static io.spine.server.transport.MessageChannel.channelIdFor;
 
@@ -75,14 +72,12 @@ final class ConfigExchange extends SingleChannelExchange implements Closeable {
      * will be transmitted to other Bounded Contexts via this exchange.
      */
     void transmitRequestedEventsFrom(BusAdapter bus) {
-        var observer = new ObserveWantedEvents(context(), bus);
-        subscriber().addObserver(observer);
-        observers.add(observer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     ChannelId channel() {
-        return CHANNEL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +85,7 @@ final class ConfigExchange extends SingleChannelExchange implements Closeable {
      * to receive as {@code external}.
      */
     void requestWantedEvents() {
-        broadcast.send();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,11 +95,7 @@ final class ConfigExchange extends SingleChannelExchange implements Closeable {
      * <p>Sends out an instance of {@link ExternalEventsWanted} for that purpose.
      */
     void notifyTypesChanged() {
-        var eventTypes = subscriptionChannels()
-                .stream()
-                .map(ConfigExchange::typeOfTransmittedEvents)
-                .collect(toImmutableSet());
-        broadcast.onEventsChanged(eventTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,14 +103,12 @@ final class ConfigExchange extends SingleChannelExchange implements Closeable {
      * the external event type from the ID value.
      */
     private static ExternalEventType typeOfTransmittedEvents(ChannelId channel) {
-        return ExternalEventType.newBuilder()
-                .setTypeUrl(channel.getTargetType())
-                .build();
+        return ExternalEventType.newBuilder().setTypeUrl(channel.getTargetType()).build();
     }
 
     @Override
     public boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +118,6 @@ final class ConfigExchange extends SingleChannelExchange implements Closeable {
      */
     @Override
     public void close() {
-        observers.forEach(ObserveWantedEvents::close);
-        notifyTypesChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

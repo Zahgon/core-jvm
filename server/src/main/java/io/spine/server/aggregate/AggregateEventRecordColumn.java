@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.errorprone.annotations.Immutable;
@@ -33,42 +32,37 @@ import io.spine.query.Column;
 import io.spine.query.Columns;
 import io.spine.query.RecordColumn;
 import io.spine.query.RecordColumns;
-
 import static io.spine.query.RecordColumn.create;
 
 /**
  * Columns stored along with an {@link AggregateEventRecord}.
  */
 @RecordColumns(ofType = AggregateEventRecord.class)
-@SuppressWarnings({
-        "DuplicateStringLiteralInspection"  /* Column names may repeat across records. */,
-        "BadImport" /* `create` looks fine in this context. */,
-        "WeakerAccess" /* This type is used in downstream Spine libraries. */})
+@SuppressWarnings({ "DuplicateStringLiteralInspection", /* Column names may repeat across records. */
+"BadImport", /* `create` looks fine in this context. */
+"WeakerAccess" /* This type is used in downstream Spine libraries. */
+})
 public final class AggregateEventRecordColumn {
 
     /**
      * Stores the identifier of an aggregate.
      */
-    public static final RecordColumn<AggregateEventRecord, Any>
-            aggregate_id = create("aggregate_id", Any.class, AggregateEventRecord::getAggregateId);
+    public static final RecordColumn<AggregateEventRecord, Any> aggregate_id = create("aggregate_id", Any.class, AggregateEventRecord::getAggregateId);
 
     /**
      * Stores the time when the event record was created.
      */
-    public static final RecordColumn<AggregateEventRecord, Timestamp>
-            created = create("created", Timestamp.class, AggregateEventRecord::getTimestamp);
+    public static final RecordColumn<AggregateEventRecord, Timestamp> created = create("created", Timestamp.class, AggregateEventRecord::getTimestamp);
 
     /**
      * Stores the version of the record, either of the stored event, or the snapshot.
      */
-    public static final RecordColumn<AggregateEventRecord, Integer>
-            version = create("version", Integer.class, new GetVersion());
+    public static final RecordColumn<AggregateEventRecord, Integer> version = create("version", Integer.class, new GetVersion());
 
     /**
      * Stores {@code true} for the records which hold snapshots, {@code false} otherwise.
      */
-    public static final RecordColumn<AggregateEventRecord, Boolean>
-            snapshot = create("snapshot", Boolean.class, AggregateEventRecord::hasSnapshot);
+    public static final RecordColumn<AggregateEventRecord, Boolean> snapshot = create("snapshot", Boolean.class, AggregateEventRecord::hasSnapshot);
 
     /**
      * Prevents this type from instantiation.
@@ -84,7 +78,7 @@ public final class AggregateEventRecordColumn {
      * Returns all the column definitions.
      */
     public static Columns<AggregateEventRecord> definitions() {
-        return Columns.of(aggregate_id, created, version, snapshot);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -95,21 +89,15 @@ public final class AggregateEventRecordColumn {
 
         @Override
         public Integer apply(AggregateEventRecord record) {
-            return record.hasEvent() ? versionOfEvent(record)
-                                     : versionOfSnapshot(record);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static int versionOfSnapshot(AggregateEventRecord rawRecord) {
-            return rawRecord.getSnapshot()
-                            .getVersion()
-                            .getNumber();
+            return rawRecord.getSnapshot().getVersion().getNumber();
         }
 
         private static int versionOfEvent(AggregateEventRecord rawRecord) {
-            return rawRecord.getEvent()
-                            .getContext()
-                            .getVersion()
-                            .getNumber();
+            return rawRecord.getEvent().getContext().getVersion().getNumber();
         }
     }
 }

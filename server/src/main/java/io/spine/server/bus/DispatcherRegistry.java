@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.bus;
 
 import com.google.common.collect.HashMultimap;
@@ -32,12 +31,10 @@ import com.google.common.collect.Multimap;
 import com.google.protobuf.Message;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.type.MessageClass;
-
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiPredicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
@@ -54,9 +51,8 @@ import static com.google.common.collect.Multimaps.synchronizedMultimap;
  * @param <D>
  *         the type of the message dispatchers
  */
-public abstract class DispatcherRegistry<C extends MessageClass<? extends Message>,
-                                         E extends MessageEnvelope<?, ?, ?>,
-                                         D extends MessageDispatcher<C, E>> {
+public abstract class DispatcherRegistry<C extends MessageClass<? extends Message>, E extends MessageEnvelope<?, ?, ?>, D extends MessageDispatcher<C, E>> {
+
     /**
      * The map from a message class to one or more dispatchers of
      * messages of this class.
@@ -68,46 +64,29 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
     private final Multimap<C, D> dispatchers = synchronizedMultimap(HashMultimap.create());
 
     public void register(D dispatcher) {
-        checkDispatcher(dispatcher);
-        Set<C> messageClasses = dispatcher.messageClasses();
-        for (var messageClass : messageClasses) {
-            dispatchers.put(messageClass, dispatcher);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void unregister(D dispatcher) {
-        checkNotNull(dispatcher);
-        checkNotEmpty(dispatcher);
-        Set<C> messageClasses = dispatcher.messageClasses();
-        for (var messageClass : messageClasses) {
-            dispatchers.remove(messageClass, dispatcher);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void unregister(DispatcherDelegate<C, E> delegate) {
-        checkNotNull(delegate);
-        @SuppressWarnings("unchecked") // Checked with `instanceof`.
-        var delegatingDispatcher = dispatchers.values().stream()
-                .filter(d -> d instanceof DelegatingDispatcher)
-                .map(d -> (DelegatingDispatcher<C, E>) d)
-                .filter(d -> d.delegate().equals(delegate))
-                .map(d -> (D) d)
-                .findFirst();
-        delegatingDispatcher.ifPresent(this::unregister);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Unregisters all dispatchers.
      */
     protected void unregisterAll() {
-        dispatchers.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains message classes from all registered dispatchers.
      */
     protected Set<C> registeredMessageClasses() {
-        return dispatchers.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,15 +97,7 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
      * @return a set of dispatchers or an empty set if no dispatchers are registered
      */
     final Set<D> dispatchersOf(E envelope) {
-        checkNotNull(envelope);
-        var messageClass = classOf(envelope);
-        Set<D> dispatchers = this.dispatchers
-                .get(messageClass)
-                .stream()
-                .filter(dispatcher -> attributeFilter().test(envelope, dispatcher))
-                .filter(dispatcher -> dispatcher.canDispatch(envelope))
-                .collect(toImmutableSet());
-        return dispatchers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,7 +105,7 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
      * the dispatcher requirements.
      */
     protected BiPredicate<E, D> attributeFilter() {
-        return (e, d) -> true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,11 +118,7 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
      * @apiNote This method must be called only for serving {@link UnicastBus}es.
      */
     protected Optional<D> dispatcherOf(E envelope) {
-        checkNotNull(envelope);
-        var dispatchers = dispatchersOf(envelope);
-        checkNotMoreThanOne(dispatchers, classOf(envelope));
-        var result = dispatchers.stream().findFirst();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,9 +129,7 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
      * @return all the registered dispatchers of the given class
      */
     protected Set<D> dispatchersOf(C messageClass) {
-        checkNotNull(messageClass);
-        var dispatchersForType = dispatchers.get(messageClass);
-        return ImmutableSet.copyOf(dispatchersForType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,21 +141,17 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
      *         if more than one dispatcher is found
      */
     protected Optional<? extends D> getDispatcherForType(C messageClass) {
-        var dispatchersOfClass = dispatchers.get(messageClass);
-        checkNotMoreThanOne(dispatchersOfClass, messageClass);
-        var dispatcher = dispatchersOfClass.stream().findFirst();
-        return dispatcher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkNotMoreThanOne(Collection<D> dispatchers, C messageClass) {
         var size = dispatchers.size();
-        checkState(size <= 1,
-                   "More than one (%s) dispatchers found for the message class `%s`.",
-                   size, messageClass);
+        checkState(size <= 1, "More than one (%s) dispatchers found for the message class `%s`.", size, messageClass);
     }
 
     private C classOf(E envelope) {
-        @SuppressWarnings("unchecked") // Logically valid.
+        // Logically valid.
+        @SuppressWarnings("unchecked")
         var messageClass = (C) envelope.messageClass();
         return messageClass;
     }
@@ -207,14 +168,11 @@ public abstract class DispatcherRegistry<C extends MessageClass<? extends Messag
      *         if the check is failed
      */
     protected void checkDispatcher(D dispatcher) throws IllegalArgumentException {
-        checkNotNull(dispatcher);
-        checkNotEmpty(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <D extends MessageDispatcher<?, ?>> void checkNotEmpty(D dispatcher) {
         Set<?> messageClasses = dispatcher.messageClasses();
-        checkArgument(!messageClasses.isEmpty(),
-                      "The dispatcher (%s) has empty message class set.",
-                      dispatcher);
+        checkArgument(!messageClasses.isEmpty(), "The dispatcher (%s) has empty message class set.", dispatcher);
     }
 }

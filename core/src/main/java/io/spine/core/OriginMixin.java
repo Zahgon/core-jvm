@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Descriptors;
 import io.spine.annotation.GeneratedMixin;
 import io.spine.annotation.Internal;
 import io.spine.validation.FieldAwareMessage;
-
 import static io.spine.protobuf.Messages.isNotDefault;
 
 /**
@@ -40,7 +38,7 @@ import static io.spine.protobuf.Messages.isNotDefault;
 interface OriginMixin extends OriginOrBuilder, FieldAwareMessage {
 
     default MessageId messageId() {
-        return getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,25 +47,12 @@ interface OriginMixin extends OriginOrBuilder, FieldAwareMessage {
      * <p>The root message has no further origin, as it is produced by an actor.
      */
     default MessageId root() {
-        var root = this;
-        while (isNotDefault(root.getGrandOrigin())) {
-            root = root.getGrandOrigin();
-        }
-        return root.messageId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     default Object readValue(Descriptors.FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getMessage();
-            case 1:
-                return getGrandOrigin();
-            case 2:
-                return getActorContext();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

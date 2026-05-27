@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage.system;
 
 import com.google.protobuf.Message;
@@ -40,7 +39,6 @@ import io.spine.server.event.store.EmptyEventStore;
 import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.RecordStorage;
 import io.spine.server.storage.StorageFactory;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -70,10 +68,7 @@ public final class SystemAwareStorageFactory implements StorageFactory {
      *         an instance of {@code SystemAwareStorageFactory}
      */
     public static SystemAwareStorageFactory wrap(StorageFactory factory) {
-        checkNotNull(factory);
-        return factory instanceof SystemAwareStorageFactory
-               ? (SystemAwareStorageFactory) factory
-               : new SystemAwareStorageFactory(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,24 +76,22 @@ public final class SystemAwareStorageFactory implements StorageFactory {
      */
     @VisibleForTesting
     public StorageFactory delegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <I, S extends AggregateState<I>> AggregateStorage<I, S>
-    createAggregateStorage(ContextSpec context,
-                           Class<? extends Aggregate<I, S, ?>> aggregateClass) {
-        return delegate.createAggregateStorage(context, aggregateClass);
+    public <I, S extends AggregateState<I>> AggregateStorage<I, S> createAggregateStorage(ContextSpec context, Class<? extends Aggregate<I, S, ?>> aggregateClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InboxStorage createInboxStorage(boolean multitenant) {
-        return delegate.createInboxStorage(multitenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CatchUpStorage createCatchUpStorage(boolean multitenant) {
-        return delegate.createCatchUpStorage(multitenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,20 +102,17 @@ public final class SystemAwareStorageFactory implements StorageFactory {
      */
     @Override
     public EventStore createEventStore(ContextSpec context) {
-        return context.storesEvents()
-               ? delegate.createEventStore(context)
-               : new EmptyEventStore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <I, M extends Message> RecordStorage<I, M>
-    createRecordStorage(ContextSpec context, RecordSpec<I, M> recordSpec) {
-        return delegate.createRecordStorage(context, recordSpec);
+    public <I, M extends Message> RecordStorage<I, M> createRecordStorage(ContextSpec context, RecordSpec<I, M> recordSpec) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return delegate.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,6 +120,6 @@ public final class SystemAwareStorageFactory implements StorageFactory {
      */
     @Override
     public void close() {
-        delegate.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

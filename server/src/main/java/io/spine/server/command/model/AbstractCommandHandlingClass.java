@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,7 +32,6 @@ import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import io.spine.type.MessageClass;
-
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 
 /**
@@ -46,38 +44,28 @@ import static com.google.common.collect.ImmutableSet.toImmutableSet;
  * @param <R>
  *         the type of the command receptors
  */
-public abstract class AbstractCommandHandlingClass<C,
-                                                   P extends MessageClass<?>,
-                                                   R extends CommandReceptor<?, P>>
-        extends ModelClass<C>
-        implements CommandHandlingClass<P, R> {
+public abstract class AbstractCommandHandlingClass<C, P extends MessageClass<?>, R extends CommandReceptor<?, P>> extends ModelClass<C> implements CommandHandlingClass<P, R> {
 
     private final ReceptorMap<CommandClass, P, R> commands;
 
-    AbstractCommandHandlingClass(Class<? extends C> cls,
-                                 CommandAcceptingSignature<R> signature) {
+    AbstractCommandHandlingClass(Class<? extends C> cls, CommandAcceptingSignature<R> signature) {
         super(cls);
         this.commands = ReceptorMap.create(cls, signature);
     }
 
     @Override
     public ImmutableSet<CommandClass> commands() {
-        return commands.messageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<P> commandOutput() {
-        return commands.producedTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> rejections() {
-        var result = commands.methods()
-                .stream()
-                .map(CommandReceptor::rejections)
-                .flatMap(ImmutableSet::stream)
-                .collect(toImmutableSet());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,20 +73,20 @@ public abstract class AbstractCommandHandlingClass<C,
      */
     @Override
     public R receptorOf(CommandEnvelope command) {
-        return commands.receptorFor(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains receptors for the given class of commands.
      */
     ImmutableSet<R> receptorsForType(CommandClass cls) {
-        return commands.receptorsOf(cls);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if this command handler has a receptor for the given class of commands.
      */
     boolean hasReceptor(CommandClass commandClass) {
-        return commands.containsClass(commandClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

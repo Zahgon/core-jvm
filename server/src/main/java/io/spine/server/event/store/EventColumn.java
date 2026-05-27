@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.store;
 
 import com.google.protobuf.Timestamp;
@@ -31,14 +30,14 @@ import io.spine.core.Event;
 import io.spine.query.Columns;
 import io.spine.query.RecordColumn;
 import io.spine.query.RecordColumns;
-
 import static io.spine.query.RecordColumn.create;
 
 /**
  * Columns stored along with {@link Event}.
  */
 @RecordColumns(ofType = Event.class)
-@SuppressWarnings("BadImport")    // `create` looks fine in this context.
+// `create` looks fine in this context.
+@SuppressWarnings("BadImport")
 final class EventColumn {
 
     /**
@@ -48,18 +47,14 @@ final class EventColumn {
      * is enclosed in the {@code spine.test} Protobuf package would have this column
      * equal to {@code "spine.test.TaskAdded"}.
      */
-    static final RecordColumn<Event, String>
-            type = create("type", String.class, (m) -> m.enclosedTypeUrl()
-                                                        .typeName()
-                                                        .value());
+    static final RecordColumn<Event, String> type = create("type", String.class, (m) -> m.enclosedTypeUrl().typeName().value());
 
     /**
      * Stores the time when the event was created.
      */
-    @SuppressWarnings("DuplicateStringLiteralInspection")   // popular column name.
-    static final RecordColumn<Event, Timestamp>
-            created = create("created", Timestamp.class, (m) -> m.getContext()
-                                                                 .getTimestamp());
+    // popular column name.
+    @SuppressWarnings("DuplicateStringLiteralInspection")
+    static final RecordColumn<Event, Timestamp> created = create("created", Timestamp.class, (m) -> m.getContext().getTimestamp());
 
     /**
      * Prevents this type from instantiation.
@@ -75,6 +70,6 @@ final class EventColumn {
      * Returns all the column definitions.
      */
     static Columns<Event> definitions() {
-        return Columns.of(type, created);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

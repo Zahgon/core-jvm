@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -38,10 +37,14 @@ import io.spine.query.EntityQuery;
  */
 final class QueryRequest<S extends EntityState<?>> extends ClientRequestBase {
 
-    /** The type of entities returned by the request. */
+    /**
+     * The type of entities returned by the request.
+     */
     private final Class<S> entityStateType;
 
-    /** The query to run. */
+    /**
+     * The query to run.
+     */
     private final EntityQuery<?, S, ?> entityQuery;
 
     /**
@@ -57,8 +60,7 @@ final class QueryRequest<S extends EntityState<?>> extends ClientRequestBase {
     QueryRequest(ClientRequest parent, EntityQuery<?, S, ?> query) {
         super(parent);
         this.entityQuery = query;
-        this.entityStateType = query.subject()
-                                    .recordType();
+        this.entityStateType = query.subject().recordType();
         var factory = client().requestOf(user()).query();
         this.transformer = EntityQueryToProto.transformWith(factory);
     }
@@ -67,8 +69,6 @@ final class QueryRequest<S extends EntityState<?>> extends ClientRequestBase {
      * Executes and obtains results of the query.
      */
     ImmutableList<S> run() {
-        var query = transformer.apply(entityQuery);
-        var result = client().read(query, entityStateType);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

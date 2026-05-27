@@ -23,34 +23,34 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.reflect.Invokable;
 import com.google.common.reflect.TypeToken;
-
 import javax.annotation.concurrent.Immutable;
 import java.lang.reflect.Method;
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
  * Specifies types of values a handler methods may return.
  */
-@SuppressWarnings("UnstableApiUsage") // `TypeToken` is marked as "beta".
+// `TypeToken` is marked as "beta".
+@SuppressWarnings("UnstableApiUsage")
 @Immutable
 public final class ReturnTypes {
 
-    /** A return type of a {@code void} handler method. */
+    /**
+     * A return type of a {@code void} handler method.
+     */
     private static final ReturnTypes VOID = new ReturnTypes(void.class);
 
     private final ImmutableList<TypeToken<?>> whitelist;
+
     private final ImmutableList<TypeToken<?>> blacklist;
 
-    private ReturnTypes(ImmutableList<TypeToken<?>> whitelist,
-                        ImmutableList<TypeToken<?>> blacklist) {
+    private ReturnTypes(ImmutableList<TypeToken<?>> whitelist, ImmutableList<TypeToken<?>> blacklist) {
         this.whitelist = whitelist;
         this.blacklist = blacklist;
     }
@@ -73,7 +73,7 @@ public final class ReturnTypes {
      * Obtains the instance representing the {@code void} return type.
      */
     public static ReturnTypes onlyVoid() {
-        return VOID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,8 +83,7 @@ public final class ReturnTypes {
      * @return new {@code ReturnTypes} with a new black list
      */
     public ReturnTypes butNot(TypeToken<?>... types) {
-        checkNotNull(types);
-        return new ReturnTypes(whitelist, ImmutableList.copyOf(types));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,45 +95,24 @@ public final class ReturnTypes {
      *         is {@code true} if the method can return {@link Nothing}
      */
     boolean matches(Method method, boolean mayReturnIgnored) {
-        var actualReturnType = Invokable.from(method).getReturnType();
-        if (!mayReturnIgnored && ignored(actualReturnType)) {
-            return false;
-        }
-        var conformsWhitelist = whitelist.stream()
-                .anyMatch(t -> conforms(t, actualReturnType));
-        if (!conformsWhitelist) {
-            return false;
-        }
-        var conformsBlacklist = blacklist.stream()
-                .noneMatch(t -> conforms(t, actualReturnType));
-        return conformsBlacklist;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static boolean conforms(TypeToken<?> expectedType,
-                                    TypeToken<?> actualType) {
+    private static boolean conforms(TypeToken<?> expectedType, TypeToken<?> actualType) {
         return TypeMatcher.matches(expectedType, actualType);
     }
 
     private static boolean ignored(TypeToken<?> actualReturnType) {
-        return TypeMatcher.messagesFitting(actualReturnType)
-                          .stream()
-                          .anyMatch(MethodResult::isIgnored);
+        return TypeMatcher.messagesFitting(actualReturnType).stream().anyMatch(MethodResult::isIgnored);
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var other = (ReturnTypes) o;
-        return whitelist.equals(other.whitelist);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(whitelist);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

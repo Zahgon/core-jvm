@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -56,11 +55,9 @@ import io.spine.system.server.SystemClient;
 import io.spine.system.server.SystemContext;
 import io.spine.type.TypeName;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.server.security.Security.allowOnlyFrameworkServer;
@@ -88,48 +85,67 @@ import static java.lang.String.format;
  * @see <a href="https://martinfowler.com/bliki/BoundedContext.html">
  *         Martin Fowler on Bounded Contexts</a>
  */
-@SuppressWarnings({"ClassWithTooManyMethods", "OverlyCoupledClass", "NotJavadoc"})
-public abstract class BoundedContext
-        implements Comparable<BoundedContext>,
-                   Closeable,
-                   WithLogging {
+@SuppressWarnings({ "ClassWithTooManyMethods", "OverlyCoupledClass", "NotJavadoc" })
+public abstract class BoundedContext implements Comparable<BoundedContext>, Closeable, WithLogging {
 
-    /** Basic features of the context. */
+    /**
+     * Basic features of the context.
+     */
     private final ContextSpec spec;
 
-    /** The Command Bus of this context. */
+    /**
+     * The Command Bus of this context.
+     */
     private final CommandBus commandBus;
 
-    /** The Event Bus of this context. */
+    /**
+     * The Event Bus of this context.
+     */
     private final EventBus eventBus;
 
-    /** The bus for importing events. */
+    /**
+     * The bus for importing events.
+     */
     private final ImportBus importBus;
 
-    /** The broker for interaction with other contexts. */
+    /**
+     * The broker for interaction with other contexts.
+     */
     private final IntegrationBroker broker;
 
-    /** The bridge to the read-side of the context. */
+    /**
+     * The bridge to the read-side of the context.
+     */
     private final Stand stand;
 
-    /** Controls access to entities of all registered repositories. */
+    /**
+     * Controls access to entities of all registered repositories.
+     */
     private final VisibilityGuard guard = VisibilityGuard.newInstance();
 
-    /** Provides access to data parts of aggregate roots of this context. */
+    /**
+     * Provides access to data parts of aggregate roots of this context.
+     */
     private final AggregateRootDirectory aggregateRootDirectory;
 
-    /** The index of tenants having data in this context. */
+    /**
+     * The index of tenants having data in this context.
+     */
     private final TenantIndex tenantIndex;
 
-    /** Provides access to internally used features of the context. */
+    /**
+     * Provides access to internally used features of the context.
+     */
     private final InternalAccess internalAccess;
 
-    private final @Nullable Consumer<BoundedContext> onBeforeClose;
+    @Nullable
+    private final Consumer<BoundedContext> onBeforeClose;
 
     /**
      * The currently installed probe.
      */
-    private @Nullable Probe probe;
+    @Nullable
+    private Probe probe;
 
     /**
      * Creates new instance.
@@ -140,7 +156,8 @@ public abstract class BoundedContext
      * This constructor is for internal use of the framework. Application developers should not
      * create classes derived from {@code BoundedContext}.
      */
-    @SuppressWarnings("ThisEscapedInObjectConstruction") // to inject dependencies.
+    // to inject dependencies.
+    @SuppressWarnings("ThisEscapedInObjectConstruction")
     @Internal
     protected BoundedContext(BoundedContextBuilder builder) {
         super();
@@ -164,28 +181,20 @@ public abstract class BoundedContext
      * perform dependency injections steps that cannot be performed in the constructor.
      */
     protected final void init() {
-        eventBus.registerWith(this);
-        broker.registerWith(this);
-        commandBus.initObservers(eventBus);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * Prevents 3rd party code from creating classes extending from {@code BoundedContext}.
      */
     @SuppressWarnings("ClassReferencesSubclass")
     private void checkInheritance() {
         var thisClass = getClass();
-        checkState(
-                DomainContext.class.equals(thisClass) ||
-                        SystemContext.class.equals(thisClass),
-                "The class `BoundedContext` is not designed for " +
-                        "inheritance by the framework users."
-        );
+        checkState(DomainContext.class.equals(thisClass) || SystemContext.class.equals(thisClass), "The class `BoundedContext` is not designed for " + "inheritance by the framework users.");
     }
 
     private static ImportBus buildImportBus(TenantIndex tenantIndex) {
-        var result = ImportBus.newBuilder()
-                .injectTenantIndex(tenantIndex);
+        var result = ImportBus.newBuilder().injectTenantIndex(tenantIndex);
         return result.build();
     }
 
@@ -197,9 +206,7 @@ public abstract class BoundedContext
      * @return new builder instance
      */
     public static BoundedContextBuilder singleTenant(String name) {
-        checkNotNull(name);
-        var spec = ContextSpec.singleTenant(name);
-        return new BoundedContextBuilder(spec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,19 +217,14 @@ public abstract class BoundedContext
      * @return new builder instance
      */
     public static BoundedContextBuilder multitenant(String name) {
-        checkNotNull(name);
-        var spec = ContextSpec.multitenant(name);
-        return new BoundedContextBuilder(spec);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds the passed repository to the context.
      */
     protected final void register(Repository<?, ?> repository) {
-        checkNotNull(repository);
-        registerIfAware(repository);
-        guard.register(repository);
-        repository.onRegistered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,8 +236,7 @@ public abstract class BoundedContext
      * @see #register(Repository)
      */
     final <I, E extends Entity<I, ?>> void register(Class<? extends E> entityClass) {
-        checkNotNull(entityClass);
-        register(DefaultRepository.of(entityClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,17 +244,10 @@ public abstract class BoundedContext
      *
      * @see #registerCommandDispatcher(CommandDispatcherDelegate)
      */
-    @SuppressWarnings("WeakerAccess") // This class is effectively `sealed`, so this is stricter.
+    // This class is effectively `sealed`, so this is stricter.
+    @SuppressWarnings("WeakerAccess")
     protected void registerCommandDispatcher(CommandDispatcher dispatcher) {
-        checkNotNull(dispatcher);
-        registerIfAware(dispatcher);
-        if (dispatcher.dispatchesCommands()) {
-            commandBus().register(dispatcher);
-        }
-        if (dispatcher instanceof EventDispatcherDelegate) {
-            var eventDispatcher = (EventDispatcherDelegate) dispatcher;
-            registerEventDispatcher(eventDispatcher);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -286,22 +280,7 @@ public abstract class BoundedContext
      * @see #unregisterEventDispatcher(EventDispatcher)
      */
     protected void registerEventDispatcher(EventDispatcher dispatcher) {
-        checkNotNull(dispatcher);
-        allowOnlyFrameworkServer();
-        registerIfAware(dispatcher);
-        if (dispatcher.dispatchesEvents()) {
-            var eventBus = eventBus();
-            eventBus.register(dispatcher);
-            var systemReadSide = systemClient().readSide();
-            systemReadSide.register(dispatcher);
-        }
-        if (dispatcher.dispatchesExternalEvents()) {
-            broker.register(dispatcher);
-        }
-        if (dispatcher instanceof CommandDispatcherDelegate) {
-            var commandDispatcher = (CommandDispatcherDelegate) dispatcher;
-            registerCommandDispatcher(commandDispatcher);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,16 +352,14 @@ public abstract class BoundedContext
      * Obtains a set of entity type names by their visibility.
      */
     public Set<TypeName> stateTypes(Visibility visibility) {
-        var result = guard.entityStateTypes(visibility);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the set of all entity type names.
      */
     public Set<TypeName> stateTypes() {
-        var result = guard.allEntityTypes();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -391,9 +368,7 @@ public abstract class BoundedContext
      * <p>This method does not take into account the visibility of entity states.
      */
     public boolean hasEntitiesOfType(Class<? extends Entity<?, ?>> entityClass) {
-        var cls = EntityClass.asEntityClass(entityClass);
-        var result = guard.hasRepository(cls.stateClass());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -402,28 +377,35 @@ public abstract class BoundedContext
      * <p>This method does not take into account the visibility of entity states.
      */
     public boolean hasEntitiesWithState(Class<? extends EntityState<?>> stateClass) {
-        var result = guard.hasRepository(stateClass);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains instance of {@link CommandBus} of this {@code BoundedContext}. */
+    /**
+     * Obtains instance of {@link CommandBus} of this {@code BoundedContext}.
+     */
     public CommandBus commandBus() {
-        return this.commandBus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains instance of {@link EventBus} of this {@code BoundedContext}. */
+    /**
+     * Obtains instance of {@link EventBus} of this {@code BoundedContext}.
+     */
     public EventBus eventBus() {
-        return eventBus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains instance of {@link ImportBus} of this {@code BoundedContext}. */
+    /**
+     * Obtains instance of {@link ImportBus} of this {@code BoundedContext}.
+     */
     public ImportBus importBus() {
-        return this.importBus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Obtains instance of {@link Stand} of this {@code BoundedContext}. */
+    /**
+     * Obtains instance of {@link Stand} of this {@code BoundedContext}.
+     */
     public Stand stand() {
-        return stand;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -436,14 +418,14 @@ public abstract class BoundedContext
      * @return the ID of this {@code BoundedContext}
      */
     public BoundedContextName name() {
-        return spec.name();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains specification of this context.
      */
     public ContextSpec spec() {
-        return spec;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -451,7 +433,7 @@ public abstract class BoundedContext
      * the application, {@code false} otherwise.
      */
     public boolean isMultitenant() {
-        return spec.isMultitenant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -478,35 +460,16 @@ public abstract class BoundedContext
      */
     @Override
     public void close() {
-        var isOpen = isOpen();
-        if (isOpen && onBeforeClose != null) {
-            onBeforeClose.accept(this);
-        }
-
-        commandBus.closeIfOpen();
-        eventBus.closeIfOpen();
-        broker.closeIfOpen();
-        stand.closeIfOpen();
-        importBus.closeIfOpen();
-
-        if (isOpen) {
-            shutDownRepositories();
-        }
-        if (hasProbe()) {
-            removeProbe();
-        }
-        if (isOpen) {
-            logger().atDebug().log(() -> format("%s", closed(nameForLogging())));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return commandBus.isOpen();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final String nameForLogging() {
-        return BoundedContext.class.getSimpleName() + ' ' + name().getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -521,7 +484,6 @@ public abstract class BoundedContext
      */
     private void shutDownRepositories() {
         guard.shutDownRepositories();
-
         if (tenantIndex != null) {
             tenantIndex.close();
         }
@@ -532,7 +494,7 @@ public abstract class BoundedContext
      */
     @Override
     public String toString() {
-        return spec.name().value();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -543,8 +505,7 @@ public abstract class BoundedContext
      */
     @Internal
     public final InternalAccess internalAccess() {
-        allowOnlyFrameworkServer();
-        return internalAccess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -552,8 +513,7 @@ public abstract class BoundedContext
      */
     @Override
     public int compareTo(BoundedContext another) {
-        checkNotNull(another);
-        return name().value().compareTo(another.name().value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -566,18 +526,7 @@ public abstract class BoundedContext
      *          if another probe is already installed
      */
     public final void install(Probe probe) {
-        checkNotNull(probe);
-        checkState(this.probe == null || probe.equals(this.probe),
-                   "Probe is already installed (`%s`). Please remove previous probe first.", probe);
-        if (probe.equals(this.probe)) {
-            return;
-        }
-        probe.registerWith(this);
-        commandBus.add(probe.commandListener());
-        eventBus.add(probe.eventListener());
-        probe.eventDispatchers()
-             .forEach(this::registerEventDispatcher);
-        this.probe = probe;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -587,13 +536,7 @@ public abstract class BoundedContext
      *          if no probe was installed before
      */
     public final void removeProbe() {
-        checkState(probe != null, "Probe is not installed.");
-        commandBus.remove(probe.commandListener());
-        eventBus.remove(probe.eventListener());
-        probe.eventDispatchers()
-             .forEach(this::unregisterEventDispatcher);
-        probe.unregister();
-        probe = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -601,14 +544,14 @@ public abstract class BoundedContext
      * is installed.
      */
     public final Optional<Probe> probe() {
-        return Optional.ofNullable(probe);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns {@code true} if a {@link Probe} is installed, {@code false} otherwise.
      */
     public final boolean hasProbe() {
-        return probe != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -617,19 +560,12 @@ public abstract class BoundedContext
      */
     @Override
     public boolean equals(@Nullable Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof BoundedContext)) {
-            return false;
-        }
-        var another = (BoundedContext) o;
-        return name().equals(another.name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return name().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -661,7 +597,9 @@ public abstract class BoundedContext
     @Internal
     public final class InternalAccess {
 
-        /** Prevents instantiation from the outside. */
+        /**
+         * Prevents instantiation from the outside.
+         */
         private InternalAccess() {
         }
 
@@ -673,8 +611,7 @@ public abstract class BoundedContext
          */
         @CanIgnoreReturnValue
         public InternalAccess register(Repository<?, ?> repository) {
-            self().register(checkNotNull(repository));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -685,8 +622,7 @@ public abstract class BoundedContext
          */
         @CanIgnoreReturnValue
         public InternalAccess registerCommandDispatcher(CommandDispatcher dispatcher) {
-            self().registerCommandDispatcher(checkNotNull(dispatcher));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -697,8 +633,7 @@ public abstract class BoundedContext
          */
         @CanIgnoreReturnValue
         public InternalAccess registerEventDispatcher(EventDispatcher dispatcher) {
-            self().registerEventDispatcher(dispatcher);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -708,7 +643,7 @@ public abstract class BoundedContext
          *         if there are no repository entities of which have the passed state
          */
         public Repository<?, ?> getRepository(Class<? extends EntityState<?>> stateClass) {
-            return guard.get(stateClass);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -730,20 +665,14 @@ public abstract class BoundedContext
          * @see VisibilityGuard
          */
         public Optional<Repository<?, ?>> findRepository(Class<? extends EntityState<?>> stateCls) {
-            // See if there is a repository for this state at all.
-            if (!guard.hasRepository(stateCls)) {
-                throw newIllegalStateException(
-                        "No repository found for the entity state class `%s`.",
-                        stateCls.getName()
-                );
-            }
-            var repository = guard.repositoryFor(stateCls);
-            return repository;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** Obtains an {@link IntegrationBroker} of this {@code BoundedContext}. */
+        /**
+         * Obtains an {@link IntegrationBroker} of this {@code BoundedContext}.
+         */
         public IntegrationBroker broker() {
-            return self().broker;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -753,14 +682,14 @@ public abstract class BoundedContext
          * {@linkplain TenantIndex#singleTenant() null-object} implementation.
          */
         public TenantIndex tenantIndex() {
-            return tenantIndex;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Obtains an {@link AggregateRootDirectory} of this {@code BoundedContext}.
          */
         public AggregateRootDirectory aggregateRootDirectory() {
-            return aggregateRootDirectory;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private BoundedContext self() {

@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.base.EntityState;
 import io.spine.client.CompositeFilter.CompositeOperator;
-
 import java.io.Serial;
 import java.util.Collection;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Lists.asList;
 import static io.spine.client.CompositeFilter.CompositeOperator.ALL;
@@ -61,9 +58,7 @@ public final class CompositeQueryFilter extends TypedCompositeFilter<EntityState
      * passed filters.
      */
     public static CompositeQueryFilter all(QueryFilter first, QueryFilter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return new CompositeQueryFilter(asList(first, rest), ALL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,8 +68,6 @@ public final class CompositeQueryFilter extends TypedCompositeFilter<EntityState
      * filters.
      */
     public static CompositeQueryFilter either(QueryFilter first, QueryFilter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return new CompositeQueryFilter(asList(first, rest), EITHER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

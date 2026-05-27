@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import com.google.common.collect.ImmutableList;
@@ -36,10 +35,8 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.validation.ConstraintViolation;
 import io.spine.validation.TemplateString;
 import io.spine.validation.Validate;
-
 import java.util.List;
 import java.util.Optional;
-
 import static io.spine.protobuf.Messages.isDefault;
 import static io.spine.server.commandbus.InvalidCommandException.inapplicableTenantId;
 import static io.spine.server.commandbus.InvalidCommandException.missingTenantId;
@@ -68,12 +65,7 @@ final class CommandValidator implements EnvelopeValidator<CommandEnvelope> {
 
     @Override
     public Optional<MessageInvalid> validate(CommandEnvelope envelope) {
-        var tenantCheckResult = isTenantIdValid(envelope);
-        if (tenantCheckResult.isPresent()) {
-            return tenantCheckResult;
-        }
-        var commandValid = isCommandValid(envelope);
-        return commandValid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<MessageInvalid> isTenantIdValid(CommandEnvelope envelope) {
@@ -113,8 +105,7 @@ final class CommandValidator implements EnvelopeValidator<CommandEnvelope> {
      */
     @VisibleForTesting
     static List<ConstraintViolation> inspect(CommandEnvelope envelope) {
-        var result = new ViolationCheck(envelope);
-        return result.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,6 +116,7 @@ final class CommandValidator implements EnvelopeValidator<CommandEnvelope> {
         private static final String COMMAND_ID_CANNOT_BE_EMPTY = "Command ID cannot be empty.";
 
         private final CommandEnvelope command;
+
         private final ImmutableList.Builder<ConstraintViolation> result = ImmutableList.builder();
 
         private ViolationCheck(CommandEnvelope commandEnvelope) {
@@ -138,14 +130,8 @@ final class CommandValidator implements EnvelopeValidator<CommandEnvelope> {
         private static List<ConstraintViolation> validateId(CommandId id) {
             var violations = Validate.violationsOf(id);
             if (id.getUuid().isEmpty()) {
-                var idViolation = ConstraintViolation.newBuilder()
-                        .setMessage(TemplateString.newBuilder()
-                                            .setWithPlaceholders(COMMAND_ID_CANNOT_BE_EMPTY))
-                        .build();
-                return ImmutableList.<ConstraintViolation>builder()
-                        .addAll(violations)
-                        .add(idViolation)
-                        .build();
+                var idViolation = ConstraintViolation.newBuilder().setMessage(TemplateString.newBuilder().setWithPlaceholders(COMMAND_ID_CANNOT_BE_EMPTY)).build();
+                return ImmutableList.<ConstraintViolation>builder().addAll(violations).add(idViolation).build();
             }
             return violations;
         }
@@ -180,12 +166,8 @@ final class CommandValidator implements EnvelopeValidator<CommandEnvelope> {
         }
 
         private void addViolation(String message) {
-            var templateString = TemplateString.newBuilder()
-                    .setWithPlaceholders(message)
-                    .build();
-            result.add(ConstraintViolation.newBuilder()
-                               .setMessage(templateString)
-                               .build());
+            var templateString = TemplateString.newBuilder().setWithPlaceholders(message).build();
+            result.add(ConstraintViolation.newBuilder().setMessage(templateString).build());
         }
     }
 }

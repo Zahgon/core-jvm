@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.collect.ImmutableList;
@@ -43,24 +42,19 @@ import io.spine.server.model.ReceptorSignature;
 import io.spine.server.model.ReturnTypes;
 import io.spine.server.model.TypeMatcher;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 import java.util.Optional;
-
 import static io.spine.server.model.TypeMatcher.classImplementing;
 import static io.spine.server.model.TypeMatcher.exactly;
 
 /**
  * A signature of {@link CommandingReaction}.
  */
-public class CommandReactionSignature
-        extends ReceptorSignature<CommandingReaction, EventEnvelope> {
+public class CommandReactionSignature extends ReceptorSignature<CommandingReaction, EventEnvelope> {
 
-    private static final ReturnTypes TYPES = new ReturnTypes(
-            TypeToken.of(CommandMessage.class),
-            new TypeToken<Iterable<CommandMessage>>() {},
-            new TypeToken<Optional<CommandMessage>>() {}
-    );
+    private static final ReturnTypes TYPES = new ReturnTypes(TypeToken.of(CommandMessage.class), new TypeToken<Iterable<CommandMessage>>() {
+    }, new TypeToken<Optional<CommandMessage>>() {
+    });
 
     CommandReactionSignature() {
         super(Command.class);
@@ -68,17 +62,17 @@ public class CommandReactionSignature
 
     @Override
     public AllowedParams<EventEnvelope> params() {
-        return CommandReactionParams.ALLOWED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ReturnTypes returnTypes() {
-        return TYPES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandingReaction create(Method method, ParameterSpec<EventEnvelope> params) {
-        return new CommandingReaction(method, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,7 +81,7 @@ public class CommandReactionSignature
      */
     @Override
     public boolean mayReturnIgnored() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,13 +93,9 @@ public class CommandReactionSignature
      * {@linkplain MethodParams#firstIsCommand(Method) is} a {@code Command} message.
      */
     @Override
-    @SuppressWarnings("PMD.SimplifyBooleanReturns" /* Keep this way for better readability. */ )
+    @SuppressWarnings("PMD.SimplifyBooleanReturns")
     protected boolean skipMethod(Method method) {
-        var parentResult = !super.skipMethod(method);
-        if (parentResult) {
-            return MethodParams.firstIsCommand(method);
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,30 +109,24 @@ public class CommandReactionSignature
 
             @Override
             public ExtractedArguments extractArguments(EventEnvelope event) {
-                return ExtractedArguments.ofOne(event.message());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
-
-        EVENT_AND_EVENT_CONTEXT(classImplementing(EventMessage.class),
-                                exactly(EventContext.class)) {
+        }
+        , EVENT_AND_EVENT_CONTEXT(classImplementing(EventMessage.class), exactly(EventContext.class)) {
 
             @Override
             public ExtractedArguments extractArguments(EventEnvelope event) {
-                return  ExtractedArguments.ofTwo(event.message(), event.context());
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        },
+        }
+        , REJECTION_AND_COMMAND_CONTEXT(classImplementing(RejectionMessage.class), exactly(CommandContext.class)) {
 
-        REJECTION_AND_COMMAND_CONTEXT(classImplementing(RejectionMessage.class),
-                                      exactly(CommandContext.class)) {
             @Override
             public ExtractedArguments extractArguments(EventEnvelope event) {
-                var originContext = event.context()
-                                         .getRejection()
-                                         .getCommand()
-                                         .getContext();
-                return ExtractedArguments.ofTwo(event.message(), originContext);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-        };
+        }
+        ;
 
         private static final AllowedParams<EventEnvelope> ALLOWED = new AllowedParams<>(values());
 
@@ -154,7 +138,7 @@ public class CommandReactionSignature
 
         @Override
         public boolean matches(MethodParams params) {
-            return params.match(criteria);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

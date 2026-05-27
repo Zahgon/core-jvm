@@ -23,20 +23,17 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import io.spine.annotation.Internal;
 import io.spine.logging.WithLogging;
 import io.spine.server.tenant.IdInTenant;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
-
 import static java.lang.String.format;
 
 /**
@@ -78,10 +75,13 @@ import static java.lang.String.format;
 public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLogging {
 
     private final Map<IdInTenant<I>, E> cache = new HashMap<>();
+
     private final Set<IdInTenant<I>> idsToCache = new HashSet<>();
 
     private final boolean multitenant;
+
     private final Load<I, E> loadFn;
+
     private final Store<E> storeFn;
 
     /**
@@ -105,17 +105,7 @@ public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLog
      * @return loaded entity
      */
     public synchronized E load(I id) {
-        var idInTenant = idInTenant(id);
-        if (!idsToCache.contains(idInTenant)) {
-            return loadFn.apply(idInTenant.value());
-        }
-
-        if (!cache.containsKey(idInTenant)) {
-            var entity = loadFn.apply(idInTenant.value());
-            cache.put(idInTenant, entity);
-            return entity;
-        }
-        return cache.get(idInTenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,7 +119,7 @@ public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLog
      *         an identifier of the entity to cache
      */
     public synchronized void startCaching(I id) {
-        idsToCache.add(idInTenant(id));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,20 +134,7 @@ public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLog
      *         an identifier of the entity to cache
      */
     public synchronized void stopCaching(I id) {
-        var idInTenant = idInTenant(id);
-        var entity = cache.get(idInTenant);
-        if (entity == null) {
-            logger().atWarning().log(() -> format(
-                    "Cannot find the cached entity in the cache for ID `%s`." +
-                            " Cache keys: `%s`. IDs to cache: `%s`." +
-                            " Most likely, the entity was dispatched with messages" +
-                            " but was never loaded by its repository.",
-                    idInTenant, cache.keySet(), idsToCache));
-            return;
-        }
-        storeFn.accept(entity);
-        cache.remove(idInTenant);
-        idsToCache.remove(idInTenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private IdInTenant<I> idInTenant(I id) {
@@ -179,13 +156,7 @@ public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLog
      *         the entity to store
      */
     public synchronized void store(E entity) {
-        var id = entity.id();
-        var idInTenant = idInTenant(id);
-        if (idsToCache.contains(idInTenant)) {
-            cache.put(idInTenant, entity);
-        } else {
-            storeFn.accept(entity);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +168,8 @@ public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLog
      *         the type of entity
      */
     @FunctionalInterface
-    public interface Load<I, E extends Entity<I, ?>> extends Function<I, E> {}
+    public interface Load<I, E extends Entity<I, ?>> extends Function<I, E> {
+    }
 
     /**
      * A function which stores the {@code Entity} to its real repository.
@@ -206,5 +178,6 @@ public final class RepositoryCache<I, E extends Entity<I, ?>> implements WithLog
      *         the type of entity
      */
     @FunctionalInterface
-    public interface Store<E extends Entity<?, ?>> extends Consumer<E> {}
+    public interface Store<E extends Entity<?, ?>> extends Consumer<E> {
+    }
 }

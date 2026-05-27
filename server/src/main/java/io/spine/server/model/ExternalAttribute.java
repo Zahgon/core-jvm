@@ -27,9 +27,7 @@ package io.spine.server.model;
 
 import com.google.errorprone.annotations.Immutable;
 import io.spine.core.External;
-
 import java.lang.reflect.Method;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -41,10 +39,13 @@ import static com.google.common.base.Preconditions.checkNotNull;
 @Immutable
 enum ExternalAttribute implements Attribute<Boolean> {
 
-    /** An attribute value for the receptors, designed to handle external objects only. */
+    /**
+     * An attribute value for the receptors, designed to handle external objects only.
+     */
     EXTERNAL(true),
-
-    /** An attribute value for the receptors, designed to handle domestic objects only. */
+    /**
+     * An attribute value for the receptors, designed to handle domestic objects only.
+     */
     DOMESTIC(false);
 
     private final boolean value;
@@ -55,12 +56,12 @@ enum ExternalAttribute implements Attribute<Boolean> {
 
     @Override
     public String parameter() {
-        return External.class.getSimpleName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Boolean value() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,8 +72,7 @@ enum ExternalAttribute implements Attribute<Boolean> {
      * @return the value of {@code ExternalAttribute} for the given {@code Method}
      */
     public static ExternalAttribute of(Method method) {
-        checkNotNull(method);
-        return isExternal(method) ? EXTERNAL : DOMESTIC;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isExternal(Method method) {

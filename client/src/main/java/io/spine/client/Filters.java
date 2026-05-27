@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -41,10 +40,8 @@ import io.spine.core.Version;
 import io.spine.query.Column;
 import io.spine.query.ColumnName;
 import io.spine.query.EntityStateField;
-
 import java.util.Collection;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
@@ -87,10 +84,13 @@ import static java.util.Arrays.stream;
  * @see EntityStateFilter
  * @see EventFilter
  */
-@SuppressWarnings("ClassWithTooManyMethods") // A lot of method overloads for filter creation.
+// A lot of method overloads for filter creation.
+@SuppressWarnings("ClassWithTooManyMethods")
 public final class Filters {
 
-    /** Prevents this utility class instantiation. */
+    /**
+     * Prevents this utility class instantiation.
+     */
     private Filters() {
     }
 
@@ -104,9 +104,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter eq(String fieldPath, Object value) {
-        checkNotNull(fieldPath);
-        checkNotNull(value);
-        return createFilter(fieldPath, value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,9 +119,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static <V> Filter eq(Column<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        return createFilter(column.name(), value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,9 +132,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter eq(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,9 +145,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter eq(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,9 +161,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter eq(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createContextFilter(field.getField(), value, EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -186,10 +176,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter gt(String fieldPath, Object value) {
-        checkNotNull(fieldPath);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return createFilter(fieldPath, value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,9 +193,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static <V> Filter gt(Column<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        return createFilter(column.name(), value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,9 +208,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter gt(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,9 +223,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter gt(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,9 +241,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter gt(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createContextFilter(field.getField(), value, GREATER_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,10 +256,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter lt(String fieldPath, Object value) {
-        checkNotNull(fieldPath);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return createFilter(fieldPath, value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,9 +273,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static <V> Filter lt(Column<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        return createFilter(column.name(), value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -314,9 +288,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter lt(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,9 +303,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter lt(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -351,9 +321,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter lt(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createContextFilter(field.getField(), value, LESS_THAN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -368,10 +336,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter ge(String fieldPath, Object value) {
-        checkNotNull(fieldPath);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return createFilter(fieldPath, value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -388,9 +353,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static <V> Filter ge(Column<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        return createFilter(column.name(), value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,9 +368,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter ge(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,9 +383,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter ge(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -442,9 +401,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter ge(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createContextFilter(field.getField(), value, GREATER_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -459,10 +416,7 @@ public final class Filters {
      * @return new instance of {@code Filter}
      */
     public static Filter le(String fieldPath, Object value) {
-        checkNotNull(fieldPath);
-        checkNotNull(value);
-        checkSupportedOrderingComparisonType(value.getClass());
-        return createFilter(fieldPath, value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,9 +433,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static <V> Filter le(Column<?, V> column, V value) {
-        checkNotNull(column);
-        checkNotNull(value);
-        return createFilter(column.name(), value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -496,9 +448,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter le(EntityStateField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -513,9 +463,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter le(EventMessageField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createFilter(field.getField(), value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -533,9 +481,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     public static Filter le(EventContextField field, Object value) {
-        checkNotNull(field);
-        checkNotNull(value);
-        return createContextFilter(field.getField(), value, LESS_OR_EQUAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -551,11 +497,9 @@ public final class Filters {
      * @return new instance of {@link CompositeFilter}
      */
     @SuppressWarnings("OverloadedVarargsMethod")
-    // OK as the method is clearly distinguished by the first argument.
-    public static CompositeFilter all(Filter first, Filter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return composeFilters(asList(first, rest), ALL);
+    public static // OK as the method is clearly distinguished by the first argument.
+    CompositeFilter all(Filter first, Filter... rest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -571,9 +515,7 @@ public final class Filters {
      * @return new instance of {@link CompositeFilter}
      */
     public static CompositeFilter either(Filter first, Filter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return composeFilters(asList(first, rest), EITHER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -591,10 +533,7 @@ public final class Filters {
      * @see #either(Filter, Filter...) for the public API equivalent
      */
     static CompositeFilter either(Collection<Filter> filters) {
-        checkNotNull(filters);
-        checkArgument(!filters.isEmpty(),
-                      "Composite filter must contain at least one plain filter in it.");
-        return composeFilters(filters, EITHER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -612,10 +551,7 @@ public final class Filters {
      * @see #all(Filter, Filter...) for the public API equivalent
      */
     static CompositeFilter all(Collection<Filter> filters) {
-        checkNotNull(filters);
-        checkArgument(!filters.isEmpty(),
-                      "Composite filter must contain at least one simple filter in it.");
-        return composeFilters(filters, ALL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -631,8 +567,7 @@ public final class Filters {
      * @return a new filter instance
      */
     static Filter createFilter(ColumnName columnName, Object value, Operator operator) {
-        var fieldPath = columnName.value();
-        return createFilter(fieldPath, value, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -648,9 +583,7 @@ public final class Filters {
      * @return a new filter instance
      */
     static Filter createFilter(Field field, Object value, Operator operator) {
-        checkNotNull(field);
-        var fieldPath = field.path();
-        return createFilter(fieldPath, value, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -666,14 +599,7 @@ public final class Filters {
      * @return a new instance of {@code Filter}
      */
     static Filter createContextFilter(Field field, Object value, Operator operator) {
-        checkNotNull(field);
-        checkNotNull(value);
-        checkNotNull(operator);
-        var fieldPath = Event.Field.context()
-                                   .getField()
-                                   .nested(field)
-                                   .path();
-        return createFilter(fieldPath, value, operator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -688,13 +614,7 @@ public final class Filters {
      * @return a new instance of {@code CompositeFilter}
      */
     static CompositeFilter composeFilters(Iterable<Filter> filters, CompositeOperator operator) {
-        checkNotNull(filters);
-        checkNotNull(operator);
-        var result = CompositeFilter.newBuilder()
-                .addAllFilter(filters)
-                .setOperator(operator)
-                .build();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -706,10 +626,7 @@ public final class Filters {
      * @return a new array of the {@code Filter} instances
      */
     static Filter[] extractFilters(TypedFilter<?>[] filters) {
-        checkNotNull(filters);
-        return stream(filters)
-                .map(TypedFilter::filter)
-                .toArray(Filter[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -722,12 +639,8 @@ public final class Filters {
      *         the type of the filtered messages specific to the passed filter wrappers
      * @return an immutable list of the {@code Filter}s
      */
-    static <M extends Message> ImmutableList<Filter>
-    extractFilters(Collection<? extends TypedFilter<M>> filters) {
-        checkNotNull(filters);
-        return filters.stream()
-                      .map(TypedFilter::filter)
-                      .collect(toImmutableList());
+    static <M extends Message> ImmutableList<Filter> extractFilters(Collection<? extends TypedFilter<M>> filters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -739,10 +652,7 @@ public final class Filters {
      * @return a new array of the {@code CompositeFilter} instances
      */
     static CompositeFilter[] extractFilters(TypedCompositeFilter<?>[] filters) {
-        checkNotNull(filters);
-        return stream(filters)
-                .map(TypedCompositeFilter::filter)
-                .toArray(CompositeFilter[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -754,20 +664,11 @@ public final class Filters {
      *         the type to check
      */
     static void checkSupportedOrderingComparisonType(Class<?> cls) {
-        checkNotNull(cls);
-        var dataType = Primitives.wrap(cls);
-        var supported = isSupportedNumber(dataType)
-                || Timestamp.class.isAssignableFrom(dataType)
-                || Version.class.isAssignableFrom(dataType)
-                || String.class.isAssignableFrom(dataType);
-        checkArgument(supported,
-                      "The type `%s` is not supported for the ordering comparison.",
-                      dataType.getCanonicalName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isSupportedNumber(Class<?> wrapperClass) {
-        var result = (Number.class.isAssignableFrom(wrapperClass)
-                && Comparable.class.isAssignableFrom(wrapperClass));
+        var result = (Number.class.isAssignableFrom(wrapperClass) && Comparable.class.isAssignableFrom(wrapperClass));
         return result;
     }
 
@@ -780,8 +681,7 @@ public final class Filters {
      */
     @Internal
     public static Predicate<Event> toEventFilter(CompositeFilter filterData) {
-        checkNotNull(filterData);
-        return new CompositeEventFilter(filterData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Filter createFilter(FieldPath path, Object value, Operator operator) {
@@ -789,11 +689,7 @@ public final class Filters {
         checkNotNull(value);
         checkNotNull(operator);
         var wrappedValue = toAny(value);
-        var filter = Filter.newBuilder()
-                .setFieldPath(path)
-                .setValue(wrappedValue)
-                .setOperator(operator)
-                .build();
+        var filter = Filter.newBuilder().setFieldPath(path).setValue(wrappedValue).setOperator(operator).build();
         return filter;
     }
 

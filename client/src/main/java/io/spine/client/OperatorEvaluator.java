@@ -23,16 +23,13 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.Timestamp;
 import io.spine.annotation.Internal;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Objects;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.client.Filter.Operator;
@@ -61,78 +58,58 @@ import static java.lang.String.format;
 public enum OperatorEvaluator {
 
     EQUAL {
+
         @Override
         public boolean eval(@Nullable Object left, @Nullable Object right) {
-            return Objects.equals(left, right);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-    },
-    GREATER_THAN {
-        @SuppressWarnings("ChainOfInstanceofChecks") // Generic but limited operand types
+    }
+    , GREATER_THAN {
+
+        // Generic but limited operand types
+        @SuppressWarnings("ChainOfInstanceofChecks")
         @Override
         public boolean eval(@Nullable Object left, @Nullable Object right) {
-            if (left == null || right == null) {
-                return false;
-            }
-            if (left.getClass() != right.getClass()) {
-                throw newIllegalArgumentException(
-                        "Cannot compare an instance of `%s` to an instance of `%s`.",
-                        classNameOf(left), classNameOf(right)
-                );
-            }
-            if (left instanceof Timestamp) {
-                return isAfter((Timestamp) left, (Timestamp) right);
-            }
-            if (left instanceof Comparable<?>) {
-                return compare((Comparable<?>) left, (Comparable<?>) right);
-            }
-            throw new UnsupportedOperationException(format(
-                    "Comparison operations are not supported for type `%s`.",
-                    classNameOf(left))
-            );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private String classNameOf(Object left) {
-            return left.getClass()
-                       .getCanonicalName();
+            return left.getClass().getCanonicalName();
         }
 
-        @SuppressWarnings({"rawtypes", "unchecked"}) // Type is unknown but checked at runtime.
+        // Type is unknown but checked at runtime.
+        @SuppressWarnings({ "rawtypes", "unchecked" })
         private boolean compare(Comparable<?> left, Comparable<?> right) {
             Comparable cmpLeft = left;
             Comparable cmpRight = right;
             var result = cmpLeft.compareTo(cmpRight);
             return result > 0;
         }
-    },
-    LESS_THAN {
-        @Override
-        public boolean eval(@Nullable Object left, @Nullable Object right) {
-            return GREATER_THAN.eval(right, left);
-        }
-    },
-    GREATER_OR_EQUAL {
-        @Override
-        public boolean eval(@Nullable Object left, @Nullable Object right) {
-            return GREATER_THAN.eval(left, right)
-                    || EQUAL.eval(left, right);
-        }
-    },
-    LESS_OR_EQUAL {
-        @Override
-        public boolean eval(@Nullable Object left, @Nullable Object right) {
-            return LESS_THAN.eval(left, right)
-                || EQUAL.eval(left, right);
-        }
-    };
+    }
+    , LESS_THAN {
 
-    private static final ImmutableMap<Operator, OperatorEvaluator> EVALUATORS =
-            ImmutableMap.<Operator, OperatorEvaluator>builder()
-                    .put(Operator.EQUAL, EQUAL)
-                    .put(Operator.GREATER_THAN, GREATER_THAN)
-                    .put(Operator.LESS_THAN, LESS_THAN)
-                    .put(Operator.GREATER_OR_EQUAL, GREATER_OR_EQUAL)
-                    .put(Operator.LESS_OR_EQUAL, LESS_OR_EQUAL)
-                    .build();
+        @Override
+        public boolean eval(@Nullable Object left, @Nullable Object right) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    , GREATER_OR_EQUAL {
+
+        @Override
+        public boolean eval(@Nullable Object left, @Nullable Object right) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    , LESS_OR_EQUAL {
+
+        @Override
+        public boolean eval(@Nullable Object left, @Nullable Object right) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+    ;
+
+    private static final ImmutableMap<Operator, OperatorEvaluator> EVALUATORS = ImmutableMap.<Operator, OperatorEvaluator>builder().put(Operator.EQUAL, EQUAL).put(Operator.GREATER_THAN, GREATER_THAN).put(Operator.LESS_THAN, LESS_THAN).put(Operator.GREATER_OR_EQUAL, GREATER_OR_EQUAL).put(Operator.LESS_OR_EQUAL, LESS_OR_EQUAL).build();
 
     /**
      * Evaluates the given expression.
@@ -155,13 +132,8 @@ public enum OperatorEvaluator {
      *         if the operation is <a href="#supported_types">not supported</a> for the given
      *         data types
      */
-    public static <T> boolean eval(@Nullable T left, Operator operator, @Nullable T right)
-            throws UnsupportedOperationException {
-        checkNotNull(operator);
-        var evaluator = EVALUATORS.get(operator);
-        checkArgument(evaluator != null, operator);
-        var result = evaluator.eval(left, right);
-        return result;
+    public static <T> boolean eval(@Nullable T left, Operator operator, @Nullable T right) throws UnsupportedOperationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

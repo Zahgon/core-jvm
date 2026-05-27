@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.reflect.TypeToken;
@@ -32,7 +31,6 @@ import io.spine.server.command.Assign;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.model.ReturnTypes;
 import io.spine.server.type.CommandEnvelope;
-
 import java.lang.reflect.Method;
 
 /**
@@ -40,10 +38,8 @@ import java.lang.reflect.Method;
  */
 public final class AssigneeSignature extends CommandAcceptingSignature<AssigneeReceptor> {
 
-    private static final ReturnTypes TYPES = new ReturnTypes(
-            TypeToken.of(EventMessage.class),
-            new TypeToken<Iterable<EventMessage>>() {}
-    );
+    private static final ReturnTypes TYPES = new ReturnTypes(TypeToken.of(EventMessage.class), new TypeToken<Iterable<EventMessage>>() {
+    });
 
     public AssigneeSignature() {
         super(Assign.class);
@@ -51,11 +47,11 @@ public final class AssigneeSignature extends CommandAcceptingSignature<AssigneeR
 
     @Override
     protected ReturnTypes returnTypes() {
-        return TYPES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AssigneeReceptor create(Method method, ParameterSpec<CommandEnvelope> params) {
-        return new AssigneeReceptor(method, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

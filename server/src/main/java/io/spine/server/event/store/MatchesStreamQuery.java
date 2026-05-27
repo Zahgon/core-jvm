@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.store;
 
 import io.spine.core.Event;
 import io.spine.server.event.EventFilter;
 import io.spine.server.event.EventStreamQuery;
 import org.jspecify.annotations.Nullable;
-
 import java.util.List;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static java.util.Objects.requireNonNull;
 
@@ -55,17 +52,6 @@ final class MatchesStreamQuery implements Predicate<Event> {
 
     @Override
     public boolean test(@Nullable Event input) {
-        requireNonNull(input);
-        if (filterList.isEmpty()) {
-            return true; // No filters specified.
-        }
-        // Check if one of the filters matches. If so, the event matches.
-        for (var filter : filterList) {
-            Predicate<Event> filterPredicate = new MatchFilter(filter);
-            if (filterPredicate.test(input)) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -40,11 +40,9 @@ import io.spine.server.storage.RecordWithColumns;
 import io.spine.server.storage.StorageFactory;
 import io.spine.server.tenant.EventOperation;
 import io.spine.server.tenant.TenantAwareOperation;
-
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.function.Predicate;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
@@ -57,13 +55,9 @@ import static java.util.stream.Collectors.toSet;
 /**
  * Default implementation of {@link EventStore}.
  */
-public final class DefaultEventStore extends MessageStorage<EventId, Event>
-        implements EventStore, WithLogging {
+public final class DefaultEventStore extends MessageStorage<EventId, Event> implements EventStore, WithLogging {
 
-    private static final String TENANT_MISMATCH_ERROR_MSG =
-            "Events, that target different tenants, cannot be stored in a single operation. " +
-                    System.lineSeparator() +
-                    "Observed tenants are: %s.";
+    private static final String TENANT_MISMATCH_ERROR_MSG = "Events, that target different tenants, cannot be stored in a single operation. " + System.lineSeparator() + "Observed tenants are: %s.";
 
     private final Log log;
 
@@ -76,71 +70,29 @@ public final class DefaultEventStore extends MessageStorage<EventId, Event>
     }
 
     private static RecordSpec<EventId, Event> spec() {
-        var spec = new RecordSpec<>(EventId.class, Event.class, Signal::id,
-                                    EventColumn.definitions());
+        var spec = new RecordSpec<>(EventId.class, Event.class, Signal::id, EventColumn.definitions());
         return spec;
     }
 
     private static void ensureSameTenant(ImmutableList<Event> events) {
         checkNotNull(events);
-        var tenants = events.stream()
-                .map(Event::tenant)
-                .collect(toSet());
+        var tenants = events.stream().map(Event::tenant).collect(toSet());
         checkArgument(tenants.size() == 1, TENANT_MISMATCH_ERROR_MSG, tenants);
     }
 
     @Override
     public void append(Event event) {
-        checkNotNull(event);
-        TenantAwareOperation op = new EventOperation(event) {
-            @Override
-            public void run() {
-                store(event);
-            }
-        };
-        op.execute();
-        log.stored(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appendAll(Iterable<Event> events) {
-        checkNotNull(events);
-        var eventList = stream(events)
-                .filter(Objects::nonNull)
-                .collect(toImmutableList());
-        if (eventList.isEmpty()) {
-            return;
-        }
-        var event = eventList.get(0);
-        TenantAwareOperation op = new EventOperation(event) {
-            @Override
-            public void run() {
-                if (isTenantSet()) { // If multitenant context
-                    ensureSameTenant(eventList);
-                }
-                store(eventList);
-            }
-        };
-        op.execute();
-
-        log.stored(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void read(EventStreamQuery request, StreamObserver<Event> responseObserver) {
-        checkNotNull(request);
-        checkNotNull(responseObserver);
-
-        log.readingStart(request, responseObserver);
-
-        var eventRecords = iterator(request);
-        while (eventRecords.hasNext()) {
-            var event = eventRecords.next();
-            responseObserver.onNext(event);
-        }
-        responseObserver.onCompleted();
-
-        log.readingComplete(responseObserver);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,10 +104,7 @@ public final class DefaultEventStore extends MessageStorage<EventId, Event>
         var iterator = find(query);
         var entities = ImmutableList.copyOf(iterator);
         Predicate<Event> predicate = new MatchesStreamQuery(query);
-        var result = entities.stream()
-                .filter(predicate)
-                .sorted(chronological())
-                .iterator();
+        var result = entities.stream().filter(predicate).sorted(chronological()).iterator();
         return result;
     }
 
@@ -173,10 +122,7 @@ public final class DefaultEventStore extends MessageStorage<EventId, Event>
     }
 
     private void store(Iterable<Event> events) {
-        var records = stream(events)
-                .map(Event::clearEnrichments)
-                .map((e) -> RecordWithColumns.create(e, recordSpec()))
-                .collect(toImmutableList());
+        var records = stream(events).map(Event::clearEnrichments).map((e) -> RecordWithColumns.create(e, recordSpec())).collect(toImmutableList());
         writeAll(records);
     }
 
@@ -188,8 +134,7 @@ public final class DefaultEventStore extends MessageStorage<EventId, Event>
         private final boolean debugEnabled = logger().atDebug().isEnabled();
 
         private void stored(Event event) {
-            logger().atDebug().log(() -> format(
-                    "Stored: %s.", shortDebugString(event)));
+            logger().atDebug().log(() -> format("Stored: %s.", shortDebugString(event)));
         }
 
         private void stored(Iterable<Event> events) {
@@ -201,15 +146,11 @@ public final class DefaultEventStore extends MessageStorage<EventId, Event>
         }
 
         private void readingStart(EventStreamQuery query, StreamObserver<Event> observer) {
-            logger().atDebug().log(() -> format(
-                    "Creating stream on request: `%s` for observer: `%s`.",
-                      shortDebugString(query),
-                      observer));
+            logger().atDebug().log(() -> format("Creating stream on request: `%s` for observer: `%s`.", shortDebugString(query), observer));
         }
 
         private void readingComplete(StreamObserver<Event> observer) {
-            logger().atDebug().log(() -> format(
-                    "Observer `%s` got all queried events.", observer));
+            logger().atDebug().log(() -> format("Observer `%s` got all queried events.", observer));
         }
     }
 }

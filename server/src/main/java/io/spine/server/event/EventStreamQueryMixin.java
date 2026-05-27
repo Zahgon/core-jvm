@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.protobuf.Message;
@@ -43,9 +42,6 @@ interface EventStreamQueryMixin extends Message, EventStreamQueryOrBuilder {
      */
     @SuppressWarnings("OverlyComplexBooleanExpression")
     default boolean includeAll() {
-        return getFilterCount() == 0
-                && !hasBefore()
-                && !hasAfter()
-                && !hasLimit();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

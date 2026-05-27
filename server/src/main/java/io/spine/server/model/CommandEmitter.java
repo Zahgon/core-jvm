@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -48,10 +47,7 @@ import org.jspecify.annotations.Nullable;
  *         the type of the {@link MessageEnvelope} wrapping the method arguments
  */
 @Immutable
-public interface CommandEmitter<T,
-                                C extends MessageClass<?>,
-                                E extends MessageEnvelope<?, ?, ?>>
-        extends Receptor<T, C, E, CommandClass> {
+public interface CommandEmitter<T, C extends MessageClass<?>, E extends MessageEnvelope<?, ?, ?>> extends Receptor<T, C, E, CommandClass> {
 
     /**
      * Creates success result from the empty result of the method execution.
@@ -72,20 +68,6 @@ public interface CommandEmitter<T,
      */
     @Override
     default Success toSuccessfulOutcome(@Nullable Object rawResult, T target, E handledSignal) {
-        var result = MethodResult.from(rawResult);
-        if (result.isEmpty()) {
-            return fromEmpty(handledSignal);
-        }
-        var actorContext = handledSignal.asMessageOrigin().getActorContext();
-        var commandFactory = ActorRequestFactory.fromContext(actorContext).command();
-        var signals = ProducedCommands.newBuilder();
-        var messages = result.messages(CommandMessage.class);
-        for (var msg : messages) {
-            var command = commandFactory.create(msg);
-            signals.addCommand(command);
-        }
-        return Success.newBuilder()
-                .setProducedCommands(signals)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

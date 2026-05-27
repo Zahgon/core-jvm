@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.grpc.stub.StreamObserver;
@@ -40,7 +39,7 @@ import io.spine.core.EventContext;
 final class EventConsumers<E extends EventMessage> extends Consumers<E, EventContext, Event> {
 
     static <E extends EventMessage> Builder<E> newBuilder() {
-        return new Builder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EventConsumers(Builder<E> builder) {
@@ -49,7 +48,7 @@ final class EventConsumers<E extends EventMessage> extends Consumers<E, EventCon
 
     @Override
     StreamObserver<Event> toObserver() {
-        return new DeliveringEventObserver();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,15 +56,16 @@ final class EventConsumers<E extends EventMessage> extends Consumers<E, EventCon
      */
     private final class DeliveringEventObserver extends DeliveringObserver {
 
-        @SuppressWarnings("unchecked") // The correct type is provided by subscription impl.
+        // The correct type is provided by subscription impl.
+        @SuppressWarnings("unchecked")
         @Override
         E toMessage(Event event) {
-            return (E) event.enclosedMessage();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         EventContext toContext(Event event) {
-            return event.context();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -75,17 +75,16 @@ final class EventConsumers<E extends EventMessage> extends Consumers<E, EventCon
      * @param <E>
      *         the type of event messages
      */
-    static final class Builder<E extends EventMessage>
-        extends Consumers.Builder<E, EventContext, Event, Builder<E>> {
+    static final class Builder<E extends EventMessage> extends Consumers.Builder<E, EventContext, Event, Builder<E>> {
 
         @Override
         Builder<E> self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         EventConsumers<E> build() {
-            return new EventConsumers<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

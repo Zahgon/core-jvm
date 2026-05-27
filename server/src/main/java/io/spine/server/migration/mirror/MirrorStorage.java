@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.migration.mirror;
 
 import com.google.common.collect.ImmutableList;
@@ -34,7 +33,6 @@ import io.spine.server.storage.RecordSpec;
 import io.spine.server.storage.StorageFactory;
 import io.spine.system.server.Mirror;
 import io.spine.system.server.MirrorId;
-
 import java.util.Iterator;
 
 /**
@@ -64,25 +62,17 @@ public final class MirrorStorage extends MessageStorage<MirrorId, Mirror> {
 
     @SuppressWarnings("ConstantConditions")
     private static RecordSpec<MirrorId, Mirror> messageSpec() {
-        var spec = new RecordSpec<>(
-                MirrorId.class,
-                Mirror.class,
-                Mirror::getId,
-                ImmutableList.of(
-                        Mirror.Column.aggregateType(),
-                        Mirror.Column.wasMigrated()
-                )
-        );
+        var spec = new RecordSpec<>(MirrorId.class, Mirror.class, Mirror::getId, ImmutableList.of(Mirror.Column.aggregateType(), Mirror.Column.wasMigrated()));
         return spec;
     }
 
     @Override
     public Iterator<Mirror> readAll(RecordQuery<MirrorId, Mirror> query) {
-        return super.readAll(query);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeBatch(Iterable<Mirror> messages) {
-        super.writeBatch(messages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

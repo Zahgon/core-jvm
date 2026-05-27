@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import com.google.common.collect.ImmutableSet;
 import io.spine.server.event.EventReceiver;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.util.Optional;
 
 /**
@@ -39,9 +37,7 @@ import java.util.Optional;
  * @param <T>
  *         the type of the raw class for obtaining messaging information
  */
-public final class ReactorClassDelegate<T extends EventReceiver>
-        extends EventReceivingClassDelegate<T, EventClass, EventReactorMethod>
-        implements ReactingClass {
+public final class ReactorClassDelegate<T extends EventReceiver> extends EventReceivingClassDelegate<T, EventClass, EventReactorMethod> implements ReactingClass {
 
     public ReactorClassDelegate(Class<T> cls) {
         super(cls, new EventReactorSignature());
@@ -49,11 +45,11 @@ public final class ReactorClassDelegate<T extends EventReceiver>
 
     @Override
     public Optional<EventReactorMethod> reactorOf(EventEnvelope event) {
-        return findReceptorOf(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ImmutableSet<EventClass> reactionOutput() {
-        return producedTypes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,7 +30,6 @@ import io.spine.core.Event;
 import io.spine.protobuf.AnyPacker;
 import io.spine.server.tenant.TenantAwareRunner;
 import io.spine.server.type.EventClass;
-
 import static io.spine.grpc.StreamObservers.noOpObserver;
 
 /**
@@ -59,8 +58,6 @@ final class IncomingEventObserver extends AbstractChannelObserver {
 
     @Override
     protected void handle(ExternalMessage message) {
-        var event = AnyPacker.unpack(message.getOriginalMessage(), Event.class);
-        TenantAwareRunner.with(event.tenant())
-                         .run(() -> bus.dispatch(event, noOpObserver()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

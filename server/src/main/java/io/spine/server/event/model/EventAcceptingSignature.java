@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import io.spine.server.model.AllowedParams;
 import io.spine.server.model.Receptor;
 import io.spine.server.model.ReceptorSignature;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.annotation.Annotation;
 
 /**
@@ -38,8 +36,7 @@ import java.lang.annotation.Annotation;
  *
  * @param <H> the type of {@link Receptor} which signature this belongs to
  */
-abstract class EventAcceptingSignature<H extends Receptor<?, ?, EventEnvelope, ?>>
-        extends ReceptorSignature<H, EventEnvelope> {
+abstract class EventAcceptingSignature<H extends Receptor<?, ?, EventEnvelope, ?>> extends ReceptorSignature<H, EventEnvelope> {
 
     EventAcceptingSignature(Class<? extends Annotation> annotation) {
         super(annotation);
@@ -47,6 +44,6 @@ abstract class EventAcceptingSignature<H extends Receptor<?, ?, EventEnvelope, ?
 
     @Override
     public AllowedParams<EventEnvelope> params() {
-        return EventAcceptingMethodParams.allowed();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

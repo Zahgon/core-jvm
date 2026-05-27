@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -33,7 +32,6 @@ import io.spine.core.Origin;
 import io.spine.core.TenantId;
 import io.spine.server.tenant.TenantAwareOperation;
 import io.spine.server.tenant.TenantAwareRunner;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -50,6 +48,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 final class TenantAwareSystemWriteSide implements SystemWriteSide {
 
     private final SystemWriteSide delegate;
+
     private final TenantAwareRunner runner;
 
     private TenantAwareSystemWriteSide(TenantId tenantId, SystemWriteSide delegate) {
@@ -58,10 +57,7 @@ final class TenantAwareSystemWriteSide implements SystemWriteSide {
     }
 
     static SystemWriteSide forTenant(TenantId tenantId, SystemWriteSide systemWriteSide) {
-        checkNotNull(tenantId);
-        checkNotNull(systemWriteSide);
-        SystemWriteSide result = new TenantAwareSystemWriteSide(tenantId, systemWriteSide);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,12 +68,11 @@ final class TenantAwareSystemWriteSide implements SystemWriteSide {
     @CanIgnoreReturnValue
     @Override
     public Event postEvent(EventMessage systemEvent, Origin origin) {
-        var event = runner.evaluate(() -> delegate.postEvent(systemEvent, origin));
-        return event;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SystemFeatures features() {
-        return delegate.features();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

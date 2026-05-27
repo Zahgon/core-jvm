@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import com.google.common.collect.ImmutableList;
@@ -52,10 +51,8 @@ import io.spine.server.type.CommandEnvelope;
 import io.spine.system.server.SystemWriteSide;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Set;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.grpc.StreamObservers.noOpObserver;
 import static io.spine.system.server.WriteSideFunction.delegatingTo;
@@ -64,16 +61,20 @@ import static io.spine.system.server.WriteSideFunction.delegatingTo;
  * Dispatches the incoming commands to the corresponding handler.
  */
 @Internal
-public final class CommandBus
-        extends UnicastBus<Command, CommandEnvelope, CommandClass, CommandDispatcher> {
+public final class CommandBus extends UnicastBus<Command, CommandEnvelope, CommandClass, CommandDispatcher> {
 
-    /** Consumes tenant IDs from incoming commands. */
+    /**
+     * Consumes tenant IDs from incoming commands.
+     */
     private final Consumer<TenantId> tenantConsumer;
 
-    /** Consumes commands dispatched by this bus. */
+    /**
+     * Consumes commands dispatched by this bus.
+     */
     private final CommandFlowWatcher watcher;
 
     private final CommandScheduler scheduler;
+
     private final SystemWriteSide systemWriteSide;
 
     /**
@@ -85,7 +86,8 @@ public final class CommandBus
      */
     private final boolean multitenant;
 
-    @SuppressWarnings("FieldMayBeStatic") // It's better to keep instance, e.g., for tests.
+    // It's better to keep instance, e.g., for tests.
+    @SuppressWarnings("FieldMayBeStatic")
     private final DeadCommandHandler deadCommandHandler = new DeadCommandHandler();
 
     /**
@@ -96,7 +98,8 @@ public final class CommandBus
      * @see #validator() to getreive the non-null value of the validator
      */
     @LazyInit
-    private @MonotonicNonNull CommandValidator commandValidator;
+    @MonotonicNonNull
+    private CommandValidator commandValidator;
 
     /**
      * An observer which processes the {@linkplain io.spine.base.RejectionThrowable rejections}
@@ -115,9 +118,7 @@ public final class CommandBus
      */
     private CommandBus(Builder builder) {
         super(builder);
-        this.multitenant = builder.multitenant != null
-                           ? builder.multitenant
-                           : false;
+        this.multitenant = builder.multitenant != null ? builder.multitenant : false;
         this.scheduler = checkNotNull(builder.commandScheduler);
         this.systemWriteSide = builder.ensureSystem();
         this.tenantConsumer = checkNotNull(builder.tenantConsumer);
@@ -128,12 +129,12 @@ public final class CommandBus
      * Creates a new {@link Builder} for the {@code CommandBus}.
      */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     public boolean isMultitenant() {
-        return multitenant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,8 +149,7 @@ public final class CommandBus
      * @see AckRejectionPublisher
      */
     public void initObservers(EventBus eventBus) {
-        checkNotNull(eventBus);
-        immediateRejectionObserver = new AckRejectionPublisher(eventBus);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,19 +158,13 @@ public final class CommandBus
      */
     @Override
     @OverridingMethodsMustInvokeSuper
-    protected Iterable<BusFilter<CommandEnvelope>>
-    setupFilters(Iterable<BusFilter<CommandEnvelope>> filters) {
-        var fromSuper = super.setupFilters(filters);
-        return ImmutableList.<BusFilter<CommandEnvelope>>builder()
-                .add(new CommandReceivedTap(this::systemFor))
-                .addAll(fromSuper)
-                .add(scheduler)
-                .build();
+    protected Iterable<BusFilter<CommandEnvelope>> setupFilters(Iterable<BusFilter<CommandEnvelope>> filters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected CommandEnvelope toEnvelope(Command message) {
-        return CommandEnvelope.of(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,28 +175,13 @@ public final class CommandBus
      * @return a new instance of {@link CommandAckMonitor} with the given parameters
      */
     @Override
-    protected StreamObserver<Ack> prepareObserver(Iterable<Command> commands,
-                                                  StreamObserver<Ack> source) {
-        var wrappedSource = super.prepareObserver(commands, source);
-        var tenant = tenantOf(commands);
-        var commandAckMonitor = CommandAckMonitor.newBuilder()
-                .setTenantId(tenant)
-                .setPostedCommands(ImmutableSet.copyOf(commands))
-                .setSystemWriteSide(systemWriteSide)
-                .build();
-        var result = new CompositeObserver<>(ImmutableList.of(
-                wrappedSource,
-                immediateRejectionObserver,
-                commandAckMonitor
-        ));
-        return result;
+    protected StreamObserver<Ack> prepareObserver(Iterable<Command> commands, StreamObserver<Ack> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static TenantId tenantOf(Iterable<Command> commands) {
         var iterator = commands.iterator();
-        return iterator.hasNext()
-               ? iterator.next().tenant()
-               : TenantId.getDefaultInstance();
+        return iterator.hasNext() ? iterator.next().tenant() : TenantId.getDefaultInstance();
     }
 
     private SystemWriteSide systemFor(TenantId tenantId) {
@@ -212,12 +191,9 @@ public final class CommandBus
     }
 
     @Override
-    @SuppressWarnings("ResultOfMethodCallIgnored"
-            /* Dispatching outcome is reported via system events, if needed. */)
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     protected void dispatch(CommandEnvelope command) {
-        var dispatcher = dispatcherOf(command);
-        watcher.onDispatchCommand(command);
-        dispatcher.dispatch(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,34 +205,29 @@ public final class CommandBus
      */
     @Internal
     public Set<CommandClass> registeredCommandClasses() {
-        return registry().registeredMessageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DeadMessageHandler<CommandEnvelope> deadMessageHandler() {
-        return deadCommandHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EnvelopeValidator<CommandEnvelope> validator() {
-        if (commandValidator == null) {
-            commandValidator = new CommandValidator(this);
-        }
-        return commandValidator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Passes a previously scheduled command to the corresponding dispatcher.
      */
     void postPreviouslyScheduled(Command command) {
-        var commandEnvelope = CommandEnvelope.of(command);
-        dispatch(commandEnvelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void store(Iterable<Command> commands) {
-        var tenantId = tenantOf(commands);
-        tenantConsumer.accept(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,17 +237,13 @@ public final class CommandBus
      */
     @Override
     protected CommandDispatcherRegistry registry() {
-        return (CommandDispatcherRegistry) super.registry();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The {@code Builder} for {@code CommandBus}.
      */
-    public static class Builder extends BusBuilder<Builder,
-                                                   Command,
-                                                   CommandEnvelope,
-                                                   CommandClass,
-                                                   CommandDispatcher> {
+    public static class Builder extends BusBuilder<Builder, Command, CommandEnvelope, CommandClass, CommandDispatcher> {
 
         /**
          * The multi-tenancy flag for the {@code CommandBus} to build.
@@ -288,33 +255,40 @@ public final class CommandBus
          * <p>If set directly, the value would be matched to the multi-tenancy flag of
          * {@code BoundedContext}.
          */
-        private @Nullable Boolean multitenant;
-        private @Nullable CommandFlowWatcher watcher;
-        private @MonotonicNonNull Consumer<TenantId> tenantConsumer;
-        private @MonotonicNonNull CommandScheduler commandScheduler;
+        @Nullable
+        private Boolean multitenant;
 
-        /** Prevents direct instantiation. */
+        @Nullable
+        private CommandFlowWatcher watcher;
+
+        @MonotonicNonNull
+        private Consumer<TenantId> tenantConsumer;
+
+        @MonotonicNonNull
+        private CommandScheduler commandScheduler;
+
+        /**
+         * Prevents direct instantiation.
+         */
         private Builder() {
             super();
         }
 
         @Override
         protected CommandDispatcherRegistry newRegistry() {
-            return new CommandDispatcherRegistry();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Internal
         @CanIgnoreReturnValue
         public Builder setMultitenant(@Nullable Boolean multitenant) {
-            this.multitenant = multitenant;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Internal
         @CanIgnoreReturnValue
         public Builder setWatcher(CommandFlowWatcher watcher) {
-            this.watcher = watcher;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -326,33 +300,13 @@ public final class CommandBus
         @Override
         @CheckReturnValue
         public CommandBus build() {
-            var writeSide = ensureSystem();
-            var tenantIndex = ensureTenantIndex();
-
-            commandScheduler =
-                    ServerEnvironment.instance()
-                                     .newCommandScheduler();
-
-            if (watcher == null) {
-                watcher = new FlightRecorder(
-                        (tenantId) -> delegatingTo(writeSide).get(tenantId)
-                );
-            }
-            commandScheduler.setWatcher(watcher);
-
-            tenantConsumer = tenantIndex::keep;
-
-            var commandBus = createCommandBus();
-
-            commandScheduler.setCommandBus(commandBus);
-
-            return commandBus;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         @CheckReturnValue
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckReturnValue

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.core.Ack;
@@ -31,9 +30,7 @@ import io.spine.core.Command;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.system.server.WriteSideFunction;
 import io.spine.system.server.event.CommandReceived;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -55,18 +52,11 @@ final class CommandReceivedTap implements CommandFilter {
 
     @Override
     public Optional<Ack> filter(CommandEnvelope envelope) {
-        var systemEvent = systemEvent(envelope.command());
-        var tenantId = envelope.tenantId();
-        var writeSide = writeSideFunction.get(tenantId);
-        writeSide.postEvent(systemEvent, envelope.asMessageOrigin());
-        return letPass();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static CommandReceived systemEvent(Command domainCommand) {
-        var result = CommandReceived.newBuilder()
-                .setId(domainCommand.getId())
-                .setPayload(domainCommand)
-                .build();
+        var result = CommandReceived.newBuilder().setId(domainCommand.getId()).setPayload(domainCommand).build();
         return result;
     }
 }

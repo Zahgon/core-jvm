@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.command.model;
 
 import com.google.common.collect.ImmutableSet;
@@ -39,11 +38,9 @@ import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.server.type.EventClass;
 import io.spine.type.MessageClass;
-
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Optional;
-
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 import static io.spine.server.event.RejectionFactory.reject;
 
@@ -56,9 +53,7 @@ import static io.spine.server.event.RejectionFactory.reject;
  *         the type of the produced message classes
  */
 @Immutable
-public abstract class CommandReceptor<T extends EventProducer,
-                                      R extends MessageClass<?>>
-        extends AbstractReceptor<T, CommandMessage, CommandClass, CommandEnvelope, R> {
+public abstract class CommandReceptor<T extends EventProducer, R extends MessageClass<?>> extends AbstractReceptor<T, CommandMessage, CommandClass, CommandEnvelope, R> {
 
     CommandReceptor(Method method, ParameterSpec<CommandEnvelope> params) {
         super(checkNotFiltered(method, "command accepting"), params);
@@ -66,7 +61,7 @@ public abstract class CommandReceptor<T extends EventProducer,
 
     @Override
     public final CommandClass messageClass() {
-        return CommandClass.from(rawMessageClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,30 +69,16 @@ public abstract class CommandReceptor<T extends EventProducer,
      * if no rejections are thrown.
      */
     public ImmutableSet<EventClass> rejections() {
-        var exceptionTypes = rawMethod().getExceptionTypes();
-        @SuppressWarnings("unchecked") // The cast is safe as we filter before.
-        var result = Arrays.stream(exceptionTypes)
-                .filter(RejectionThrowable.class::isAssignableFrom)
-                .map(c -> (Class<RejectionThrowable>) c)
-                .map(EventClass::fromThrowable)
-                .collect(toImmutableSet());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected final Optional<Success>
-    handleRejection(T target, CommandEnvelope origin, RejectionThrowable throwable) {
-        var command = origin.outerObject();
-        throwable.initProducer(target.producerId());
-        var rejection = reject(command, throwable);
-        var success = Success.newBuilder()
-                .setRejection(rejection)
-                .build();
-        return Optional.of(success);
+    protected final Optional<Success> handleRejection(T target, CommandEnvelope origin, RejectionThrowable throwable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final ArgumentFilter createFilter() {
-        return ArgumentFilter.acceptingAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

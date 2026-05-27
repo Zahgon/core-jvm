@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.stand;
 
 import io.spine.base.EntityState;
@@ -49,9 +48,6 @@ final class EntityDeletionHandler extends NoLongerMatchingHandler {
 
     @Override
     protected EntityState<?> lastKnownStateFrom(EventEnvelope event) {
-        var message = (EntityDeleted) event.message();
-        var newState = message.getLastState();
-        var result = (EntityState<?>) AnyPacker.unpack(newState);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

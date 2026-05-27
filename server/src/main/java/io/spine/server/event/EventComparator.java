@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.protobuf.util.Timestamps;
 import io.spine.annotation.Internal;
 import io.spine.core.Event;
 import io.spine.core.EventContext;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Comparator;
@@ -43,6 +41,7 @@ public abstract class EventComparator implements Comparator<Event>, Serializable
 
     @Serial
     private static final long serialVersionUID = 0L;
+
     private static final EventComparator chronologically = new Chronological();
 
     private EventComparator() {
@@ -58,7 +57,7 @@ public abstract class EventComparator implements Comparator<Event>, Serializable
      * event identifiers} are compared lexicographically.
      */
     public static EventComparator chronological() {
-        return chronologically;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,15 +72,7 @@ public abstract class EventComparator implements Comparator<Event>, Serializable
 
         @Override
         public int compare(Event e1, Event e2) {
-            var result = Comparator
-                    .comparing(Event::timestamp, Timestamps.comparator())
-                    .thenComparing((e) -> e.getContext()
-                                           .getVersion()
-                                           .getNumber())
-                    .thenComparing((e) -> e.getId()
-                                           .getValue())
-                    .compare(e1, e2);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

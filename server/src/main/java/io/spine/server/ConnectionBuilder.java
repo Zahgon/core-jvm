@@ -23,13 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -44,18 +41,19 @@ import static com.google.common.base.Preconditions.checkNotNull;
  */
 public abstract class ConnectionBuilder {
 
-    private final @Nullable Integer port;
-    private final @Nullable String serverName;
+    @Nullable
+    private final Integer port;
+
+    @Nullable
+    private final String serverName;
 
     ConnectionBuilder(@Nullable Integer port, @Nullable String serverName) {
         if (port != null) {
-            checkArgument(serverName == null,
-                          "`serverName` must be `null` if `port` is defined.");
+            checkArgument(serverName == null, "`serverName` must be `null` if `port` is defined.");
             this.port = port;
             this.serverName = null;
         } else {
-            checkArgument(serverName != null,
-                          "Either `port` or `serverName` must be defined.");
+            checkArgument(serverName != null, "Either `port` or `serverName` must be defined.");
             this.serverName = serverName;
             this.port = null;
         }
@@ -67,7 +65,7 @@ public abstract class ConnectionBuilder {
      * @return {@code true} if the port was set, {@code false} otherwise
      */
     public final boolean hasPort() {
-        return port != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,8 +75,7 @@ public abstract class ConnectionBuilder {
      * @throws NullPointerException if the port was not set (in-process connection)
      */
     public final int getPort() {
-        checkNotNull(port);
-        return port;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +95,7 @@ public abstract class ConnectionBuilder {
      * @return {@code true} if the server name was set, {@code false} otherwise
      */
     public final boolean hasServerName() {
-        return serverName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +105,7 @@ public abstract class ConnectionBuilder {
      * @throws NullPointerException if the server name was not set (port-based connection)
      */
     public final String getServerName() {
-        return serverName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

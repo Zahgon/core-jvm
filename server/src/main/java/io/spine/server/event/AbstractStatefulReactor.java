@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.common.collect.ImmutableSet;
@@ -38,10 +37,8 @@ import io.spine.server.entity.Repository;
 import io.spine.server.type.EventEnvelope;
 import io.spine.type.TypeUrl;
 import io.spine.validation.ValidatingBuilder;
-
 import java.util.Optional;
 import java.util.Set;
-
 import static io.spine.server.dispatch.DispatchOutcomes.sentToInbox;
 import static io.spine.util.Exceptions.newIllegalStateException;
 
@@ -57,10 +54,10 @@ import static io.spine.util.Exceptions.newIllegalStateException;
  * @param <B>
  *         the type of the builders for the reactor states
  */
-public abstract class AbstractStatefulReactor<I, S extends Message, B extends ValidatingBuilder<S>>
-        extends AbstractEventReactor {
+public abstract class AbstractStatefulReactor<I, S extends Message, B extends ValidatingBuilder<S>> extends AbstractEventReactor {
 
     private final Inbox<I> inbox;
+
     private final Object endpointLock = new Object();
 
     private B builder;
@@ -69,7 +66,7 @@ public abstract class AbstractStatefulReactor<I, S extends Message, B extends Va
      * Returns the current state as a {@code ValidatingBuilder} for the respective message.
      */
     protected B builder() {
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,26 +74,18 @@ public abstract class AbstractStatefulReactor<I, S extends Message, B extends Va
      */
     protected AbstractStatefulReactor(TypeUrl stateType) {
         super();
-        var delivery = ServerEnvironment.instance()
-                                        .delivery();
+        var delivery = ServerEnvironment.instance().delivery();
         this.inbox = configureInbox(delivery, stateType);
     }
 
     private Inbox<I> configureInbox(Delivery delivery, TypeUrl stateType) {
         Inbox.Builder<I> builder = delivery.newInbox(stateType);
-        return builder.addEventEndpoint(InboxLabel.REACT_UPON_EVENT, EventEndpoint::new)
-                      .build();
+        return builder.addEventEndpoint(InboxLabel.REACT_UPON_EVENT, EventEndpoint::new).build();
     }
 
     @Override
     public DispatchOutcome dispatch(EventEnvelope event) {
-        Set<I> targets = route(event);
-        for (var target : targets) {
-            inbox.send(event)
-                 .toReactor(target);
-        }
-        var outcome = sentToInbox(event, targets);
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,8 +114,7 @@ public abstract class AbstractStatefulReactor<I, S extends Message, B extends Va
      * as-is.
      */
     protected final void flushState() {
-        var newState = builder().build();
-        store(newState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,12 +143,7 @@ public abstract class AbstractStatefulReactor<I, S extends Message, B extends Va
          */
         @Override
         public DispatchOutcome dispatchTo(I targetId) {
-            synchronized (endpointLock) {
-                loadIntoBuilder(targetId);
-                var outcome = AbstractStatefulReactor.super.dispatch(envelope);
-                flushState();
-                return outcome;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -169,7 +152,7 @@ public abstract class AbstractStatefulReactor<I, S extends Message, B extends Va
          */
         @Override
         public void onDuplicate(I target, EventEnvelope envelope) {
-            // Do nothing.
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,17 +164,13 @@ public abstract class AbstractStatefulReactor<I, S extends Message, B extends Va
          */
         @Override
         public Repository<I, ?> repository() throws IllegalStateException {
-            throw newIllegalStateException("`%s` has no repository.", getClass());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         private void loadIntoBuilder(I id) {
             var existingState = load(id);
-            AbstractStatefulReactor.this.builder =
-                    existingState.isPresent()
-                    ? (B) existingState.get()
-                                       .toBuilder()
-                    : newStateBuilderWith(id);
+            AbstractStatefulReactor.this.builder = existingState.isPresent() ? (B) existingState.get().toBuilder() : newStateBuilderWith(id);
         }
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.type;
 
 import com.google.common.collect.ImmutableSet;
@@ -37,11 +36,9 @@ import io.spine.core.Event;
 import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.MessageClass;
 import io.spine.type.TypeUrl;
-
 import java.io.Serial;
 import java.lang.reflect.Method;
 import java.util.Arrays;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.core.Events.ensureMessage;
@@ -54,7 +51,7 @@ public final class EventClass extends MessageClass<EventMessage> {
 
     @Serial
     private static final long serialVersionUID = 0L;
-    
+
     /**
      * The name of the {@link RejectionThrowable#messageThrown()} method.
      *
@@ -74,27 +71,18 @@ public final class EventClass extends MessageClass<EventMessage> {
      * Creates a new instance of the event class.
      *
      * @param rawClass
-      *     a class of an event message or a rejection message
+     *     a class of an event message or a rejection message
      * @return new instance
      */
     public static EventClass from(Class<? extends EventMessage> rawClass) {
-        return new EventClass(checkNotNull(rawClass));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the class of the rejection by the class of corresponding throwable message.
      */
     public static EventClass fromThrowable(Class<? extends RejectionThrowable> cls) {
-        Method messageThrownMethod;
-        try {
-            messageThrownMethod = cls.getMethod(MESSAGE_THROWN_METHOD);
-        } catch (NoSuchMethodException e) {
-            throw illegalStateWithCauseOf(e);
-        }
-        @SuppressWarnings("unchecked") // Safe as declared by `RejectionThrowable.messageThrown`.
-        var returnType = (Class<? extends RejectionMessage>)
-                messageThrownMethod.getReturnType();
-        return from(returnType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,13 +91,10 @@ public final class EventClass extends MessageClass<EventMessage> {
      * @throws IllegalArgumentException
      *         if the passed {@code TypeUrl} does not represent an event type
      */
-    @SuppressWarnings("unchecked") // Logically checked.
+    // Logically checked.
+    @SuppressWarnings("unchecked")
     public static EventClass from(TypeUrl typeUrl) {
-        Class<? extends Message> messageClass = typeUrl.getMessageClass();
-        checkArgument(EventMessage.class.isAssignableFrom(messageClass),
-                      "Event class cannot be constructed from non-EventMessage type URL: `%s`.",
-                      typeUrl.value());
-        return new EventClass((Class<? extends EventMessage>) messageClass, typeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +103,7 @@ public final class EventClass extends MessageClass<EventMessage> {
      * <p>Named {@code from} to avoid collision with {@link #of(Message)}.
      */
     public static EventClass from(Event event) {
-        return from(event.enclosedTypeUrl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,20 +119,14 @@ public final class EventClass extends MessageClass<EventMessage> {
      * @return new instance
      */
     public static EventClass of(Message eventOrMessage) {
-        var eventMessage = ensureMessage(eventOrMessage);
-        var typeUrl = eventMessage.typeUrl();
-        return new EventClass(eventMessage.getClass(), typeUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a set of {@code EventClass} from the passed set.
      */
     public static ImmutableSet<EventClass> setOf(Iterable<Class<? extends EventMessage>> classes) {
-        ImmutableSet.Builder<EventClass> builder = ImmutableSet.builder();
-        for (var cls : classes) {
-            builder.add(from(cls));
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,21 +134,21 @@ public final class EventClass extends MessageClass<EventMessage> {
      */
     @SafeVarargs
     public static ImmutableSet<EventClass> setOf(Class<? extends EventMessage>... classes) {
-        return setOf(Arrays.asList(classes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a set with only one passed {@code EventClass}.
      */
     public static ImmutableSet<EventClass> setOf(Class<? extends EventMessage> cls) {
-        return ImmutableSet.of(from(cls));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an empty {@code EventClass} set.
      */
-    public static ImmutableSet<EventClass> emptySet(){
-        return ImmutableSet.of();
+    public static ImmutableSet<EventClass> emptySet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,6 +156,6 @@ public final class EventClass extends MessageClass<EventMessage> {
      */
     @Internal
     public boolean isEntityStateChanged() {
-        return value().equals(EntityStateChanged.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

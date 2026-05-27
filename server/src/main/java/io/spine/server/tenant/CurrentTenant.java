@@ -23,13 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.core.TenantId;
-
 import java.util.Optional;
-
 import static io.spine.util.Preconditions2.checkNotDefaultArg;
 
 /**
@@ -42,7 +39,9 @@ final class CurrentTenant {
 
     private static final ThreadLocal<TenantId> threadLocal = new ThreadLocal<>();
 
-    /** Prevent instantiation of this utility class. */
+    /**
+     * Prevent instantiation of this utility class.
+     */
     private CurrentTenant() {
     }
 
@@ -53,8 +52,7 @@ final class CurrentTenant {
      *         the current thread works not in a multi-tenant context
      */
     static Optional<TenantId> get() {
-        var result = threadLocal.get();
-        return Optional.ofNullable(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,12 +64,7 @@ final class CurrentTenant {
      * @throws IllegalStateException if the is no current tenant ID set
      */
     static TenantId ensure() throws IllegalStateException {
-        var currentTenant = get();
-        if (currentTenant.isEmpty()) {
-            throw new IllegalStateException(
-                    "No current `TenantId` set in multi-tenant execution context.");
-        }
-        return currentTenant.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,14 +73,13 @@ final class CurrentTenant {
      * @param tenantId a non-null and non-default instance of {@code TenantId}
      */
     static void set(TenantId tenantId) {
-        checkNotDefaultArg(tenantId, "A tenant ID must not be a default value.");
-        threadLocal.set(tenantId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears the stored value.
      */
     static void clear() {
-        threadLocal.set(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

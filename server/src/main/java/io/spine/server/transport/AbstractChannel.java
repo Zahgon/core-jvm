@@ -26,7 +26,6 @@
 package io.spine.server.transport;
 
 import io.spine.annotation.SPI;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -43,6 +42,6 @@ public abstract class AbstractChannel implements MessageChannel {
 
     @Override
     public ChannelId id() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

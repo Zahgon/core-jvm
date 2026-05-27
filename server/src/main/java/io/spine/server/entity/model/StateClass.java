@@ -30,9 +30,7 @@ import io.spine.server.entity.Entity;
 import io.spine.server.type.EventClass;
 import io.spine.system.server.event.EntityStateChanged;
 import io.spine.type.MessageClass;
-
 import java.io.Serial;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -44,6 +42,7 @@ public final class StateClass<I> extends MessageClass<EntityState<?>> {
 
     @Serial
     private static final long serialVersionUID = 0L;
+
     private static final EventClass UPDATE_EVENT = EventClass.from(EntityStateChanged.class);
 
     private StateClass(Class<? extends EntityState<?>> value) {
@@ -54,26 +53,21 @@ public final class StateClass<I> extends MessageClass<EntityState<?>> {
      * Obtains the class of the state of the given entity.
      */
     public static <I> StateClass<I> of(Entity<I, ?> entity) {
-        checkNotNull(entity);
-        var state = entity.state();
-        return of(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an instance of {@code StateClass} from the class of the given message.
      */
     public static <I> StateClass<I> of(EntityState<I> state) {
-        checkNotNull(state);
-        Class<? extends EntityState<I>> value = typedWithGeneric(state.getClass());
-        return from(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates an instance of {@code StateClass} from the given class.
      */
     public static <I> StateClass<I> from(Class<? extends EntityState<I>> value) {
-        checkNotNull(value);
-        return new StateClass<>(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,29 +76,30 @@ public final class StateClass<I> extends MessageClass<EntityState<?>> {
      * @apiNote Use this method instead of a {@linkplain #from(Class) parameterized one}
      *         when the generic parameter {@code I} is unknown
      */
-    @SuppressWarnings({"rawtypes", "unchecked"})    // see API note
+    // see API note
+    @SuppressWarnings({ "rawtypes", "unchecked" })
     public static StateClass<?> of(Class<? extends EntityState> value) {
-        checkNotNull(value);
-        return new StateClass(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Class<? extends EntityState<I>> value() {
-        return typedWithGeneric(super.value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <P> Class<? extends EntityState<P>> typedValue() {
-        return typedWithGeneric(super.value());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the built-in class of events emitted when an entity state is updated.
      */
     public static EventClass updateEvent() {
-        return UPDATE_EVENT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("unchecked")    // See usages; ensured by the `I` declaration of the class.
+    // See usages; ensured by the `I` declaration of the class.
+    @SuppressWarnings("unchecked")
     private static <P> Class<? extends EntityState<P>> typedWithGeneric(Class<?> value) {
         return (Class<? extends EntityState<P>>) value;
     }

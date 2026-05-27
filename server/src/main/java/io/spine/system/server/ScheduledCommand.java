@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.system.server;
 
 import io.spine.core.Command;
@@ -38,8 +37,7 @@ import io.spine.system.server.event.CommandScheduled;
 /**
  * Information about a scheduled command.
  */
-final class ScheduledCommand
-        extends Projection<CommandId, ScheduledCommandRecord, ScheduledCommandRecord.Builder> {
+final class ScheduledCommand extends Projection<CommandId, ScheduledCommandRecord, ScheduledCommandRecord.Builder> {
 
     private ScheduledCommand(CommandId id) {
         super(id);
@@ -47,26 +45,18 @@ final class ScheduledCommand
 
     @Subscribe
     void on(CommandScheduled event, EventContext context) {
-        var command = context.get(Command.class);
-        var commandWithSchedule = withSchedule(command, event.getSchedule());
-        builder().setId(event.getId())
-                 .setCommand(commandWithSchedule)
-                 .setSchedulingTime(context.getTimestamp());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Command withSchedule(Command source, CommandContext.Schedule schedule) {
-        var updatedContext = source.context()
-                .toBuilder()
-                .setSchedule(schedule)
-                .build();
-        var updatedCommand = source.toBuilder()
-                .setContext(updatedContext)
-                .build();
+        var updatedContext = source.context().toBuilder().setSchedule(schedule).build();
+        var updatedCommand = source.toBuilder().setContext(updatedContext).build();
         return updatedCommand;
     }
 
     @Subscribe
-    void on(@SuppressWarnings("unused") /* Defines the event type. */ CommandDispatched ignored) {
-        setDeleted(true);
+    void on(@SuppressWarnings("unused") /* Defines the event type. */
+    CommandDispatched ignored) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

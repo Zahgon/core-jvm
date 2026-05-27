@@ -23,11 +23,9 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -64,7 +62,7 @@ public final class TopicBuilder extends TargetBuilder<Topic, TopicBuilder> {
     }
 
     /**
-     * Generates a new {@link io.spine.client.Topic Topic} instance with current builder 
+     * Generates a new {@link io.spine.client.Topic Topic} instance with current builder
      * configuration.
      *
      * @return a new {@link io.spine.client.Topic Topic}
@@ -74,15 +72,11 @@ public final class TopicBuilder extends TargetBuilder<Topic, TopicBuilder> {
      */
     @Override
     public Topic build() {
-        var target = buildTarget();
-        target.checkValid();
-        var mask = composeMask();
-        var topic = topicFactory.composeTopic(target, mask);
-        return topic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     TopicBuilder self() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

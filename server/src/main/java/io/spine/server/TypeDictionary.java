@@ -23,20 +23,17 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server;
 
 import com.google.common.collect.ImmutableCollection;
 import com.google.common.collect.ImmutableMap;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import io.spine.type.TypeUrl;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 
 /**
@@ -57,7 +54,7 @@ final class TypeDictionary {
      * Creates a new builder for a type dictionary.
      */
     static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,22 +65,21 @@ final class TypeDictionary {
      * @return the bounded context or empty {@code Optional}
      */
     Optional<BoundedContext> find(TypeUrl type) {
-        var result = Optional.ofNullable(map.get(type));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the bounded contexts listed in this dictionary.
      */
     ImmutableCollection<BoundedContext> contexts() {
-        return map.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Tells if this dictionary empty or not.
      */
     boolean isEmpty() {
-        return map.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,20 +99,15 @@ final class TypeDictionary {
          * @return this builder instance
          */
         @CanIgnoreReturnValue
-        Builder putAll(BoundedContext context,
-                       Function<BoundedContext, Set<TypeUrl>> typeSupplier) {
-            checkNotNull(context);
-            checkNotNull(typeSupplier);
-            var types = typeSupplier.apply(context);
-            types.forEach(type -> map.put(type, context));
-            return this;
+        Builder putAll(BoundedContext context, Function<BoundedContext, Set<TypeUrl>> typeSupplier) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Creates new type dictionary.
          */
         TypeDictionary build() {
-            return new TypeDictionary(map);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

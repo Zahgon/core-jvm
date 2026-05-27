@@ -39,10 +39,8 @@ import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.dispatch.DispatchOutcomeHandler;
 import io.spine.validation.NonValidated;
 import io.spine.validation.ValidatingBuilder;
-
 import java.util.List;
 import java.util.function.Consumer;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Lists.newLinkedList;
 import static io.spine.base.Errors.causeOf;
@@ -79,10 +77,7 @@ import static java.lang.String.format;
  */
 @SuppressWarnings("ClassWithTooManyMethods")
 @Internal
-public abstract class Transaction<I,
-                                  E extends TransactionalEntity<I, S, B>,
-                                  S extends EntityState<I>,
-                                  B extends ValidatingBuilder<S>> {
+public abstract class Transaction<I, E extends TransactionalEntity<I, S, B>, S extends EntityState<I>, B extends ValidatingBuilder<S>> {
 
     /**
      * The entity, which state and attributes are modified in this transaction.
@@ -149,7 +144,8 @@ public abstract class Transaction<I,
      * <p>Has {@code true} value since the transaction instance creation
      * until {@linkplain #commit() commit()} is performed.
      */
-    @SuppressWarnings("UnusedAssignment") // is used to make the initial tx. state explicit.
+    // is used to make the initial tx. state explicit.
+    @SuppressWarnings("UnusedAssignment")
     private boolean active = false;
 
     /**
@@ -180,7 +176,6 @@ public abstract class Transaction<I,
         this.version = entity.version();
         this.lifecycleFlags = entity.lifecycleFlags();
         this.active = true;
-
         this.transactionListener = new SilentWitness<>();
         injectTo(entity);
         this.entityBeforeTransaction = entityRecord();
@@ -193,20 +188,8 @@ public abstract class Transaction<I,
      * the field is required, initializes the builder with the value of the entity ID.
      */
     @VisibleForTesting
-    static <I,
-            E extends TransactionalEntity<I, S, B>,
-            S extends EntityState<I>,
-            B extends ValidatingBuilder<S>>
-    B toBuilder(E entity) {
-        var currentState = entity.state();
-        @SuppressWarnings("unchecked") // ensured by argument of <E>.
-        var result = (B) currentState.toBuilder();
-
-        if (currentState.equals(entity.defaultState())) {
-            var idField = IdField.of(entity.modelClass());
-            idField.initBuilder(result, entity.id());
-        }
-        return result;
+    static <I, E extends TransactionalEntity<I, S, B>, S extends EntityState<I>, B extends ValidatingBuilder<S>> B toBuilder(E entity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,41 +219,36 @@ public abstract class Transaction<I,
      */
     @VisibleForTesting
     final boolean isActive() {
-        return active;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the value of the lifecycle flags, as of the current state within this transaction.
      */
     protected LifecycleFlags lifecycleFlags() {
-        return lifecycleFlags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the {@link MessageId} of the entity under the transaction.
      */
     MessageId entityId() {
-        var typeUrl = entity.state().typeUrl();
-        return MessageId.newBuilder()
-                .setId(Identifier.pack(entity.id()))
-                .setTypeUrl(typeUrl.value())
-                .setVersion(entity.version())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final E entity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the version of the entity, modified within this transaction.
      */
     protected final Version version() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final List<Phase<I>> phases() {
-        return ImmutableList.copyOf(phases);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,12 +266,7 @@ public abstract class Transaction<I,
      */
     @CanIgnoreReturnValue
     protected final DispatchOutcome propagate(Phase<I> phase) {
-        var listener = listener();
-        listener.onBeforePhase(phase);
-        var outcome = propagateFailsafe(phase);
-        phases.add(phase);
-        listener.onAfterPhase(phase);
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,17 +282,11 @@ public abstract class Transaction<I,
     private DispatchOutcome propagateFailsafe(Phase<I> phase) {
         try {
             var outcome = phase.propagate();
-            return DispatchOutcomeHandler.from(outcome)
-                    .onError(this::rollback)
-                    .onRejection(this::rollback)
-                    .handle();
+            return DispatchOutcomeHandler.from(outcome).onError(this::rollback).onRejection(this::rollback).handle();
         } catch (Throwable t) {
             var rootCause = causeOf(t);
             rollback(rootCause);
-            return DispatchOutcome.newBuilder()
-                    .setPropagatedSignal(phase.signal().messageId())
-                    .setError(rootCause)
-                    .build();
+            return DispatchOutcome.newBuilder().setPropagatedSignal(phase.signal().messageId()).setError(rootCause).build();
         }
     }
 
@@ -336,12 +303,7 @@ public abstract class Transaction<I,
      */
     @SuppressWarnings("unchecked")
     final void incrementStateAndVersion(VersionIncrement increment) {
-        var nextVersion = increment.nextVersion();
-        checkIsIncrement(version(), nextVersion);
-        setVersion(nextVersion);
-        var newState = builder().build();
-        builder = (B) newState.toBuilder();
-        entity().updateState(newState, nextVersion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,9 +314,7 @@ public abstract class Transaction<I,
      * @see #commit()
      */
     public final void commitIfActive() throws InvalidEntityStateException, IllegalStateException {
-        if (active) {
-            commit();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,9 +327,7 @@ public abstract class Transaction<I,
      */
     @VisibleForTesting
     public final void commit() throws InvalidEntityStateException, IllegalStateException {
-        executeOnBeforeCommit();
-        var newState = builder().buildPartial();
-        doCommit(newState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -433,7 +391,7 @@ public abstract class Transaction<I,
      */
     @VisibleForTesting
     final void deactivate() {
-        this.active = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void executeOnBeforeCommit() {
@@ -442,20 +400,13 @@ public abstract class Transaction<I,
 
     private void beforeCommit(S newState, Version newVersion) {
         var newFlags = lifecycleFlags();
-        @NonValidated EntityRecord record = EntityRecord.newBuilder()
-                .setEntityId(Identifier.pack(entity.id()))
-                .setState(pack(newState))
-                .setLifecycleFlags(newFlags)
-                .setVersion(newVersion)
-                .buildPartial();
+        @NonValidated
+        EntityRecord record = EntityRecord.newBuilder().setEntityId(Identifier.pack(entity.id())).setState(pack(newState)).setLifecycleFlags(newFlags).setVersion(newVersion).buildPartial();
         transactionListener.onBeforeCommit(record);
     }
 
     private void afterCommit(EntityRecord newEntity) {
-        var change = EntityRecordChange.newBuilder()
-                .setPreviousValue(entityBeforeTransaction)
-                .setNewValue(newEntity)
-                .build();
+        var change = EntityRecordChange.newBuilder().setPreviousValue(entityBeforeTransaction).setNewValue(newEntity).build();
         transactionListener.onAfterCommit(change);
     }
 
@@ -468,7 +419,7 @@ public abstract class Transaction<I,
      */
     @VisibleForTesting
     final void rollback(Error cause) {
-        doRollback(record -> listener().onTransactionFailed(cause, record));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -483,12 +434,8 @@ public abstract class Transaction<I,
     }
 
     private void doRollback(Consumer<EntityRecord> recordConsumer) {
-        @NonValidated EntityRecord record = EntityRecord.newBuilder()
-                .setEntityId(Identifier.pack(entity.id()))
-                .setState(pack(currentBuilderState()))
-                .setVersion(version)
-                .setLifecycleFlags(lifecycleFlags())
-                .buildPartial();
+        @NonValidated
+        EntityRecord record = EntityRecord.newBuilder().setEntityId(Identifier.pack(entity.id())).setState(pack(currentBuilderState())).setVersion(version).setLifecycleFlags(lifecycleFlags()).buildPartial();
         recordConsumer.accept(record);
         rollbackStateAndVersion();
         deactivate();
@@ -518,15 +465,11 @@ public abstract class Transaction<I,
         var version = entity.version();
         var state = pack(entity.state());
         var lifecycleFlags = entity.lifecycleFlags();
-        return EntityRecord.newBuilder()
-                .setEntityId(entityId)
-                .setVersion(version)
-                .setState(state)
-                .setLifecycleFlags(lifecycleFlags)
-                .build();
+        return EntityRecord.newBuilder().setEntityId(entityId).setVersion(version).setState(state).setLifecycleFlags(lifecycleFlags).build();
     }
 
-    private @NonValidated S currentBuilderState() {
+    @NonValidated
+    private S currentBuilderState() {
         return builder.buildPartial();
     }
 
@@ -539,34 +482,30 @@ public abstract class Transaction<I,
      * Applies lifecycle flag modifications to the entity under transaction.
      */
     protected final void commitAttributeChanges() {
-        entity.setLifecycleFlags(lifecycleFlags());
-        entity.updateStateChanged();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final void initAll(S state, Version version) {
-        var builder = builder();
-        builder.clear();
-        builder.mergeFrom(state);
-        initVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the builder for the current transaction.
      */
     final B builder() {
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Allows to determine, whether this transaction is active or not.
      */
     final boolean stateChanged() {
-        return stateChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     final void markStateChanged() {
-        this.stateChanged = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -580,8 +519,7 @@ public abstract class Transaction<I,
     }
 
     final void setVersion(Version version) {
-        checkNotNull(version);
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,13 +536,9 @@ public abstract class Transaction<I,
      */
     private void initVersion(Version version) {
         checkNotNull(version);
-
         var versionNumber = this.version.getNumber();
         if (versionNumber > 0) {
-            var errMsg = format(
-                    "initVersion() called on an entity with non-zero version number (%d).",
-                    versionNumber
-            );
+            var errMsg = format("initVersion() called on an entity with non-zero version number (%d).", versionNumber);
             throw new IllegalStateException(errMsg);
         }
         setVersion(version);
@@ -628,25 +562,20 @@ public abstract class Transaction<I,
      *         the listener to use in this transaction
      */
     public final void setListener(TransactionListener<I> listener) {
-        checkNotNull(listener);
-        this.transactionListener = listener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Set {@code archived} lifecycle flag to the passed value.
      */
     protected final void setArchived(boolean archived) {
-        lifecycleFlags = lifecycleFlags.toBuilder()
-                                       .setArchived(archived)
-                                       .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Set {@code deleted} lifecycle flag to the passed value.
      */
     protected final void setDeleted(boolean deleted) {
-        lifecycleFlags = lifecycleFlags.toBuilder()
-                                       .setDeleted(deleted)
-                                       .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

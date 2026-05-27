@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.errorprone.annotations.Immutable;
@@ -49,10 +48,7 @@ import org.jspecify.annotations.Nullable;
  *         the type of the {@link MessageEnvelope} wrapping the method arguments
  */
 @Immutable
-public interface EventEmitter<T extends EventProducer,
-                              C extends MessageClass<?>,
-                              E extends MessageEnvelope<?, ?, ?>>
-        extends Receptor<T, C, E, EventClass> {
+public interface EventEmitter<T extends EventProducer, C extends MessageClass<?>, E extends MessageEnvelope<?, ?, ?>> extends Receptor<T, C, E, EventClass> {
 
     /**
      * Produces an outcome in case the event producing method call finished successfully.
@@ -63,18 +59,6 @@ public interface EventEmitter<T extends EventProducer,
      */
     @Override
     default Success toSuccessfulOutcome(@Nullable Object rawResult, T target, E handledSignal) {
-        var result = MethodResult.from(rawResult);
-        var eventFactory = EventFactory.on(handledSignal, target.producerId());
-        var version = target.version();
-
-        var producedEvents = ProducedEvents.newBuilder();
-        var eventMessages = result.messages(EventMessage.class);
-        for (var msg : eventMessages) {
-            var event = eventFactory.createEvent(msg, version);
-            producedEvents.addEvent(event);
-        }
-        return Success.newBuilder()
-                .setProducedEvents(producedEvents)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,19 +23,16 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.Message;
 import io.spine.client.CompositeFilter.CompositeOperator;
 import io.spine.value.ValueHolder;
-
 import java.io.Serial;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
-
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.client.Filters.composeFilters;
 import static io.spine.client.Filters.extractFilters;
@@ -46,9 +43,7 @@ import static io.spine.client.Filters.extractFilters;
  * @param <M>
  *         the type of a filtered message
  */
-abstract class TypedCompositeFilter<M extends Message>
-        extends ValueHolder<CompositeFilter>
-        implements CompositeMessageFilter<M> {
+abstract class TypedCompositeFilter<M extends Message> extends ValueHolder<CompositeFilter> implements CompositeMessageFilter<M> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -57,29 +52,25 @@ abstract class TypedCompositeFilter<M extends Message>
 
     TypedCompositeFilter(CompositeFilter filter, Function<Filter, MessageFilter<M>> wrapper) {
         super(filter);
-        this.filters = filter.getFilterList()
-                             .stream()
-                             .map(wrapper)
-                             .collect(toImmutableList());
+        this.filters = filter.getFilterList().stream().map(wrapper).collect(toImmutableList());
     }
 
-    TypedCompositeFilter(Collection<? extends TypedFilter<M>> filters,
-                         CompositeOperator operator) {
+    TypedCompositeFilter(Collection<? extends TypedFilter<M>> filters, CompositeOperator operator) {
         super(composeFilters(extractFilters(filters), operator));
         this.filters = ImmutableList.copyOf(filters);
     }
 
     CompositeFilter filter() {
-        return value();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<MessageFilter<M>> filters() {
-        return filters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompositeOperator operator() {
-        return filter().operator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

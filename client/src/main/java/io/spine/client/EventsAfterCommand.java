@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableSet;
@@ -34,7 +33,6 @@ import io.spine.core.UserId;
 import io.spine.logging.WithLogging;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableSet.toImmutableSet;
 import static io.spine.client.Filters.eq;
@@ -42,23 +40,21 @@ import static io.spine.util.Preconditions2.checkNotDefaultArg;
 
 /**
  * Subscribes to events which originate from the given command and arranges the delivery
-  * to the passed event consumers.
+ * to the passed event consumers.
  */
 final class EventsAfterCommand implements WithLogging {
 
     private final Client client;
+
     private final UserId user;
+
     private final Command command;
+
     private final MultiEventConsumers consumers;
 
-    static @NonNull ImmutableSet<Subscription>
-    subscribe(Client client,
-              Command command,
-              MultiEventConsumers consumers,
-              @Nullable ErrorHandler errorHandler) {
-        var commandOutcome = new EventsAfterCommand(client, command, consumers);
-        var result = commandOutcome.subscribeWith(errorHandler);
-        return result;
+    @NonNull
+    static ImmutableSet<Subscription> subscribe(Client client, Command command, MultiEventConsumers consumers, @Nullable ErrorHandler errorHandler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private EventsAfterCommand(Client client, Command cmd, MultiEventConsumers consumers) {
@@ -71,11 +67,7 @@ final class EventsAfterCommand implements WithLogging {
     private ImmutableSet<Subscription> subscribeWith(@Nullable ErrorHandler errorHandler) {
         var topics = eventsOf(command);
         var observer = consumers.toObserver(errorHandler);
-        var subscriptions =
-                topics.stream()
-                      .map((topic) -> client.subscriptions()
-                                            .subscribeTo(topic, observer))
-                      .collect(toImmutableSet());
+        var subscriptions = topics.stream().map((topic) -> client.subscriptions().subscribeTo(topic, observer)).collect(toImmutableSet());
         return subscriptions;
     }
 
@@ -84,23 +76,11 @@ final class EventsAfterCommand implements WithLogging {
      * as the origin.
      */
     private ImmutableSet<Topic> eventsOf(Command c) {
-        var pastMessage =
-                EventContext.Field.pastMessage()
-                                  .getField();
-        var fieldName =
-                Event.Field.context()
-                           .getField()
-                           .nested(pastMessage)
-                           .toString();
+        var pastMessage = EventContext.Field.pastMessage().getField();
+        var fieldName = Event.Field.context().getField().nested(pastMessage).toString();
         var eventTypes = consumers.eventTypes();
-        var topic = client.requestOf(user)
-                          .topic();
-        var topics =
-                eventTypes.stream()
-                          .map((eventType) -> topic.select(eventType)
-                                                   .where(eq(fieldName, c.asMessageOrigin()))
-                                                   .build())
-                          .collect(toImmutableSet());
+        var topic = client.requestOf(user).topic();
+        var topics = eventTypes.stream().map((eventType) -> topic.select(eventType).where(eq(fieldName, c.asMessageOrigin())).build()).collect(toImmutableSet());
         return topics;
     }
 }

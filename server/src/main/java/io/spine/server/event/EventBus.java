@@ -49,10 +49,8 @@ import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Optional;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.grpc.StreamObservers.noOpObserver;
@@ -96,16 +94,15 @@ import static java.util.Objects.requireNonNull;
  * @see io.spine.core.Subscribe @Subscribe
  */
 @Internal
-public final class EventBus
-        extends MulticastBus<Event, EventEnvelope, EventClass, EventDispatcher>
-        implements ContextAware {
+public final class EventBus extends MulticastBus<Event, EventEnvelope, EventClass, EventDispatcher> implements ContextAware {
 
     /**
      * The {@code EventStore} to store events before they get handled.
      *
      * @see #registerWith(BoundedContext)
      */
-    private @MonotonicNonNull EventStore eventStore;
+    @MonotonicNonNull
+    private EventStore eventStore;
 
     /**
      * The handler for dead events.
@@ -121,14 +118,18 @@ public final class EventBus
      * The validator for events posted to the bus lazily {@linkplain #validator() initialized}.
      */
     @LazyInit
-    private @MonotonicNonNull EventValidator eventValidator;
+    @MonotonicNonNull
+    private EventValidator eventValidator;
 
     /**
      *  The enricher for posted events or {@code null} if the enrichment is not supported.
      */
-    private final @Nullable EventEnricher enricher;
+    @Nullable
+    private final EventEnricher enricher;
 
-    /** Creates new instance by the passed builder. */
+    /**
+     * Creates new instance by the passed builder.
+     */
     private EventBus(Builder builder) {
         super(builder);
         this.enricher = builder.enricher;
@@ -136,20 +137,21 @@ public final class EventBus
         this.deadMessageHandler = new DeadEventTap(this::eventStore);
     }
 
-    /** Creates a builder for new {@code EventBus}. */
+    /**
+     * Creates a builder for new {@code EventBus}.
+     */
     public static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     Set<? extends EventDispatcher> dispatchersOf(EventClass eventClass) {
-        return registry().dispatchersOf(eventClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     boolean hasDispatchers(EventClass eventClass) {
-        Set<?> dispatchers = dispatchersOf(eventClass);
-        return !dispatchers.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,35 +162,29 @@ public final class EventBus
      * @return a set of classes of supported events
      */
     public Set<EventClass> registeredEventClasses() {
-        return registry().registeredMessageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected DeadMessageHandler<EventEnvelope> deadMessageHandler() {
-        return deadMessageHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EnvelopeValidator<EventEnvelope> validator() {
-        if (eventValidator == null) {
-            eventValidator = new EventValidator();
-        }
-        return eventValidator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected EventEnvelope toEnvelope(Event message) {
-        return EventEnvelope.of(message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns {@link EventStore} associated with the bus. */
+    /**
+     * Returns {@link EventStore} associated with the bus.
+     */
     public EventStore eventStore() {
-        checkNotNull(
-                eventStore,
-                "`EventStore` is not initialized. " +
-                        "Please call `EventBus.registerWith(BoundedContext)`."
-        );
-        return eventStore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,7 +198,7 @@ public final class EventBus
      * @see io.spine.server.bus.Bus#post(Signal, StreamObserver)
      */
     public void post(Event event) {
-        post(event, observer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,12 +214,12 @@ public final class EventBus
      * @see io.spine.server.bus.Bus#post(Signal, StreamObserver)
      */
     public void post(Iterable<Event> events) {
-        post(events, observer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     StreamObserver<Ack> observer() {
-        return observer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,7 +229,7 @@ public final class EventBus
      */
     @VisibleForTesting
     public boolean hasEnricher() {
-        return enricher != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,7 +240,7 @@ public final class EventBus
      */
     @VisibleForTesting
     public EventEnricher getEnricher() {
-        return checkNotNull(enricher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,23 +264,17 @@ public final class EventBus
 
     @Override
     protected void dispatch(EventEnvelope event) {
-        var enrichedEnvelope = enrich(event);
-        var dispatchersCalled = callDispatchers(enrichedEnvelope);
-        checkState(dispatchersCalled != 0,
-                   format("Message of type `%s` and ID `%s` has no dispatchers.",
-                          event.messageClass(),
-                          event.id().getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void store(Iterable<Event> events) {
-        eventStore().appendAll(events);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        super.close();
-        eventStore().close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -294,26 +284,24 @@ public final class EventBus
      */
     @Override
     protected EventDispatcherRegistry registry() {
-        return (EventDispatcherRegistry) super.registry();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     public void registerWith(BoundedContext context) {
-        eventStore =
-                ServerEnvironment.instance()
-                                 .storageFactory()
-                                 .createEventStore(context.spec());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isRegistered() {
-        return eventStore != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The {@code Builder} for {@code EventBus}. */
-    public static class Builder
-            extends BusBuilder<Builder, Event, EventEnvelope, EventClass, EventDispatcher> {
+    /**
+     * The {@code Builder} for {@code EventBus}.
+     */
+    public static class Builder extends BusBuilder<Builder, Event, EventEnvelope, EventClass, EventDispatcher> {
 
         /**
          * Optional enricher for events.
@@ -321,19 +309,25 @@ public final class EventBus
          * <p>If not set, the enrichments will NOT be supported
          * in the {@code EventBus} instance built.
          */
-        private @Nullable EventEnricher enricher;
+        @Nullable
+        private EventEnricher enricher;
 
-        /** The observer for {@link #post(Signal, StreamObserver)} operations. */
-        private @Nullable StreamObserver<Ack> observer;
+        /**
+         * The observer for {@link #post(Signal, StreamObserver)} operations.
+         */
+        @Nullable
+        private StreamObserver<Ack> observer;
 
-        /** Prevents direct instantiation. */
+        /**
+         * Prevents direct instantiation.
+         */
         private Builder() {
             super();
         }
 
         @Override
         protected DispatcherRegistry<EventClass, EventEnvelope, EventDispatcher> newRegistry() {
-            return new EventDispatcherRegistry();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -347,7 +341,7 @@ public final class EventBus
          *         the {@code Enricher} for events or {@code null} if enrichment is not supported
          */
         public void injectEnricher(EventEnricher enricher) {
-            this.enricher = checkNotNull(enricher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -356,7 +350,7 @@ public final class EventBus
          * @return {@code true} if the enricher was set, {@code false} otherwise
          */
         public boolean hasEnricher() {
-            return enricher != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -366,7 +360,7 @@ public final class EventBus
          * @throws NullPointerException if the enricher was not set
          */
         public EventEnricher getEnricher() {
-            return checkNotNull(enricher);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -384,8 +378,7 @@ public final class EventBus
          */
         @CanIgnoreReturnValue
         public Builder setObserver(StreamObserver<Ack> observer) {
-            this.observer = observer;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -394,7 +387,7 @@ public final class EventBus
          * @return {@code true} if the observer was set, {@code false} otherwise
          */
         public boolean hasObserver() {
-            return observer != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -404,11 +397,11 @@ public final class EventBus
          * @throws NullPointerException if the observer was not set
          */
         public StreamObserver<Ack> getObserver() {
-            return checkNotNull(observer);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** 
-         * Obtains {@code StreamObserver} assigned to the bus. 
+        /**
+         * Obtains {@code StreamObserver} assigned to the bus.
          *
          * @deprecated Use {@link #getObserver()} and {@link #hasObserver()} instead.
          */
@@ -426,16 +419,12 @@ public final class EventBus
         @Override
         @CheckReturnValue
         public EventBus build() {
-            if (observer == null) {
-                observer = noOpObserver();
-            }
-            var result = new EventBus(this);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

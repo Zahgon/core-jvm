@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import com.google.common.collect.ImmutableList;
@@ -48,7 +47,7 @@ final class UncommittedEvents {
      * Returns empty list of events.
      */
     static UncommittedEvents ofNone() {
-        return EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +56,7 @@ final class UncommittedEvents {
      * @return {@code true} if the list is not empty, {@code false} otherwise
      */
     boolean nonEmpty() {
-        return !events.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +65,7 @@ final class UncommittedEvents {
      * @return the list of uncommitted events
      */
     ImmutableList<Event> list() {
-        return events;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,10 +79,6 @@ final class UncommittedEvents {
      * @return new {@code UncommittedEvents} instance
      */
     UncommittedEvents append(Iterable<Event> newEvents) {
-        var newList = ImmutableList.<Event>builder()
-                .addAll(events)
-                .addAll(newEvents)
-                .build();
-        return new UncommittedEvents(newList);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

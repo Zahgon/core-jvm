@@ -23,17 +23,14 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import io.spine.server.bus.DispatcherRegistry;
 import io.spine.server.type.CommandClass;
 import io.spine.server.type.CommandEnvelope;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 
 /**
@@ -41,8 +38,7 @@ import static io.spine.util.Exceptions.newIllegalArgumentException;
  *
  * <p>There can be only one dispatcher per command class.
  */
-public final class CommandDispatcherRegistry
-        extends DispatcherRegistry<CommandClass, CommandEnvelope, CommandDispatcher> {
+public final class CommandDispatcherRegistry extends DispatcherRegistry<CommandClass, CommandEnvelope, CommandDispatcher> {
 
     /**
      * {@inheritDoc}
@@ -59,11 +55,7 @@ public final class CommandDispatcherRegistry
      */
     @Override
     public void register(CommandDispatcher dispatcher) {
-        if (dispatcher instanceof DelegatingCommandDispatcher
-                && dispatcher.messageClasses().isEmpty()) {
-            return;
-        }
-        super.register(dispatcher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,10 +71,8 @@ public final class CommandDispatcherRegistry
      *          has a registered dispatcher
      */
     @Override
-    protected void checkDispatcher(CommandDispatcher dispatcher)
-            throws IllegalArgumentException {
-        super.checkDispatcher(dispatcher);
-        checkNotAlreadyRegistered(dispatcher);
+    protected void checkDispatcher(CommandDispatcher dispatcher) throws IllegalArgumentException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,10 +87,9 @@ public final class CommandDispatcherRegistry
         Map<CommandClass, CommandDispatcher> alreadyRegistered = new HashMap<>();
         // Gather command classes from this dispatcher that are registered.
         for (var commandClass : commandClasses) {
-            var registeredDispatcher  = getDispatcherForType(commandClass);
+            var registeredDispatcher = getDispatcherForType(commandClass);
             registeredDispatcher.ifPresent(d -> alreadyRegistered.put(commandClass, d));
         }
-
         doCheck(alreadyRegistered, dispatcher);
     }
 
@@ -116,14 +105,9 @@ public final class CommandDispatcherRegistry
      * @throws IllegalArgumentException
      *         if the set is not empty
      */
-    private static void doCheck(Map<CommandClass, CommandDispatcher> alreadyRegistered,
-                                Object registeringObject) {
+    private static void doCheck(Map<CommandClass, CommandDispatcher> alreadyRegistered, Object registeringObject) {
         if (!alreadyRegistered.isEmpty()) {
-            throw newIllegalArgumentException(
-                    "Cannot register dispatcher (%s) because there are " +
-                    "already registered dispatchers for the same command classes (%s).",
-                    registeringObject,
-                    alreadyRegistered);
+            throw newIllegalArgumentException("Cannot register dispatcher (%s) because there are " + "already registered dispatchers for the same command classes (%s).", registeringObject, alreadyRegistered);
         }
     }
 
@@ -135,7 +119,7 @@ public final class CommandDispatcherRegistry
      */
     @Override
     protected Set<CommandClass> registeredMessageClasses() {
-        return super.registeredMessageClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,6 +129,6 @@ public final class CommandDispatcherRegistry
      */
     @Override
     protected void unregisterAll() {
-        super.unregisterAll();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

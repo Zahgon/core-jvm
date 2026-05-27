@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event.model;
 
 import io.spine.server.event.EventReactor;
@@ -32,7 +31,6 @@ import io.spine.server.model.EventEmitter;
 import io.spine.server.model.ParameterSpec;
 import io.spine.server.type.EventClass;
 import io.spine.server.type.EventEnvelope;
-
 import java.lang.reflect.Method;
 
 /**
@@ -40,9 +38,7 @@ import java.lang.reflect.Method;
  *
  * @see React
  */
-public final class EventReactorMethod
-        extends EventReceptor<EventReactor, EventClass>
-        implements EventEmitter<EventReactor, EventClass, EventEnvelope> {
+public final class EventReactorMethod extends EventReceptor<EventReactor, EventClass> implements EventEmitter<EventReactor, EventClass, EventEnvelope> {
 
     EventReactorMethod(Method method, ParameterSpec<EventEnvelope> params) {
         super(method, params);
@@ -50,6 +46,6 @@ public final class EventReactorMethod
 
     @Override
     public EventClass messageClass() {
-        return EventClass.from(rawMessageClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

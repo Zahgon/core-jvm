@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.server.projection.ProjectionRepository;
 import io.spine.type.TypeUrl;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import static io.spine.util.Exceptions.newIllegalStateException;
 import static java.util.Collections.synchronizedMap;
 
@@ -45,8 +42,7 @@ final class CatchUpRepositories {
 
     private static final CatchUpRepositories instance = new CatchUpRepositories();
 
-    private final Map<TypeUrl, ProjectionRepository<?, ?, ?>> repos =
-            synchronizedMap(new HashMap<>());
+    private final Map<TypeUrl, ProjectionRepository<?, ?, ?>> repos = synchronizedMap(new HashMap<>());
 
     private CatchUpRepositories() {
     }
@@ -55,7 +51,7 @@ final class CatchUpRepositories {
      * Returns the instance of this cache.
      */
     static CatchUpRepositories cache() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +62,7 @@ final class CatchUpRepositories {
      *         a repository to cache
      */
     void put(ProjectionRepository<?, ?, ?> repository) {
-        repos.put(repository.entityStateType(), repository);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,11 +84,6 @@ final class CatchUpRepositories {
      */
     @SuppressWarnings("unchecked")
     <I> ProjectionRepository<I, ?, ?> get(TypeUrl projectionType) {
-        if (!repos.containsKey(projectionType)) {
-            throw newIllegalStateException("Cannot find a `ProjectionRepository` " +
-                                                   "for the catch-up process with type URL `%s`.",
-                                           projectionType);
-        }
-        return (ProjectionRepository<I, ?, ?>) repos.get(projectionType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

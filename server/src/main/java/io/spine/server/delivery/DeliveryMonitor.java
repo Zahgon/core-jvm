@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.delivery;
 
 import io.spine.annotation.SPI;
@@ -70,7 +69,7 @@ public class DeliveryMonitor {
      *         the given stage}.
      */
     public boolean shouldContinueAfter(DeliveryStage stage) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,9 +83,10 @@ public class DeliveryMonitor {
      * @param stats
      *         the statistics of the performed delivery
      */
-    @SuppressWarnings({"WeakerAccess" /* Part of public API. */, "unused"})
+    @SuppressWarnings({ "WeakerAccess", /* Part of public API. */
+    "unused" })
     public void onDeliveryCompleted(DeliveryStats stats) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,9 +96,10 @@ public class DeliveryMonitor {
      * @param index
      *         the index of the shard, the delivery from which has been started
      */
-    @SuppressWarnings({"WeakerAccess" /* Part of public API. */, "unused"})
+    @SuppressWarnings({ "WeakerAccess", /* Part of public API. */
+    "unused" })
     public void onDeliveryStarted(ShardIndex index) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,9 +116,9 @@ public class DeliveryMonitor {
      * @param reception
      *         the details on failed reception
      */
-    @SuppressWarnings("WeakerAccess" /* Part of public API. */)
+    @SuppressWarnings("WeakerAccess")
     public FailedReception.Action onReceptionFailure(FailedReception reception) {
-        return reception.markDelivered();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,9 +138,9 @@ public class DeliveryMonitor {
      *         contains an information about the occurred failure, and gives access to
      *         predefined {@code Action}s to handle the error
      */
-    @SuppressWarnings("WeakerAccess" /* Part of public API. */)
+    @SuppressWarnings("WeakerAccess")
     public FailedPickUp.Action onShardPickUpFailure(RuntimeFailure failure) {
-        return failure.propagate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,15 +156,15 @@ public class DeliveryMonitor {
      *         contains an information about the worker who owns the session and gives access
      *         to predefined {@code Action}s to handle the error
      */
-    @SuppressWarnings("WeakerAccess" /* Part of public API. */)
+    @SuppressWarnings("WeakerAccess")
     public FailedPickUp.Action onShardAlreadyPicked(AlreadyPickedUp failure) {
-        return failure.doNothing();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns an instance of {@code DeliveryMonitor} which always says to continue.
      */
     static DeliveryMonitor alwaysContinue() {
-        return ALWAYS_CONTINUE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

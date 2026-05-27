@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -32,7 +31,6 @@ import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.dispatch.Success;
 import io.spine.server.type.MessageEnvelope;
 import io.spine.type.MessageClass;
-
 import org.jspecify.annotations.Nullable;
 import java.lang.reflect.Method;
 import java.util.Set;
@@ -50,10 +48,8 @@ import java.util.Set;
  *         the type of the produced message classes
  */
 @Immutable
-public interface Receptor<T,
-                          C extends MessageClass<?>,
-                          E extends MessageEnvelope<?, ?, ?>,
-                          P extends MessageClass<?>> {
+public interface Receptor<T, C extends MessageClass<?>, E extends MessageEnvelope<?, ?, ?>, P extends MessageClass<?>> {
+
     /**
      * Obtains the type of the incoming message class.
      */
@@ -99,8 +95,7 @@ public interface Receptor<T,
      * @throws IllegalOutcomeException
      *         if the method produced a result of an unexpected format
      */
-    Success toSuccessfulOutcome(@Nullable Object rawResult, T target, E handledSignal)
-            throws IllegalOutcomeException;
+    Success toSuccessfulOutcome(@Nullable Object rawResult, T target, E handledSignal) throws IllegalOutcomeException;
 
     /**
      * Invokes the method to handle a message and its context passed in the {@code envelope}.
@@ -118,7 +113,7 @@ public interface Receptor<T,
      * Tells if the passed method is {@linkplain ExternalAttribute#EXTERNAL external}.
      */
     default boolean isExternal() {
-        return attributes().contains(ExternalAttribute.EXTERNAL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +121,7 @@ public interface Receptor<T,
      * is not marked as {@linkplain ExternalAttribute#EXTERNAL external}).
      */
     default boolean isDomestic() {
-        return !isExternal();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,17 +135,13 @@ public interface Receptor<T,
      * @see ExternalAttribute
      */
     default void ensureExternalMatch(boolean expectedValue) throws SignalOriginMismatchError {
-        var actualValue = isExternal();
-        if (actualValue != expectedValue) {
-            throw new SignalOriginMismatchError(this, expectedValue, actualValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a dispatch key for the receptor by the {@linkplain #messageClass() message class}.
      */
     default DispatchKey key() {
-        var rawCls = messageClass().value();
-        return new DispatchKey(rawCls, filter(), null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

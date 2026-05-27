@@ -23,12 +23,10 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.protobuf.Message;
 import io.spine.logging.Logger;
-
 import static java.lang.String.format;
 
 /**
@@ -47,14 +45,12 @@ final class LoggingTypeErrorHandler extends LoggingHandlerWithType implements Er
      * @param type
      *         the type of the message which caused the error
      */
-    LoggingTypeErrorHandler(Logger logger,
-                            String messageFormat,
-                            Class<? extends Message> type) {
+    LoggingTypeErrorHandler(Logger logger, String messageFormat, Class<? extends Message> type) {
         super(logger, messageFormat, type);
     }
 
     @Override
     public void accept(Throwable throwable) {
-        error(throwable).log(() -> format(messageFormat(), typeName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

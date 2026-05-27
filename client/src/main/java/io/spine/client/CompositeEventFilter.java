@@ -23,15 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import io.spine.client.CompositeFilter.CompositeOperator;
 import io.spine.core.Event;
-
 import java.io.Serial;
 import java.util.Collection;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.Lists.asList;
 import static io.spine.client.CompositeFilter.CompositeOperator.ALL;
@@ -61,9 +58,7 @@ public final class CompositeEventFilter extends TypedCompositeFilter<Event> {
      * filters.
      */
     public static CompositeEventFilter all(EventFilter first, EventFilter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return new CompositeEventFilter(asList(first, rest), ALL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,8 +68,6 @@ public final class CompositeEventFilter extends TypedCompositeFilter<Event> {
      * filters.
      */
     public static CompositeEventFilter either(EventFilter first, EventFilter... rest) {
-        checkNotNull(first);
-        checkNotNull(rest);
-        return new CompositeEventFilter(asList(first, rest), EITHER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

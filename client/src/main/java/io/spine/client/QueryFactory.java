@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.client;
 
 import com.google.common.collect.ImmutableList;
@@ -31,9 +30,7 @@ import com.google.protobuf.FieldMask;
 import io.spine.base.EntityState;
 import io.spine.core.ActorContext;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.protobuf.util.FieldMaskUtil.fromStringList;
@@ -71,9 +68,7 @@ public final class QueryFactory {
      * @return new instance of {@link QueryBuilder}
      */
     public QueryBuilder select(Class<? extends EntityState<?>> targetType) {
-        checkNotNull(targetType);
-        var queryBuilder = new QueryBuilder(targetType, this);
-        return queryBuilder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,15 +97,8 @@ public final class QueryFactory {
      *         to each of the results
      * @return an instance of {@code Query} formed according to the passed parameters
      */
-    public Query byIdsWithMask(Class<? extends EntityState<?>> entityClass,
-                               Set<?> ids,
-                               String... maskPaths) {
-        checkSpecified(entityClass);
-        checkNotNull(ids);
-        checkArgument(!ids.isEmpty(), "Entity ID set must not be empty.");
-        var fieldMask = fromPaths(maskPaths);
-        var result = composeQuery(entityClass, ids, null, fieldMask);
-        return result;
+    public Query byIdsWithMask(Class<? extends EntityState<?>> entityClass, Set<?> ids, String... maskPaths) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static FieldMask fromPaths(String... maskPaths) {
@@ -138,9 +126,7 @@ public final class QueryFactory {
      *         if any of IDs have invalid type or are {@code null}
      */
     public Query byIds(Class<? extends EntityState<?>> entityClass, Set<?> ids) {
-        checkSpecified(entityClass);
-        checkNotNull(ids);
-        return composeQuery(entityClass, ids, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,13 +147,8 @@ public final class QueryFactory {
      *         the property paths for the {@code FieldMask} applied to each of the results
      * @return an instance of {@code Query} formed according to the passed parameters
      */
-    public Query allWithMask(Class<? extends EntityState<?>> entityClass,
-                             String... maskPaths) {
-        checkSpecified(entityClass);
-        checkNotNull(maskPaths);
-        var fieldMask = fromPaths(maskPaths);
-        var result = composeQuery(entityClass, null, null, fieldMask);
-        return result;
+    public Query allWithMask(Class<? extends EntityState<?>> entityClass, String... maskPaths) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,14 +162,10 @@ public final class QueryFactory {
      * @return an instance of {@code Query} formed according to the passed parameters
      */
     public Query all(Class<? extends EntityState<?>> entityClass) {
-        checkSpecified(entityClass);
-        return composeQuery(entityClass, null, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Query composeQuery(Class<? extends EntityState<?>> entityClass,
-                               @Nullable Set<?> ids,
-                               @Nullable Set<CompositeFilter> filters,
-                               @Nullable FieldMask fieldMask) {
+    private Query composeQuery(Class<? extends EntityState<?>> entityClass, @Nullable Set<?> ids, @Nullable Set<CompositeFilter> filters, @Nullable FieldMask fieldMask) {
         var format = responseFormat(fieldMask, null, 0);
         var builder = queryBuilderFor(entityClass, ids, filters).setFormat(format);
         var query = newQuery(builder);
@@ -199,35 +176,25 @@ public final class QueryFactory {
         checkNotNull(entityClass, "The class of `Entity` must be specified for a `Query`.");
     }
 
-    private static Query.Builder queryBuilderFor(Class<? extends EntityState<?>> entityClass,
-                                                 @Nullable Set<?> ids,
-                                                 @Nullable Set<CompositeFilter> filters) {
+    private static Query.Builder queryBuilderFor(Class<? extends EntityState<?>> entityClass, @Nullable Set<?> ids, @Nullable Set<CompositeFilter> filters) {
         var target = composeTarget(entityClass, ids, filters);
         var builder = queryBuilderFor(target);
         return builder;
     }
 
     Query composeQuery(Target target, @Nullable FieldMask fieldMask) {
-        checkTargetNotNull(target);
-        return composeQuery(target, 0, null, fieldMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Query composeQuery(Target target, OrderBy orderBy, @Nullable FieldMask fieldMask) {
-        checkTargetNotNull(target);
-        checkNotNull(orderBy);
-        return composeQuery(target, 0, orderBy, fieldMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Query composeQuery(Target target, OrderBy orderBy, int limit, @Nullable FieldMask fieldMask) {
-        checkTargetNotNull(target);
-        checkNotNull(orderBy);
-        return composeQuery(target, limit, orderBy, fieldMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Query composeQuery(Target target,
-                               int limit,
-                               @Nullable OrderBy orderBy,
-                               @Nullable FieldMask fieldMask) {
+    private Query composeQuery(Target target, int limit, @Nullable OrderBy orderBy, @Nullable FieldMask fieldMask) {
         var format = responseFormat(fieldMask, orderBy, limit);
         var builder = queryBuilderFor(target).setFormat(format);
         var query = newQuery(builder);
@@ -235,9 +202,7 @@ public final class QueryFactory {
     }
 
     private static Query.Builder queryBuilderFor(Target target) {
-        return Query
-                .newBuilder()
-                .setTarget(target);
+        return Query.newBuilder().setTarget(target);
     }
 
     private static void checkTargetNotNull(Target target) {
@@ -245,21 +210,15 @@ public final class QueryFactory {
     }
 
     private Query newQuery(Query.Builder builder) {
-        return builder
-                .setId(newQueryId())
-                .setContext(actorContext)
-                .build();
+        return builder.setId(newQueryId()).setContext(actorContext).build();
     }
 
     private static QueryId newQueryId() {
         var formattedId = format("query-%s", newUuid());
-        return QueryId.newBuilder()
-                .setValue(formattedId)
-                .build();
+        return QueryId.newBuilder().setValue(formattedId).build();
     }
 
-    private static ResponseFormat
-    responseFormat(@Nullable FieldMask mask, @Nullable OrderBy ordering, int limit) {
+    private static ResponseFormat responseFormat(@Nullable FieldMask mask, @Nullable OrderBy ordering, int limit) {
         var result = ResponseFormat.newBuilder();
         if (mask != null) {
             result.setFieldMask(mask);

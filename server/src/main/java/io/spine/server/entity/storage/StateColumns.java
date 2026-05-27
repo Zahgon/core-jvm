@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity.storage;
 
 import com.google.common.collect.ImmutableSet;
@@ -33,7 +32,6 @@ import io.spine.query.ColumnName;
 import io.spine.query.EntityColumn;
 import io.spine.query.RecordColumn;
 import org.jspecify.annotations.Nullable;
-
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
@@ -65,25 +63,21 @@ final class StateColumns<S extends EntityState<?>> implements Iterable<EntityCol
      *         the type of the entity state which columns are described
      */
     static <S extends EntityState<?>> StateColumns<S> none() {
-        return new StateColumns<>(ImmutableSet.of());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Evaluates the columns against the passed entity's state and returns the value of each column
      * along with its name.
      */
-    @SuppressWarnings("ConstantConditions") /* `@Nullable` value mapper for the map's collector. */
+    @SuppressWarnings("ConstantConditions")
+    /* `@Nullable` value mapper for the map's collector. */
     Map<ColumnName, @Nullable Object> valuesIn(S entityState) {
-        var values = columns.stream()
-                .collect(Collectors.toMap(
-                        RecordColumn::name,
-                        column -> (Object) column.valueIn(entityState)
-                ));
-        return values;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<EntityColumn<S, ?>> iterator() {
-        return columns.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

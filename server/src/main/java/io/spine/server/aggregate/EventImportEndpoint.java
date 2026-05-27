@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.aggregate;
 
 import io.spine.core.Event;
@@ -31,7 +30,6 @@ import io.spine.logging.WithLogging;
 import io.spine.server.dispatch.DispatchOutcome;
 import io.spine.server.dispatch.Success;
 import io.spine.server.type.EventEnvelope;
-
 import static java.lang.String.format;
 
 /**
@@ -47,8 +45,7 @@ import static java.lang.String.format;
  *         the type of the aggregates
  * @see io.spine.server.aggregate.Apply#allowImport()
  */
-final class EventImportEndpoint<I, A extends Aggregate<I, ?, ?>>
-    extends AggregateEventEndpoint<I, A> implements WithLogging {
+final class EventImportEndpoint<I, A extends Aggregate<I, ?, ?>> extends AggregateEventEndpoint<I, A> implements WithLogging {
 
     EventImportEndpoint(AggregateRepository<I, A, ?> repository, EventEnvelope event) {
         super(repository, event);
@@ -66,27 +63,16 @@ final class EventImportEndpoint<I, A extends Aggregate<I, ?, ?>>
      */
     @Override
     protected DispatchOutcome invokeDispatcher(A aggregate) {
-        var event = envelope().outerObject();
-        var success = Success.newBuilder();
-        success.getProducedEventsBuilder()
-               .addEvent(event);
-        var outcome = DispatchOutcome.newBuilder()
-                .setPropagatedSignal(event.messageId())
-                .setSuccess(success)
-                .build();
-        return outcome;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void afterDispatched(I entityId) {
-        repository().lifecycleOf(entityId)
-                    .onEventImported(envelope().outerObject());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void onEmptyResult(A aggregate) {
-        logger().atError().log(() -> format(
-                "The aggregate `%s` was not modified during the import of the event `%s`.",
-                     aggregate, envelope()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

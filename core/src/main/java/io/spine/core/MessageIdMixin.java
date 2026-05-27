@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.core;
 
 import com.google.protobuf.Descriptors;
@@ -32,7 +31,6 @@ import io.spine.annotation.GeneratedMixin;
 import io.spine.annotation.Internal;
 import io.spine.type.TypeUrl;
 import io.spine.validation.FieldAwareMessage;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.protobuf.AnyPacker.unpack;
@@ -51,15 +49,14 @@ interface MessageIdMixin extends MessageIdOrBuilder, FieldAwareMessage {
      * Obtains the ID of the message.
      */
     default Message id() {
-        return unpack(getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if the associated message is an event.
      */
     default boolean isEvent() {
-        var id = getId();
-        return EVENT_ID_TYPE_URL.equals(id.getTypeUrl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,16 +65,14 @@ interface MessageIdMixin extends MessageIdOrBuilder, FieldAwareMessage {
      * <p>Throws an {@link IllegalStateException} if the associated message is not an event.
      */
     default EventId asEventId() {
-        checkState(isEvent(), "%s is not an event ID.", getId().getTypeUrl());
-        return unpack(getId(), EventId.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if the associated message is a command.
      */
     default boolean isCommand() {
-        var id = getId();
-        return COMMAND_ID_TYPE_URL.equals(id.getTypeUrl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,35 +81,22 @@ interface MessageIdMixin extends MessageIdOrBuilder, FieldAwareMessage {
      * <p>Throws an {@link IllegalStateException} if the associated message is not a command.
      */
     default CommandId asCommandId() {
-        checkState(isCommand(), "%s is not a command ID.", getId().getTypeUrl());
-        return unpack(getId(), CommandId.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a new instance copying ID and type URL from this instance, and applying
      * the passed version.
      */
-    @SuppressWarnings("ClassReferencesSubclass") // we want to encapsulate copy construction.
+    // we want to encapsulate copy construction.
+    @SuppressWarnings("ClassReferencesSubclass")
     default MessageId withVersion(Version version) {
-        checkNotNull(version);
-        return MessageId.newBuilder()
-                        .setId(getId())
-                        .setTypeUrl(getTypeUrl())
-                        .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Internal
     default Object readValue(Descriptors.FieldDescriptor field) {
-        switch (field.getIndex()) {
-            case 0:
-                return getId();
-            case 1:
-                return getTypeUrl();
-            case 2:
-                return getVersion();
-            default:
-                return getField(field);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

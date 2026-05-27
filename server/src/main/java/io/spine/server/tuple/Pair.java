@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tuple;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -31,10 +30,8 @@ import com.google.protobuf.Message;
 import io.spine.server.tuple.Element.AValue;
 import io.spine.server.tuple.Element.BValue;
 import org.jspecify.annotations.Nullable;
-
 import java.io.Serial;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static io.spine.server.tuple.Element.value;
 import static java.util.Optional.ofNullable;
@@ -53,9 +50,7 @@ import static java.util.Optional.ofNullable;
  * @param <B>
  *         the type of the second element
  */
-public final class Pair<A extends Message, B>
-        extends Tuple
-        implements AValue<A>, BValue<B> {
+public final class Pair<A extends Message, B> extends Tuple implements AValue<A>, BValue<B> {
 
     @Serial
     private static final long serialVersionUID = 0L;
@@ -68,10 +63,7 @@ public final class Pair<A extends Message, B>
      * Creates a new pair of values.
      */
     public static <A extends Message, B extends Message> Pair<A, B> of(A a, B b) {
-        var safeA = checkNotNullOrEmpty(a);
-        var safeB = checkNotNullOrEmpty(b);
-        var result = new Pair<>(safeA, safeB);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,12 +71,8 @@ public final class Pair<A extends Message, B>
      *
      * @see #withOptional(Message, Optional)
      */
-    public static <A extends Message, B extends Message>
-    Pair<A, Optional<B>> withNullable(A a, @Nullable B b) {
-        checkNotNullOrEmpty(a);
-        checkNotEmpty(b);
-        var result = new Pair<>(a, ofNullable(b));
-        return result;
+    public static <A extends Message, B extends Message> Pair<A, Optional<B>> withNullable(A a, @Nullable B b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,30 +84,21 @@ public final class Pair<A extends Message, B>
      *         have been required for passing an optional value to
      *         {@link #withNullable(Message, Message)}.
      */
-    public static <A extends Message, B extends Message>
-    Pair<A, Optional<B>> withOptional(
-            A a,
-            @SuppressWarnings("OptionalUsedAsFieldOrParameterType") /* see @apiNote */ Optional<B> b
-    ) {
-        checkNotNullOrEmpty(a);
-        checkNotNull(b);
-        var result = new Pair<>(a, b);
-        return result;
+    public static <A extends Message, B extends Message> Pair<A, Optional<B>> withOptional(A a, @SuppressWarnings("OptionalUsedAsFieldOrParameterType") /* see @apiNote */
+    Optional<B> b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a pair with the second element of a type descending from {@link Either}.
      */
     public static <A extends Message, B extends Either> Pair<A, B> withEither(A a, B b) {
-        checkNotNullOrEmpty(a);
-        checkNotNull(b);
-        var result = new Pair<>(a, b);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public A getA() {
-        return value(this, IndexOf.A);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,18 +108,17 @@ public final class Pair<A extends Message, B>
      */
     @Override
     public boolean hasA() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public B getB() {
-        return value(this, IndexOf.B);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasB() {
-        var value = getB();
-        return isOptionalPresent(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CanIgnoreReturnValue
@@ -149,7 +127,8 @@ public final class Pair<A extends Message, B>
     }
 
     @CanIgnoreReturnValue
-    private static <M extends Message> @Nullable M checkNotEmpty(@Nullable M value) {
+    @Nullable
+    private static <M extends Message> M checkNotEmpty(@Nullable M value) {
         return checkNotEmpty(Pair.class, value);
     }
 }

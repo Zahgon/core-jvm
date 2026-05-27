@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.model;
 
 import com.google.common.base.MoreObjects;
@@ -32,12 +31,10 @@ import com.google.errorprone.annotations.Immutable;
 import io.spine.base.CommandMessage;
 import io.spine.server.event.model.SubscriberMethod;
 import org.jspecify.annotations.Nullable;
-
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.server.model.TypeMatcher.exactly;
@@ -49,7 +46,9 @@ import static io.spine.server.model.TypeMatcher.exactly;
 public final class MethodParams {
 
     private final ImmutableList<Class<?>> params;
-    private final @Nullable ArgumentFilter filter;
+
+    @Nullable
+    private final ArgumentFilter filter;
 
     /**
      * Obtains parameters of the subscriber method.
@@ -57,27 +56,21 @@ public final class MethodParams {
      * <p>Parameters may include an argument filter.
      */
     public static MethodParams of(SubscriberMethod method) {
-        checkNotNull(method);
-        var filter = method.filter();
-        var paramTypes = method.rawMethod()
-                               .getParameterTypes();
-        return new MethodParams(filter, paramTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains parameters from the passed method.
      */
     public static MethodParams of(Method method) {
-        checkNotNull(method);
-        return new MethodParams(null, method.getParameterTypes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates the instance with a single parameter of the passed type.
      */
     static MethodParams ofType(Class<?> type) {
-        checkNotNull(type);
-        return new MethodParams(null, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private MethodParams(@Nullable ArgumentFilter filter, Class<?>... types) {
@@ -89,18 +82,18 @@ public final class MethodParams {
         this.params = params;
     }
 
-    /** Obtains the number of parameters passed to the method. */
+    /**
+     * Obtains the number of parameters passed to the method.
+     */
     public int size() {
-        return params.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the simple names of the method parameters.
      */
     public ImmutableList<String> simpleNames() {
-        return params.stream()
-                .map(Class::getSimpleName)
-                .collect(toImmutableList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +101,7 @@ public final class MethodParams {
      * this instance of method parameters.
      */
     public Optional<ArgumentFilter> filter() {
-        return Optional.ofNullable(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,62 +110,35 @@ public final class MethodParams {
      * @param index the zero-based index of the type.
      */
     public Class<?> type(int index) {
-        var type = params.get(index);
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if the method has only one parameter matching the passed criterion.
      */
     public boolean is(TypeMatcher type) {
-        if (size() != 1) {
-            return false;
-        }
-        var firstParam = type(0);
-        return type.test(firstParam);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if these parameters are exactly of the respective passed types.
      */
     public boolean are(Class<?>... types) {
-        if (size() != types.length) {
-            return false;
-        }
-
-        for (var i = 0; i < size(); i++) {
-            var actual = type(i);
-            var expected = types[i];
-            if (!exactly(expected).test(actual)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if these parameters satisfy the respective type matchers.
      */
     public boolean match(TypeMatcher... criteria) {
-        return match(ImmutableList.copyOf(criteria));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Verifies if these parameters satisfy the respective type matchers.
      */
     public boolean match(List<TypeMatcher> criteria) {
-        if (size() != criteria.size()) {
-            return false;
-        }
-
-        for (var i = 0; i < size(); i++) {
-            var actual = type(i);
-            var matcher = criteria.get(i);
-            if (!matcher.test(actual)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,39 +150,23 @@ public final class MethodParams {
      *         {@code false} otherwise
      */
     public static boolean firstIsCommand(Method method) {
-        checkNotNull(method);
-        var params = of(method);
-        if (params.size() == 0) {
-            return false;
-        }
-        var result = CommandMessage.class.isAssignableFrom(params.type(0));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var other = (MethodParams) o;
-        return params.equals(other.params) &&
-                Objects.equals(filter, other.filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(params, filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("DuplicateStringLiteralInspection") // others also have the `filter` field.
+    // others also have the `filter` field.
+    @SuppressWarnings("DuplicateStringLiteralInspection")
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("params", params)
-                          .add("filter", filter)
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

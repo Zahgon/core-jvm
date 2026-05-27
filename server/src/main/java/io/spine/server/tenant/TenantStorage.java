@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import com.google.common.collect.ImmutableSet;
@@ -35,7 +34,6 @@ import io.spine.core.TenantId;
 import io.spine.server.ContextSpec;
 import io.spine.server.storage.MessageStorage;
 import io.spine.server.storage.RecordStorage;
-
 import java.util.Set;
 
 /**
@@ -45,9 +43,7 @@ import java.util.Set;
  *         the type of data associated with the tenant ID
  */
 @SPI
-public abstract class TenantStorage<T extends Message>
-        extends MessageStorage<TenantId, T>
-        implements TenantIndex {
+public abstract class TenantStorage<T extends Message> extends MessageStorage<TenantId, T> implements TenantIndex {
 
     private final Set<TenantId> cache = Sets.newConcurrentHashSet();
 
@@ -66,16 +62,7 @@ public abstract class TenantStorage<T extends Message>
      */
     @Override
     public final void keep(TenantId id) {
-        if (cache.contains(id)) {
-            return;
-        }
-
-        var optional = read(id);
-        if (optional.isEmpty()) {
-            var newRecord = create(id);
-            write(newRecord);
-        }
-        cache(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract T create(TenantId id);
@@ -86,7 +73,7 @@ public abstract class TenantStorage<T extends Message>
 
     @VisibleForTesting
     final boolean cached(TenantId id) {
-        return cache.contains(id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,22 +87,18 @@ public abstract class TenantStorage<T extends Message>
      * @return {@code true} if the value was cached before and removed, {@code false} otherwise
      */
     protected final boolean unCache(TenantId id) {
-        var result = cache.remove(id);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clears the cache of known tenant IDs.
      */
     protected final void clearCache() {
-        cache.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<TenantId> all() {
-        var index = index();
-        Set<TenantId> result = ImmutableSet.copyOf(index);
-        cache.addAll(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

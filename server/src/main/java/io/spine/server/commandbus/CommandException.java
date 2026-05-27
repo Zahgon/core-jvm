@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.commandbus;
 
 import com.google.common.collect.ImmutableMap;
@@ -36,10 +35,8 @@ import io.spine.core.CommandValidationError;
 import io.spine.server.MessageError;
 import io.spine.server.type.CommandEnvelope;
 import io.spine.type.TypeName;
-
 import java.io.Serial;
 import java.util.Map;
-
 import static java.lang.String.format;
 
 /**
@@ -59,6 +56,7 @@ public abstract class CommandException extends RuntimeException implements Messa
     private static final long serialVersionUID = 0L;
 
     private final Command command;
+
     private final Error error;
 
     /**
@@ -80,45 +78,28 @@ public abstract class CommandException extends RuntimeException implements Messa
      * @param commandMessage a command message to get the type from
      */
     public static Map<String, Value> commandTypeAttribute(Message commandMessage) {
-        var commandType = TypeName.of(commandMessage).value();
-        var value = Value.newBuilder()
-                .setStringValue(commandType)
-                .build();
-        return ImmutableMap.of(ATTR_COMMAND_TYPE_NAME, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected static Error createError(String format,
-                                       Command command,
-                                       CommandValidationError errorCode) {
-        Message commandMessage = CommandEnvelope.of(command)
-                                                .message();
-
-        var commandType = commandMessage.getDescriptorForType()
-                                        .getFullName();
-        var errMsg = format(format, commandType);
-        var descriptorName = CommandValidationError.getDescriptor()
-                                                   .getFullName();
-        var error = Error.newBuilder()
-                .setType(descriptorName)
-                .setMessage(errMsg)
-                .setCode(errorCode.getNumber())
-                .putAllAttributes(commandTypeAttribute(commandMessage));
-        return error.build();
+    protected static Error createError(String format, Command command, CommandValidationError errorCode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns a related command. */
+    /**
+     * Returns a related command.
+     */
     public Command getCommand() {
-        return command;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Error asError() {
-        return error;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Throwable asThrowable() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,11 +110,6 @@ public abstract class CommandException extends RuntimeException implements Messa
      * <p>The second parameter is a {@link TypeName} of the command message.
      */
     protected static String messageFormat(String format, Command command) {
-        var envelope = CommandEnvelope.of(command);
-        Class<? extends Message> commandClass = envelope.messageClass().value();
-        var commandClassName = ClassName.of(commandClass);
-        var typeName = envelope.messageTypeName();
-        var result = format(format, commandClassName, typeName);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

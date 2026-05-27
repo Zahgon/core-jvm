@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.type;
 
 import com.google.protobuf.Empty;
@@ -35,6 +34,7 @@ import io.spine.type.MessageClass;
 public final class EmptyClass extends MessageClass<Empty> {
 
     private static final long serialVersionUID = 0L;
+
     private static final EmptyClass INSTANCE = new EmptyClass();
 
     private EmptyClass() {
@@ -45,12 +45,12 @@ public final class EmptyClass extends MessageClass<Empty> {
      * Return the single instance of the {@code EmptyClass}.
      */
     public static EmptyClass instance() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "EmptyClass.instance()";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object readResolve() {

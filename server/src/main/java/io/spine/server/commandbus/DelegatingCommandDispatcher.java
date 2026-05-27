@@ -40,9 +40,7 @@ import io.spine.server.type.CommandEnvelope;
  * @see CommandDispatcherDelegate
  */
 @Internal
-public class DelegatingCommandDispatcher
-        implements CommandDispatcher,
-                   DelegatingDispatcher<CommandClass, CommandEnvelope> {
+public class DelegatingCommandDispatcher implements CommandDispatcher, DelegatingDispatcher<CommandClass, CommandEnvelope> {
 
     /**
      * A target delegate.
@@ -60,22 +58,22 @@ public class DelegatingCommandDispatcher
      * @param delegate a delegate to pass the dispatching duties to
      */
     public static DelegatingCommandDispatcher of(CommandDispatcherDelegate delegate) {
-        return new DelegatingCommandDispatcher(delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<CommandClass> messageClasses() {
-        return delegate.commandClasses();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final DispatchOutcome dispatch(CommandEnvelope envelope) {
-        return delegate.dispatchCommand(envelope);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CommandDispatcherDelegate delegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,8 +84,6 @@ public class DelegatingCommandDispatcher
      */
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("commandDelegate", delegate.getClass())
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

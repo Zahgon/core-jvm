@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.event;
 
 import com.google.common.collect.ImmutableSet;
@@ -50,9 +49,7 @@ import io.spine.system.server.HandlerFailedUnexpectedly;
 import io.spine.system.server.NoOpSystemWriteSide;
 import io.spine.system.server.SystemWriteSide;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
-
 import java.util.function.Supplier;
-
 import static com.google.common.base.Suppliers.memoize;
 import static io.spine.server.dispatch.DispatchOutcomes.ignored;
 import static java.lang.String.format;
@@ -70,27 +67,27 @@ import static java.lang.String.format;
  *
  * @see React reactors
  */
-public abstract class AbstractEventReactor
-        implements EventReactor, EventDispatcher, ContextAware, WithLogging {
+public abstract class AbstractEventReactor implements EventReactor, EventDispatcher, ContextAware, WithLogging {
 
     private final EventReactorClass<?> thisClass = EventReactorClass.asReactorClass(getClass());
+
     private final Supplier<MessageId> eventAnchor = memoize(() -> Identity.ofSingleton(getClass()));
+
     @LazyInit
     private SystemWriteSide system = NoOpSystemWriteSide.INSTANCE;
 
-    /** The event bus to which the emitted events are posted. */
+    /**
+     * The event bus to which the emitted events are posted.
+     */
     @LazyInit
-    private @MonotonicNonNull EventBus eventBus;
+    @MonotonicNonNull
+    private EventBus eventBus;
 
-    private final Supplier<Any> producerId =
-            memoize(() -> TypeConverter.toAny(getClass().getName()));
+    private final Supplier<Any> producerId = memoize(() -> TypeConverter.toAny(getClass().getName()));
 
     @Override
     public void registerWith(BoundedContext context) {
-        checkNotRegistered();
-        eventBus = context.eventBus();
-        system = context.systemClient().writeSide();
-        registerIn(context.stand());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,40 +99,34 @@ public abstract class AbstractEventReactor
      */
     @Internal
     protected void registerIn(Stand stand) {
-        stand.registerTypeSupplier(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isRegistered() {
-        return eventBus != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> messageClasses() {
-        return thisClass.events();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DispatchOutcome dispatch(EventEnvelope event) {
-        return TenantAwareRunner.with(event.tenantId())
-                                .evaluate(() -> reactAndPost(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings("FloggerLogString" /* Re-using the logged message. */)
+    @SuppressWarnings("FloggerLogString")
     private DispatchOutcome reactAndPost(EventEnvelope event) {
         var method = thisClass.reactorOf(event);
         if (method.isPresent()) {
             var outcome = method.get().invoke(this, event);
-            DispatchOutcomeHandler
-                    .from(outcome)
-                    .onEvents(eventBus::post)
-                    .onError(error -> postFailure(error, event))
-                    .handle();
+            DispatchOutcomeHandler.from(outcome).onEvents(eventBus::post).onError(error -> postFailure(error, event)).handle();
             return outcome;
         } else {
             var eventId = event.id();
-            var msg = format("Reactor `%s` filtered out and ignored event %s[ID: %s].",
-                             thisClass, event.messageClass(), eventId.value());
+            var msg = format("Reactor `%s` filtered out and ignored event %s[ID: %s].", thisClass, event.messageClass(), eventId.value());
             logger().atDebug().log(() -> msg);
             return ignored(event, msg);
         }
@@ -146,11 +137,7 @@ public abstract class AbstractEventReactor
     }
 
     private void postFailure(Error error, EventEnvelope event) {
-        var systemEvent = HandlerFailedUnexpectedly.newBuilder()
-                .setEntity(eventAnchor())
-                .setHandledSignal(event.messageId())
-                .setError(error)
-                .build();
+        var systemEvent = HandlerFailedUnexpectedly.newBuilder().setEntity(eventAnchor()).setHandledSignal(event.messageId()).setError(error).build();
         system.postEvent(systemEvent, event.asMessageOrigin());
     }
 
@@ -159,7 +146,7 @@ public abstract class AbstractEventReactor
      */
     @Override
     public Any producerId() {
-        return producerId.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,21 +154,21 @@ public abstract class AbstractEventReactor
      */
     @Override
     public Version version() {
-        return Versions.zero();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> externalEventClasses() {
-        return thisClass.externalEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> domesticEventClasses() {
-        return thisClass.domesticEvents();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ImmutableSet<EventClass> producedEvents() {
-        return thisClass.reactionOutput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

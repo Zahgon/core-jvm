@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.common.collect.ImmutableList;
@@ -44,9 +43,7 @@ import io.spine.query.Either;
 import io.spine.query.RecordColumn;
 import io.spine.query.RecordQuery;
 import io.spine.query.RecordQueryBuilder;
-
 import java.util.List;
-
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.collect.ImmutableList.toImmutableList;
@@ -78,22 +75,8 @@ public final class QueryConverter {
      *         the specification of the columns stored for the particular record type
      * @return a new record query with the same semantic as the original filters and response format
      */
-    public static <I, R extends Message> RecordQuery<I, R>
-    convert(TargetFilters filters, ResponseFormat format, RecordSpec<I, R> spec) {
-        checkNotNull(spec);
-        checkNotNull(filters);
-        checkNotNull(format);
-
-        var idType = spec.idType();
-        var recordType = spec.recordType();
-        var builder = RecordQuery.newBuilder(idType, recordType);
-
-        identifiers(builder, filters.getIdFilter());
-        filters(builder, spec, filters);
-        fieldMask(builder, format);
-        orderByAndLimit(builder, spec, format);
-
-        return builder.build();
+    public static <I, R extends Message> RecordQuery<I, R> convert(TargetFilters filters, ResponseFormat format, RecordSpec<I, R> spec) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,33 +95,19 @@ public final class QueryConverter {
      *         the type of the records which are queried
      * @return a new record query
      */
-    public static <I, R extends Message> RecordQuery<I, R>
-    newQuery(RecordSpec<I, R> spec, ResponseFormat format) {
-        checkNotNull(spec);
-        checkNotNull(format);
-
-        var idType = spec.idType();
-        var recordType = spec.recordType();
-        var builder = RecordQuery.newBuilder(idType, recordType);
-        fieldMask(builder, format);
-        orderByAndLimit(builder, spec, format);
-        return builder.build();
+    public static <I, R extends Message> RecordQuery<I, R> newQuery(RecordSpec<I, R> spec, ResponseFormat format) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <I, R extends Message> void
-    filters(RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec, TargetFilters filters) {
+    private static <I, R extends Message> void filters(RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec, TargetFilters filters) {
         for (var composite : filters.getFilterList()) {
             convertComposite(composite, builder, spec);
         }
     }
 
-    private static <I, R extends Message> void
-    convertComposite(CompositeFilter composite,
-                     RecordQueryBuilder<I, R> builder,
-                     RecordSpec<I, R> spec) {
+    private static <I, R extends Message> void convertComposite(CompositeFilter composite, RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec) {
         var compositeOperator = composite.getOperator();
-
-        switch (compositeOperator) {
+        switch(compositeOperator) {
             case ALL:
                 doCompositeWithAnd(composite, builder, spec);
                 break;
@@ -148,9 +117,7 @@ public final class QueryConverter {
             case UNRECOGNIZED:
             case CCF_CO_UNDEFINED:
             default:
-                throw newIllegalArgumentException(
-                        "Unsupported composite operator `%s` encountered.",
-                        compositeOperator);
+                throw newIllegalArgumentException("Unsupported composite operator `%s` encountered.", compositeOperator);
         }
     }
 
@@ -162,11 +129,9 @@ public final class QueryConverter {
      * <p>This method works for conjunctive composite filters
      */
     @CanIgnoreReturnValue
-    @SuppressWarnings("MethodWithMultipleLoops")    /* To avoid a myriad of tiny static methods. */
-    private static <I, R extends Message> RecordQueryBuilder<I, R>
-    doCompositeWithAnd(CompositeFilter filter,
-                       RecordQueryBuilder<I, R> builder,
-                       RecordSpec<I, R> spec) {
+    @SuppressWarnings("MethodWithMultipleLoops")
+    private static </* To avoid a myriad of tiny static methods. */
+    I, R extends Message> RecordQueryBuilder<I, R> doCompositeWithAnd(CompositeFilter filter, RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec) {
         for (var childFilter : filter.getFilterList()) {
             doSimpleFilter(childFilter, builder, spec);
         }
@@ -174,7 +139,6 @@ public final class QueryConverter {
         for (var child : childComposites) {
             convertComposite(child, builder, spec);
         }
-
         return builder;
     }
 
@@ -186,42 +150,25 @@ public final class QueryConverter {
      * <p>This method works for disjunctive composite filters
      */
     @CanIgnoreReturnValue
-    private static <I, R extends Message> RecordQueryBuilder<I, R>
-    doCompositeWithOr(CompositeFilter filter,
-                       RecordQueryBuilder<I, R> builder,
-                       RecordSpec<I, R> spec) {
-        ImmutableList.Builder<Either<RecordQueryBuilder<I, R>>> eithers =
-                ImmutableList.builder();
-
-        var simpleEithers =
-                simpleFiltersToEither(filter.getFilterList(), spec);
-        var compositeEithers =
-                compositesToEither(filter.getCompositeFilterList(), spec);
-
-        var result =
-                eithers.addAll(simpleEithers)
-                       .addAll(compositeEithers)
-                       .build();
+    private static <I, R extends Message> RecordQueryBuilder<I, R> doCompositeWithOr(CompositeFilter filter, RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec) {
+        ImmutableList.Builder<Either<RecordQueryBuilder<I, R>>> eithers = ImmutableList.builder();
+        var simpleEithers = simpleFiltersToEither(filter.getFilterList(), spec);
+        var compositeEithers = compositesToEither(filter.getCompositeFilterList(), spec);
+        var result = eithers.addAll(simpleEithers).addAll(compositeEithers).build();
         builder.either(result);
-
         return builder;
     }
 
     /**
      * Converts a bunch of simple {@code Filter}s to a distinct {@link Either} statements.
      */
-    @SuppressWarnings("Immutable")  /* Using `builder` in lambda is fine. */
-    private static <I, R extends Message> ImmutableList<Either<RecordQueryBuilder<I, R>>>
-    simpleFiltersToEither(List<Filter> simpleFilters, RecordSpec<I, R> spec) {
-        return simpleFilters
-                .stream()
-                .map((filter) ->
-                             (Either<RecordQueryBuilder<I, R>>) localBuilder -> {
-                                 doSimpleFilter(filter, localBuilder, spec);
-                                 return localBuilder;
-                             }
-                )
-                .collect(toImmutableList());
+    @SuppressWarnings("Immutable")
+    private static </* Using `builder` in lambda is fine. */
+    I, R extends Message> ImmutableList<Either<RecordQueryBuilder<I, R>>> simpleFiltersToEither(List<Filter> simpleFilters, RecordSpec<I, R> spec) {
+        return simpleFilters.stream().map((filter) -> (Either<RecordQueryBuilder<I, R>>) localBuilder -> {
+            doSimpleFilter(filter, localBuilder, spec);
+            return localBuilder;
+        }).collect(toImmutableList());
     }
 
     /**
@@ -229,34 +176,26 @@ public final class QueryConverter {
      *
      * <p>The children of each composite are also processed.
      */
-    @SuppressWarnings("Immutable")  /* Using `builder` in lambda is fine. */
-    private static <I, R extends Message> ImmutableList<Either<RecordQueryBuilder<I, R>>>
-    compositesToEither(List<CompositeFilter> composites, RecordSpec<I, R> spec) {
-        return composites
-                .stream()
-                .map((composite) ->
-                             (Either<RecordQueryBuilder<I, R>>) localBuilder -> {
-                                 convertComposite(composite, localBuilder, spec);
-                                 return localBuilder;
-                             }
-                )
-                .collect(toImmutableList());
+    @SuppressWarnings("Immutable")
+    private static </* Using `builder` in lambda is fine. */
+    I, R extends Message> ImmutableList<Either<RecordQueryBuilder<I, R>>> compositesToEither(List<CompositeFilter> composites, RecordSpec<I, R> spec) {
+        return composites.stream().map((composite) -> (Either<RecordQueryBuilder<I, R>>) localBuilder -> {
+            convertComposite(composite, localBuilder, spec);
+            return localBuilder;
+        }).collect(toImmutableList());
     }
 
     /**
      * Converts a single filter into a condition and adds it to the passed builder
      * according to the record specification.
      */
-    private static <I, R extends Message> void
-    doSimpleFilter(Filter filter, RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec) {
+    private static <I, R extends Message> void doSimpleFilter(Filter filter, RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec) {
         var name = columnNameOf(filter);
         var column = findColumn(spec, name);
         var convertedColumn = new AsRecordColumn<R>(column);
-
         var value = TypeConverter.toObject(filter.getValue(), column.type());
-
         var operator = filter.getOperator();
-        switch (operator) {
+        switch(operator) {
             case EQUAL:
                 builder.where(convertedColumn).is(value);
                 break;
@@ -272,45 +211,33 @@ public final class QueryConverter {
             case LESS_OR_EQUAL:
                 builder.where(convertedColumn).isLessOrEqualTo(value);
                 break;
-
             case UNRECOGNIZED:
             case CFO_UNDEFINED:
             default:
-                throw newIllegalArgumentException("Unsupported filter operator `%s` encountered.",
-                                                  operator);
+                throw newIllegalArgumentException("Unsupported filter operator `%s` encountered.", operator);
         }
     }
 
     @SuppressWarnings("unchecked")
-    private static <I, R extends Message>
-    void identifiers(RecordQueryBuilder<I, R> builder, IdFilter idFilter) {
+    private static <I, R extends Message> void identifiers(RecordQueryBuilder<I, R> builder, IdFilter idFilter) {
         if (idFilter.getIdCount() > 0) {
-            var ids = idFilter.getIdList()
-                    .stream()
-                    .map(Identifier::unpack)
-                    .map(id -> (I) id)
-                    .collect(toList());
+            var ids = idFilter.getIdList().stream().map(Identifier::unpack).map(id -> (I) id).collect(toList());
             builder.id().in(ids);
         }
     }
 
-    private static <I, R extends Message>
-    void fieldMask(RecordQueryBuilder<I, R> builder, ResponseFormat format) {
+    private static <I, R extends Message> void fieldMask(RecordQueryBuilder<I, R> builder, ResponseFormat format) {
         if (format.hasFieldMask()) {
             builder.withMask(format.getFieldMask());
         }
     }
 
-    private static <I, R extends Message>
-    void orderByAndLimit(RecordQueryBuilder<I, R> builder,
-                         RecordSpec<I, R> spec,
-                         ResponseFormat format) {
+    private static <I, R extends Message> void orderByAndLimit(RecordQueryBuilder<I, R> builder, RecordSpec<I, R> spec, ResponseFormat format) {
         var hasOrderBy = false;
         for (var protoOrderBy : format.getOrderByList()) {
             hasOrderBy = true;
             var columnName = ColumnName.of(protoOrderBy.getColumn());
             var protoDirection = protoOrderBy.getDirection();
-
             var column = findColumn(spec, columnName);
             var convertedColumn = new AsRecordColumn<R>(column);
             if (protoDirection == OrderBy.Direction.ASCENDING) {
@@ -319,30 +246,23 @@ public final class QueryConverter {
                 builder.sortDescendingBy(convertedColumn);
             }
         }
-
         var limit = format.getLimit();
         if (limit > 0) {
-            checkArgument(hasOrderBy, "Storage query must have at least one ordering directive " +
-                    "if the limit is set.");
+            checkArgument(hasOrderBy, "Storage query must have at least one ordering directive " + "if the limit is set.");
             builder.limit(limit);
         }
     }
 
-    private static <I, R extends Message> Column<?, ?>
-    findColumn(RecordSpec<I, R> spec, ColumnName columnName) {
+    private static <I, R extends Message> Column<?, ?> findColumn(RecordSpec<I, R> spec, ColumnName columnName) {
         var maybeColumn = spec.findColumn(columnName);
-        checkArgument(maybeColumn.isPresent(),
-                      "Cannot find the column `%s` for the type `%s`.",
-                      columnName, spec.recordType());
+        checkArgument(maybeColumn.isPresent(), "Cannot find the column `%s` for the type `%s`.", columnName, spec.recordType());
         var column = maybeColumn.get();
         return column;
     }
 
     private static ColumnName columnNameOf(Filter filter) {
         var fieldPath = filter.getFieldPath();
-        checkArgument(fieldPath.getFieldNameCount() == 1,
-                      "Incorrect Column name in Entity Filter: `%s`.",
-                      join(".", fieldPath.getFieldNameList()));
+        checkArgument(fieldPath.getFieldNameCount() == 1, "Incorrect Column name in Entity Filter: `%s`.", join(".", fieldPath.getFieldNameList()));
         var column = fieldPath.getFieldName(0);
         return ColumnName.of(column);
     }
@@ -376,9 +296,7 @@ public final class QueryConverter {
 
         @Override
         public Object apply(R r) {
-            throw newIllegalStateException(
-                    "`AsRecordColumn`s serve for the column conversion only " +
-                            "and do not provide a getter.");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

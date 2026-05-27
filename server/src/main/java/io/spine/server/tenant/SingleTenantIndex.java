@@ -23,31 +23,27 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import com.google.common.collect.ImmutableSet;
 import io.spine.core.TenantId;
-
 import java.util.Set;
 
 /**
  * A null-object implementation of {@code TenantIndex} for being used in single-tenant
  * execution context.
  */
-@SuppressWarnings("ImmutableEnumChecker") /* This enum implements the Singleton pattern here,
+@SuppressWarnings("ImmutableEnumChecker")
+enum /* This enum implements the Singleton pattern here,
    and the mutable `closed` field is its state. */
-enum SingleTenantIndex implements TenantIndex {
+SingleTenantIndex implements TenantIndex {
 
     INSTANCE;
 
     /**
      * A stub instance of {@code TenantId} to be used by the storage in single-tenant context.
      */
-    private static final TenantId singleTenant =
-            TenantId.newBuilder()
-                    .setValue("SINGLE_TENANT")
-                    .build();
+    private static final TenantId singleTenant = TenantId.newBuilder().setValue("SINGLE_TENANT").build();
 
     private static final ImmutableSet<TenantId> index = ImmutableSet.of(singleTenant);
 
@@ -57,26 +53,26 @@ enum SingleTenantIndex implements TenantIndex {
      * Returns a constant for single-tenant applications.
      */
     static TenantId tenantId() {
-        return singleTenant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void keep(TenantId id) {
-        // Do nothing.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<TenantId> all() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return !closed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        closed = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.tenant;
 
 import io.spine.annotation.Internal;
@@ -52,13 +51,13 @@ public abstract class QueryOperation extends ActorRequestOperation {
      * Obtains the ID of the query.
      */
     protected QueryId queryId() {
-        return query.getId();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the query in response to which the operation is performed.
      */
     protected Query query() {
-        return query;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

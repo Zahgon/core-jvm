@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.storage;
 
 import com.google.protobuf.Message;
@@ -98,8 +97,7 @@ public interface StorageFactory extends Closeable {
      *         a {@code RecordStorage} and therefore use this method during their initialization
      *         to create a private instance of a record storage.
      */
-    <I, R extends Message> RecordStorage<I, R>
-    createRecordStorage(ContextSpec context, RecordSpec<I, R> recordSpec);
+    <I, R extends Message> RecordStorage<I, R> createRecordStorage(ContextSpec context, RecordSpec<I, R> recordSpec);
 
     /**
      * Creates a new {@link AggregateStorage}.
@@ -113,9 +111,8 @@ public interface StorageFactory extends Closeable {
      * @param aggregateCls
      *         the class of {@code Aggregate}s to be stored
      */
-    default <I, S extends AggregateState<I>> AggregateStorage<I, S>
-    createAggregateStorage(ContextSpec context, Class<? extends Aggregate<I, S, ?>> aggregateCls) {
-        return new AggregateStorage<>(context, aggregateCls, this);
+    default <I, S extends AggregateState<I>> AggregateStorage<I, S> createAggregateStorage(ContextSpec context, Class<? extends Aggregate<I, S, ?>> aggregateCls) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,9 +121,8 @@ public interface StorageFactory extends Closeable {
      * @param context
      *         specification of the Bounded Context in scope of which the storage will be used
      */
-    default AggregateEventStorage
-    createAggregateEventStorage(ContextSpec context) {
-        return new AggregateEventStorage(context, this);
+    default AggregateEventStorage createAggregateEventStorage(ContextSpec context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,7 +132,7 @@ public interface StorageFactory extends Closeable {
      *         specification of the Bounded Context events of which the store would serve
      */
     default EventStore createEventStore(ContextSpec context) {
-        return new DefaultEventStore(context, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,10 +147,8 @@ public interface StorageFactory extends Closeable {
      * @param entityClass
      *         the class of entities to be stored
      */
-    default <I, S extends EntityState<I>> EntityRecordStorage<I, S>
-    createEntityRecordStorage(ContextSpec context, Class<? extends Entity<I, S>> entityClass) {
-        var result = new EntityRecordStorage<>(context, this, entityClass);
-        return result;
+    default <I, S extends EntityState<I>> EntityRecordStorage<I, S> createEntityRecordStorage(ContextSpec context, Class<? extends Entity<I, S>> entityClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,7 +164,7 @@ public interface StorageFactory extends Closeable {
      *         whether the created storage should be multi-tenant
      */
     default InboxStorage createInboxStorage(boolean multitenant) {
-        return new InboxStorage(this, multitenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,7 +179,7 @@ public interface StorageFactory extends Closeable {
      *         whether the created storage should be multi-tenant
      */
     default CatchUpStorage createCatchUpStorage(boolean multitenant) {
-        return new CatchUpStorage(this, multitenant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -199,6 +193,6 @@ public interface StorageFactory extends Closeable {
      *         specification of the Bounded Context, in scope of which this storage will be used
      */
     default MirrorStorage createMirrorStorage(ContextSpec context) {
-        return new MirrorStorage(context, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

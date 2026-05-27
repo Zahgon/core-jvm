@@ -23,14 +23,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.procman;
 
 import io.spine.annotation.Internal;
 import io.spine.base.ProcessManagerState;
 import io.spine.server.DefaultRepository;
 import io.spine.server.procman.model.ProcessManagerClass;
-
 import static io.spine.server.procman.model.ProcessManagerClass.asProcessManagerClass;
 
 /**
@@ -45,11 +43,7 @@ import static io.spine.server.procman.model.ProcessManagerClass.asProcessManager
  * @see io.spine.server.DefaultRepository
  */
 @Internal
-public final class DefaultProcessManagerRepository<I,
-                                                   P extends ProcessManager<I, S, ?>,
-                                                   S extends ProcessManagerState<I>>
-        extends ProcessManagerRepository<I, P, S>
-        implements DefaultRepository {
+public final class DefaultProcessManagerRepository<I, P extends ProcessManager<I, S, ?>, S extends ProcessManagerState<I>> extends ProcessManagerRepository<I, P, S> implements DefaultRepository {
 
     private final ProcessManagerClass<P> modelClass;
 
@@ -63,11 +57,11 @@ public final class DefaultProcessManagerRepository<I,
 
     @Override
     public ProcessManagerClass<P> entityModelClass() {
-        return modelClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return logName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

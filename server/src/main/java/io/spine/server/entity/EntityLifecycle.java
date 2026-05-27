@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.collect.ImmutableList;
@@ -76,11 +75,9 @@ import io.spine.system.server.event.MigrationApplied;
 import io.spine.system.server.event.TargetAssignedToCommand;
 import io.spine.type.TypeUrl;
 import io.spine.validation.ValidationError;
-
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.base.Time.currentTime;
@@ -100,8 +97,8 @@ import static io.spine.server.entity.EventFilter.allowAll;
  */
 @Internal
 @SuppressWarnings("ClassWithTooManyMethods")
-    // Posts system messages in multiple cases.
-public class EntityLifecycle {
+public class // Posts system messages in multiple cases.
+EntityLifecycle {
 
     /**
      * The {@link SystemWriteSide} which the system messages are posted into.
@@ -128,11 +125,7 @@ public class EntityLifecycle {
      * @see EntityLifecycle.Builder
      */
     @VisibleForTesting
-    protected EntityLifecycle(Object entityId,
-                              TypeUrl entityType,
-                              SystemWriteSide writeSide,
-                              EventFilter eventFilter,
-                              EntityTypeName typeName) {
+    protected EntityLifecycle(Object entityId, TypeUrl entityType, SystemWriteSide writeSide, EventFilter eventFilter, EntityTypeName typeName) {
         this.systemWriteSide = checkNotNull(writeSide);
         this.eventFilter = checkNotNull(eventFilter);
         this.typeName = checkNotNull(typeName);
@@ -140,11 +133,7 @@ public class EntityLifecycle {
     }
 
     private EntityLifecycle(Builder builder) {
-        this(builder.entityId,
-             builder.entityType.stateTypeUrl(),
-             builder.writeSide,
-             builder.eventFilter,
-             builder.entityType.typeName());
+        this(builder.entityId, builder.entityType.stateTypeUrl(), builder.writeSide, builder.eventFilter, builder.entityType.typeName());
     }
 
     /**
@@ -154,11 +143,7 @@ public class EntityLifecycle {
      *         the kind of the created entity
      */
     public final void onEntityCreated(EntityOption.Kind entityKind) {
-        var event = EntityCreated.newBuilder()
-                .setEntity(entityId)
-                .setKind(entityKind)
-                .build();
-        postEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,18 +154,7 @@ public class EntityLifecycle {
      *         the ID of the command which should be handled by the entity
      */
     public final void onTargetAssignedToCommand(CommandId commandId) {
-        var entityId = EntityId.newBuilder()
-                .setId(this.entityId.getId())
-                .buildPartial();
-        var target = CommandTarget.newBuilder()
-                .setEntityId(entityId)
-                .setTypeUrl(this.entityId.getTypeUrl())
-                .build();
-        var event = TargetAssignedToCommand.newBuilder()
-                .setId(commandId)
-                .setTarget(target)
-                .build();
-        postEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,14 +164,7 @@ public class EntityLifecycle {
      *         the dispatched command
      */
     public final void onDispatchCommand(Command command) {
-        var systemCommand = CommandDispatchedToHandler.newBuilder()
-                .setReceiver(entityId)
-                .setPayload(command)
-                .setWhenDispatched(currentTime())
-                .setEntityType(typeName)
-                .build();
-        var systemEventOrigin = command.asMessageOrigin();
-        postEvent(systemCommand, systemEventOrigin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,11 +174,7 @@ public class EntityLifecycle {
      *         the handled command
      */
     public final void onCommandHandled(Command command) {
-        var systemEvent = CommandHandled.newBuilder()
-                .setId(command.getId())
-                .build();
-        var systemEventOrigin = command.asMessageOrigin();
-        postEvent(systemEvent, systemEventOrigin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,12 +186,7 @@ public class EntityLifecycle {
      *         the rejection event
      */
     public final void onCommandRejected(CommandId commandId, Event rejection) {
-        var systemEvent = CommandRejected.newBuilder()
-                .setId(commandId)
-                .setRejectionEvent(rejection)
-                .build();
-        var origin = rejection.asMessageOrigin();
-        postEvent(systemEvent, origin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,25 +196,11 @@ public class EntityLifecycle {
      *         the dispatched event
      */
     public final void onDispatchEventToSubscriber(Event event) {
-        var systemCommand = EventDispatchedToSubscriber.newBuilder()
-                .setReceiver(entityId)
-                .setPayload(event)
-                .setWhenDispatched(currentTime())
-                .setEntityType(typeName)
-                .build();
-        var origin = event.asMessageOrigin();
-        postEvent(systemCommand, origin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void onEventImported(Event event) {
-        var systemEvent = EventImported.newBuilder()
-                .setReceiver(entityId)
-                .setPayload(event)
-                .setWhenImported(currentTime())
-                .setEntityType(typeName)
-                .build();
-        var systemEventOrigin = event.asMessageOrigin();
-        postEvent(systemEvent, systemEventOrigin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,14 +210,7 @@ public class EntityLifecycle {
      *         the dispatched event
      */
     public final void onDispatchEventToReactor(Event event) {
-        var systemCommand = EventDispatchedToReactor.newBuilder()
-                .setReceiver(entityId)
-                .setPayload(event)
-                .setWhenDispatched(currentTime())
-                .setEntityType(typeName)
-                .build();
-        var origin = event.asMessageOrigin();
-        postEvent(systemCommand, origin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,14 +226,8 @@ public class EntityLifecycle {
      *         the IDs of the messages which caused the {@code change}; typically,
      *         {@link EventId EventId}s or {@link CommandId}s
      */
-    public final void onStateChanged(EntityRecordChange change,
-                                     Set<? extends MessageId> messageIds,
-                                     Origin origin) {
-        postIfChanged(change, messageIds, origin);
-        postIfArchived(change, messageIds);
-        postIfDeleted(change, messageIds);
-        postIfExtracted(change, messageIds);
-        postIfRestored(change, messageIds);
+    public final void onStateChanged(EntityRecordChange change, Set<? extends MessageId> messageIds, Origin origin) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -307,12 +238,7 @@ public class EntityLifecycle {
      *         the IDs of handled messages that caused the deletion
      */
     public final void onRemovedFromStorage(Iterable<MessageId> signalIds) {
-        var event = EntityDeleted.newBuilder()
-                .setEntity(entityId)
-                .addAllSignalId(ImmutableList.copyOf(signalIds))
-                .setRemovedFromStorage(true)
-                .build();
-        postEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -322,11 +248,7 @@ public class EntityLifecycle {
      *         {@link #eventFilter}
      */
     public final Optional<Event> onMigrationApplied() {
-        var systemEvent = MigrationApplied.newBuilder()
-                .setEntity(entityId)
-                .setWhen(currentTime())
-                .build();
-        return postEvent(systemEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,18 +263,8 @@ public class EntityLifecycle {
      * @param version
      *         the version of the invalid entity
      */
-    public final void onInvalidEntity(MessageId lastMessage,
-                                      MessageId root,
-                                      ValidationError error,
-                                      Version version) {
-        var withNewVersion = entityId.withVersion(version);
-        var event = ConstraintViolated.newBuilder()
-                .setEntity(withNewVersion)
-                .setLastMessage(lastMessage)
-                .setRootMessage(root)
-                .addAllViolation(error.getConstraintViolationList())
-                .build();
-        postEvent(event);
+    public final void onInvalidEntity(MessageId lastMessage, MessageId root, ValidationError error, Version version) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -367,23 +279,11 @@ public class EntityLifecycle {
      *         the dispatching error
      */
     public final void onDispatchingFailed(SignalEnvelope<?, ?, ?> signal, Error error) {
-        checkNotNull(signal);
-        checkNotNull(error);
-        var duplicate = postIfDuplicate(signal, error);
-        if (!duplicate) {
-            postHandlerFailed(signal.messageId(), error);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onDuplicateEvent(EventEnvelope event) {
-        checkNotNull(event);
-        @SuppressWarnings("deprecation") // Set the deprecated field for compatibility.
-        var systemEvent = CannotDispatchDuplicateEvent.newBuilder()
-                .setEntity(entityId)
-                .setEvent(event.id())
-                .setDuplicateEvent(event.messageId())
-                .build();
-        postEvent(systemEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -393,179 +293,79 @@ public class EntityLifecycle {
      *         the ID of the catch-up process
      */
     public void onEntityPreparedForCatchUp(CatchUpId catchUpId) {
-        var packedId = Identifier.pack(entityId);
-        var event = EntityPreparedForCatchUp.newBuilder()
-                        .setId(catchUpId)
-                        .setInstanceId(packedId)
-                        .build();
-        postEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onDuplicateCommand(CommandEnvelope command) {
-        checkNotNull(command);
-        @SuppressWarnings("deprecation") // Set the deprecated field for compatibility.
-        var systemEvent = CannotDispatchDuplicateCommand.newBuilder()
-                .setEntity(entityId)
-                .setCommand(command.id())
-                .setDuplicateCommand(command.messageId())
-                .build();
-        postEvent(systemEvent);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void onCorruptedState(BatchDispatchOutcome outcome) {
-        var outcomes = outcome.getOutcomeList();
-        var lastSuccessful = MessageId.getDefaultInstance();
-        MessageId erroneous = null;
-        Error error = null;
-        var interruptedCount = 0;
-        for (var dispatchOutcome : outcomes) {
-            if (dispatchOutcome.hasSuccess()) {
-                lastSuccessful = dispatchOutcome.getPropagatedSignal();
-            } else if (dispatchOutcome.hasError()) {
-                erroneous = dispatchOutcome.getPropagatedSignal();
-                error = dispatchOutcome.getError();
-            } else {
-                interruptedCount++;
-            }
-        }
-        if (error == null) {
-            error = Error.getDefaultInstance();
-        }
-        if (erroneous == null) {
-            erroneous = MessageId.getDefaultInstance();
-        }
-        var event = AggregateHistoryCorrupted.newBuilder()
-                .setEntity(entityId)
-                .setEntityType(typeName)
-                .setLastSuccessfulEvent(lastSuccessful)
-                .setErroneousEvent(erroneous)
-                .setError(error)
-                .setInterruptedEvents(interruptedCount)
-                .build();
-        postEvent(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void postIfChanged(EntityRecordChange change,
-                               Collection<? extends MessageId> messageIds,
-                               Origin origin) {
-        var oldState = change.getPreviousValue()
-                             .getState();
-        var newState = change.getNewValue()
-                             .getState();
+    private void postIfChanged(EntityRecordChange change, Collection<? extends MessageId> messageIds, Origin origin) {
+        var oldState = change.getPreviousValue().getState();
+        var newState = change.getNewValue().getState();
         if (!oldState.equals(newState)) {
-            var newVersion = change.getNewValue()
-                                   .getVersion();
-            var event = EntityStateChanged.newBuilder()
-                    .setEntity(entityId)
-                    .setOldState(oldState)
-                    .setNewState(newState)
-                    .addAllSignalId(messageIds)
-                    .setNewVersion(newVersion)
-                    .build();
+            var newVersion = change.getNewValue().getVersion();
+            var event = EntityStateChanged.newBuilder().setEntity(entityId).setOldState(oldState).setNewState(newState).addAllSignalId(messageIds).setNewVersion(newVersion).build();
             postEvent(event, origin);
         }
     }
 
-    private void postIfArchived(EntityRecordChange change,
-                                Collection<? extends MessageId> messageIds) {
-        var oldValue = change.getPreviousValue()
-                             .getLifecycleFlags()
-                             .getArchived();
-        var newValue = change.getNewValue()
-                             .getLifecycleFlags()
-                             .getArchived();
+    private void postIfArchived(EntityRecordChange change, Collection<? extends MessageId> messageIds) {
+        var oldValue = change.getPreviousValue().getLifecycleFlags().getArchived();
+        var newValue = change.getNewValue().getLifecycleFlags().getArchived();
         if (newValue && !oldValue) {
-            var version = change.getNewValue()
-                                .getVersion();
-            var lastKnownState = change.getPreviousValue()
-                                       .getState();
-            var event = EntityArchived.newBuilder()
-                    .setEntity(entityId)
-                    .addAllSignalId(ImmutableList.copyOf(messageIds))
-                    .setVersion(version)
-                    .setLastState(lastKnownState)
-                    .build();
+            var version = change.getNewValue().getVersion();
+            var lastKnownState = change.getPreviousValue().getState();
+            var event = EntityArchived.newBuilder().setEntity(entityId).addAllSignalId(ImmutableList.copyOf(messageIds)).setVersion(version).setLastState(lastKnownState).build();
             postEvent(event);
         }
     }
 
-    private void postIfDeleted(EntityRecordChange change,
-                               Collection<? extends MessageId> messageIds) {
-        var oldValue = change.getPreviousValue()
-                             .getLifecycleFlags()
-                             .getDeleted();
-        var newValue = change.getNewValue()
-                             .getLifecycleFlags()
-                             .getDeleted();
+    private void postIfDeleted(EntityRecordChange change, Collection<? extends MessageId> messageIds) {
+        var oldValue = change.getPreviousValue().getLifecycleFlags().getDeleted();
+        var newValue = change.getNewValue().getLifecycleFlags().getDeleted();
         if (newValue && !oldValue) {
-            var version = change.getNewValue()
-                                .getVersion();
-            var lastKnownState = change.getPreviousValue()
-                                       .getState();
-            var event = EntityDeleted.newBuilder()
-                    .setEntity(entityId)
-                    .addAllSignalId(ImmutableList.copyOf(messageIds))
-                    .setVersion(version)
-                    .setMarkedAsDeleted(true)
-                    .setLastState(lastKnownState)
-                    .build();
+            var version = change.getNewValue().getVersion();
+            var lastKnownState = change.getPreviousValue().getState();
+            var event = EntityDeleted.newBuilder().setEntity(entityId).addAllSignalId(ImmutableList.copyOf(messageIds)).setVersion(version).setMarkedAsDeleted(true).setLastState(lastKnownState).build();
             postEvent(event);
         }
     }
 
-    private void postIfExtracted(EntityRecordChange change,
-                                 Collection<? extends MessageId> messageIds) {
-        var oldValue = change.getPreviousValue()
-                             .getLifecycleFlags()
-                             .getArchived();
-        var newValue = change.getNewValue()
-                             .getLifecycleFlags()
-                             .getArchived();
+    private void postIfExtracted(EntityRecordChange change, Collection<? extends MessageId> messageIds) {
+        var oldValue = change.getPreviousValue().getLifecycleFlags().getArchived();
+        var newValue = change.getNewValue().getLifecycleFlags().getArchived();
         if (!newValue && oldValue) {
             var newRecord = change.getNewValue();
             var version = newRecord.getVersion();
-            var event = EntityUnarchived.newBuilder()
-                    .setEntity(entityId)
-                    .addAllSignalId(ImmutableList.copyOf(messageIds))
-                    .setVersion(version)
-                    .setState(newRecord.getState())
-                    .build();
+            var event = EntityUnarchived.newBuilder().setEntity(entityId).addAllSignalId(ImmutableList.copyOf(messageIds)).setVersion(version).setState(newRecord.getState()).build();
             postEvent(event);
         }
     }
 
-    private void postIfRestored(EntityRecordChange change,
-                                Collection<? extends MessageId> messageIds) {
-        var oldValue = change.getPreviousValue()
-                             .getLifecycleFlags()
-                             .getDeleted();
-        var newValue = change.getNewValue()
-                             .getLifecycleFlags()
-                             .getDeleted();
+    private void postIfRestored(EntityRecordChange change, Collection<? extends MessageId> messageIds) {
+        var oldValue = change.getPreviousValue().getLifecycleFlags().getDeleted();
+        var newValue = change.getNewValue().getLifecycleFlags().getDeleted();
         if (!newValue && oldValue) {
             var newRecord = change.getNewValue();
             var version = newRecord.getVersion();
-            var event = EntityRestored.newBuilder()
-                    .setEntity(entityId)
-                    .addAllSignalId(ImmutableList.copyOf(messageIds))
-                    .setVersion(version)
-                    .setState(newRecord.getState())
-                    .build();
+            var event = EntityRestored.newBuilder().setEntity(entityId).addAllSignalId(ImmutableList.copyOf(messageIds)).setVersion(version).setState(newRecord.getState()).build();
             postEvent(event);
         }
     }
 
     private boolean postIfDuplicate(SignalEnvelope<?, ?, ?> handledSignal, Error error) {
-        return postIfDuplicateCommand(handledSignal, error)
-            || postIfDuplicateEvent(handledSignal, error);
+        return postIfDuplicateCommand(handledSignal, error) || postIfDuplicateEvent(handledSignal, error);
     }
 
     private boolean postIfDuplicateCommand(SignalEnvelope<?, ?, ?> handledSignal, Error error) {
         var errorType = error.getType();
         var errorCode = error.getCode();
-        var duplicateCommand =
-                errorType.equals(CommandValidationError.class.getSimpleName())
-                        && errorCode == DUPLICATE_COMMAND_VALUE;
+        var duplicateCommand = errorType.equals(CommandValidationError.class.getSimpleName()) && errorCode == DUPLICATE_COMMAND_VALUE;
         if (duplicateCommand) {
             var asCommand = (CommandEnvelope) handledSignal;
             onDuplicateCommand(asCommand);
@@ -576,9 +376,7 @@ public class EntityLifecycle {
     private boolean postIfDuplicateEvent(SignalEnvelope<?, ?, ?> handledSignal, Error error) {
         var errorType = error.getType();
         var errorCode = error.getCode();
-        var duplicateEvent =
-                errorType.equals(EventValidationError.class.getSimpleName())
-                        && errorCode == DUPLICATE_EVENT_VALUE;
+        var duplicateEvent = errorType.equals(EventValidationError.class.getSimpleName()) && errorCode == DUPLICATE_EVENT_VALUE;
         if (duplicateEvent) {
             var asEvent = (EventEnvelope) handledSignal;
             onDuplicateEvent(asEvent);
@@ -587,11 +385,7 @@ public class EntityLifecycle {
     }
 
     private void postHandlerFailed(MessageId handledSignal, Error error) {
-        var systemEvent = HandlerFailedUnexpectedly.newBuilder()
-                .setEntity(entityId)
-                .setHandledSignal(handledSignal)
-                .setError(error)
-                .build();
+        var systemEvent = HandlerFailedUnexpectedly.newBuilder().setEntity(entityId).setHandledSignal(handledSignal).setError(error).build();
         postEvent(systemEvent);
     }
 
@@ -607,10 +401,7 @@ public class EntityLifecycle {
      */
     @CanIgnoreReturnValue
     protected Optional<Event> postEvent(EventMessage event, Origin explicitOrigin) {
-        var filtered = eventFilter.filter(event);
-        var result =
-                filtered.map(systemEvent -> systemWriteSide.postEvent(systemEvent, explicitOrigin));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -623,9 +414,7 @@ public class EntityLifecycle {
      */
     @CanIgnoreReturnValue
     protected Optional<Event> postEvent(EventMessage event) {
-        var filtered = eventFilter.filter(event);
-        var result = filtered.map(systemWriteSide::postEvent);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -634,7 +423,7 @@ public class EntityLifecycle {
      * @return new instance of {@code Builder}
      */
     static Builder newBuilder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -643,8 +432,11 @@ public class EntityLifecycle {
     static final class Builder {
 
         private Object entityId;
+
         private EntityClass<?> entityType;
+
         private SystemWriteSide writeSide;
+
         private EventFilter eventFilter;
 
         /**
@@ -655,26 +447,22 @@ public class EntityLifecycle {
 
         @CanIgnoreReturnValue
         Builder setEntityId(Object entityId) {
-            this.entityId = checkNotNull(entityId);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CanIgnoreReturnValue
         Builder setEntityType(EntityClass<?> entityType) {
-            this.entityType = checkNotNull(entityType);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CanIgnoreReturnValue
         Builder setSystemWriteSide(SystemWriteSide writeSide) {
-            this.writeSide = checkNotNull(writeSide);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CanIgnoreReturnValue
         Builder setEventFilter(EventFilter eventFilter) {
-            this.eventFilter = checkNotNull(eventFilter);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -683,13 +471,7 @@ public class EntityLifecycle {
          * @return new instance of {@code EntityLifecycle}
          */
         EntityLifecycle build() {
-            checkState(entityId != null);
-            checkState(entityType != null);
-            checkState(writeSide != null);
-            if (eventFilter == null) {
-                eventFilter = allowAll();
-            }
-            return new EntityLifecycle(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

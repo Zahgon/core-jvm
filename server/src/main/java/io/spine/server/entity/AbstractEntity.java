@@ -23,7 +23,6 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 package io.spine.server.entity;
 
 import com.google.common.base.MoreObjects;
@@ -51,11 +50,9 @@ import io.spine.validation.ConstraintViolation;
 import io.spine.validation.Validate;
 import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.jspecify.annotations.Nullable;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
-
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
@@ -71,12 +68,10 @@ import static io.spine.validation.Validate.violationsOf;
  * @param <S>
  *         the type of entity state objects
  */
-@SuppressWarnings({
-        "SynchronizeOnThis" /* This class uses double-check idiom for lazy init of some
-            fields. See Effective Java 2nd Ed. Item #71. */,
-        "ClassWithTooManyMethods"})
-public abstract class AbstractEntity<I, S extends EntityState<I>>
-        implements Entity<I, S>, ReceptorLifecycle<AbstractEntity<I, S>> {
+@SuppressWarnings({ "SynchronizeOnThis", /* This class uses double-check idiom for lazy init of some
+            fields. See Effective Java 2nd Ed. Item #71. */
+"ClassWithTooManyMethods" })
+public abstract class AbstractEntity<I, S extends EntityState<I>> implements Entity<I, S>, ReceptorLifecycle<AbstractEntity<I, S>> {
 
     /**
      * The key for the metadata value which contains the list with the names of
@@ -85,9 +80,9 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @see #beforeInvoke(Receptor)
      * @see #afterInvoke(Receptor)
      */
-    @SuppressWarnings("rawtypes") // to avoid generics hell.
-    private static final MetadataKey<List> RECEPTOR_PARAM_TYPES =
-            LoggingFactory.singleMetadataKey("receptor_param_types", List.class);
+    // to avoid generics hell.
+    @SuppressWarnings("rawtypes")
+    private static final MetadataKey<List> RECEPTOR_PARAM_TYPES = LoggingFactory.singleMetadataKey("receptor_param_types", List.class);
 
     /**
      * Lazily initialized reference to the model class of this entity.
@@ -96,7 +91,8 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @see #modelClass()
      */
     @LazyInit
-    private volatile @MonotonicNonNull EntityClass<?> thisClass;
+    @MonotonicNonNull
+    private volatile EntityClass<?> thisClass;
 
     /**
      * The ID of the entity.
@@ -107,12 +103,17 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @apiNote The field is named with the underscore prefix to avoid
      *          name clash with the extension property name in Kotlin.
      */
-    @SuppressWarnings("FieldNamingConvention") // See `apiNote` above.
-    private @MonotonicNonNull I _id;
+    // See `apiNote` above.
+    @SuppressWarnings("FieldNamingConvention")
+    @MonotonicNonNull
+    private I _id;
 
-    /** Cached version of string ID. */
+    /**
+     * Cached version of string ID.
+     */
     @LazyInit
-    private volatile @MonotonicNonNull String stringId;
+    @MonotonicNonNull
+    private volatile String stringId;
 
     /**
      * The state of the entity.
@@ -124,9 +125,11 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @apiNote The field is named with the underscore prefix to avoid
      *          name clash with the extension property name in Kotlin.
      */
-    @SuppressWarnings("FieldNamingConvention") // See `apiNote` above.
+    // See `apiNote` above.
+    @SuppressWarnings("FieldNamingConvention")
     @LazyInit
-    private volatile @MonotonicNonNull S _state;
+    @MonotonicNonNull
+    private volatile S _state;
 
     /**
      * The version of the entity.
@@ -134,13 +137,15 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @apiNote The field is named with the underscore prefix to avoid
      *          name clash with the extension property name in Kotlin.
      */
-    @SuppressWarnings("FieldNamingConvention") // See `apiNote` above.
+    // See `apiNote` above.
+    @SuppressWarnings("FieldNamingConvention")
     private volatile Version _version;
 
     /**
      * The lifecycle flags of the entity.
      */
-    private volatile @MonotonicNonNull LifecycleFlags lifecycleFlags;
+    @MonotonicNonNull
+    private volatile LifecycleFlags lifecycleFlags;
 
     /**
      * Indicates if the lifecycle flags of the entity were changed since initialization.
@@ -158,7 +163,8 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @see #beforeInvoke(Receptor)
      * @see #afterInvoke(Receptor)
      */
-    private @Nullable AutoCloseable loggingContext = null;
+    @Nullable
+    private AutoCloseable loggingContext = null;
 
     /**
      * Creates a new instance with the zero version and cleared lifecycle flags.
@@ -182,15 +188,10 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
     /**
      * Assigns the ID to the entity.
      */
-    @SuppressWarnings("InstanceVariableUsedBeforeInitialized") // checked in `if`
+    // checked in `if`
+    @SuppressWarnings("InstanceVariableUsedBeforeInitialized")
     final void setId(I id) {
-        checkNotNull(id);
-        if (this._id != null) {
-            checkState(id.equals(this._id),
-                       "Entity ID already assigned to `%s`." +
-                               " Attempted to reassign to `%s`.", this._id, id);
-        }
-        this._id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,7 +211,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
 
     @Override
     public I id() {
-        return checkNotNull(_id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -223,18 +224,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @Override
     public final S state() {
-        ensureAccessToState();
-        var result = _state;
-        if (result == null) {
-            synchronized (this) {
-                result = _state;
-                if (result == null) {
-                    _state = defaultState();
-                    result = _state;
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -250,9 +240,9 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * thus allowing to access Entity's {@code state()} at any point of time.
      */
     @Internal
-    @SuppressWarnings("NoopMethodInAbstractClass" /* By design. */)
+    @SuppressWarnings("NoopMethodInAbstractClass")
     protected void ensureAccessToState() {
-        // Do nothing by default.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -260,17 +250,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @Internal
     protected EntityClass<?> thisClass() {
-        var result = thisClass;
-        if (result == null) {
-            synchronized (this) {
-                result = thisClass;
-                if (result == null) {
-                    thisClass = modelClass();
-                    result = thisClass;
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -279,24 +259,21 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
     @Internal
     @Override
     public EntityClass<?> modelClass() {
-        return EntityClass.asEntityClass(getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the entity state to the passed value.
      */
     void setState(S newState) {
-        this._state = checkNotNull(newState);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the default state of the entity.
      */
     protected final S defaultState() {
-        @SuppressWarnings("unchecked")
-        // cast is safe because this type of messages is saved to the map
-        var result = (S) thisClass().defaultState();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,9 +287,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      *         if the passed state is not {@linkplain #validate(EntityState) valid}
      */
     final void updateState(S state) {
-        checkNotNull(state);
-        validate(state);
-        setState(state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -326,10 +301,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @return the violation constraints
      */
     protected final List<ConstraintViolation> checkEntityState(S newState) {
-        checkNotNull(newState);
-        ImmutableList.Builder<ConstraintViolation> violations = ImmutableList.builder();
-        violations.addAll(violationsOf(newState));
-        return violations.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -358,42 +330,24 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @Override
     public String idAsString() {
-        var result = stringId;
-        if (result == null) {
-            synchronized (this) {
-                result = stringId;
-                if (result == null) {
-                    stringId = Stringifiers.toString(id());
-                    result = stringId;
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return MoreObjects.toStringHelper(this)
-                          .add("id", idAsString())
-                          .toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets status for the entity.
      */
     void setLifecycleFlags(LifecycleFlags lifecycleFlags) {
-        if (!lifecycleFlags.equals(this.lifecycleFlags)) {
-            this.lifecycleFlags = lifecycleFlags;
-            this.lifecycleFlagsChanged = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LifecycleFlags getLifecycleFlags() {
-        var result = this.lifecycleFlags == null
-                     ? LifecycleFlags.getDefaultInstance()
-                     : this.lifecycleFlags;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -403,16 +357,14 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @Override
     public final boolean isArchived() {
-        return lifecycleFlags().getArchived();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets {@code archived} status flag to the passed value.
      */
     protected void setArchived(boolean archived) {
-        setLifecycleFlags(lifecycleFlags().toBuilder()
-                                  .setArchived(archived)
-                                  .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,16 +374,14 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @Override
     public final boolean isDeleted() {
-        return lifecycleFlags().getDeleted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets {@code deleted} status flag to the passed value.
      */
     protected void setDeleted(boolean deleted) {
-        setLifecycleFlags(lifecycleFlags().toBuilder()
-                                  .setDeleted(deleted)
-                                  .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -443,12 +393,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @see io.spine.server.entity.LifecycleFlags#getArchived()
      */
     protected void checkNotArchived() throws CannotModifyArchivedEntity {
-        if (lifecycleFlags().getArchived()) {
-            var packedId = Identifier.pack(id());
-            throw CannotModifyArchivedEntity.newBuilder()
-                    .setEntityId(packedId)
-                    .build();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -460,17 +405,12 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @see io.spine.server.entity.LifecycleFlags#getDeleted()
      */
     protected void checkNotDeleted() throws CannotModifyDeletedEntity {
-        if (lifecycleFlags().getDeleted()) {
-            var packedId = Identifier.pack(id());
-            throw CannotModifyDeletedEntity.newBuilder()
-                    .setEntityId(packedId)
-                    .build();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean lifecycleFlagsChanged() {
-        return lifecycleFlagsChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -499,34 +439,18 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      *         version of the entity
      */
     final void updateState(S state, Version version) {
-        updateState(state);
-        updateVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains the version number of the entity.
      */
     protected int versionNumber() {
-        var result = version().getNumber();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final void updateVersion(Version newVersion) {
-        checkNotNull(newVersion);
-        check(newVersion);
-        if (_version.equals(newVersion)) {
-            return;
-        }
-        var currentVersionNumber = versionNumber();
-        var newVersionNumber = newVersion.getNumber();
-        if (currentVersionNumber > newVersionNumber) {
-            throw newIllegalArgumentException(
-                    "A version with the lower number (%d) passed to `updateVersion()` " +
-                            "of the entity `%s` (`%s`) with the version number %d.",
-                    newVersionNumber, thisClass(), idAsString(), currentVersionNumber
-            );
-        }
-        setVersion(newVersion);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -542,11 +466,11 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @VisibleForTesting
     void incrementState(S newState) {
-        updateState(newState, incrementedVersion());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setVersion(Version version) {
-        this._version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Version incrementedVersion() {
@@ -561,7 +485,7 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @Override
     public Version version() {
-        return _version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -570,15 +494,14 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      * @return new version number
      */
     int incrementVersion() {
-        setVersion(incrementedVersion());
-        return _version.getNumber();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Obtains timestamp of the entity version.
      */
     public Timestamp whenModified() {
-        return _version.getTimestamp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -594,14 +517,10 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
      */
     @OverridingMethodsMustInvokeSuper
     @Override
-    @SuppressWarnings("MustBeClosedChecker") // We close the `loggingContext` in `afterInvoke()`.
+    // We close the `loggingContext` in `afterInvoke()`.
+    @SuppressWarnings("MustBeClosedChecker")
     public void beforeInvoke(Receptor<AbstractEntity<I, S>, ?, ?, ?> method) {
-        checkNotNull(method);
-        var paramTypes = method.params().simpleNames();
-        loggingContext = ScopedLoggingContext.getInstance()
-            .newContext()
-            .withMetadata(RECEPTOR_PARAM_TYPES, paramTypes)
-            .install();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -612,33 +531,16 @@ public abstract class AbstractEntity<I, S extends EntityState<I>>
     @OverridingMethodsMustInvokeSuper
     @Override
     public void afterInvoke(Receptor<AbstractEntity<I, S>, ?, ?, ?> method) {
-        if (loggingContext != null) {
-            try {
-                loggingContext.close();
-            } catch (Exception e) {
-                throw newIllegalStateException(e,
-                           "Unable to close the logging context `%s`.", loggingContext);
-            }
-            loggingContext = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof AbstractEntity<?, ?> that)) {
-            return false;
-        }
-        return Objects.equals(id(), that.id()) &&
-                Objects.equals(state(), that.state()) &&
-                Objects.equals(version(), that.version()) &&
-                Objects.equals(lifecycleFlags(), that.lifecycleFlags());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id(), state(), version(), lifecycleFlags());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
